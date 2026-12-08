@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navamsa (D9) — Welapathkada</title>
+<meta name="description" content="Navamsa (D9): the ninth divisional chart of Vedic astrology, used to judge planetary strength. How it is built, and what it is — and is not — used for. In Sinhala and English.">
+<style>
+:root{color-scheme:dark;--bg:#060b1a;--panel:#0c1526;--panel2:#101d38;--gold:#c9a227;--gold2:#e6c65c;--text:#eef1f6;--muted:#9aa7bd;--line:#22345c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background-color:var(--bg);background-image:radial-gradient(1px 1px at 22px 34px,rgba(255,255,255,.55) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 130px 90px,rgba(255,255,255,.35) 50%,transparent 51%),radial-gradient(1px 1px at 240px 150px,rgba(255,255,255,.45) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 320px 60px,rgba(255,255,255,.3) 50%,transparent 51%),radial-gradient(1px 1px at 70px 190px,rgba(255,255,255,.4) 50%,transparent 51%);background-size:380px 260px;color:var(--text);font-family:'Noto Sans Sinhala',system-ui,sans-serif;line-height:1.65}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--gold);background:#060b1a;position:sticky;top:0;z-index:20}
+.topbar .wm{height:42px;width:auto}
+.topbar nav{display:flex;gap:16px;margin-left:auto}
+.topbar nav a{color:var(--text);text-decoration:none;font-size:.95rem;font-weight:600}
+.topbar nav a:hover{color:var(--gold2)}
+.langbar{display:flex;gap:6px}
+.langbar button{width:auto;padding:7px 16px;border-radius:20px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:700;cursor:pointer;font-family:inherit;font-size:.92rem}
+.langbar button.on{background:var(--gold);color:#0a1120}
+.wrap{max-width:760px;margin:0 auto;padding:26px 16px 60px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:18px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+h1{color:var(--gold2);font-size:1.4rem;margin-bottom:12px}
+h2{color:var(--gold2);font-size:1.15rem;margin:22px 0 8px}
+p.txt{margin:12px 0;font-size:1.02rem;line-height:1.9}
+.tx-en{display:none}
+.back{display:inline-block;margin-top:18px;color:var(--gold2);font-weight:700;text-decoration:none}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.98rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{color:var(--gold2);background:rgba(201,162,39,.12)}
+.note{border-left:3px solid var(--gold);padding:10px 14px;margin:16px 0;color:var(--muted);font-size:.97rem}
+</style>
+</head>
+<body>
+<div class="topbar">
+<img class="wm" src="wordmark.png" alt="Welapathkada">
+<nav>
+<a href="index.html">Chart</a>
+<a href="articles.html">Articles</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+<div class="langbar"><button id="lb-si" class="on">සිංහල</button><button id="lb-en">English</button></div>
+</div>
+
+<div class="wrap">
+<div class="card">
+<h1><span class="tx-si">නවාංශකය (D9)</span><span class="tx-en">Navamsa (D9)</span></h1>
+
+<p class="txt tx-si">නවාංශකය යනු ප්‍රධාන කේන්දරයෙන් (රාශි සටහනෙන්, D1) හදන දෙවන සටහනකි. "නව අංශ" යන අර්ථය ඇති පරිදි, සෑම රාශියක්ම අංශක 3°20′ බැගින් වූ කොටස් නවයකට බෙදේ. ග්‍රහයෙකු සිටින්නේ ඒ නවයෙන් කුමන කොටසේද යන්න අනුව, නවාංශක සටහනේ ඔහුගේ රාශිය තීරණය වේ. නවාංශකය "ග්‍රහයාගේ සැබෑ ශක්තිය පෙන්වන සටහන" ලෙස සම්භාව්‍ය පොත්වල සැලකේ — ප්‍රධාන සටහන ගස නම්, නවාංශකය එහි ඵලය බව පැරණි උපමාවයි.</p>
+<p class="txt tx-en">Navamsa is a second chart built from the main birth chart (the rashi chart, D1). As the name "nine parts" suggests, every sign is divided into nine parts of 3°20′ each. The part a planet falls in decides its sign in the navamsa chart. The classical texts call the navamsa the chart that shows a planet's true strength — the old comparison is that the main chart is the tree, and the navamsa is its fruit.</p>
+
+<h2><span class="tx-si">නවාංශක රාශිය සොයන හැටි</span><span class="tx-en">How the Navamsa Sign Is Found</span></h2>
+
+<p class="txt tx-si">ග්‍රහයෙකු සිටින රාශියේ ස්වභාවය අනුව නවාංශක ගණනයේ ආරම්භය වෙනස් වේ:</p>
+<p class="txt tx-en">The starting point of the navamsa count depends on the nature of the sign the planet stands in:</p>
+
+<table class="tx-si">
+<tr><th>රාශියේ වර්ගය</th><th>නවාංශක ගණනය පටන් ගන්නේ</th></tr>
+<tr><td>චර (මේෂ, කටක, තුලා, මකර)</td><td>ඒ රාශියේම සිට</td></tr>
+<tr><td>ස්ථිර (වෘෂභ, සිංහ, වෘශ්චික, කුම්භ)</td><td>ඒ රාශියේ සිට 9වන රාශියෙන්</td></tr>
+<tr><td>ද්විස්වභාව (මිථුන, කන්‍යා, ධනු, මීන)</td><td>ඒ රාශියේ සිට 5වන රාශියෙන්</td></tr>
+</table>
+<table class="tx-en">
+<tr><th>Sign type</th><th>Navamsa count starts from</th></tr>
+<tr><td>Movable (Aries, Cancer, Libra, Capricorn)</td><td>The sign itself</td></tr>
+<tr><td>Fixed (Taurus, Leo, Scorpio, Aquarius)</td><td>The 9th sign from it</td></tr>
+<tr><td>Dual (Gemini, Virgo, Sagittarius, Pisces)</td><td>The 5th sign from it</td></tr>
+</table>
+
+<p class="txt tx-si">උදාහරණයක් ලෙස, ග්‍රහයෙකු මේෂයේ 10°ක සිටී නම්, මේෂය චර රාශියක් බැවින් ගණනය මේෂයෙන් පටන් ගනී: 10° යනු 3°20′ කොටස් තුනකි (0°–3°20′ පළමු කොටස, 3°20′–6°40′ දෙවන කොටස, 6°40′–10° තෙවන කොටස), එබැවින් නවාංශකයේ ඔහු මිථුන රාශියේ සිටී.</p>
+<p class="txt tx-en">For example, a planet at 10° of Aries: Aries is a movable sign, so the count starts from Aries itself. 10° falls in the third part of 3°20′ (0°–3°20′ is the first part, 3°20′–6°40′ the second, 6°40′–10° the third), so in the navamsa the planet stands in Gemini.</p>
+
+<h2><span class="tx-si">වර්ගෝත්තම</span><span class="tx-en">Vargottama</span></h2>
+
+<p class="txt tx-si">ග්‍රහයෙකු ප්‍රධාන සටහනේත් නවාංශක සටහනේත් එකම රාශියේ සිටී නම්, ඔහු "වර්ගෝත්තම" ලෙස හැඳින්වේ. සම්භාව්‍ය පොත්වල වර්ගෝත්තම ග්‍රහයෙකු ශක්තිමත් ග්‍රහයෙකු ලෙස සැලකේ — ඔහුගේ බලය දෙගුණයකින් වැඩි බව කියැවේ.</p>
+<p class="txt tx-en">When a planet stands in the same sign in both the main chart and the navamsa, it is called "vargottama". The classical texts regard a vargottama planet as a strong one — its power is said to be doubled.</p>
+
+<h2><span class="tx-si">නවාංශකය භාවිතා කරන්නේ කුමටද?</span><span class="tx-en">What Is the Navamsa Used For?</span></h2>
+
+<p class="txt tx-si">නවාංශකය ප්‍රධාන වශයෙන් භාවිතා කරන්නේ ග්‍රහයන්ගේ ශක්තිය මැනීමටය. ප්‍රධාන සටහනේ දුර්වලව පෙනෙන ග්‍රහයෙකු නවාංශකයේ ශක්තිමත්ව සිටී නම්, ඔහුගේ ඵලය අපේක්ෂා කළාට වඩා හොඳ විය හැකිය; ප්‍රධාන සටහනේ ශක්තිමත්ව පෙනෙන ග්‍රහයෙකු නවාංශකයේ දුර්වල නම්, ඔහුගේ ඵලය අඩු විය හැකිය. ඒ නිසා ජ්‍යෝතිෂවේදියෙකු ග්‍රහයෙකුගේ ශක්තිය තීරණය කරන්නේ සටහන් දෙකම එකට බැලීමෙනි.</p>
+<p class="txt tx-en">The navamsa is mainly used to judge planetary strength. A planet that looks weak in the main chart but stands strong in the navamsa may give better results than expected; a planet that looks strong in the main chart but is weak in the navamsa may give less. So an astrologer judges a planet's strength by reading both charts together.</p>
+
+<h2><span class="tx-si">මෙම වෙබ් අඩවියේ නවාංශකය භාවිතා කරන හැටි — අවංක සටහනක්</span><span class="tx-en">How This Site Uses the Navamsa — an Honest Note</span></h2>
+
+<p class="txt tx-si">බොහෝ වෙබ් අඩවි නවාංශකයෙන් විවාහය හෝ දික්කසාදය ගැන කෙලින්ම තීරණ කියයි. මෙම වෙබ් අඩවිය එසේ කරන්නේ නැත — අපි එය පරීක්ෂා කළෙමු. දන්නා ජීවිත 58කින් පරීක්ෂා කළ විට, නවාංශකයෙන් විවාහය බිඳීම ගැන කියන ක්‍රම කිසිවක් ඇත්ත සහ බොරුව වෙන් කළේ නැත: ජීවිත කාලයම එකම විවාහයක සිටි අයද බිඳුණු අය ලෙස පෙන්වූ අතර, ඇත්තටම දික්කසාද වූ අයද මග හැරුණි. එබැවින් මෙම වෙබ් අඩවිය නවාංශකය භාවිතා කරන්නේ ග්‍රහ ශක්තිය පෙන්වීමට පමණි — විවාහය හෝ දික්කසාදය ගැන එතැනින් තීරණයක් නොකියයි. සත්‍යය වෙන් කළ නොහැකි තැන නිහඬව සිටීම, වැරදි ප්‍රකාශයක් කිරීමට වඩා හොඳ බව අපි විශ්වාස කරමු.</p>
+<p class="txt tx-en">Many websites use the navamsa to declare things directly about marriage or divorce. This site does not — we tested it. When checked against 58 known lives, no navamsa method for divorce separated truth from falsehood: people who stayed in one marriage for life were shown as divorced, and people who really divorced were missed. So this site uses the navamsa only to show planetary strength — it makes no marriage or divorce declaration from it. Where the truth cannot be separated, we believe silence is better than a false claim.</p>
+
+<a class="back" href="articles.html"><span class="tx-si">← ලිපි වෙත</span><span class="tx-en">← Back to articles</span></a>
+<a class="back" href="index.html" style="margin-left:16px"><span class="tx-si">ඔබේ කේන්දරය බලන්න →</span><span class="tx-en">Get your reading →</span></a>
+</div>
+<footer>Welapathkada — calculated by the traditional Lahiri method.</footer>
+</div>
+
+<script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+var BLOCK_TAGS={P:1,DIV:1,TABLE:1,H1:1,H2:1,H3:1,UL:1,OL:1,LI:1,SECTION:1,ARTICLE:1};
+function txLang(en){document.querySelectorAll('.tx-si').forEach(function(e){e.style.display=en?'none':(BLOCK_TAGS[e.tagName]?'block':'inline')});document.querySelectorAll('.tx-en').forEach(function(e){e.style.display=en?(BLOCK_TAGS[e.tagName]?'block':'inline'):'none'});document.getElementById('lb-si').classList.toggle('on',!en);document.getElementById('lb-en').classList.toggle('on',en);}
+document.getElementById('lb-en').addEventListener('click',function(){txLang(true)});
+document.getElementById('lb-si').addEventListener('click',function(){txLang(false)});
+</script>
+</body>
+</html>

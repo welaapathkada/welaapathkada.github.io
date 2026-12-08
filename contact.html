@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Welapathkada</title>
+<style>
+
+:root{color-scheme:dark;--bg:#060b1a;--panel:#0c1526;--panel2:#101d38;--gold:#c9a227;--gold2:#e6c65c;--text:#eef1f6;--muted:#9aa7bd;--line:#22345c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background-color:var(--bg);background-image:radial-gradient(1px 1px at 22px 34px,rgba(255,255,255,.55) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 130px 90px,rgba(255,255,255,.35) 50%,transparent 51%),radial-gradient(1px 1px at 240px 150px,rgba(255,255,255,.45) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 320px 60px,rgba(255,255,255,.3) 50%,transparent 51%),radial-gradient(1px 1px at 70px 190px,rgba(255,255,255,.4) 50%,transparent 51%);background-size:380px 260px;color:var(--text);font-family:'Noto Sans Sinhala',system-ui,sans-serif;line-height:1.65}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--gold);background:#060b1a;position:sticky;top:0;z-index:20}
+.topbar .wm{height:42px;width:auto}
+.topbar nav{display:flex;gap:16px;margin-left:auto}
+.topbar nav a{color:var(--text);text-decoration:none;font-size:.95rem;font-weight:600}
+.topbar nav a:hover{color:var(--gold2)}
+.wrap{max-width:760px;margin:0 auto;padding:26px 16px 60px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:18px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+h1{color:var(--gold2);font-size:1.4rem;margin-bottom:12px}
+p.txt{margin:12px 0;font-size:1.02rem;line-height:1.9}
+.back{display:inline-block;margin-top:18px;color:var(--gold2);font-weight:700;text-decoration:none}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+
+label{display:block;font-size:.9rem;color:#c3cede;font-weight:600;margin:14px 0 6px}
+input,textarea{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #2a3d68;background:#081020;color:var(--text);font-size:1rem;font-family:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+.go{width:100%;margin-top:18px;padding:15px;border:0;border-radius:12px;background:linear-gradient(180deg,#f0d47a,#c9a227);color:#0a1120;font-size:1.08rem;font-weight:800;cursor:pointer;font-family:inherit}
+.langbar{display:flex;gap:6px}
+.langbar button{width:auto;padding:7px 18px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:700;cursor:pointer;font-family:inherit;font-size:.92rem}
+.langbar button.on{background:var(--gold);color:#0a1120}
+.tx-en{display:none}
+.small{font-size:.9rem;color:var(--muted)}
+h2{font-family:'Noto Serif Sinhala',Georgia,serif;color:#f3d67c;font-size:1.35rem;margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--goldline,rgba(212,175,55,.28))}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+<img class="wm" src="wordmark.png" alt="Welapathkada">
+<nav>
+<a href="index.html">Chart</a>
+<a href="index.html#offers">Services</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+<div class="langbar"><button id="lb-si" class="on">සිංහල</button><button id="lb-en">English</button></div>
+</div>
+
+<div class="wrap">
+<div class="card">
+<h2><span class="tx-si">අපට ලියන්න</span><span class="tx-en">Contact us</span></h2>
+<p class="small"><span class="tx-si">ප්‍රශ්නයක්, අදහසක් හෝ වැරැද්දක් දැක්කොත් — මෙතනින් අපට පණිවිඩයක් එවන්න.</span><span class="tx-en">A question, an idea, or something wrong you spotted — send us a message here.</span></p>
+<form id="cform">
+<label><span class="tx-si">නම</span><span class="tx-en">Name</span></label>
+<input type="text" id="c-name" required>
+<label><span class="tx-si">ඊමේල්</span><span class="tx-en">Email</span></label>
+<input type="email" id="c-email" required>
+<label><span class="tx-si">පණිවිඩය</span><span class="tx-en">Message</span></label>
+<textarea id="c-msg" rows="5" required></textarea>
+<button type="submit" class="go"><span class="tx-si">එවන්න</span><span class="tx-en">Send</span></button>
+<p class="small" id="c-status"></p>
+</form>
+</div>
+<footer>Welapathkada — calculated by the traditional Lahiri method.</footer>
+</div>
+<script>
+let LANG = 'si';
+function txLang(en){document.querySelectorAll('.tx-si').forEach(e=>e.style.display=en?'none':(e.tagName==='P'?'block':'inline'));document.querySelectorAll('.tx-en').forEach(e=>e.style.display=en?(e.tagName==='P'?'block':'inline'):'none');}
+function setLang(l){ LANG = l; document.getElementById('lb-si').classList.toggle('on', l==='si'); document.getElementById('lb-en').classList.toggle('on', l==='en'); txLang(l==='en'); }
+document.getElementById('lb-si').addEventListener('click', () => setLang('si'));
+document.getElementById('lb-en').addEventListener('click', () => setLang('en'));
+txLang(false);
+document.getElementById('cform').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const st = document.getElementById('c-status');
+  const en = LANG === 'en';
+  st.textContent = en ? 'Sending...' : 'එවමින්...';
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/welaapathkada@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name: document.getElementById('c-name').value, email: document.getElementById('c-email').value, message: document.getElementById('c-msg').value, _subject: 'Welapathkada contact form' }) });
+    if (!r.ok) throw new Error('send failed');
+    st.textContent = en ? 'Thank you — your message was sent.' : 'ස්තූතියි — ඔබේ පණිවිඩය එව්වා.';
+    e.target.reset();
+  } catch (err) { st.textContent = en ? 'Sending failed — please try again.' : 'එවීම අසාර්ථකයි — කරුණාකර ආයේ උත්සාහ කරන්න.'; }
+});
+</script>
+<script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

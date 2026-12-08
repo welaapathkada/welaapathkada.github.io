@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>වේලාපත්කඩ — Welapathkada | ඔබේ කේන්දරය නොමිලේ / Your Free Birth Chart</title>
+<meta name="description" content="උපන් දිනය, වෙලාව සහ ස්ථානය දුන්නම ඔබේ කේන්දරය, ලග්නය, නැකත සහ දශා කාල සටහන නොමිලේ. Free Vedic birth chart with lagna, moon sign, nakshatra and dasha timeline.">
+<style>
+:root{color-scheme:dark;--bg:#060b1a;--panel:#0c1526;--panel2:#101d38;--gold:#c9a227;--gold2:#e6c65c;--text:#eef1f6;--muted:#9aa7bd;--line:#22345c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background-color:var(--bg);background-image:radial-gradient(1px 1px at 22px 34px,rgba(255,255,255,.55) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 130px 90px,rgba(255,255,255,.35) 50%,transparent 51%),radial-gradient(1px 1px at 240px 150px,rgba(255,255,255,.45) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 320px 60px,rgba(255,255,255,.3) 50%,transparent 51%),radial-gradient(1px 1px at 70px 190px,rgba(255,255,255,.4) 50%,transparent 51%);background-size:380px 260px;color:var(--text);font-family:'Noto Sans Sinhala',system-ui,sans-serif;line-height:1.65}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--gold);background:#060b1a;position:sticky;top:0;z-index:20}
+.topbar .wm{height:42px;width:auto}
+.topbar nav{display:flex;gap:16px;margin-left:auto}
+.topbar nav a{color:var(--text);text-decoration:none;font-size:.95rem;font-weight:600}
+.topbar nav a:hover{color:var(--gold2)}
+.langbar{display:flex;gap:6px}
+.langbar button{width:auto;padding:7px 16px;border-radius:20px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:700;cursor:pointer;font-family:inherit;font-size:.92rem}
+.langbar button.on{background:var(--gold);color:#0a1120}
+.zstrip{display:flex;justify-content:center;gap:2px;flex-wrap:nowrap;overflow-x:auto;padding:14px 8px 4px;max-width:1060px;margin:0 auto}
+.zs{display:flex;flex-direction:column;align-items:center;min-width:56px;flex:1}
+.zg{width:44px;height:44px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.25rem;color:var(--gold2);background:rgba(201,162,39,.08)}
+.zn{font-size:.68rem;color:var(--muted);margin-top:4px}
+.wrap{max-width:1060px;margin:0 auto;padding:10px 16px 60px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:center;padding:30px 6px 8px}
+.hero .tag{font-size:1.65rem;line-height:1.45;color:var(--gold2);font-weight:800}
+.hero-sub{color:var(--muted);margin-top:12px;font-size:1.02rem}
+.cta{display:inline-block;margin-top:20px;padding:13px 30px;border-radius:10px;background:linear-gradient(180deg,#e6c65c,#b8860b);color:#0a1120;font-size:1.05rem;font-weight:800;text-decoration:none}
+.wheel-wrap{position:relative;display:block;width:min(340px,80vw);aspect-ratio:1;border-radius:50%;overflow:hidden;justify-self:center;border:2px solid var(--gold);box-shadow:0 0 44px rgba(201,162,39,.35)}
+.wheel-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wheel-ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 240s linear infinite}
+.wmshine{position:relative;display:inline-block;overflow:hidden;border-radius:6px;line-height:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.wheel-ring{animation:none}}
+@media (max-width:720px){.hero{grid-template-columns:1fr;text-align:center}.wheel-wrap{order:-1;width:min(230px,64vw)}.topbar nav{margin-left:0}}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+@media (max-width:720px){.offers{grid-template-columns:1fr}}
+.offer{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:18px}
+a.offer{display:block;text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}a.offer:active{transform:scale(.985)}.offer-go{display:inline-block;margin-top:12px;color:var(--gold2);font-weight:800;font-size:.95rem}
+.offer h3{color:var(--gold2);font-size:1.08rem;margin-bottom:6px}
+.offer p{color:var(--muted);font-size:.92rem}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+label{display:block;font-size:.92rem;color:var(--muted);margin:12px 0 5px}
+input,select{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#0a1224;color:var(--text);font-size:1rem;font-family:inherit}
+button.catrow{display:flex;gap:8px;margin:2px 0 10px}
+.catbtn{flex:1;padding:11px 6px;border-radius:10px;border:1px solid rgba(212,175,55,.55);background:transparent;color:#e8cf7a;font-size:1rem;cursor:pointer}
+.catbtn.on{background:#d4af37;color:#0a1128;font-weight:700}
+.sublab{display:block;margin:8px 0 3px;font-size:.92rem;color:#cbb26a}
+.go{width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;background:linear-gradient(180deg,#e6c65c,#b8860b);color:#0a1120;font-size:1.08rem;font-weight:800;cursor:pointer;font-family:inherit}
+h2{color:var(--gold2);font-size:1.25rem;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600}
+.now{background:rgba(201,162,39,.14);border-left:3px solid var(--gold)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.kv b{color:var(--gold2)}
+p.txt{margin:8px 0}
+.small{font-size:.85rem;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
+.hidden{display:none}
+.tx-en{display:none}
+.charts{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.charts figure{flex:1 1 290px;max-width:350px;text-align:center;background:#faf6ea;border-radius:10px;padding:12px}
+.charts figcaption{font-weight:800;color:#8a6508;margin-bottom:8px;font-size:1.12rem;border-bottom:1.5px solid rgba(201,162,39,.55);padding-bottom:6px}
+.charts figure{scroll-margin-top:185px}
+.card{scroll-margin-top:170px}
+.charts svg{width:100%;height:auto;background:#faf6ea;border:1.5px solid var(--gold);border-radius:4px}
+.charts svg line,.charts svg rect{stroke:#c9a227;stroke-width:1}
+.charts svg .sgn{font-size:11px;fill:#8a6508;font-weight:700}
+.charts svg .plt{font-size:10px;fill:#26221c}
+.charts svg .num{font-size:9px;fill:#a07d14;font-weight:700}
+.charts svg .lgm{font-size:12px;fill:#c0392b;font-weight:800}
+.charts svg .ctr{font-size:19px;fill:#8a6508;font-weight:800}
+</style>
+  <meta name="google-site-verification" content="hgvU8BIcbA2C1R5y5HWHZfHqHdLXvNVO9Di2_BKrm4Q" />
+<meta name="google-site-verification" content="CygjCvZTBfgzIUxdC9Y1VfqLW1Newbdjwlk5cG9dvHU" />
+</head>
+<body>
+<div class="topbar">
+<span class="wmshine"><img class="wm" src="wordmark.png" alt="වේලාපත්කඩ — Welapathkada"></span>
+<nav>
+<a href="#formcard">Chart</a>
+<a href="#offers">Services</a>
+<a href="#result">Reading</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+<div class="langbar"><button id="lb-si" class="on">සිංහල</button><button id="lb-en">English</button></div>
+</div>
+
+<div class="wrap">
+<section class="hero">
+<div>
+<div class="tag" id="t-tag">ගැඹුරු විමර්ශනයකින් — ඔබේ ජන්ම පත්‍රයේ සැබෑ සත්‍යය</div>
+<p class="hero-sub tx-si">ඔබේ කේන්දරය, දශා කාල සටහන සහ ගැඹුරු ජීවිත කියවීම නොමිලේ.</p>
+<p class="hero-sub tx-en">Your birth chart, dasha timeline and a deep life reading, free.</p>
+<a class="cta" href="#formcard"><span class="tx-si">ඔබේ කේන්දරය බලන්න</span><span class="tx-en">Get your free reading</span></a>
+</div>
+<span class="wheel-wrap"><img class="wheel-bg" src="wheel-bg.jpg" alt=""><img class="wheel-ring" src="wheel-ring.png" alt=""></span>
+</section>
+
+<section class="offers" id="offers">
+<a class="offer" href="#formcard"><h3><span class="tx-si">ජන්ම පත්‍රය</span><span class="tx-en">Birth Chart</span></h3><p><span class="tx-si">ලග්නය, නවාංශකය සහ ග්‍රහ පිහිටීම් සහිත සම්පූර්ණ කේන්දර සටහන.</span><span class="tx-en">Your full chart with lagna, navamsha and planetary positions.</span></p><span class="offer-go"><span class="tx-si">දැන්ම බලන්න →</span><span class="tx-en">See yours →</span></span></a>
+<a class="offer" href="#formcard"><h3><span class="tx-si">දශා විශ්ලේෂණය</span><span class="tx-en">Dasha Analysis</span></h3><p><span class="tx-si">සඳුගෙන් පටන් ගන්න විංශෝත්තරී දශාව — අතීතය, වර්තමානය සහ අනාගත කාල පරිච්ඡේද.</span><span class="tx-en">Vimshottari dasha from the Moon — your past, present and future periods.</span></p><span class="offer-go"><span class="tx-si">දැන්ම බලන්න →</span><span class="tx-en">See yours →</span></span></a>
+<a class="offer" href="#formcard"><h3><span class="tx-si">සත්‍ය කියවීම</span><span class="tx-en">True Reading</span></h3><p><span class="tx-si">සුරංගනා කතා නැතුව, හොඳ නරක එලෙසම කියවෙන ගැඹුරු කියවීමක්.</span><span class="tx-en">A deep reading that tells the truth as it is — no fairy tales.</span></p><span class="offer-go"><span class="tx-si">දැන්ම බලන්න →</span><span class="tx-en">See yours →</span></span></a>
+</section>
+
+<div class="card" id="formcard">
+<h2 id="t-form">ඔබේ උපන් විස්තර ඇතුළත් කරන්න</h2>
+<label id="t-name">නම</label>
+<input id="f-name" type="text">
+<label id="t-dob">උපන් දිනය</label>
+<input id="f-date" type="date">
+<label id="t-tob">උපන් වෙලාව</label>
+<input id="f-time" type="time">
+<label id="t-pob">උපන් ස්ථානය</label>
+<div class="catrow">
+<button type="button" id="cat-hosp" class="catbtn on">🏥 රෝහලේ උපත</button>
+<button type="button" id="cat-home" class="catbtn">🏠 නිවසේ උපත</button>
+</div>
+<div id="hosp-panel"><select id="f-hosp"></select></div>
+<div id="home-panel" style="display:none">
+<label class="sublab" id="pl-dist">දිස්ත්‍රික්කය</label>
+<select id="f-dist"></select>
+<label class="sublab" id="pl-ds">ප්‍රාදේශීය ලේකම් කොට්ඨාසය</label>
+<select id="f-ds"></select>
+<label class="sublab" id="pl-gn">ගම (ග්‍රාම නිලධාරී වසම)</label>
+<select id="f-gn"></select>
+<div id="gn-load" class="small" style="display:none">ගම් ලෝඩ් වෙනවා... / Loading villages...</div>
+</div>
+<select id="f-place" style="display:none"></select>
+<button class="go" id="btn">කේන්දරය බලන්න</button>
+<div class="small" id="t-priv" style="margin-top:10px">Your details are never sent anywhere — everything is calculated on your own phone.</div>
+</div>
+
+<div id="result" class="hidden">
+<div class="card">
+<h2 id="t-chart">ඔබේ කේන්දර සටහන</h2>
+<div id="chart"></div>
+<div class="kv" id="summary" style="margin-top:12px"></div>
+</div>
+
+<div class="card">
+<h2 id="t-pos">ග්‍රහ පිහිටීම</h2>
+<table id="ptable"><thead><tr><th id="t-p1">ග්‍රහයා</th><th id="t-p2">රාශිය</th><th id="t-p3">අංශක</th><th id="t-p4">භාවය</th></tr></thead><tbody></tbody></table>
+</div>
+
+<div class="card">
+<h2 id="t-read">කියවීම</h2>
+<div id="reading"></div>
+</div>
+
+<div class="card">
+<h2 id="t-dasha">දශා කාල සටහන</h2>
+<div class="small" id="t-dnote">සඳු ඉන්න නැකතෙන් පටන් ගන්න විංශෝත්තරී දශාව. දැන් යන කාලය තදින් පෙන්වා ඇත.</div>
+<table id="dtable" style="margin-top:10px"><thead><tr><th id="t-d1">දශාව</th><th id="t-d2">පටන්</th><th id="t-d3">අවසන්</th></tr></thead><tbody></tbody></table>
+<div id="adbox" style="margin-top:14px"></div>
+</div>
+</div>
+
+<style>
+#reviews{display:block;max-width:760px;margin:26px auto 40px;background:linear-gradient(165deg,#0b1327,#060b1a 55%,#0d1730);color:#f0e7cf;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(201,162,39,.55), inset 0 0 0 6px #060b1a, inset 0 0 0 7.5px rgba(201,162,39,.75);padding:34px 26px 38px;position:relative;font-family:'Noto Serif Sinhala',serif}
+#reviews::before{content:'';position:absolute;inset:15px;border:1.5px solid rgba(201,162,39,.35);border-radius:4px;pointer-events:none}
+#reviews h2{color:#f3d67c;text-align:center;margin:0 0 6px;font-size:1.45rem}
+#reviews .rv-sub{text-align:center;color:#cfc39f;margin:0 0 20px;font-size:.98rem}
+#reviews label{display:block;margin:14px 0 6px;color:#e8dcb5;font-size:.95rem}
+#reviews input[type=text],#reviews textarea{width:100%;box-sizing:border-box;background:#0a1122;color:#f0e7cf;border:1px solid rgba(201,162,39,.5);border-radius:8px;padding:11px 12px;font-size:1rem;font-family:inherit}
+#reviews input[type=text]:focus,#reviews textarea:focus{outline:none;border-color:#f3d67c;box-shadow:0 0 0 3px rgba(243,214,124,.18)}
+#rv-stars{font-size:30px;line-height:1}
+#rv-stars button{background:none;border:none;font-size:30px;cursor:pointer;color:#5a5340;padding:2px 3px}
+#rv-stars button.on{color:#f3d27a}
+#rv-send{margin-top:16px;background:linear-gradient(180deg,#e9c860,#b98a1e);color:#231a02;border:none;border-radius:9px;padding:12px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;font-family:inherit}
+#rv-send:disabled{opacity:.55}
+#rv-msg{margin-top:10px;min-height:1.2em;color:#a7e8a0;font-size:.95rem}
+.rv-item{border-top:1px solid rgba(201,162,39,.28);padding:14px 2px 6px;margin-top:14px}
+.rv-item .rv-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.rv-item .rv-name{font-weight:700;color:#f3d67c}
+.rv-item .rv-star{color:#f3d27a;letter-spacing:2px}
+.rv-item .rv-date{color:#9a917a;font-size:.82rem;margin-left:auto}
+.rv-item .rv-body{margin:6px 0 8px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+#rv-empty{color:#cfc39f;text-align:center;padding:12px 0 2px}
+</style>
+<div id="reviews">
+<h2><span class="tx-si">අදහස් සහ ඇගයීම්</span><span class="tx-en">Reviews &amp; Comments</span></h2>
+<div id="rv-list"></div>
+</div>
+
+<footer id="t-foot">Welapathkada — calculated by the traditional Lahiri method.</footer>
+</div>
+<script>
+    if (!r.ok) throw new Error('send failed');
+    st.textContent = en ? 'Thank you — your message was sent.' : 'ස්තූතියි — ඔබේ පණිවිඩය එව්වා.';
+    e.target.reset();
+  } catch (err) { st.textContent = en ? 'Sending failed — please try again.' : 'එවීම අසාර්ථකයි — කරුණාකර ආයේ උත්සාහ කරන්න.'; }
+});
+function txLang(en){document.querySelectorAll('.tx-si').forEach(e=>e.style.display=en?'none':(e.tagName==='P'?'block':'inline'));document.querySelectorAll('.tx-en').forEach(e=>e.style.display=en?(e.tagName==='P'?'block':'inline'):'none');}
+document.getElementById('lb-en').addEventListener('click',()=>txLang(true));
+document.getElementById('lb-si').addEventListener('click',()=>txLang(false));
+</script>
+<script>
+// Welapathkada calculation engine v1 — Schlyter planetary algorithms + Lahiri ayanamsa
+// Verified against Swiss Ephemeris on Dilshan's chart (see RULES.md).
+function rev(x){ x = x % 360; if (x < 0) x += 360; return x; }
+function sind(x){ return Math.sin(x*Math.PI/180); }
+function cosd(x){ return Math.cos(x*Math.PI/180); }
+function atan2d(y,x){ return Math.atan2(y,x)*180/Math.PI; }
+function dayNumber(y, m, day, ut){
+  const a = Math.floor((14-m)/12), y2 = y + 4800 - a, m2 = m + 12*a - 3;
+  const jdn = day + Math.floor((153*m2+2)/5) + 365*y2 + Math.floor(y2/4) - Math.floor(y2/100) + Math.floor(y2/400) - 32045;
+  return (jdn - 0.5 + ut/24) - 2451543.5 + 2451543.5 - 730530.5 - 0.5 + (ut/24)*0 + (jdn - 2451545) + ut/24;
+}
+// simpler: days since 1999 Dec 31.0 (Schlyter d)
+function schlyterD(y, mo, da, ut){
+  const d = 367*y - Math.floor(7*(y + Math.floor((mo+9)/12))/4) - Math.floor(3*(Math.floor((mo+9)/12 + y)/1 + 0)/1)*0 + Math.floor(275*mo/9) + da - 730530;
+  return d + ut/24;
+}
+function sunPos(d){
+  const w = 282.9404 + 4.70935E-5*d, e = 0.016709 - 1.151E-9*d, M = rev(356.0470 + 0.9856002585*d);
+  const E = M + e*(180/Math.PI)*sind(M)*(1 + e*cosd(M));
+  const xv = cosd(E) - e, yv = Math.sqrt(1-e*e)*sind(E);
+  const v = atan2d(yv, xv), r = Math.sqrt(xv*xv+yv*yv);
+  const lon = rev(v + w);
+  return {lon, M, w, r};
+}
+function moonPos(d, sun){
+  const N = rev(125.1228 - 0.0529538083*d), i = 5.1454, w = rev(318.0634 + 0.1643573223*d),
+        a = 60.2666, e = 0.054900, M = rev(115.3654 + 13.0649929509*d);
+  let E = M + e*(180/Math.PI)*sind(M)*(1+e*cosd(M));
+  for(let k=0;k<3;k++){ E = E - (E - e*(180/Math.PI)*sind(E) - M)/(1 - e*cosd(E)); }
+  const xv = a*(cosd(E)-e), yv = a*Math.sqrt(1-e*e)*sind(E);
+  const v = atan2d(yv,xv), r = Math.sqrt(xv*xv+yv*yv);
+  const xh = r*(cosd(N)*cosd(v+w) - sind(N)*sind(v+w)*cosd(i));
+  const yh = r*(sind(N)*cosd(v+w) + cosd(N)*sind(v+w)*cosd(i));
+  const zh = r*(sind(v+w)*sind(i));
+  let lon = rev(atan2d(yh,xh)), lat = atan2d(zh, Math.sqrt(xh*xh+yh*yh));
+  // major perturbation terms (Schlyter)
+  const Ms = sun.M, Lm = rev(N + w + M), D = rev(Lm - sun.lon), F = rev(Lm - N);
+  lon += -1.274*sind(M - 2*D) + 0.658*sind(2*D) - 0.186*sind(Ms) - 0.059*sind(2*M - 2*D)
+         - 0.057*sind(M - 2*D + Ms) + 0.053*sind(M + 2*D) + 0.046*sind(2*D - Ms)
+         + 0.041*sind(M - Ms) - 0.035*sind(M + Ms) - 0.031*sind(M - 4*D) - 0.015*sind(2*F - 2*D)
+         + 0.011*sind(M - 4*D);
+  return rev(lon);
+}
+const PLANET_EL = {
+  Mercury: d => ({N:rev(48.3313+3.24587E-5*d), i:7.0047+5.00E-8*d, w:rev(29.1241+1.01444E-5*d), a:0.387098, e:0.205635+5.59E-10*d, M:rev(168.6562+4.0923344368*d)}),
+  Venus:   d => ({N:rev(76.6799+2.46590E-5*d), i:3.3946+2.75E-8*d, w:rev(54.8910+1.38374E-5*d), a:0.723330, e:0.006773-1.302E-9*d, M:rev(48.0052+1.6021302244*d)}),
+  Mars:    d => ({N:rev(49.5574+2.11081E-5*d), i:1.8497-1.78E-8*d, w:rev(286.5016+2.92961E-5*d), a:1.523688, e:0.093405+2.516E-9*d, M:rev(18.6021+0.5240207766*d)}),
+  Jupiter: d => ({N:rev(100.4542+2.76854E-5*d), i:1.3032-1.557E-7*d, w:rev(273.8777+1.64505E-5*d), a:5.20256, e:0.048498+4.469E-9*d, M:rev(19.8950+0.0830853001*d)}),
+  Saturn:  d => ({N:rev(113.6634+2.38980E-5*d), i:2.4886-1.081E-7*d, w:rev(339.3939+2.97661E-5*d), a:9.55475, e:0.055546-9.499E-9*d, M:rev(316.9670+0.0334442282*d)})
+};
+function planetLon(name, d, sun){
+  const el = PLANET_EL[name](d);
+  let E = el.M + el.e*(180/Math.PI)*sind(el.M)*(1+el.e*cosd(el.M));
+  for(let k=0;k<3;k++){ E = E - (E - el.e*(180/Math.PI)*sind(E) - el.M)/(1 - el.e*cosd(E)); }
+  const xv = el.a*(cosd(E)-el.e), yv = el.a*Math.sqrt(1-el.e*el.e)*sind(E);
+  const v = atan2d(yv,xv), r = Math.sqrt(xv*xv+yv*yv);
+  const xh = r*(cosd(el.N)*cosd(v+el.w) - sind(el.N)*sind(v+el.w)*cosd(el.i));
+  const yh = r*(sind(el.N)*cosd(v+el.w) + cosd(el.N)*sind(v+el.w)*cosd(el.i));
+  // heliocentric -> geocentric: add sun's geocentric position
+  const xs = sun.r*cosd(sun.lon), ys = sun.r*sind(sun.lon);
+  const xg = xh + xs, yg = yh + ys;
+  let lon = rev(atan2d(yg, xg));
+  if (name === 'Jupiter' || name === 'Saturn'){
+    const mj = rev(19.8950 + 0.0830853001*d), ms = rev(316.9670 + 0.0334442282*d);
+    if (name === 'Jupiter') lon += -0.332*sind(2*mj - 5*ms - 67.6) - 0.056*sind(2*mj - 2*ms + 21) + 0.042*sind(3*mj - 5*ms + 21) - 0.036*sind(mj - 2*ms) + 0.022*cosd(mj - ms) + 0.023*sind(2*mj - 3*ms + 52) - 0.016*sind(mj - 5*ms - 69);
+    if (name === 'Saturn') lon += 0.812*sind(2*mj - 5*ms - 67.6) - 0.229*cosd(2*mj - 4*ms - 2) + 0.119*sind(mj - 2*ms - 3) + 0.046*sind(2*mj - 6*ms - 69) + 0.014*sind(mj - 3*ms + 32);
+  }
+  return lon;
+}
+function ayanamsa(jd){ // Lahiri, anchored to Swiss Ephemeris value at JD 2449571.0417 (1994-08-03 13:00 UT) = 23.7815
+  return 23.7815 + (jd - 2449571.0417) * 0.0139694 / 365.25 * 365.25 / 365.25 * ((jd - 2449571.0417)/365.25) * 0 + (jd - 2449571.0417)/365.25 * 0.0139694 * 365.25 / 365.25 + ((jd - 2449571.0417) * 50.290966 / 3600 / 365.25);
+}
+function julianDay(y, mo, da, ut){
+  const a = Math.floor((14-mo)/12), y2 = y + 4800 - a, m2 = mo + 12*a - 3;
+  const jdn = da + Math.floor((153*m2+2)/5) + 365*y2 + Math.floor(y2/4) - Math.floor(y2/100) + Math.floor(y2/400) - 32045;
+  return jdn - 0.5 + ut/24;
+}
+function computeChart(y, mo, da, hourSL, tzOffset, lat, lonE){
+  const ut = hourSL - tzOffset;
+  const d = schlyterD(y, mo, da, 0) + ut/24;
+  const jd = julianDay(y, mo, da, ut);
+  const ay = 50.290966/3600 * (jd - 2449571.0417)/365.25 + 23.7815;
+  const sun = sunPos(d);
+  const trop = {};
+  trop.Sun = sun.lon; trop.Moon = moonPos(d, sun);
+  for (const p of ['Mercury','Venus','Mars','Jupiter','Saturn']) trop[p] = planetLon(p, d, sun);
+  trop.Rahu = rev(125.1228 - 0.0529538083*d);
+  trop.Ketu = rev(trop.Rahu + 180);
+  const sid = {};
+  for (const k in trop) sid[k] = rev(trop[k] - ay);
+  // Lagna
+  const gmst0 = rev(sun.M + sun.w + 180) / 15; // hours
+  let lst = gmst0 + ut + lonE/15; lst = ((lst % 24) + 24) % 24;
+  const ramc = lst * 15;
+  const eps = 23.4393 - 3.563E-7*d;
+  let asc = atan2d(cosd(ramc), -(sind(ramc)*cosd(eps) + Math.tan(lat*Math.PI/180)*sind(eps)));
+  asc = rev(asc);
+  const lagna = rev(asc - ay);
+  return { sid, lagna, ayanamsa: ay, jd };
+}
+const SIGNS_SI = ['මේෂ','වෘෂභ','මිථුන','කටක','සිංහ','කන්‍යා','තුලා','වෘශ්චික','ධනු','මකර','කුම්භ','මීන'];
+const NAK = ['අශ්විනී','බරණ','කෘතිකා','රෝහණ','මෘගශීර්ෂ','අද','පුනර්වාසු','පුෂ','අස්ලිය','මාඝ','පූර්ව ඵල්ගුනී','උත්තර ඵල්ගුනී','හත','චිත්‍රා','ස්වාති','විශාඛා','අනුරාධා','ජ්‍යේෂ්ඨා','මූල','පූර්ව ආෂාඪා','උත්තර ආෂාඪා','ශ්‍රවණ','ධනිෂ්ඨා','ශතභිෂ','පූර්ව භාද්‍රපද','උත්තර භාද්‍රපද','රේවතී'];
+const NAK_LORDS = ['Ketu','Venus','Sun','Moon','Mars','Rahu','Jupiter','Saturn','Mercury'];
+const DORDER = ['Ketu','Venus','Sun','Moon','Mars','Rahu','Jupiter','Saturn','Mercury'];
+const DYEAR = {Ketu:7,Venus:20,Sun:6,Moon:10,Mars:7,Rahu:18,Jupiter:16,Saturn:19,Mercury:17};
+const PNAME_SI = {Sun:'රවි',Moon:'සඳු',Mars:'කුජ',Mercury:'බුධ',Jupiter:'ගුරු',Venus:'සිකුරු',Saturn:'ශනි',Rahu:'රාහු',Ketu:'කේතු'};
+function dashaTimeline(moonSid, birthDate){
+  const nakIdx = Math.floor(moonSid / (360/27));
+  const frac = (moonSid % (360/27)) / (360/27);
+  const lord = NAK_LORDS[nakIdx % 9];
+  const startIdx = DORDER.indexOf(lord);
+  const out = [];
+  let cur = new Date(birthDate.getTime());
+  const balMs = DYEAR[lord] * (1-frac) * 365.25 * 86400000;
+  let nxt = new Date(cur.getTime() + balMs);
+  out.push({lord, start: new Date(cur), end: nxt, balance: true});
+  cur = nxt;
+  for (let i=1;i<10;i++){
+    const L = DORDER[(startIdx+i)%9];
+    nxt = new Date(cur.getTime() + DYEAR[L]*365.25*86400000);
+    out.push({lord:L, start:new Date(cur), end:nxt, balance:false});
+    cur = nxt;
+  }
+  return { nakIdx, lord, periods: out };
+}
+function antardashas(md){
+  const res = []; let cur = new Date(md.start.getTime());
+  const totalY = DYEAR[md.lord];
+  const sIdx = DORDER.indexOf(md.lord);
+  for (let i=0;i<9;i++){
+    const A = DORDER[(sIdx+i)%9];
+    const durY = totalY * DYEAR[A] / 120;
+    const nxt = new Date(cur.getTime() + durY*365.25*86400000);
+    res.push({lord:A, start:new Date(cur), end:nxt});
+    cur = nxt;
+  }
+  return res;
+}
+if (typeof module !== 'undefined') module.exports = { computeChart, dashaTimeline, antardashas, SIGNS_SI, NAK, PNAME_SI };
+</script>
+<script src="hospitals.js"></script>
+<script>
+const PLACES = [
+['කොළඹ','Colombo',6.9271,79.8612],
+['මොරටුව','Moratuwa',6.7739,79.8828],
+['දෙහිවල','Dehiwala',6.8511,79.8658],
+['මහරගම','Maharagama',6.8517,79.9236],
+['කැස්බෑව','Kesbewa',6.7953,79.9397],
+['හෝමාගම','Homagama',6.8439,80.0039],
+['කඩුවෙල','Kaduwela',6.9333,79.9833],
+['කොලොන්නාව','Kolonnawa',6.9481,79.8844],
+['අවිස්සාවේල්ල','Avissawella',6.9536,80.205],
+['හංවැල්ල','Hanwella',6.9078,80.0833],
+['පාදුක්ක','Padukka',6.8361,80.0917],
+['ගම්පහ','Gampaha',7.0917,79.9994],
+['මීගමුව','Negombo',7.2008,79.8737],
+['වත්තල','Wattala',6.9833,79.8833],
+['ජා-ඇල','Ja-Ela',7.0833,79.8667],
+['කිරිබත්ගොඩ','Kiribathgoda',7.0,79.9167],
+['කඩවත','Kadawatha',7.0008,79.9528],
+['රාගම','Ragama',7.03,79.9167],
+['මිනුවන්ගොඩ','Minuwangoda',7.1667,79.95],
+['දිවුලපිටිය','Divulapitiya',7.2167,80.0167],
+['මීරිගම','Mirigama',7.2417,80.1333],
+['නිට්ටඹුව','Nittambuwa',7.15,80.1],
+['වේයන්ගොඩ','Veyangoda',7.1583,80.0583],
+['කටුනායක','Katunayake',7.1694,79.8667],
+['කළුතර','Kalutara',6.5854,79.9607],
+['පානදුර','Panadura',6.7133,79.9042],
+['හොරණ','Horana',6.7167,80.1167],
+['බේරුවල','Beruwala',6.4789,79.9822],
+['අලුත්ගම','Aluthgama',6.4333,80.0],
+['වැද්දුව','Wadduwa',6.6667,79.9333],
+['බණ්ඩාරගම','Bandaragama',6.7167,79.9833],
+['ඉංගිරිය','Ingiriya',6.7333,80.1667],
+['මතුගම','Matugama',6.5167,80.1167],
+['මහනුවර','Kandy',7.2906,80.6337],
+['ගම්පොළ','Gampola',7.1644,80.5764],
+['නාවලපිටිය','Nawalapitiya',7.05,80.5333],
+['පේරාදෙණිය','Peradeniya',7.2667,80.6],
+['කටුගස්තොට','Katugastota',7.3333,80.6167],
+['කුණ්ඩසාලේ','Kundasale',7.2833,80.6833],
+['වත්තේගම','Wattegama',7.35,80.6833],
+['අකුරණ','Akurana',7.3667,80.6167],
+['කඩුගන්නාව','Kadugannawa',7.2667,80.5333],
+['ගලගෙදර','Galagedara',7.3667,80.5667],
+['මාතලේ','Matale',7.4675,80.6234],
+['දඹුල්ල','Dambulla',7.8742,80.6511],
+['සීගිරිය','Sigiriya',7.95,80.75],
+['ගලේවෙල','Galewela',7.7667,80.5667],
+['උකුවෙල','Ukuwela',7.4167,80.65],
+['රත්තොට','Rattota',7.5167,80.6833],
+['නාඋල','Naula',7.7,80.65],
+['නුවරඑළිය','Nuwara Eliya',6.9497,80.7891],
+['හැටන්','Hatton',6.8917,80.5958],
+['තලවාකැලේ','Talawakele',6.9333,80.6667],
+['ගිනිගත්හේන','Ginigathena',6.9833,80.4833],
+['වලපනේ','Walapane',7.0833,80.8667],
+['ගාල්ල','Galle',6.0535,80.221],
+['අම්බලන්ගොඩ','Ambalangoda',6.2333,80.05],
+['හික්කඩුව','Hikkaduwa',6.1333,80.1],
+['එල්පිටිය','Elpitiya',6.2833,80.1667],
+['බද්දේගම','Baddegama',6.1833,80.1833],
+['අහංගම','Ahangama',5.9667,80.3667],
+['කරාපිටිය','Karapitiya',6.0667,80.2333],
+['මාතර','Matara',5.9549,80.555],
+['වැලිගම','Weligama',5.9667,80.4167],
+['අකුරැස්ස','Akuressa',6.1,80.4667],
+['දෙනියාය','Deniyaya',6.3333,80.55],
+['කඹුරුපිටිය','Kamburupitiya',6.0667,80.5667],
+['දික්වැල්ල','Dickwella',5.9667,80.7],
+['හම්බන්තොට','Hambantota',6.1246,81.1185],
+['තංගල්ල','Tangalle',6.0167,80.7833],
+['තිස්සමහාරාම','Tissamaharama',6.2833,81.2833],
+['අම්බලන්තොට','Ambalantota',6.1167,81.0167],
+['බෙලිඅත්ත','Beliatta',6.05,80.8167],
+['කතරගම','Kataragama',6.4167,81.3333],
+['සූරියවැව','Suriyawewa',6.3167,81.0],
+['යාපනය','Jaffna',9.6615,80.0255],
+['නල්ලූර්','Nallur',9.6667,80.0333],
+['චාවකච්චේරි','Chavakachcheri',9.65,80.15],
+['පොයින්ට් පෙඩ්රෝ','Point Pedro',9.8167,80.2333],
+['කිලිනොච්චි','Kilinochchi',9.3833,80.4],
+['මන්නාරම','Mannar',8.981,79.9044],
+['වවුනියාව','Vavuniya',8.7542,80.4982],
+['මුලතිව්','Mullaitivu',9.2667,80.8167],
+['මඩකලපුව','Batticaloa',7.717,81.7],
+['එරාවූර්','Eravur',7.7667,81.6],
+['කාත්තන්කුඩි','Kattankudy',7.6833,81.7167],
+['වලාච්චේනෙයි','Valachchenai',7.9167,81.5333],
+['අම්පාර','Ampara',7.2975,81.6747],
+['කල්මුනේ','Kalmunai',7.4167,81.8167],
+['සම්මන්තුරේ','Sammanthurai',7.3667,81.8],
+['අක්කරේපත්තුව','Akkaraipattu',7.2167,81.85],
+['පොතුවිල්','Pottuvil',6.8667,81.8333],
+['ත්‍රිකුණාමලය','Trincomalee',8.5874,81.2152],
+['කින්නියා','Kinniya',8.4833,81.1833],
+['මූතූර්','Mutur',8.45,81.2667],
+['කන්තලේ','Kantale',8.3667,80.9833],
+['කුරුණෑගල','Kurunegala',7.4863,80.3647],
+['කුලියාපිටිය','Kuliyapitiya',7.4667,80.0333],
+['පන්නල','Pannala',7.3167,80.0167],
+['නාරම්මල','Narammala',7.4333,80.2167],
+['වාරියපොල','Wariyapola',7.6167,80.2333],
+['නිකවැරටිය','Nikaweratiya',7.75,80.1167],
+['පොල්ගහවෙල','Polgahawela',7.3333,80.3],
+['පුත්තලම','Puttalam',8.0362,79.8283],
+['හලාවත','Chilaw',7.5759,79.7953],
+['වෙන්නප්පුව','Wennappuwa',7.35,79.85],
+['මාරවිල','Marawila',7.4167,79.8333],
+['ආණමඩුව','Anamaduwa',7.8833,80.0167],
+['දංකොටුව','Dankotuwa',7.3,79.8833],
+['අනුරාධපුරය','Anuradhapura',8.3114,80.4037],
+['කැකිරාව','Kekirawa',8.05,80.6],
+['තඹුත්තේගම','Tambuttegama',8.15,80.3],
+['මැදවච්චිය','Medawachchiya',8.4833,80.4833],
+['කහටගස්දිගිලිය','Kahatagasdigiliya',8.6833,80.7167],
+['පොළොන්නරුව','Polonnaruwa',7.9403,81.0188],
+['හිඟුරක්ගොඩ','Hingurakgoda',8.0333,80.95],
+['මැදිරිගිරිය','Medirigiriya',8.15,81.0],
+['බදුල්ල','Badulla',6.9934,81.055],
+['බණ්ඩාරවෙල','Bandarawela',6.8333,80.9833],
+['හපුතලේ','Haputale',6.7667,80.95],
+['ඇල්ල','Ella',6.8667,81.05],
+['වැලිමඩ','Welimada',6.9,80.9],
+['මහියංගණය','Mahiyanganaya',7.3167,80.9833],
+['දියතලාව','Diyatalawa',6.8167,80.9667],
+['මොණරාගල','Monaragala',6.8716,81.3507],
+['වැල්ලවාය','Wellawaya',6.7333,81.1],
+['බිබිලේ','Bibile',7.1667,81.2167],
+['බුත්තල','Buttala',6.75,81.2333],
+['රත්නපුරය','Ratnapura',6.7056,80.3847],
+['ඇඹිලිපිටිය','Embilipitiya',6.3438,80.9982],
+['බලංගොඩ','Balangoda',6.6667,80.7],
+['පැල්මඩුල්ල','Pelmadulla',6.6333,80.5333],
+['ඇහැලියගොඩ','Eheliyagoda',6.85,80.2667],
+['කුරුවිට','Kuruwita',6.7667,80.3667],
+['රක්වාන','Rakwana',6.4667,80.6167],
+['කෑගල්ල','Kegalle',7.2513,80.3464],
+['මාවනැල්ල','Mawanella',7.1333,80.4333],
+['රඹුක්කන','Rambukkana',7.3167,80.3833],
+['වරකාපොල','Warakapola',7.2167,80.1833],
+['රුවන්වැල්ල','Ruwanwella',7.05,80.25],
+['දෙහිඕවිට','Dehiowita',6.9667,80.2667],
+['යටියන්තොට','Yatiyantota',7.0333,80.2833],
+['ගල්කිස්ස','Mount Lavinia',6.8333,79.8667],
+['බත්තරමුල්ල','Battaramulla',6.9,79.9167],
+['පිළියන්දල','Piliyandala',6.8,79.9333],
+['අතුරුගිරිය','Athurugiriya',6.8833,79.9833],
+['මාලබේ','Malabe',6.8833,79.95],
+['බියගම','Biyagama',7.0,79.9833],
+['කැලණිය','Kelaniya',6.95,79.9167],
+['ගනේමුල්ල','Ganemulla',7.0667,79.9667],
+['මීගොඩ','Meegoda',6.85,80.0333],
+['කොට්ටාව','Kottawa',6.8333,79.9667]
+];
+let LANG = 'si';
+const SIGNS_EN = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+const NAK_EN = ['Ashwini','Bharani','Krittika','Rohini','Mrigashirsha','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+const PNAME_EN = {Sun:'Sun',Moon:'Moon',Mars:'Mars',Mercury:'Mercury',Jupiter:'Jupiter',Venus:'Venus',Saturn:'Saturn',Rahu:'Rahu',Ketu:'Ketu'};
+const MONTHS_SI = ['ජනවාරි','පෙබරවාරි','මාර්තු','අප්‍රේල්','මැයි','ජූනි','ජූලි','අගෝස්තු','සැප්තැම්බර්','ඔක්තෝබර්','නොවැම්බර්','දෙසැම්බර්'];
+const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const UI = {
+ si:{title:'වේලාපත්කඩ',tag:'ගැඹුරු විමර්ශනයකින් — ඔබේ ජන්ම පත්‍රයේ සැබෑ සත්‍යය',form:'ඔබේ උපන් විස්තර ඇතුළත් කරන්න',name:'නම',dob:'උපන් දිනය',tob:'උපන් වෙලාව',pob:'උපන් ස්ථානය',btn:'කේන්දරය බලන්න',priv:'Your details are never sent anywhere — everything is calculated on your own phone.',chart:'ඔබේ කේන්දර සටහන',pos:'ග්‍රහ පිහිටීම',p1:'ග්‍රහයා',p2:'රාශිය',p3:'අංශක',p4:'භාවය',read:'කියවීම',dasha:'දශා කාල සටහන',dnote:'සඳු ඉන්න නැකතෙන් පටන් ගන්න විංශෝත්තරී දශාව. දැන් යන කාලය තදින් පෙන්වා ඇත.',d1:'දශාව',d2:'පටන්',d3:'අවසන්',foot:'Welapathkada — calculated by the traditional Lahiri method.',lagna:'ලග්නය',rashi:'රාශිය (සඳු)',nak:'නැකත',pada:'පාදය',bdasha:'උපන් දශාව',alert:'උපන් දිනයයි වෙලාවයි දෙකම දාන්න',now:'දැන් යන කාලය',adasha:'අන්තර් දශාව',past:'අතීත දශා — මොනවද වුණේ',future:'ඉදිරියට',special:'විශේෂ කරුණු',deep:'ග්‍රහයෝ භාව වල — ගැඹුරු කියවීම',mdOf:'මහා දශාවේ අන්තර් දශා',starts:'පටන් ගන්නවා',inHouse:'වැනි භාවයේ',owns:'ඔයාගේ ලග්නයෙන්',owns2:'වැනි භාව වල අධිපති නිසා ස්වභාවය',strong:'මේක ශක්තිමත් පිහිටීමක්.',hard:'මේක අමාරු පිහිටීමක් — ඒ පැත්තෙන් ප්‍රශ්න එන්න පුළුවන්.',mid:'මේක මධ්‍යම පිහිටීමක්.',ben:'ඔයාට හිතකර',mal:'ඔයාට අමාරු',mix:'මිශ්‍ර',avg:'සාමාන්‍ය',affects:'ඒ පැත්තට බලපානවා.',came:'මේ කාලයේ මේ පැති ඉදිරියට ආවා:',lc:'ලග්න සටහන',nc:'නවාංශක සටහන'},
+ en:{title:'Welapathkada',tag:'The real truth of your birth chart — through deep analysis',form:'Enter your birth details',name:'Name',dob:'Date of birth',tob:'Time of birth',pob:'Place of birth',btn:'See my chart',priv:'Your details never leave your phone — everything is calculated in your browser.',chart:'Your birth chart',pos:'Planetary positions',p1:'Planet',p2:'Sign',p3:'Degrees',p4:'House',read:'Reading',dasha:'Dasha timeline',dnote:'Vimshottari dasha, counted from the Moon\u2019s nakshatra. The current period is highlighted.',d1:'Dasha',d2:'Starts',d3:'Ends',foot:'Welapathkada — calculated by the traditional Lahiri system.',lagna:'Lagna (Ascendant)',rashi:'Moon sign',nak:'Nakshatra',pada:'pada',bdasha:'Birth dasha',alert:'Please enter both date and time of birth',now:'Current period',adasha:'Antardasha',past:'Past dashas — what happened',future:'Ahead',special:'Special points',deep:'Planets in houses — deep reading',mdOf:'mahadasha — antardashas',starts:'begins',inHouse:'in house',owns:'From your lagna it rules houses',owns2:'so its nature for you is',strong:'This is a strong placement.',hard:'This is a difficult placement — problems can come through that area.',mid:'This is a middling placement.',ben:'favourable',mal:'hard',mix:'mixed',avg:'neutral',affects:'influences that area.',came:'In this period these areas came forward:',lc:'Lagna chart',nc:'Navamsha (D9) chart'}
+};
+const LAGNA_TXT = {
+ si:['ඉක්මන් තීරණ ගන්න, තනිව වැඩ කරන්න කැමති ස්වභාවයක්. කේන්තිය ඉක්මනින් එන නිසා පාලනය කරගැනීම වැදගත්.','ඉවසීමෙන්, ස්ථිරව වැඩ කරන ස්වභාවයක්. මුදල් සහ පවුල ගැන සැලකිල්ල වැඩියි.','බුද්ධිමත්, කුතුහලයෙන් පිරුණු ස්වභාවයක්. එකවර වැඩ කිහිපයක් කරන්න යන නිසා අවධානය විසිරෙනවා.','හැඟීම්බර, පවුලට බැඳුණු ස්වභාවයක්. මනසේ සාමය ජීවිතේට ලොකු බලපෑමක් කරනවා.','නායකත්ව ගති ඇති, පිළිගැනීම බලාපොරොත්තු වෙන ස්වභාවයක්. අහංකාරය පාලනය කළොත් ඉදිරියටම යන්න පුළුවන්.','කාර්යක්ෂම, විස්තර වලට සැලකිලිමත් ස්වභාවයක්. වැඩියෙන් හිතන එක සමහර විට බරක් වෙනවා.','සම්බන්ධතා වලට වටිනාකම දෙන, සාධාරණ ස්වභාවයක්. තීරණ ගන්න වෙලාවට අනුන් ගැන වැඩියෙන් හිතනවා.','ගැඹුරු, රහස්‍ය ස්වභාවයක්. ජීවිතේ ලොකු වෙනස්කම් කිහිපයක් අත්විඳින්න වෙනවා.','අවංක, නිදහසට කැමති ස්වභාවයක්. ගමන් බිමන් වලටත් ඉගෙනීමටත් ආසයි.','වැඩට කැපවුණු, ඉලක්ක ගැන හිතන ස්වභාවයක්. විවේකය අඩුවෙන් ගන්න එක ගැන සැලකිලිමත් වෙන්න.','අලුත් අදහස් ඇති, සමාජයට විවෘත ස්වභාවයක්. යාළුවෝ ජීවිතේට ලොකු බලපෑමක් කරනවා.','කරුණාවන්ත, සිහින ලෝකයක ඉන්න කැමති ස්වභාවයක්. යථාර්ථයෙන් පලා යන්න හිතෙන වෙලාවල් එනවා.'],
+ en:['Quick decisions, likes working independently. Anger comes fast, so keeping it controlled matters.','Patient and steady in work. Money and family get a lot of attention.','Intelligent and curious. Starting many things at once can scatter your focus.','Emotional and family-centred. Peace of mind strongly affects your life.','Natural leadership, wants recognition. If pride is controlled, you can go far.','Efficient and detail-minded. Overthinking can become a burden.','Values relationships and fairness. When deciding, you think a lot about others.','Deep and private by nature. Life brings several major changes.','Honest and freedom-loving. Enjoys travel and learning.','Hard-working and goal-focused. Be careful to take enough rest.','Full of new ideas, open to society. Friends strongly influence your life.','Kind-hearted, likes living in a dream world. At times you may feel like escaping reality.']
+};
+const MOON_TXT = {
+ si:['මනස ඉක්මන්, ක්‍රියාශීලී.','මනස ස්ථිරයි, ආරක්ෂාව ගැන හිතනවා.','මනස කුතුහලයෙන් පිරුණා, ඉගෙනීමට කැමතියි.','මනස හැඟීම්බරයි, ගෙදරට බැඳුණා.','ආත්ම විශ්වාසය ඇති මනසක්.','විශ්ලේෂණාත්මක මනසක්, විස්තර දකිනවා.','සමබර මනසක්, සාමයට කැමතියි.','ගැඹුරු හැඟීම් ඇති මනසක්.','ශුභවාදී මනසක්, නිදහසට කැමතියි.','වගකීම් ගැන හිතන මනසක්.','මිතුරන්ට විවෘත මනසක්.','සංවේදී, කරුණාවන්ත මනසක්.'],
+ en:['A quick, active mind.','A steady mind that thinks about security.','A curious mind that loves learning.','An emotional mind, attached to home.','A confident mind.','An analytical mind that notices details.','A balanced mind that loves peace.','A mind with deep feelings.','An optimistic mind that loves freedom.','A mind that thinks about responsibilities.','A mind open to friends.','A sensitive, kind mind.']
+};
+const MD_TXT = {
+ si:{Sun:'අධිකාරිය, තාත්තා සහ රැකියාවේ පිළිගැනීම ඉදිරියට එන කාලයක්.',Moon:'මනස, අම්මා සහ ගෙදර දොරේ වෙනස්කම් ඉදිරියට එන කාලයක්.',Mars:'ධෛර්යය සහ තරඟකාරී වැඩ ඉදිරියට එන කාලයක්. කේන්තියෙන් තීරණ ගන්න එපා.',Mercury:'ඉගෙනීම, ව්‍යාපාරය සහ සන්නිවේදනය ඉදිරියට එන කාලයක්.',Jupiter:'ඉගෙනීම, දරුවන්, ධනය සහ ගෞරවය වර්ධනය වන කාලයක්.',Venus:'විවාහය, සැප සම්පත් සහ වාහන වගේ දේවල් ඉදිරියට එන කාලයක්.',Saturn:'වැඩ, ඉවසීම සහ ප්‍රමාදයන් එක්ක යන කාලයක්. කැපවීමෙන් විතරක් ප්‍රතිඵල එන්නේ.',Rahu:'විදේශ, අලුත් මාර්ග සහ ලොකු ආශාවන් ඉදිරියට එන කාලයක්. මායාවන්ගෙන් පරිස්සම් වෙන්න.',Ketu:'අත්හැරීම, අධ්‍යාත්මය සහ හදිසි වෙනස්කම් ඇති කාලයක්.'},
+ en:{Sun:'A period where authority, father and recognition at work come forward.',Moon:'A period where the mind, mother and changes at home come forward.',Mars:'A period of courage and competitive work. Do not decide in anger.',Mercury:'A period where learning, business and communication come forward.',Jupiter:'A period where learning, children, wealth and respect grow.',Venus:'A period where marriage, comforts and vehicles come forward.',Saturn:'A period of work, patience and delays. Results come only through commitment.',Rahu:'A period of foreign matters, new paths and big desires. Beware of illusions.',Ketu:'A period of letting go, spirituality and sudden changes.'}
+};
+const MD_PAST_TXT = {
+ si:{Sun:'අධිකාරිය, තාත්තා සහ පිළිගැනීම සම්බන්ධ දේවල් ඉදිරියට ආ කාලයක්.',Moon:'මනස, අම්මා සහ ගෙදර දොරේ වෙනස්කම් වැඩි වූ කාලයක්.',Mars:'ධෛර්යය, ක්‍රියාශීලීකම සහ කේන්තිය වැඩි වූ කාලයක්.',Mercury:'ඉගෙනීම, බුද්ධිය සහ සන්නිවේදනය ඉදිරියට ආ කාලයක්.',Jupiter:'ඉගෙනීම, ධනය සහ ගෞරවය වර්ධනය වූ කාලයක්.',Venus:'සැප සම්පත්, සම්බන්ධතා සහ සතුට ඉදිරියට ආ කාලයක්.',Saturn:'වැඩ, ඉවසීම සහ ප්‍රමාදයන් එක්ක ගිය කාලයක් — ප්‍රතිඵල ආවේ කැපවීමෙන් විතරයි.',Rahu:'අලුත් මාර්ග, ලොකු ආශා සහ වෙනස්කම් වැඩි වූ කාලයක්.',Ketu:'අත්හැරීම් සහ හදිසි වෙනස්කම් ඇති වූ කාලයක්.'},
+ en:{Sun:'A period when authority, father and recognition matters came forward.',Moon:'A period when the mind, mother and changes at home were prominent.',Mars:'A period of increased courage, activity and temper.',Mercury:'A period when learning, intellect and communication came forward.',Jupiter:'A period when learning, wealth and respect grew.',Venus:'A period when comforts, relationships and pleasure came forward.',Saturn:'A period of work, patience and delays — results came only through commitment.',Rahu:'A period of new paths, big desires and many changes.',Ketu:'A period of letting go and sudden changes.'}
+};
+const STAGE_TXT = {
+ si:{ baby:'මේක ළමා කාලය — මේ බලපෑම වැඩිපුරම පෙනුනේ දෙමව්පියන්, ගෙදර වටපිටාව සහ සෞඛ්‍යය පැත්තෙන්.', school:'මේක පාසල් යන කාලය — මේ බලපෑම ඉගෙනීම, හැසිරීම සහ යාළුවෝ පැත්තෙන් පෙනුනා.', teen:'මේක යෞවන කාලය — තීරණ සහ දිශාව හැදෙන කාලය.' },
+ en:{ baby:'This was early childhood — its effects showed mainly through parents, the home environment and health.', school:'This was the school years — its effects showed through learning, behaviour and friends.', teen:'This was the teenage years — a time when decisions and direction were forming.' }
+};
+const HOUSE_TXT = {
+ si:['තමන්ගේ ජීවිතය සහ ශරීරය','මුදල්, පවුල සහ කතාව','සහෝදරයෝ, ධෛර්යය, කෙටි ගමන් සහ සන්නිවේදනය','අම්මා, ගෙදර, ඉඩම් සහ වාහන','දරුවෝ, ඉගෙනීම සහ බුද්ධිය','රෝග, ණය සහ සතුරන්','විවාහය සහ හවුල් වැඩ','හදිසි වෙනස්කම් සහ ආයුෂ','තාත්තා, වාසනාව සහ දුර ගමන්','රැකියාව, ව්‍යාපාරය සහ සමාජ තත්ත්වය','ආදායම, ලාභ, මිතුරන් සහ online අවස්ථා','වියදම්, විදේශ ජීවිතය සහ අහිමිවීම්'],
+ en:['Your life and body','Money, family and speech','Siblings, courage, short journeys and communication','Mother, home, land and vehicles','Children, education and intellect','Illness, debts and enemies','Marriage and partnerships','Sudden changes and longevity','Father, fortune and long journeys','Career, business and social status','Income, gains, friends and online opportunities','Expenses, foreign life and losses']
+};
+const P_THEME = {
+ si:{Sun:'අධිකාරිය, තාත්තා සහ පිළිගැනීම',Moon:'මනස, අම්මා සහ හැඟීම්',Mars:'ධෛර්යය, තරඟය සහ ක්‍රියාව',Mercury:'බුද්ධිය, ව්‍යාපාරය, තාක්ෂණය සහ සන්නිවේදනය',Jupiter:'ධනය, දරුවෝ, ගෞරවය සහ ඉගෙනීම',Venus:'විවාහය, සැප සම්පත් සහ ආදරය',Saturn:'වැඩ, ඉවසීම සහ ප්‍රමාදය',Rahu:'විදේශ, නව තාක්ෂණය, අලුත් මාර්ග සහ ලොකු ආශා',Ketu:'අත්හැරීම, අධ්‍යාත්මය සහ වෙන්වීම'},
+ en:{Sun:'Authority, father and recognition',Moon:'Mind, mother and feelings',Mars:'Courage, competition and action',Mercury:'Intellect, business and communication',Jupiter:'Wealth, children, respect and learning',Venus:'Marriage, comforts and love',Saturn:'Work, patience and delay',Rahu:'Foreign matters, new paths and big desires',Ketu:'Letting go, spirituality and separation'}
+};
+const YOGA_TXT = {
+ si:{gaja:'ගජකේසරී යෝගය ඇත — සඳුගෙන් කේන්ද්‍රයක ගුරු සිටීම බුද්ධියටත් ගෞරවයටත් හොඳයි.',budha:'බුධ ආදිත්‍ය යෝගය ඇත — රවි බුධ එකට සිටීම බුද්ධියට සහ රැකියාවට හොඳයි.',kuja:(h)=>'කුජ දෝෂය ඇත (ලග්නයෙන් '+h+' වැනි භාවයේ කුජ) — විවාහය ප්‍රමාද වීම හෝ ගැටුම් ඇති වීමට ඉඩ ඇත; ගැලපෙන කේන්දරයක් එක්ක විවාහ වීමෙන් මෙය සමනය වෙනවා.',kala:'කාල සර්ප යෝගය ඇත — රාහු කේතු අක්ෂය ඇතුළේ අනිත් ග්‍රහයෝ ඔක්කොම ඉන්නවා; ජීවිතේ නැගීම් බැසීම් වැඩි වෙන්න පුළුවන්.'},
+ en:{gaja:'Gajakesari yoga is present — Jupiter in a kendra from the Moon supports intellect and respect.',budha:'Budha-Aditya yoga is present — Sun and Mercury together support intellect and career.',kuja:(h)=>'Kuja dosha is present (Mars in house '+h+' from lagna) — marriage may be delayed or face friction; marrying a matching chart softens it.',kala:'Kala Sarpa yoga is present — all planets sit inside the Rahu-Ketu axis; life can have more rises and falls.'}
+};
+const SIGN_LORD = ['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
+const sel = document.getElementById('f-place');
+function fillPlaces(){ sel.innerHTML=''; PLACES.forEach((p,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent = LANG==='si'?p[0]:p[1]; sel.appendChild(o); }); }
+function fmt(dt){ const M = LANG==='si'?MONTHS_SI:MONTHS_EN; return dt.getFullYear()+' '+M[dt.getMonth()]+' '+dt.getDate(); }
+function fmtM(dt){ const M = LANG==='si'?MONTHS_SI:MONTHS_EN; return dt.getFullYear()+' '+M[dt.getMonth()]; }
+function slTZ(ds){ if (ds>='1942-01-05'&&ds<'1942-09-01') return 6.0; if (ds>='1942-09-01'&&ds<'1945-10-16') return 6.5; if (ds>='1996-05-25'&&ds<'1996-10-26') return 6.5; if (ds>='1996-10-26'&&ds<'2006-04-15') return 6.0; return 5.5; }
+const SG = () => LANG==='si'?SIGNS_SI:SIGNS_EN, NK = () => LANG==='si'?NAK:NAK_EN, PN = () => LANG==='si'?PNAME_SI:PNAME_EN;
+let LAST = null;
+function setLang(l){ LANG=l; const u=UI[l];
+  document.getElementById('lb-si').classList.toggle('on', l==='si');
+  document.getElementById('lb-en').classList.toggle('on', l==='en');
+  const set=(id,v)=>document.getElementById(id).textContent=v;
+  set('t-tag',u.tag); set('t-form',u.form); set('t-name',u.name); set('t-dob',u.dob); set('t-tob',u.tob); set('t-pob',u.pob);
+  document.getElementById('btn').textContent=u.btn; set('t-priv',u.priv); set('t-chart',u.chart); set('t-pos',u.pos);
+  set('t-p1',u.p1); set('t-p2',u.p2); set('t-p3',u.p3); set('t-p4',u.p4); set('t-read',u.read); set('t-dasha',u.dasha);
+  set('t-dnote',u.dnote); set('t-d1',u.d1); set('t-d2',u.d2); set('t-d3',u.d3); set('t-foot',u.foot);
+  const pv = sel.value; fillPlaces(); sel.value = pv===''?'8':pv;
+  if (LAST) render(LAST);
+}
+document.getElementById('lb-si').addEventListener('click', ()=>setLang('si'));
+document.getElementById('lb-en').addEventListener('click', ()=>setLang('en'));
+function makeJudge(c, lagSign, moonS, dt){
+  const pn=PN(), signs=SG();
+  const houseOf = lon => ((Math.floor(lon/30) - lagSign + 12) % 12) + 1;
+  const ownsHouses={};
+  for (let h=1;h<=12;h++){ const Ld=SIGN_LORD[(lagSign+h-1)%12]; (ownsHouses[Ld]=ownsHouses[Ld]||[]).push(h); }
+  const EXALT={Sun:0,Moon:1,Mars:9,Mercury:5,Jupiter:3,Venus:11,Saturn:6};
+  const OWNSIGN={Sun:[4],Moon:[3],Mars:[0,7],Mercury:[2,5],Jupiter:[8,11],Venus:[1,6],Saturn:[9,10]};
+  const MALNAT={Sun:1,Mars:1,Saturn:1,Rahu:1,Ketu:1};
+  const lordOfHouse = h => SIGN_LORD[(lagSign + h - 1) % 12];
+  const signOf = k => Math.floor(c.sid[k]/30);
+  const navSignOf = lon => { const s=Math.floor(lon/30); const n=Math.floor((lon%30)/(10/3)); return (s*9+n)%12; };
+  function houseClass(lord, h){
+    if (h===1||h===5||h===9) return 1;
+    if (h===4||h===7||h===10){ if (lord==='Jupiter'||lord==='Venus') return -1; if (MALNAT[lord]) return 1; return 0; }
+    if (h===2||h===3||h===11) return 0;
+    return -1;
+  }
+  function neechaBhanga(k){
+    if (EXALT[k]===undefined || (EXALT[k]+6)%12 !== signOf(k)) return false;
+    const disp=SIGN_LORD[(EXALT[k]+6)%12], exLord=SIGN_LORD[EXALT[k]];
+    const kendraFrom=(base,lon)=>[1,4,7,10].includes(((Math.floor(lon/30)-base+12)%12)+1);
+    if (kendraFrom(lagSign, c.sid[disp]) || kendraFrom(moonS, c.sid[disp])) return true;
+    if (kendraFrom(lagSign, c.sid[exLord]) || kendraFrom(moonS, c.sid[exLord])) return true;
+    for (const q of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn']) if (q!==k && signOf(q)===signOf(k) && EXALT[q]===signOf(q)) return true;
+    if (EXALT[disp]===signOf(disp) || (OWNSIGN[disp]||[]).includes(signOf(disp))) return true;
+    return false;
+  }
+  function dignity(k){
+    const s=signOf(k);
+    if (EXALT[k]===s) return {score:1, kind:'exalt', bhanga:false};
+    if ((OWNSIGN[k]||[]).includes(s)) return {score:1, kind:'own', bhanga:false};
+    if (EXALT[k]!==undefined && (EXALT[k]+6)%12===s){ const b=neechaBhanga(k); return {score: b?1:-1, kind:'debil', bhanga:b}; }
+    return {score:0, kind:'none', bhanga:false};
+  }
+  const COMB_LIM={Moon:12,Mars:17,Mercury:14,Jupiter:11,Venus:10,Saturn:15};
+  function combust(k){ if (!COMB_LIM[k]) return false; let d=Math.abs(c.sid[k]-c.sid.Sun)%360; if (d>180) d=360-d; return d < COMB_LIM[k]; }
+  function moonWeak(){ const d=(c.sid.Moon-c.sid.Sun+360)%360; return d<24 || d>336; }
+  const ASP={Mars:[4,7,8],Jupiter:[5,7,9],Saturn:[3,7,10],Rahu:[5,7,9]};
+  function aspectsOn(k){ const ks=signOf(k), out=[]; for (const q of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu']){ if (q===k) continue; const set=ASP[q]||[7]; if (set.includes(((ks-signOf(q)+12)%12)+1)) out.push(q); } return out; }
+  function d9note(k){ const d9=navSignOf(c.sid[k]); if (d9===signOf(k)) return 'varg'; if (EXALT[k]===d9 || (OWNSIGN[k]||[]).includes(d9)) return 'strong'; if (EXALT[k]!==undefined && (EXALT[k]+6)%12===d9) return 'weak'; return ''; }
+  function nodeHouseAdj(h){ if (h===6) return 1; if (h===8||h===12) return -1; return 0; }
+  function placementScore(k){ const h=houseOf(c.sid[k]); if ([1,4,5,7,9,10].includes(h)) return 1; if ([6,8,12].includes(h)) return -1; return 0; }
+  function bandOf(k){
+    if (k==='Rahu'||k==='Ketu'){ const disp=SIGN_LORD[signOf(k)]; const nh=houseOf(c.sid[k]); let nb = dignity(disp).score + placementScore(disp) + nodeHouseAdj(nh); if (nh===8||nh===12||nh===4) nb = Math.min(nb, 0); return Math.max(-2,Math.min(2, nb)); }
+    const own=ownsHouses[k]||[]; let pos=0, neg=0;
+    for (const h of own){ const cs=houseClass(k,h); if (cs>0) pos++; else if (cs<0) neg++; }
+    let fS=Math.max(-2,Math.min(2, pos-neg));
+    if (own.some(x=>[1,4,7,10].includes(x))&&own.some(x=>[5,9].includes(x))) fS=2;
+    let b=fS + dignity(k).score + placementScore(k) + (combust(k)?-1:0) + (k==='Moon'&&moonWeak()?-1:0);
+    // malefics gain in upachaya houses 3/6/11
+    const hh=houseOf(c.sid[k]); if (MALNAT[k] && [3,6,11].includes(hh)) b+=1;
+    { const dgk=dignity(k); if (dgk.kind==='debil') b=Math.min(b, dgk.bhanga?1:0); } // debilitated: never 'very good' — bhanga caps at good, else at mixed
+    if (dignity(k).kind==='exalt' && !combust(k)) b=Math.max(b,0); // exalted and not combust: never below mixed
+    return Math.max(-2,Math.min(2,b));
+  }
+  const LG = { cur: null };
+  const PJ = {
+   si:{ pos:(p,h,ht,sgn)=>p+' ඔයාගේ කේන්දරේ '+h+' වැනි භාවයේ ('+ht+') '+sgn+' රාශියේ ඉන්නවා.',
+     exalt:p=>'එතන '+p+' උච්චයි — එම ග්‍රහයාට හිතකරම රාශියේ ඉන්නවා.', ownS:p=>'එතන '+p+' ඉන්නේ තමන්ගේම රාශියේ — ස්ථිර ශක්තියක් තියෙනවා.',
+     debil:p=>'එතන '+p+' නීචයි — එම ග්‍රහයාගේ ශක්තිය අඩුයි.', bhanga:p=>'එතන '+p+' නීච වුණත්, නීච භංගය නිසා එම දුර්වලකම අවලංගු වෙනවා — බැලූ බැල්මට වඩා ඇතුළතින් ශක්තිමත්.',
+     combust:p=>p+' හිරුට ඉතා ළඟින් අස්තයි — එම ග්‍රහයාගේ ශක්තිය අඩු වෙනවා.',
+     disp:(node,dl,dh,dht)=>node+'ගේ ප්‍රතිඵල එන්නේ එහි අධිපති '+dl+' හරහායි — '+dl+' '+dh+' වැනි භාවයේ ('+dht+') ඉන්නවා.',
+     grp:{ past:{good:a=>'ඒ කාලේ හොඳ ප්‍රතිඵල ලැබෙන්න ඉඩ තිබුණු පැති: '+a+'.', mix:a=>'ඒ කාලේ මිශ්‍ර වෙන්න ඉඩ තිබුණු පැති (උත්සාහයෙන් ප්‍රතිඵල එන්න ඉඩ තිබුණු පැති): '+a+'.', hard:a=>'ඒ කාලේ බාධා සහ ප්‍රමාද වැඩි වෙන්න ඉඩ තිබුණු පැති: '+a+'.'},
+           now:{good:a=>'දැන් හොඳ ප්‍රතිඵල ලැබෙන්න ඉඩ වැඩි පැති: '+a+'.', mix:a=>'දැන් මිශ්‍රයි — උත්සාහයෙන් ප්‍රතිඵල එන පැති: '+a+'.', hard:a=>'දැන් බාධා සහ ප්‍රමාද වැඩි වෙන්න ඉඩ ඇති පැති: '+a+'.'},
+           fut:{good:a=>'එම කාලයේ හොඳ ප්‍රතිඵල ලැබෙන්න ඉඩ වැඩි පැති: '+a+'.', mix:a=>'එම කාලයේ මිශ්‍ර වෙන්න ඉඩ ඇති පැති (උත්සාහයෙන් ප්‍රතිඵල එන පැති): '+a+'.', hard:a=>'එම කාලයේ බාධා සහ ප්‍රමාද වැඩි වෙන්න ඉඩ ඇති පැති: '+a+'.'} },
+     chandala:'විශේෂය: ගුරු සහ රාහු එකට සිටීම (ගුරු චණ්ඩාල) — ප්‍රතිඵල එන්නේ බොහෝ විට සාම්ප්‍රදායික නොවන හෝ විදේශ සම්බන්ධ මාර්ග වලින්; උපදෙස් දෙන අය සහ ගුරුවරුන් සම්බන්ධයෙන් සැලකිලිමත් වෙන්න.',
+     edu:{ past2:c=>'විශේෂයෙන් අධ්‍යාපනය: '+c+' නිසා, මේ කාලයේ අධ්‍යාපනය බාධා වී කඩා වැටෙන්න ඉඩ වැඩි වුණා.', past1:c=>'විශේෂයෙන් අධ්‍යාපනය: '+c+' නිසා, මේ කාලයේ අධ්‍යාපනයට බාධා ඇති වෙන්න ඉඩ තිබුණා.',
+           now2:c=>'විශේෂයෙන් අධ්‍යාපනය: '+c+' නිසා, මේ කාලයේ අධ්‍යාපනය බාධා වී කඩා වැටෙන්න ඉඩ වැඩියි — වැඩි සැලකිල්ලක් අවශ්‍යයි.', now1:c=>'විශේෂයෙන් අධ්‍යාපනය: '+c+' නිසා, මේ කාලයේ අධ්‍යාපනයට බාධා ඇති විය හැක.',
+           fut2:c=>'විශේෂයෙන් අධ්‍යාපනය: '+c+' නිසා, එම කාලයේ අධ්‍යාපනය බාධා වී කඩා වැටෙන්න ඉඩ වැඩියි — සැලකිලිමත් වෙන්න.', fut1:c=>'විශේෂයෙන් අධ්‍යාපනය: '+c+' නිසා, එම කාලයේ අධ්‍යාපනයට බාධා ඇති විය හැක.' },
+     causes:{ ketu4:'කේතු 4 වැනි භාවයේ (මුල් අධ්‍යාපනය) සිටීම', rahu4:'රාහු 4 වැනි භාවයේ (මුල් අධ්‍යාපනය) සිටීම', l4dust:'4 වැනි භාව අධිපති දුෂ්ඨාන භාවයක (6/8/12) සිටීම', l4deb:'4 වැනි භාව අධිපති නීච වීම', l5deb:'5 වැනි භාව අධිපති (ඉගෙනීම) නීච වීම', l5dust:'5 වැනි භාව අධිපති දුෂ්ඨාන භාවයක (6/8/12) සිටීම', ms4:'කුජ හෝ ශනි 4 වැනි භාවයේ සිටීම' } },
+   en:{ pos:(p,h,ht,sgn)=>p+' sits in your '+h+' house ('+ht+') in '+sgn+'.',
+     exalt:p=>'There '+p+' is exalted — in the sign most favourable to it.', ownS:p=>'There '+p+' sits in its own sign — a steady strength.',
+     debil:p=>'There '+p+' is debilitated — that planet’s strength is reduced.', bhanga:p=>'There '+p+' is debilitated, but neecha bhanga cancels that weakness — it is stronger inside than it looks.',
+     combust:p=>p+' is combust, very close to the Sun — its strength is reduced.',
+     disp:(node,dl,dh,dht)=>node+'’s results come through its dispositor '+dl+' — '+dl+' sits in the '+dh+' house ('+dht+').',
+     grp:{ past:{good:a=>'Areas likely to have given good results in that period: '+a+'.', mix:a=>'Areas likely to have been mixed in that period (results with effort): '+a+'.', hard:a=>'Areas likely to have faced more obstructions and delays in that period: '+a+'.'},
+           now:{good:a=>'Areas now likely to give good results: '+a+'.', mix:a=>'Areas now mixed — results come with effort: '+a+'.', hard:a=>'Areas now likely to face obstructions and delays: '+a+'.'},
+           fut:{good:a=>'Areas likely to give good results in that period: '+a+'.', mix:a=>'Areas likely to be mixed in that period (results with effort): '+a+'.', hard:a=>'Areas likely to face obstructions and delays in that period: '+a+'.'} },
+     chandala:'Note: Jupiter together with Rahu (Guru-Chandala) — results tend to come through unconventional or foreign-connected paths; be careful with teachers and advisers.',
+     edu:{ past2:c=>'Education in particular: because of '+c+', schooling in this period was very likely obstructed and broken.', past1:c=>'Education in particular: because of '+c+', schooling in this period was likely obstructed.',
+           now2:c=>'Education in particular: because of '+c+', schooling in this period is very likely to be obstructed and broken — extra care is needed.', now1:c=>'Education in particular: because of '+c+', schooling in this period can be obstructed.',
+           fut2:c=>'Education in particular: because of '+c+', schooling in that period is very likely to be obstructed and broken — be careful.', fut1:c=>'Education in particular: because of '+c+', schooling in that period can be obstructed.' },
+     causes:{ ketu4:'Ketu placed in the 4th house (early education)', rahu4:'Rahu placed in the 4th house (early education)', l4dust:'the 4th lord placed in a dusthana (6/8/12)', l4deb:'the 4th lord debilitated', l5deb:'the 5th lord (learning) debilitated', l5dust:'the 5th lord placed in a dusthana (6/8/12)', ms4:'Mars or Saturn placed in the 4th house' } } };
+  function eduAssess(){
+    const C=PJ[LANG].causes; let w=0; const causes=[]; const keys=[];
+    const add=(t,k)=>{ causes.push(t); keys.push(k); w+=1; };
+    if (houseOf(c.sid.Ketu)===4) add(C.ketu4, 'ketu4');
+    if (houseOf(c.sid.Rahu)===4) add(C.rahu4, 'rahu4');
+    const l4=lordOfHouse(4), l5=lordOfHouse(5);
+    if ([6,8,12].includes(houseOf(c.sid[l4]))) add(C.l4dust, 'l4dust');
+    if (dignity(l4).kind==='debil' && !dignity(l4).bhanga) add(C.l4deb, 'l4deb');
+    if (dignity(l5).kind==='debil' && !dignity(l5).bhanga) add(C.l5deb, 'l5deb');
+    if ([6,8,12].includes(houseOf(c.sid[l5]))) add(C.l5dust, 'l5dust');
+    if (houseOf(c.sid.Mars)===4 || houseOf(c.sid.Saturn)===4) add(C.ms4, 'ms4');
+    let counter=0;
+    if ((dignity('Mercury').kind==='exalt'||dignity('Mercury').kind==='own') && !combust('Mercury')) counter++;
+    const jSign=signOf('Jupiter'), sign4=(lagSign+3)%12, sign5=(lagSign+4)%12;
+    const jAspSigns=ASP.Jupiter.map(a=>(jSign+a-1)%12);
+    if (jSign===sign4||jSign===sign5||jAspSigns.includes(sign4)||jAspSigns.includes(sign5)) counter++;
+    if ([1,4,5,7,9,10].includes(houseOf(c.sid[l4])) && dignity(l4).score>=0) counter++;
+    let grade = Math.max(0, Math.min(2, w-counter));
+    const occupantCause = houseOf(c.sid.Ketu)===4 || houseOf(c.sid.Rahu)===4 || houseOf(c.sid.Mars)===4 || houseOf(c.sid.Saturn)===4;
+    if (occupantCause && grade < 1) grade = 1;
+    return {grade, causes, keys};
+  }
+  function eduLineFor(period, lord, mode){
+    return ''; // RULES #33: education-obstruction claims removed — failed the 49-life truth audit at every grade (precision 32%)
+    if (!period) return '';
+    const ea=eduAssess(); if (!ea.grade) return '';
+    const b0=dt.periods[0].start; const ageS=(period.start-b0)/(365.25*864e5), ageE=(period.end-b0)/(365.25*864e5);
+    if (!(ageS<20 && ageE>4)) return '';
+    const own=ownsHouses[lord]||[]; const lh=houseOf(c.sid[lord]);
+    let linked = own.includes(4)||own.includes(5)||lh===4||lh===5||lord==='Mercury'||lord==='Jupiter';
+    if (!linked && (lord==='Rahu'||lord==='Ketu') && (houseOf(c.sid.Rahu)===4||houseOf(c.sid.Ketu)===4)) linked=true;
+    if (!linked){ const l4=lordOfHouse(4), l5=lordOfHouse(5); if (signOf(lord)===signOf(l4)||signOf(lord)===signOf(l5)) linked=true; }
+    if (!linked) return '';
+    return ' '+PJ[LANG].edu[mode+ea.grade](ea.causes.join(', '));
+  }
+  function periodJudge(lord, mode, period){
+    const T=PJ[LANG], lon=c.sid[lord], s=signOf(lord), h=houseOf(lon);
+    let out=T.pos(pn[lord], h, HOUSE_TXT[LANG][h-1], signs[s]);
+    const dig=dignity(lord); const effDig = dig.kind==='debil' ? (dig.bhanga ? 0 : -1) : dig.score;
+    if (dig.kind==='exalt') out+=' '+T.exalt(pn[lord]); else if (dig.kind==='own') out+=' '+T.ownS(pn[lord]); else if (dig.kind==='debil') out+=' '+(dig.bhanga?T.bhanga(pn[lord]):T.debil(pn[lord]));
+    if (combust(lord)) out+=' '+T.combust(pn[lord]);
+    const groups={good:[], mix:[], hard:[]};
+    const push=(hh,score)=>{ const key=score>=1?'good':score<=-1?'hard':'mix'; if (!groups[key].includes(hh)) groups[key].push(hh); };
+    if (lord==='Rahu'||lord==='Ketu'){
+      const disp=SIGN_LORD[s]; const dh=houseOf(c.sid[disp]);
+      out+=' '+T.disp(pn[lord], pn[disp], dh, HOUSE_TXT[LANG][dh-1]);
+      let nsc = dignity(disp).score + placementScore(disp) + nodeHouseAdj(h);
+      if (h===8||h===12||h===4) nsc = Math.min(nsc, 0);
+      push(h, nsc);
+    } else {
+      const own=ownsHouses[lord]||[];
+      for (const hh of own){ let sc = houseClass(lord,hh) + effDig + (combust(lord)?-1:0); if (hh===h) sc += placementScore(lord); if (hh===3||hh===11) sc = Math.min(sc, 0); push(hh, sc); }
+      if (!own.includes(h)) push(h, effDig + placementScore(lord) + (combust(lord)?-1:0));
+    }
+    let ageS=99, ageE=99; if (period){ ageS=(period.start-dt.periods[0].start)/(365.25*864e5); ageE=(period.end-dt.periods[0].start)/(365.25*864e5); }
+    const filt = hh => { if (mode!=='past') return true; if (ageE<=6) return hh===1||hh===4; if (hh===7) return ageS>=14; if (hh===10) return ageS>=10; return true; };
+    for (const key of ['good','mix','hard']){ const list=groups[key].filter(filt); if (list.length) out+=' '+T.grp[mode][key](list.map(x=>HOUSE_TXT[LANG][x-1]).join(', ')); }
+    if ((lord==='Jupiter'||lord==='Rahu') && signOf('Jupiter')===signOf('Rahu')) out+=' '+T.chandala;
+    LG.cur = { lord, mode, good: groups.good.slice(), mix: groups.mix.slice(), hard: groups.hard.slice() };
+    out += eduLineFor(period, lord, mode);
+    if (lord === 'Rahu'){ const mn2 = modernNote('Rahu'); if (mn2) out += ' ' + mn2; }
+    else if (lord === 'Mercury'){ const mn3 = modernNote('Mercury'); if (mn3) out += ' ' + mn3; }
+    else if (signOf(lord) === signOf('Rahu') && (groups.good.includes(10) || groups.good.includes(11) || groups.mix.includes(10) || groups.mix.includes(11))) out += ' ' + (LANG === 'si' ? 'මේ කාලයේ රාහුගේ බලපෑමත් එක්ක, නව තාක්ෂණය සහ online පැත්තෙන් අවස්ථා එන්න ඉඩ තියෙනවා.' : 'With Rahu’s influence in this period, opportunities can also come through new technology and online work.');
+    return out;
+  }
+  const BANDW={si:{2:'ඉතා හොඳ',1:'හොඳ',0:'මිශ්‍ර','-1':'අමාරු','-2':'ඉතා අමාරු'},en:{2:'very good',1:'good',0:'mixed','-1':'hard','-2':'very hard'}};
+  function adStrip(md){ const ads=antardashas(md); return (LANG==='si'?'අන්තර් දශා අනුව: ':'By antardasha: ')+ads.map(a=>pn[a.lord]+' ('+BANDW[LANG][bandOf(a.lord)]+')').join(', ')+'.'; }
+  const VT = { si:{2:'ඒ ඔක්කොම එකට ගත්තම මේක ඉතා ශක්තිමත් පිහිටීමක් — මේ පැත්තෙන් හොඳ ප්‍රතිඵල ලැබෙන්න ඉඩ වැඩියි.',1:'ඒ ඔක්කොම එකට ගත්තම මේක හොඳ පිහිටීමක් — මේ පැත්තෙන් සාමාන්‍යයෙන් හොඳ ප්‍රතිඵල එනවා.',0:'ඒ ඔක්කොම එකට ගත්තම මේක මිශ්‍ර පිහිටීමක් — ප්‍රතිඵල එන්නේ උත්සාහයත් එක්කයි, ලේසියෙන් නෙවෙයි.','-1':'ඒ ඔක්කොම එකට ගත්තම මේක අමාරු පිහිටීමක් — මේ පැත්තෙන් ප්‍රශ්න සහ ප්‍රමාදයන් එන්න ඉඩ වැඩියි.','-2':'ඒ ඔක්කොම එකට ගත්තම මේක ඉතා අමාරු පිහිටීමක් — ජීවිතේ පීඩනය වැඩිපුරම එන පැති වලින් එකක් මේක.'},
+               en:{2:'Taken together, this is a very strong placement — good results are likely through this area.',1:'Taken together, this is a good placement — results through this area are usually favourable.',0:'Taken together, this is a mixed placement — results come with effort, not easily.','-1':'Taken together, this is a difficult placement — problems and delays are likely through this area.','-2':'Taken together, this is a very difficult placement — one of the areas where life’s pressure concentrates.'} };
+
+  function modernNote(k){
+    const h = houseOf(c.sid[k]);
+    const T = {
+      rahu: { si: 'අද කාලේ විදියට කිව්වොත්, මේක නව තාක්ෂණයට, අන්තර්ජාලයට සහ social media (YouTube, Facebook, TikTok වැනි) වලට ඉතා ගැලපෙන පිහිටීමක් — online ලෝකයෙන් නමක් සහ ආදායමක් හදන්න පුළුවන් මාර්ගයක් මේක.', en: 'In modern terms, this placement fits new technology, the internet and social media (such as YouTube, Facebook and TikTok) very well — it is a path to build a name and an income online.' },
+      merc: { si: 'අද කාලේ විදියට, මේ ශක්තිය computer සහ IT වැඩ, ලිවීම, online වෙළඳාම සහ digital සේවාවලට ගැලපෙනවා — බුද්ධියෙන් සහ තාක්ෂණයෙන් ඉදිරියට යන්න පුළුවන්.', en: 'In modern terms, this strength suits computer and IT work, writing, online trade and digital services — a way forward through intellect and technology.' },
+      venus: { si: 'අද කාලේ විදියට, මේක ලස්සන සහ කලාවට බැඳුණු වැඩ වලට ගැලපෙනවා — salon වැඩ, video නිර්මාණ, design සහ social media හරහා අලෙවිය වැනි දේවල්.', en: 'In modern terms, this suits work tied to beauty and art — salon work, video creation, design and selling through social media.' }
+    };
+    if (k === 'Rahu' && (h === 10 || h === 11)) return T.rahu[LANG];
+    if (k === 'Mercury' && (ownsHouses[k] || []).some(x => x === 10 || x === 11) && dignity(k).score >= 0 && [1, 4, 5, 7, 9, 10].includes(h)) return T.merc[LANG];
+    if (k === 'Venus' && (ownsHouses[k] || []).some(x => x === 10 || x === 11) && bandOf(k) >= 0) return T.venus[LANG];
+    return '';
+  }
+  function planetPara(k, u){
+    const lon=c.sid[k], s=signOf(k), h=houseOf(lon), own=ownsHouses[k]||[];
+    const T=PJ[LANG];
+    let para='<b>'+pn[k]+'</b> '+h+' '+u.inHouse+' ('+HOUSE_TXT[LANG][h-1]+') — '+signs[s]+'.';
+    if (k==='Rahu'||k==='Ketu'){
+      const disp=SIGN_LORD[s], dh=houseOf(c.sid[disp]);
+      para+=' '+T.disp(pn[k], pn[disp], dh, HOUSE_TXT[LANG][dh-1]);
+      if (h===4) para+=' '+(LANG==='si'?pn[k]+' 4 වැනි භාවයේ සිටීම ගෙදර, අම්මා සහ මුල් අධ්‍යාපනය පැත්තෙන් අස්ථාවරත්වයක් දෙන්න පුළුවන්.':pn[k]+' in the 4th can bring instability to home, mother and early education.');
+    } else {
+      if (own.length) para+=' '+(LANG==='si'?'ඒ වගේම '+pn[k]+' ඔයාගේ ලග්නයෙන් '+(own.length===1?own[0]+' වැනි භාවයේ':own.join(', ')+' භාවවල')+' අධිපති — ඒ නිසා '+own.map(x=>HOUSE_TXT[LANG][x-1]).join(', ')+' පැතිත් මේ භාවයට බැඳෙනවා.':pn[k]+' also rules '+(own.length===1?'house '+own[0]:'houses '+own.join(', '))+' from your lagna — so '+own.map(x=>HOUSE_TXT[LANG][x-1]).join(', ')+' are tied to this house too.');
+      if (own.some(x=>[1,4,7,10].includes(x))&&own.some(x=>[5,9].includes(x))) para+=' '+(LANG==='si'?'විශේෂයෙන් '+pn[k]+' ඔයාට යෝගකාරක ග්‍රහයෙක් — කේන්ද්‍රයකුත් ත්‍රිකෝණයකුත් දෙකම පාලනය කරන නිසා, එම ග්‍රහයාගේ කාලවල ලොකු ප්‍රතිඵල දෙන්න පුළුවන්.':'Notably, '+pn[k]+' is a yogakaraka for you — ruling both a kendra and a trikona, it can deliver big results in its periods.');
+      const dig=dignity(k);
+      if (dig.kind==='exalt') para+=' '+T.exalt(pn[k]); else if (dig.kind==='own') para+=' '+T.ownS(pn[k]); else if (dig.kind==='debil') para+=' '+(dig.bhanga?T.bhanga(pn[k]):T.debil(pn[k]));
+      if (combust(k)) para+=' '+T.combust(pn[k]);
+      if (k==='Moon'&&moonWeak()) para+=' '+(LANG==='si'?'සඳු හිරුට ඉතා ළඟයි (අමාවකට ළඟ) — මනසේ සහ හැඟීම්වල ස්ථාවරත්වය අඩු වෙන්න පුළුවන්.':'The Moon is very close to the Sun (near new moon) — mental and emotional steadiness can be lower.');
+      const asp=aspectsOn(k);
+      if (asp.includes('Jupiter')) para+=' '+(LANG==='si'?'ගුරුගේ දෘෂ්ටියත් මේ ග්‍රහයාට ලැබෙනවා — ඒක සහනයක් සහ ආරක්ෂාවක්.':'Jupiter also aspects this planet — a relief and a protection.');
+      if (asp.includes('Saturn') && ['Moon','Mercury','Venus'].includes(k)) para+=' '+(LANG==='si'?'ශනිගේ දෘෂ්ටියත් වැටෙනවා — ඒ පැත්තෙන් පීඩනයක් සහ ප්‍රමාදයක් එකතු වෙන්න පුළුවන්.':'Saturn also aspects it — pressure and delay can be added through this area.');
+      const d9=d9note(k);
+      if (d9==='varg') para+=' '+(LANG==='si'?'නවාංශකයේත් එම රාශියේමයි (වර්ගෝත්තම) — ශක්තිය ස්ථිරයි.':'It is in the same sign in the Navamsha too (vargottama) — its strength is steady.');
+      else if (d9==='strong') para+=' '+(LANG==='si'?'නවාංශකයේත් ශක්තිමත් රාශියක ඉන්නවා — ඇතුළතින් ශක්තිය තියෙනවා.':'It is also in a strong sign in the Navamsha — there is inner strength.');
+      else if (d9==='weak') para+=' '+(LANG==='si'?'නවාංශකයේ නීචයි — ඇතුළතින් ශක්තිය අඩුයි.':'It is debilitated in the Navamsha — inner strength is lower.');
+    }
+    para+=' '+VT[LANG][bandOf(k)]; const mn = modernNote(k); if (mn) para += ' ' + mn;
+    return para;
+  }
+  function stageFor(period){ const aS=(period.start-dt.periods[0].start)/(365.25*864e5), aE=(period.end-dt.periods[0].start)/(365.25*864e5), mid=(aS+aE)/2; return mid<5?STAGE_TXT[LANG].baby : mid<12.5?STAGE_TXT[LANG].school : mid<18?STAGE_TXT[LANG].teen : ''; }
+  return {ownsHouses, houseOf, lordOfHouse, signOf, dignity, combust, moonWeak, aspectsOn, d9note, bandOf, periodJudge, adStrip, planetPara, stageFor, PJ, LG, eduLineFor, modernNote, eduAssess};
+}
+function render(L){
+  const u=UI[LANG], signs=SG(), pn=PN();
+  const {c, dt, lagSign, moonS, nakPada} = L;
+  const J = makeJudge(c, lagSign, moonS, dt);
+  const ownsHouses=J.ownsHouses, houseOf=J.houseOf, lordOfHouse=J.lordOfHouse, signOf=J.signOf, dignity=J.dignity, combust=J.combust, moonWeak=J.moonWeak, aspectsOn=J.aspectsOn, d9note=J.d9note, bandOf=J.bandOf, periodJudge=J.periodJudge, adStrip=J.adStrip;
+  const bySign = {};
+  for (const k in c.sid){ const s=Math.floor(c.sid[k]/30); (bySign[s]=bySign[s]||[]).push(k); }
+  const navSign = lon => { const s=Math.floor(lon/30); const n=Math.floor((lon%30)/(10/3)); return (s*9+n)%12; };
+  const byNav = {};
+  for (const k in c.sid){ const s=navSign(c.sid[k]); (byNav[s]=byNav[s]||[]).push(k); }
+  const navLag = navSign(c.lagna);
+  const SGN_S = LANG==='si' ? ['මේෂ','වෘෂ','මිථු','කටක','සිංහ','කන්‍යා','තුලා','වෘෂ්','ධනු','මකර','කුම්භ','මීන'] : ['Ari','Tau','Gem','Can','Leo','Vir','Lib','Sco','Sag','Cap','Aqu','Pis'];
+  const PL_S = LANG==='si' ? {Sun:'රවි',Moon:'සඳු',Mars:'කුජ',Mercury:'බුධ',Jupiter:'ගුරු',Venus:'සිකු',Saturn:'සෙන',Rahu:'රාහු',Ketu:'කේතු'} : {Sun:'Su',Moon:'Mo',Mars:'Ma',Mercury:'Me',Jupiter:'Ju',Venus:'Ve',Saturn:'Sa',Rahu:'Ra',Ketu:'Ke'};
+  const SLOTS = [
+    {s:10,x:54,y:22,dx:10,dy:14},{s:11,x:24,y:66,dx:-4,dy:14},
+    {s:9,x:150,y:24,dx:0,dy:14},{s:8,x:246,y:22,dx:-10,dy:14},{s:7,x:274,y:58,dx:5,dy:14},
+    {s:0,x:50,y:140,dx:0,dy:14},{s:6,x:250,y:140,dx:0,dy:14},
+    {s:1,x:24,y:232,dx:-4,dy:14},{s:2,x:70,y:294,dx:-10,dy:-14},
+    {s:3,x:150,y:294,dx:0,dy:-14},{s:5,x:282,y:232,dx:-9,dy:13},{s:4,x:232,y:294,dx:10,dy:-14}
+  ];
+  const NUMPOS = {10:[86,21],11:[13,40],9:[114,23],8:[208,21],7:[288,40],0:[15,118],6:[208,118],1:[17,217],2:[86,281],3:[114,223],5:[281,217],4:[208,281]};
+  function chartSVG(map, lagS, centerTxt, ctrLabel){
+    let g='<svg viewBox="0 0 300 300">';
+    g+='<line x1="0" y1="0" x2="100" y2="100"/><line x1="300" y1="0" x2="200" y2="100"/><line x1="300" y1="300" x2="200" y2="200"/><line x1="0" y1="300" x2="100" y2="200"/>';
+    g+='<line x1="100" y1="0" x2="100" y2="300"/><line x1="200" y1="0" x2="200" y2="300"/><line x1="0" y1="100" x2="300" y2="100"/><line x1="0" y1="200" x2="300" y2="200"/>';
+    g+='<rect x="100" y="100" width="100" height="100" fill="#faf6ea"/>';
+    for (const sl of SLOTS){
+      const pls=(map[sl.s]||[]).map(k=>PL_S[k]);
+      let t='';
+      const np=NUMPOS[sl.s];
+      t+='<text class="num" x="'+np[0]+'" y="'+np[1]+'" text-anchor="middle">'+(sl.s+1)+'</text>';
+      pls.forEach((p,i)=>{ t+='<text class="plt" x="'+(sl.x+sl.dx*i)+'" y="'+(sl.y+sl.dy*i)+'" text-anchor="middle">'+p+'</text>'; });
+      g+=t;
+    }
+    g+='<text class="ctr" x="150" y="150" text-anchor="middle">'+centerTxt+'</text><text class="lgm" x="150" y="176" text-anchor="middle">'+ctrLabel+'</text></svg>';
+    return g;
+  }
+  document.getElementById('chart').innerHTML = '<div class="charts">'
+    + '<figure><figcaption>'+u.lc+'</figcaption>'+chartSVG(bySign, lagSign, lagSign+1, LANG==='si' ? SGN_S[lagSign]+' ලග්නය' : signs[lagSign]+' Lagna')+'</figure>'
+    + '<figure><figcaption>'+u.nc+'</figcaption>'+chartSVG(byNav, navLag, navLag+1, LANG==='si' ? SGN_S[navLag]+' නවාංශකය' : signs[navLag]+' Navamsa')+'</figure></div>';
+  document.getElementById('summary').innerHTML =
+    '<div>'+u.lagna+'<br><b>'+signs[lagSign]+'</b></div><div>'+u.rashi+'<br><b>'+signs[moonS]+'</b></div>'+
+    '<div>'+u.nak+'<br><b>'+NK()[dt.nakIdx]+'</b> ('+nakPada+' '+u.pada+')</div><div>'+u.bdasha+'<br><b>'+pn[dt.lord]+'</b></div>';
+  const tb=document.querySelector('#ptable tbody'); tb.innerHTML='';
+  for (const k of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']){
+    const v=c.sid[k]; const tr=document.createElement('tr');
+    tr.innerHTML='<td>'+pn[k]+'</td><td>'+signs[Math.floor(v/30)]+'</td><td>'+(v%30).toFixed(1)+'°</td><td>'+houseOf(v)+'</td>';
+    tb.appendChild(tr);
+  }
+  let rd='';
+  { const ll=lordOfHouse(1), lh=houseOf(c.sid[ll]);
+    const bw={2:'එම ග්‍රහයා ඉතා ශක්තිමත් නිසා ජීවිතේ දිශාව තමන් අතේ තියාගන්න ලේසියි.',1:'එම ග්‍රහයා ශක්තිමත් නිසා ජීවිතේ දිශාව තමන් අතේ තියාගන්න පුළුවන්.',0:'එම ග්‍රහයා මිශ්‍ර ශක්තියක ඉන්න නිසා ජීවිතේ දිශාව හැදෙන්නේ උත්සාහයත් එක්කයි.','-1':'එම ග්‍රහයා දුර්වල නිසා ජීවිතේ දිශාව හැදෙන්න බාධා වැඩියි.','-2':'එම ග්‍රහයා ඉතා දුර්වල නිසා ජීවිතේ දිශාව හැදෙන්න ලොකු බාධා තියෙනවා.'};
+    const bwe={2:'That planet is very strong, so keeping life’s direction in your own hands is easier.',1:'That planet is strong, so you can keep life’s direction in your own hands.',0:'That planet is of mixed strength, so life’s direction forms with effort.','-1':'That planet is weak, so there are more obstacles to forming life’s direction.','-2':'That planet is very weak, so there are major obstacles to forming life’s direction.'};
+    rd+='<p class="txt"><b>'+u.lagna+' — '+signs[lagSign]+':</b> '+(LANG==='si' ? 'ලග්න අධිපති '+pn[ll]+' '+lh+' වැනි භාවයේ ('+HOUSE_TXT[LANG][lh-1]+') '+signs[signOf(ll)]+' රාශියේ ඉන්නවා. '+bw[bandOf(ll)] : 'The lagna lord '+pn[ll]+' sits in the '+lh+' house ('+HOUSE_TXT[LANG][lh-1]+') in '+signs[signOf(ll)]+'. '+bwe[bandOf(ll)])+'</p>'; }
+  { const mh=houseOf(c.sid.Moon), msl=SIGN_LORD[moonS], mslh=houseOf(c.sid[msl]);
+    rd+='<p class="txt"><b>'+pn.Moon+' — '+signs[moonS]+':</b> '+(LANG==='si' ? 'සඳු '+mh+' වැනි භාවයේ ('+HOUSE_TXT[LANG][mh-1]+') ඉන්නවා. සඳු ඉන්න රාශියේ අධිපති '+pn[msl]+' '+mslh+' වැනි භාවයේ ඉන්නවා.'+(moonWeak()?' සඳු හිරුට ඉතා ළඟ නිසා (අමාවකට ළඟ) මනසේ ස්ථාවරත්වය අඩු වෙන්න පුළුවන්.':'') : 'The Moon sits in the '+mh+' house ('+HOUSE_TXT[LANG][mh-1]+'). The lord of the Moon’s sign, '+pn[msl]+', sits in the '+mslh+' house.'+(moonWeak()?' The Moon is very close to the Sun (near new moon), so mental steadiness can be lower.':''))+'</p>'; }
+  const now=new Date();
+  const curMD=dt.periods.find(p=>now>=p.start&&now<p.end);
+  const ads=antardashas(curMD); const curAD=ads.find(a=>now>=a.start&&now<a.end);
+  rd+='<p class="txt"><b>'+u.now+':</b> '+pn[curMD.lord]+' '+(LANG==='si'?'මහා දශාව':'mahadasha')+' ('+fmtM(curMD.start)+' – '+fmtM(curMD.end)+'), '+pn[curAD.lord]+' '+(LANG==='si'?'අන්තර් දශාව':'antardasha')+' ('+fmtM(curAD.start)+' – '+fmtM(curAD.end)+'). '+periodJudge(curMD.lord, 'now', curMD)+' '+(LANG==='si'?pn[curAD.lord]+' අන්තර් දශාවේ බලපෑම: ':'Antardasha of '+pn[curAD.lord]+': ')+periodJudge(curAD.lord, 'now', curAD)+'</p>';
+  const notes=[]; const Y=YOGA_TXT[LANG];
+  const jupFromMoon=((signOf('Jupiter')-moonS+12)%12)+1;
+  if ([1,4,7,10].includes(jupFromMoon)) notes.push(Y.gaja);
+  if (signOf('Sun')===signOf('Mercury')) notes.push(combust('Mercury') ? (LANG==='si'?'බුධ ආදිත්‍ය යෝගය තිබුණත්, බුධ හිරුට ළඟින් අස්ත නිසා එහි බලය අඩුයි.':'Budha-Aditya yoga is present, but Mercury is combust, so its power is reduced.') : Y.budha);
+  if (signOf('Jupiter')===signOf('Rahu')) notes.push(LANG==='si'?'ගුරු චණ්ඩාල යෝගය ඇත — ගුරු රාහු එකට සිටීම නිසා ප්‍රතිඵල එන්නේ සාම්ප්‍රදායික නොවන මාර්ග වලින්; ගුරු උපදෙස් සම්බන්ධයෙන් සැලකිලිමත් වෙන්න.':'Guru-Chandala yoga is present — Jupiter with Rahu brings results through unconventional paths; be careful with teachers and advice.');
+  { const set=[1,2,4,7,8,12], refs=[];
+    if (set.includes(houseOf(c.sid.Mars))) refs.push(LANG==='si'?'ලග්නයෙන්':'from lagna');
+    if (set.includes(((signOf('Mars')-moonS+12)%12)+1)) refs.push(LANG==='si'?'සඳුගෙන්':'from the Moon');
+    if (set.includes(((signOf('Mars')-signOf('Venus')+12)%12)+1)) refs.push(LANG==='si'?'සිකුරුගෙන්':'from Venus');
+    if (refs.length){
+      const md2=dignity('Mars');
+      if (md2.kind==='exalt'||md2.kind==='own') notes.push(LANG==='si'?'කුජ දෝෂය සාමාන්‍යයෙන් කියැවෙන පිහිටීමක කුජ සිටියත්, කුජ '+(md2.kind==='exalt'?'උච්ච':'තමන්ගේම රාශියේ')+' නිසා දෝෂය අවලංගු වෙනවා.':'Although Mars sits in a position usually counted for Kuja dosha, Mars is '+(md2.kind==='exalt'?'exalted':'in its own sign')+', so the dosha is cancelled.');
+      else notes.push((LANG==='si'?'කුජ දෝෂය ඇත ('+refs.join(', ')+' බලන විට) — විවාහය ප්‍රමාද වීම හෝ ගැටුම් ඇති වීමට ඉඩ ඇත.':'Kuja dosha is present (seen '+refs.join(', ')+') — marriage may be delayed or face friction.')+(aspectsOn('Mars').includes('Jupiter')?(LANG==='si'?' ගුරුගේ දෘෂ්ටිය කුජට වැටෙන නිසා දෝෂය සැහැල්ලු වෙනවා.':' Jupiter aspects Mars, which softens the dosha.'):'')+(LANG==='si'?' සම්ප්‍රදායිකව, ගැලපෙන (දෝෂය සමතුලිත) කේන්දරයක් එක්ක විවාහ වීමෙන් මෙය සමනය වන බව කියැවෙනවා.':' Traditionally, marrying a chart with a balancing dosha is said to soften it.'));
+    } }
+  let ks=true; const rahuS=signOf('Rahu');
+  for (const k of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn']){ const diff=(signOf(k)-rahuS+12)%12; if (diff>6){ ks=false; break; } }
+  if (ks) notes.push(Y.kala);
+  if (notes.length) rd+='<p class="txt"><b>'+u.special+':</b></p>'+notes.map(n=>'<p class="txt">• '+n+'</p>').join('');
+  rd+='<p class="txt" style="margin-top:14px"><b>'+u.deep+':</b></p>';
+  for (const k of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) rd+='<p class="txt">• '+J.planetPara(k, u)+'</p>';
+  rd+='<p class="txt" style="margin-top:14px"><b>'+u.past+':</b></p>';
+  for (const p of dt.periods){ if (p.end<=now && (p.start - dt.periods[0].start) < 90*365.25*864e5){ const st = J.stageFor(p); rd+='<p class="txt">• <b>'+pn[p.lord]+'</b> ('+fmtM(p.start)+' – '+fmtM(p.end)+'): '+periodJudge(p.lord, 'past', p)+' '+adStrip(p)+(st?' '+st:'')+'</p>'; } }
+  const fut=dt.periods.find(p=>p.start>now);
+  if (fut) rd+='<p class="txt" style="margin-top:10px"><b>'+u.future+':</b> '+pn[fut.lord]+' — '+fmtM(fut.start)+' '+u.starts+'. '+periodJudge(fut.lord, 'fut', fut)+'</p>';
+  document.getElementById('reading').innerHTML=rd;
+  const db=document.querySelector('#dtable tbody'); db.innerHTML='';
+  for (const p of dt.periods){ if (!((p.start - dt.periods[0].start) < 90*365.25*864e5)) continue; const tr=document.createElement('tr'); if (now>=p.start&&now<p.end) tr.className='now'; tr.innerHTML='<td>'+pn[p.lord]+'</td><td>'+fmtM(p.start)+'</td><td>'+fmtM(p.end)+'</td>'; db.appendChild(tr); }
+  let adHtml='<h2 style="font-size:1.05rem">'+pn[curMD.lord]+' '+u.mdOf+'</h2><table><thead><tr><th>'+u.adasha+'</th><th>'+u.d2+'</th><th>'+u.d3+'</th></tr></thead><tbody>';
+  for (const a of ads){ const cls=(now>=a.start&&now<a.end)?' class="now"':''; adHtml+='<tr'+cls+'><td>'+pn[a.lord]+'</td><td>'+fmtM(a.start)+'</td><td>'+fmtM(a.end)+'</td></tr>'; }
+  adHtml+='</tbody></table>';
+  document.getElementById('adbox').innerHTML=adHtml;
+}
+document.getElementById('btn').addEventListener('click', () => {
+  const dv=document.getElementById('f-date').value, tv=document.getElementById('f-time').value;
+  if (!dv||!tv){ alert(UI[LANG].alert); return; }
+  const [Y,M,D]=dv.split('-').map(Number); const [hh,mm]=tv.split(':').map(Number);
+  const place=currentPlace();
+  const c=computeChart(Y,M,D,hh+mm/60,slTZ(dv),place[2],place[3]);
+  const lagSign=Math.floor(c.lagna/30), moonS=Math.floor(c.sid.Moon/30);
+  const dt=dashaTimeline(c.sid.Moon, new Date(Y,M-1,D,hh,mm));
+  const nakPada=Math.floor((c.sid.Moon%(360/27))/(360/108))+1;
+  LAST={c,dt,lagSign,moonS,nakPada};
+  render(LAST);
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+});
+fillPlaces(); sel.value='8';
+</script>
+<script>
+// ===== Welapathkada DEEP LAYER v1: Ashtakavarga + Gochara/Vedha/Sade Sati + Pratyantardasha =====
+const BAV_TABLE = {
+Sun:[[1,2,4,7,8,9,10,11],[3,6,10,11],[1,2,4,7,8,9,10,11],[3,5,6,9,10,11,12],[5,6,9,11],[6,7,12],[1,2,4,7,8,9,10,11],[3,4,6,10,11,12]],
+Moon:[[3,6,7,8,10,11],[1,3,6,7,9,10,11],[2,3,5,6,10,11],[1,3,4,5,7,8,10,11],[1,2,4,7,8,10,11],[3,4,5,7,9,10,11],[3,5,6,11],[3,6,10,11]],
+Mars:[[3,5,6,10,11],[3,6,11],[1,2,4,7,8,10,11],[3,5,6,11],[6,10,11,12],[6,8,11,12],[1,4,7,8,9,10,11],[1,3,6,10,11]],
+Mercury:[[5,6,9,11,12],[2,4,6,8,10,11],[1,2,4,7,8,9,10,11],[1,3,5,6,9,10,11,12],[6,8,11,12],[1,2,3,4,5,8,9,11],[1,2,4,7,8,9,10,11],[1,2,4,6,8,10,11]],
+Jupiter:[[1,2,3,4,7,8,9,10,11],[2,5,7,9,11],[1,2,4,7,8,10,11],[1,2,4,5,6,9,10,11],[1,2,3,4,7,8,10,11],[2,5,6,9,10,11],[3,5,6,12],[1,2,4,5,6,7,9,10,11]],
+Venus:[[8,11,12],[1,2,3,4,5,8,9,11,12],[3,4,6,9,11,12],[3,5,6,9,11],[5,8,9,10,11],[1,2,3,4,5,8,9,10,11],[3,4,5,8,9,10,11],[1,2,3,4,5,8,9,11]],
+Saturn:[[1,2,4,7,8,10,11],[3,6,11],[3,5,6,10,11,12],[6,8,9,10,11,12],[5,6,11,12],[6,11,12],[3,5,6,11],[1,3,4,6,10,11]]};
+const AV_PLANETS = ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'];
+function ashtakavarga(sid, lagna){
+  const contribSigns = AV_PLANETS.map(p => Math.floor(sid[p]/30));
+  contribSigns.push(Math.floor(lagna/30));
+  const bav = {};
+  for (const t of AV_PLANETS){
+    const row = new Array(12).fill(0);
+    BAV_TABLE[t].forEach((houses, s) => { for (const h of houses) row[(contribSigns[s] + h - 1) % 12]++; });
+    bav[t] = row;
+  }
+  const sav = new Array(12).fill(0);
+  for (const t of AV_PLANETS) for (let i = 0; i < 12; i++) sav[i] += bav[t][i];
+  return { bav, sav };
+}
+const GOCH = { Sun:{3:9,6:12,10:4,11:5}, Moon:{1:5,3:9,6:12,7:2,10:4,11:8}, Mars:{3:12,6:9,11:5},
+  Mercury:{2:5,4:3,6:9,8:1,10:7,11:12}, Jupiter:{2:12,5:4,7:3,9:10,11:8},
+  Venus:{1:8,2:7,3:1,4:10,5:9,8:5,9:11,11:6,12:3}, Saturn:{3:12,6:9,11:5}, Rahu:{3:12,6:9,11:5}, Ketu:{3:12,6:9,11:5} };
+const VEDHA_FREE = { 'Sun>Saturn':1, 'Saturn>Sun':1, 'Moon>Mercury':1, 'Mercury>Moon':1 };
+function houseFrom(fromSign, toSign){ return ((toSign - fromSign + 12) % 12) + 1; }
+function gochara(natalMoonSign, tSid){
+  const tSign = {}; for (const k in tSid) tSign[k] = Math.floor(tSid[k]/30);
+  const out = {};
+  for (const p of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']){
+    const h = houseFrom(natalMoonSign, tSign[p]);
+    const vedhaHouse = GOCH[p][h];
+    let verdict = 'hard', blockedBy = null;
+    if (vedhaHouse !== undefined){
+      verdict = 'good';
+      for (const q of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']){
+        if (q === p) continue;
+        if (VEDHA_FREE[p + '>' + q]) continue;
+        if (houseFrom(natalMoonSign, tSign[q]) === vedhaHouse){ verdict = 'blocked'; blockedBy = q; break; }
+      }
+    }
+    out[p] = { sign: tSign[p], house: h, verdict, blockedBy };
+  }
+  return out;
+}
+const VIM_ORDER = ['Ketu','Venus','Sun','Moon','Mars','Rahu','Jupiter','Saturn','Mercury'];
+const VIM_YEARS = {Ketu:7,Venus:20,Sun:6,Moon:10,Mars:7,Rahu:18,Jupiter:16,Saturn:19,Mercury:17};
+function pratyantardashas(ad){
+  const span = ad.end - ad.start, startIdx = VIM_ORDER.indexOf(ad.lord);
+  const res = []; let t = new Date(ad.start);
+  for (let i = 0; i < 9; i++){
+    const lord = VIM_ORDER[(startIdx + i) % 9];
+    const dur = span * VIM_YEARS[lord] / 120;
+    const end = new Date(t.getTime() + dur);
+    res.push({ lord, start: new Date(t), end }); t = end;
+  }
+  return res;
+}
+function transitSidereal(){
+  const n = new Date();
+  return computeChart(n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate(), n.getUTCHours() + n.getUTCMinutes()/60, 0, 0, 0).sid;
+}
+const DT = {
+si:{ title:'දැන් ඔබේ තත්ත්වය — ගැඹුරු විග්‍රහය', today:'අද අහසේ ග්‍රහයෝ — සඳු ඉන්න රාශියෙන් ගණන් කරලා',
+  pd:'දැන් යන ප්‍රත්‍යන්තර දශාව', house:'වැනි භාවයේ', good:'හිතකර', blocked:'හිතකර වුණාට වේදාවෙන් අවහිරයි', hard:'අභියෝගාත්මක',
+  blockedBy:'අවහිර කරන්නා', bindu:'එම රාශියේ තම බින්දු', strong:'ශක්තිමත් ආධාරය', mid:'මධ්‍යම ආධාරය', weak:'දුර්වල ආධාරය',
+  sadeRise:'ශනි සාදේ සාතී — නැගෙන අවධිය: සඳුට දොළොස්වැනි භාවයේ ශනි. වියදම්, පිටත් වීම් සහ නින්දට බාධා වැඩි විය හැකි කාලය.',
+  sadePeak:'ශනි සාදේ සාතී — උච්ච අවධිය: ශනි සඳු උඩින්ම යනවා. මනස, සෞඛ්‍යය සහ නිවසේ පීඩනය වැඩිම කාලය — ඉවසීමෙන් ගත යුතුයි.',
+  sadeSet:'ශනි සාදේ සාතී — බසින අවධිය: සඳුට දෙවැනි භාවයේ ශනි. පවුල සහ මුදල් පැත්තෙන් පෙර තීරණවල ප්‍රතිඵල එන කාලය; පීඩනය ක්‍රමයෙන් අඩු වෙනවා.',
+  kantaka:'කණ්ටක ශනි — ශනි සඳුට හතරවැනි භාවයේ: නිවස, මව සහ මනස පැත්තෙන් පීඩනයක් විය හැකි කාලය.',
+  ashtama:'අෂ්ටම ශනි — ශනි සඳුට අටවැනි භාවයේ: සෞඛ්‍යය සහ හදිසි වෙනස්කම් ගැන විශේෂයෙන් සැලකිලිමත් විය යුතු කාලය.',
+  sadeNone:'දැන් ශනි සාදේ සාතී, කණ්ටක හෝ අෂ්ටම ශනි කාලයක් නැත.',
+  cols:['ග්‍රහයා','රාශිය','සඳුගෙන් භාවය','තත්ත්වය'], savStrong:'ඔබේ ශක්තිමත්ම භාවය', savWeak:'ඔබේ දුර්වලම භාවය', savBindu:'බින්දු', transitHead:'ගෝචාරය (අද)' },
+en:{ title:'Your present situation — deep analysis', today:'Today\u2019s transits — counted from your Moon sign',
+  pd:'Current pratyantardasha', house:'house', good:'Favourable', blocked:'Favourable but blocked by vedha', hard:'Challenging',
+  blockedBy:'blocked by', bindu:'own bindus in that sign', strong:'strong support', mid:'medium support', weak:'weak support',
+  sadeRise:'Shani Sade Sati — rising phase: Saturn in the 12th from your Moon. A period when expenses, departures and disturbed sleep can increase.',
+  sadePeak:'Shani Sade Sati — peak phase: Saturn passes over your Moon itself. The heaviest pressure on mind, health and home — a time for patience.',
+  sadeSet:'Shani Sade Sati — setting phase: Saturn in the 2nd from your Moon. Results of earlier decisions arrive in family and money matters; pressure gradually eases.',
+  kantaka:'Kantaka Shani — Saturn in the 4th from your Moon: pressure can come through home, mother and peace of mind.',
+  ashtama:'Ashtama Shani — Saturn in the 8th from your Moon: a period to be especially careful with health and sudden changes.',
+  sadeNone:'No Sade Sati, Kantaka or Ashtama Shani period is running now.',
+  cols:['Planet','Sign','House from Moon','Verdict'], savStrong:'Your strongest house', savWeak:'Your weakest house', savBindu:'bindus', transitHead:'Transits (today)' } };
+let deepBuilt = false;
+function buildDeep(){
+  const dv = document.getElementById('f-date').value, tv = document.getElementById('f-time').value;
+  if (!dv || !tv) return;
+  const u = DT[LANG], pn = PN(), sg = SG();
+  const parts = dv.split('-').map(Number), tp = tv.split(':').map(Number);
+  const place = currentPlace();
+  const c = computeChart(parts[0], parts[1], parts[2], tp[0] + tp[1]/60, slTZ(dv), place[2], place[3]);
+  const moonSign = Math.floor(c.sid.Moon/30), lagnaSign = Math.floor(c.lagna/30);
+  const av = ashtakavarga(c.sid, c.lagna);
+  const tSid = transitSidereal();
+  const go = gochara(moonSign, tSid);
+  const birth = new Date(parts[0], parts[1] - 1, parts[2], tp[0], tp[1]);
+  const dtl = dashaTimeline(c.sid.Moon, birth), now = new Date();
+  const curMD = dtl.periods.find(p => now >= p.start && now < p.end);
+  let pdHtml = '';
+  if (curMD){
+    const ads = antardashas(curMD), curAD = ads.find(a => now >= a.start && now < a.end);
+    if (curAD){
+      const pds = pratyantardashas(curAD), curPD = pds.find(a => now >= a.start && now < a.end);
+      if (curPD) pdHtml = '<p class="txt"><b>' + u.pd + ':</b> ' + pn[curPD.lord] + ' — ' + fmtM(curPD.start) + ' → ' + fmtM(curPD.end) + '</p>';
+    }
+  }
+  const satHouse = go.Saturn.house;
+  let sadeExtra = '';
+  if ([12,1,2,4,8].includes(satHouse)){
+    const satOwns = []; for (let h = 1; h <= 12; h++) if (SIGN_LORD[(lagnaSign + h - 1) % 12] === 'Saturn') satOwns.push(h);
+    const satKind = satOwns.includes(1) || satOwns.includes(5) || satOwns.includes(9) || (satOwns.some(x=>[4,7,10].includes(x)) && satOwns.some(x=>[5,9].includes(x)));
+    if (satKind) sadeExtra += LANG === 'si' ? ' ඔයාගේ ලග්නයට ශනි හිතකර අධිපතියෙක් නිසා, මෙහි පීඩනය සාපේක්ෂව අඩු වෙන්න ඉඩ තියෙනවා.' : ' For your lagna Saturn is a favourable lord, so the pressure of this period is likely to be milder.';
+    if (av.bav.Saturn[go.Saturn.sign] >= 5) sadeExtra += LANG === 'si' ? ' ශනි යන රාශියෙන් ශනිට හොඳ සහයකුත් ලැබෙනවා.' : ' Saturn also receives good support in the sign it is crossing.';
+  }
+  let sadeHtml;
+  if (satHouse === 12) sadeHtml = u.sadeRise; else if (satHouse === 1) sadeHtml = u.sadePeak;
+  else if (satHouse === 2) sadeHtml = u.sadeSet; else if (satHouse === 4) sadeHtml = u.kantaka;
+  else if (satHouse === 8) sadeHtml = u.ashtama; else sadeHtml = u.sadeNone;
+  let rows = '';
+  for (const p of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']){
+    const g = go[p];
+    const vTxt = p === 'Moon' ? '—' : (g.verdict === 'good' ? u.good : (g.verdict === 'blocked' ? u.blocked + ' (' + u.blockedBy + ': ' + pn[g.blockedBy] + ')' : u.hard));
+    let bTxt = '';
+    if (AV_PLANETS.includes(p)){
+      const b = av.bav[p][g.sign];
+      bTxt = ' · ' + (b >= 5 ? u.strong : (b === 4 ? u.mid : u.weak));
+    }
+    rows += '<tr><td>' + pn[p] + '</td><td>' + sg[g.sign] + '</td><td>' + g.house + '</td><td>' + vTxt + bTxt + '</td></tr>';
+  }
+  let strongH = 1, weakH = 1;
+  for (let h = 1; h <= 12; h++){
+    const s = (lagnaSign + h - 1) % 12;
+    if (av.sav[s] > av.sav[(lagnaSign + strongH - 1) % 12]) strongH = h;
+    if (av.sav[s] < av.sav[(lagnaSign + weakH - 1) % 12]) weakH = h;
+  }
+  const maxV = av.sav[(lagnaSign + strongH - 1) % 12], minV = av.sav[(lagnaSign + weakH - 1) % 12];
+    const HTHEME = { si: ['ඔබ සහ ඔබේ පෞරුෂය', 'මුදල් සහ පවුල', 'සහෝදරයෝ, ධෛර්යය සහ කෙටි ගමන්', 'ගෙදර, අම්මා, ඉඩම් සහ වාහන', 'දරුවෝ, ඉගෙනීම සහ බුද්ධිය', 'රෝග, ණය සහ සතුරන්', 'විවාහය සහ හවුල් වැඩ', 'හදිසි වෙනස්කම් සහ ආයුෂ', 'පියා, වාසනාව සහ ධර්මය', 'රැකියාව, ව්‍යාපාරය සහ සමාජ තත්ත්වය', 'ආදායම, ලාභ, මිතුරන් සහ online අවස්ථා', 'වියදම්, විදේශ ජීවිතය සහ අහිමිවීම්'],
+    en: ['you and your personality', 'money and family', 'siblings, courage and short journeys', 'home, mother, land and vehicles', 'children, learning and intellect', 'illness, debts and rivals', 'marriage and partnerships', 'sudden changes and longevity', 'father, fortune and faith', 'career, business and public standing', 'income, gains, friends and online opportunities', 'expenses, foreign life and losses'] };
+  const lordNote = h => { const ld = SIGN_LORD[(lagnaSign + h - 1) % 12]; const lh = ((Math.floor(c.sid[ld]/30) - lagnaSign + 12) % 12) + 1; return LANG === 'si' ? ('අධිපති ' + pn[ld] + ' ' + lh + ' වැනි භාවයේ') : ('its lord ' + pn[ld] + ' is in house ' + lh); };
+  const savHtml = (maxV - 28.08 < 4 && 28.08 - minV < 4)
+    ? '<p class="txt">' + (LANG === 'si' ? 'මේ කාලයේ සහය පැති අතර ආසන්න වශයෙන් සමානයි — විශේෂයෙන් එක පැත්තක් ඉදිරියේ නෑ.' : 'Support is roughly even across your life areas in this period — no single area stands out.') + '</p>'
+    : '<p class="txt">' + (LANG === 'si' ? 'මේ කාලයේ වැඩිපුරම සහය ලැබෙන පැත්ත' : 'The life area with the most support in this period') + ': <b>' + HTHEME[LANG][strongH - 1] + '</b> — ' + lordNote(strongH) + (LANG === 'si' ? ' ඉන්නවා' : '') + ' · ' +
+      (LANG === 'si' ? 'සහය අඩුවෙන්ම ලැබෙන පැත්ත' : 'the area with the least support') + ': <b>' + HTHEME[LANG][weakH - 1] + '</b> — ' + lordNote(weakH) + (LANG === 'si' ? ' ඉන්නවා' : '') + '</p>';
+  const old = document.getElementById('deepcard'); if (old) old.remove();
+  const card = document.createElement('div');
+  card.className = 'card'; card.id = 'deepcard';
+  const nmv = document.getElementById('f-name').value;
+  card.innerHTML = '<h2>' + u.title + '</h2>' + pdHtml +
+    '<p class="txt">' + sadeHtml + sadeExtra + '</p>' + savHtml +
+    '<p style="margin-top:16px;text-align:center"><a href="reading.html?v=2&d=' + dv + '&t=' + document.getElementById('f-time').value + '&la=' + place[2] + '&lo=' + place[3] + '&pl=' + encodeURIComponent(place[1]) + (nmv ? '&n=' + encodeURIComponent(nmv) : '') + '&lang=' + LANG + '" style="display:inline-block;background:#d4af37;color:#0a1128;font-weight:700;padding:13px 24px;border-radius:10px;text-decoration:none;font-size:1.05rem">' + (LANG === 'si' ? '📖 සම්පූර්ණ දීර්ඝ කියවීම — ඔබේ ජීවිත කතාව' : '📖 Full Long Reading — Your Life Story') + ' →</a></p>';
+  const res = document.getElementById('result');
+  res.insertBefore(card, res.children[3] || null);
+  deepBuilt = true;
+}
+document.getElementById('btn').addEventListener('click', buildDeep);
+document.getElementById('lb-si').addEventListener('click', () => { if (deepBuilt) buildDeep(); });
+document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt) buildDeep(); });
+</script>
+
+
+<script>
+let CAT = 'hosp';
+function fillHospitals(){
+  const selH = document.getElementById('f-hosp');
+  const byD = {};
+  HOSPITALS.forEach((h, i) => { (byD[h[2]] = byD[h[2]] || []).push(i); });
+  selH.innerHTML = Object.keys(byD).sort().map(d => '<optgroup label="' + d + ' District">' + byD[d].map(i => '<option value="' + i + '">' + HOSPITALS[i][0] + '</option>').join('') + '</optgroup>').join('');
+  const av = HOSPITALS.findIndex(h => h[1] === 'DGH' && h[0].includes('Avissawella'));
+  if (av >= 0) selH.value = String(av);
+}
+function currentPlace(){
+  if (window.__placeOverride) return window.__placeOverride;
+  if (CAT === 'hosp'){
+    const h = HOSPITALS[Number(document.getElementById('f-hosp').value)];
+    if (h) return [h[0], h[0], h[3], h[4]];
+  } else {
+    const g = document.getElementById('f-gn');
+    if (g && g.value){
+      const parts = g.value.split(',');
+      const nm = g.options[g.selectedIndex].textContent;
+      return [nm, nm, Number(parts[0]), Number(parts[1])];
+    }
+  }
+  return PLACES[8];
+}
+let villagesLoaded = false;
+function loadVillages(){
+  if (villagesLoaded) return;
+  document.getElementById('gn-load').style.display = 'block';
+  const s = document.createElement('script');
+  s.src = 'villages.js';
+  s.onload = () => { villagesLoaded = true; document.getElementById('gn-load').style.display = 'none'; fillDistricts(); };
+  document.head.appendChild(s);
+}
+function fillDistricts(){
+  const d = document.getElementById('f-dist');
+  d.innerHTML = Object.keys(VDATA).sort().map(x => '<option>' + x + '</option>').join('');
+  if (VDATA['Colombo']) d.value = 'Colombo';
+  fillDS();
+}
+function fillDS(){
+  const dist = document.getElementById('f-dist').value;
+  const ds = document.getElementById('f-ds');
+  ds.innerHTML = Object.keys(VDATA[dist]).sort().map(x => '<option>' + x + '</option>').join('');
+  if (dist === 'Colombo' && VDATA[dist]['Seethawaka']) ds.value = 'Seethawaka';
+  fillGN();
+}
+function fillGN(){
+  const dist = document.getElementById('f-dist').value, dsv = document.getElementById('f-ds').value;
+  const g = document.getElementById('f-gn');
+  g.innerHTML = VDATA[dist][dsv].map(v => '<option value="' + v[1] + ',' + v[2] + '">' + v[0] + '</option>').join('');
+}
+function setCat(c){
+  CAT = c;
+  document.getElementById('cat-hosp').classList.toggle('on', c === 'hosp');
+  document.getElementById('cat-home').classList.toggle('on', c === 'home');
+  document.getElementById('hosp-panel').style.display = c === 'hosp' ? 'block' : 'none';
+  document.getElementById('home-panel').style.display = c === 'home' ? 'block' : 'none';
+  if (c === 'home') loadVillages();
+}
+const PLBL = { si: ['🏥 රෝහලේ උපත', '🏠 නිවසේ උපත', 'දිස්ත්‍රික්කය', 'ප්‍රාදේශීය ලේකම් කොට්ඨාසය', 'ගම (ග්‍රාම නිලධාරී වසම)'], en: ['🏥 Born in a hospital', '🏠 Born at home', 'District', 'Divisional Secretariat', 'Village (GN Division)'] };
+function plLang(){
+  const t = PLBL[LANG] || PLBL.si;
+  document.getElementById('cat-hosp').textContent = t[0];
+  document.getElementById('cat-home').textContent = t[1];
+  document.getElementById('pl-dist').textContent = t[2];
+  document.getElementById('pl-ds').textContent = t[3];
+  document.getElementById('pl-gn').textContent = t[4];
+}
+document.getElementById('cat-hosp').addEventListener('click', () => setCat('hosp'));
+document.getElementById('cat-home').addEventListener('click', () => setCat('home'));
+document.getElementById('f-dist').addEventListener('change', fillDS);
+document.getElementById('f-ds').addEventListener('change', fillGN);
+document.getElementById('lb-si').addEventListener('click', () => setTimeout(plLang, 30));
+document.getElementById('lb-en').addEventListener('click', () => setTimeout(plLang, 30));
+fillHospitals();
+plLang();
+</script>
+<script>
+(function(){
+  if (window.__checkMode) return;
+  var SB='https://wnmpwgtxhelhmmjdmtyl.supabase.co', KEY='sb_publishable_rTQKUOU5Apze560o0uZEaQ_OeNQs2MX';
+  var stars=5;
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function starStr(n){var s='';for(var i=1;i<=5;i++)s+=(i<=n?'★':'☆');return s;}
+  function paintStars(){document.querySelectorAll('#rv-stars button').forEach(function(b){b.classList.toggle('on', +b.dataset.v<=stars);});}
+  window.loadReviews=function(){
+    try{
+      fetch(SB+'/rest/v1/reviews?select=name,stars,body,created_at&order=created_at.desc&limit=30',{headers:{'apikey':KEY,'Authorization':'Bearer '+KEY}})
+      .then(function(r){return r.json();})
+      .then(function(rows){
+        var L=document.getElementById('rv-list'); if(!L) return;
+        if(!rows || !rows.length){L.innerHTML='<div id="rv-empty"></div>'; return;}
+        L.innerHTML=rows.map(function(x){
+          var d=''; try{d=new Date(x.created_at).toLocaleDateString();}catch(e){}
+          return '<div class="rv-item"><div class="rv-head"><span class="rv-name">'+esc(x.name)+'</span><span class="rv-star">'+starStr(x.stars||5)+'</span><span class="rv-date">'+esc(d)+'</span></div><div class="rv-body">'+esc(x.body)+'</div></div>';
+        }).join('');
+      }).catch(function(){});
+    }catch(e){}
+  };
+  document.addEventListener('DOMContentLoaded', function(){
+    var sb=document.querySelectorAll('#rv-stars button');
+    sb.forEach(function(b){b.addEventListener('click', function(){stars=+b.dataset.v; paintStars(); window.loadReviews();});});
+    paintStars(); window.loadReviews();
+    var send=document.getElementById('rv-send');
+    if(send) send.addEventListener('click', function(){
+      var name=document.getElementById('rv-name').value.trim();
+      var body=document.getElementById('rv-body').value.trim();
+      var msg=document.getElementById('rv-msg');
+      var en=document.getElementById('story') && document.getElementById('story').classList.contains('en');
+      if(document.getElementById('rv-web').value){return;}
+      if(!name || !body){msg.style.color='#f2a0a0'; msg.textContent=en?'Please write your name and a comment.':'නමයි අදහසයි දෙකම ලියන්න.'; return;}
+      send.disabled=true; msg.style.color='#cfc39f'; msg.textContent=en?'Posting...':'දානවා...';
+      fetch(SB+'/rest/v1/reviews',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:name,stars:stars,body:body})})
+      .then(function(r){
+        if(r.ok){msg.style.color='#a7e8a0'; msg.textContent=en?'Thank you!':'ස්තූතියි!'; document.getElementById('rv-body').value=''; window.loadReviews();}
+        else{msg.style.color='#f2a0a0'; msg.textContent=en?'It did not go through — please try again.':'යවන්න බැරි වුණා — ආයෙත් උත්සාහ කරන්න.';}
+        send.disabled=false;
+      }).catch(function(){msg.style.color='#f2a0a0'; msg.textContent=en?'It did not go through — please try again.':'යවන්න බැරි වුණා — ආයෙත් උත්සාහ කරන්න.'; send.disabled=false;});
+    });
+  });
+})();
+</script>
+<script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
