@@ -108,7 +108,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
 #story.en .txt{font-size:1.5rem;line-height:1.8}
 .seal{margin:28px auto 2px;width:132px;height:132px;border:3.5px double #d4695a;border-radius:50%;color:#e08a7a;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-8deg);opacity:.9;font-weight:700;line-height:1.4;font-size:1.02rem}
 .seal span{font-size:.8rem;font-weight:600}
-</style></head><body>
+</style><link rel="icon" type="image/png" href="favicon.png">
+</head><body>
 <div class="topbar">
 <span class="wmshine"><img class="wm" src="wordmark.png" alt="වේලාපත්කඩ — Welapathkada"></span>
 <nav>
@@ -1065,7 +1066,10 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
 (function(){
   const q = new URLSearchParams(location.search);
   if (q.get('lang') === 'en') LANG = 'en';
-  const dv = q.get('d') || '1994-08-03', tv = q.get('t') || '12:00', pi = q.get('p') || '8', nm = q.get('n') || '';
+  let dv = q.get('d') || '1994-08-03', tv = q.get('t') || '12:00', pi = q.get('p') || '8'; const nm = q.get('n') || '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dv) || isNaN(Date.parse(dv))) dv = '1994-08-03';
+  if (!/^\d{1,2}:\d{2}/.test(tv)) tv = '12:00';
+  if (typeof PLACES !== 'undefined' && !PLACES[Number(pi)]) pi = '8';
   document.getElementById('f-date').value = dv;
   document.getElementById('f-time').value = tv;
   document.getElementById('f-place').value = pi;
@@ -1193,8 +1197,10 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
   function buildStory(){
     const pn = PN(), u = UI[LANG], signs = SG();
     const [Y, M, D] = dv.split('-').map(Number); const [hh, mm] = tv.split(':').map(Number);
-    const place = (q.get('la') && q.get('lo')) ? [(q.get('pl') || ''), (q.get('pl') || ''), Number(q.get('la')), Number(q.get('lo'))] : PLACES[Number(pi)];
-  window.__placeOverride = (q.get('la') && q.get('lo')) ? place : null;
+    const laN = Number(q.get('la')), loN = Number(q.get('lo'));
+    const hasLL = q.get('la') !== null && q.get('lo') !== null && isFinite(laN) && isFinite(loN) && Math.abs(laN) <= 90 && Math.abs(loN) <= 180;
+    const place = hasLL ? [(q.get('pl') || ''), (q.get('pl') || ''), laN, loN] : PLACES[Number(pi)];
+  window.__placeOverride = hasLL ? place : null;
     const c = computeChart(Y, M, D, hh + mm/60, slTZ(dv), place[2], place[3]);
     const lagSign = Math.floor(c.lagna/30), moonS = Math.floor(c.sid.Moon/30);
     const dt = dashaTimeline(c.sid.Moon, new Date(Y, M-1, D, hh, mm));

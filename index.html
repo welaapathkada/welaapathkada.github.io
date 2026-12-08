@@ -90,6 +90,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
 </style>
   <meta name="google-site-verification" content="hgvU8BIcbA2C1R5y5HWHZfHqHdLXvNVO9Di2_BKrm4Q" />
 <meta name="google-site-verification" content="CygjCvZTBfgzIUxdC9Y1VfqLW1Newbdjwlk5cG9dvHU" />
+<link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
 <div class="topbar">
@@ -99,6 +100,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
 <a href="#offers">Services</a>
 <a href="#result">Reading</a>
 <a href="contact.html">Contact</a>
+<a href="articles.html">Articles</a>
 <a href="privacy.html">Privacy</a>
 </nav>
 <div class="langbar"><button id="lb-si" class="on">සිංහල</button><button id="lb-en">English</button></div>
@@ -203,11 +205,6 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
 <footer id="t-foot">Welapathkada — calculated by the traditional Lahiri method.</footer>
 </div>
 <script>
-    if (!r.ok) throw new Error('send failed');
-    st.textContent = en ? 'Thank you — your message was sent.' : 'ස්තූතියි — ඔබේ පණිවිඩය එව්වා.';
-    e.target.reset();
-  } catch (err) { st.textContent = en ? 'Sending failed — please try again.' : 'එවීම අසාර්ථකයි — කරුණාකර ආයේ උත්සාහ කරන්න.'; }
-});
 function txLang(en){document.querySelectorAll('.tx-si').forEach(e=>e.style.display=en?'none':(e.tagName==='P'?'block':'inline'));document.querySelectorAll('.tx-en').forEach(e=>e.style.display=en?(e.tagName==='P'?'block':'inline'):'none');}
 document.getElementById('lb-en').addEventListener('click',()=>txLang(true));
 document.getElementById('lb-si').addEventListener('click',()=>txLang(false));
@@ -1069,6 +1066,7 @@ function loadVillages(){
   const s = document.createElement('script');
   s.src = 'villages.js';
   s.onload = () => { villagesLoaded = true; document.getElementById('gn-load').style.display = 'none'; fillDistricts(); };
+  s.onerror = () => { document.getElementById('gn-load').textContent = 'ගම් ලෝඩ් වුණේ නෑ — පිටුව refresh කරන්න. / Villages failed to load — please refresh the page.'; };
   document.head.appendChild(s);
 }
 function fillDistricts(){
