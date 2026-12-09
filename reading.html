@@ -1119,6 +1119,13 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     t14school:'ඒ කාලේ ඔයා පාසල් යන වයසේ. ඉතින් ඒ කාලේ බලපෑම වැඩිපුරම පෙනුණේ ඉගෙනීම පැත්තෙන් සහ ගෙදර ජීවිතේ පැත්තෙන්.',
     t14teen:'ඒ කාලේ ඔයා යොවුන් වියේ. හිත වෙනස් වෙන, තමන්ගේම තීරණ ගන්න පටන් ගන්න කාලයක් ඒක — ඒ කාලේ බලපෑම හිතටයි, ඉගෙනීමටයි, ගෙදරටයි හොඳටම දැනුණා.',
     t15:'ඒ කාලේ ඇතුළෙත් හොඳ නරක කාලවල් තිබුණා. {bestAD} උප කාලේ තමයි ඒ අතරින් හොඳම වුණේ — ඒ දවස්වල ටිකක් හරි සැහැල්ලුවක් තිබුණා. {worstAD} උප කාලේ තමයි අමාරුම වුණේ — ඒ දවස්වල තමයි වැඩිපුරම පීඩනය ආවෙ නේද.',
+    t15f:'ඒ කාලේ ඇතුළෙත් හොඳ නරක කාලවල් තිබුණා. {bestAD} උප කාලේ තමයි ඒ අතරින් හොඳම වුණේ — {bestFact} {worstAD} උප කාලේ තමයි අමාරුම වුණේ — {worstFact}',
+    t15good:'{lord} ඉන්නේ {h} වැනි භාවයේ, {theme} පැත්තේ — ඒ පැත්තෙන් ඒ දවස්වල සැහැල්ලුවක් තිබුණා.',
+    t15bad:'{lord} ඉන්නේ {h} වැනි භාවයේ, {theme} පැත්තේ — ඒ පැත්තෙන් තමයි ඒ දවස්වල වැඩිපුරම පීඩනය ආවෙ නේද.',
+    tStrong:'ඔයාගේ ශක්තිමත්ම ග්‍රහයා {planet}යි.',
+    mFa:'{lord} ඉන්නේ {sign} රාශියේ, {h} වැනි භාවයේ — {theme} පැත්තේ.',
+    mFd:'{lord} ඉන්න රාශියේ අධිපති {disp} ඉන්නේ {h} වැනි භාවයේ — {theme} පැත්තේ.',
+    mFs:'{q}ගේ බැල්මත් {lord} දිහා වැටෙනවා.',
     t16:'දැන් අපි ඉදිරියට එන කාලවල් ගැන බලමු. මේවා වෙන්න ඉඩ තියෙන දේවල් විදියට කියන්නෙ — හරියටම එහෙමම වෙයි කියලා කාටවත් කියන්න බෑ, හැබැයි කේන්දරේ පෙන්වන දිශාව මේකයි.',
     t17:'{startYM} ඉඳන් පටන් ගන්නෙ {lord} කාලේ.',
     t18:'ඒ කාලේ {themes} පැත්තෙන් හොඳ දේවල් වෙන්න ඉඩ තියෙනවා. ඒ පැති වලින් අවස්ථා එන්න පුළුවන් — උත්සාහ කළොත් ඒවායින් හොඳ ප්‍රතිඵලයක් ගන්න පුළුවන් කාලයක් ඒක.',
@@ -1173,6 +1180,13 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     t14school:'At that time you were of school-going age. So the effect of that period showed mostly in your studies and in life at home.',
     t14teen:'At that time you were in your teenage years. It is the age when the mind changes and you start making your own decisions — the effect of that period was felt strongly in your mind, your studies, and your home.',
     t15:'Inside that period too, there were good times and hard times. The {bestAD} sub-period was the best of them — in those days there was at least some relief. The {worstAD} sub-period was the hardest — those were the days the pressure came most, weren’t they.',
+    t15f:'Inside that period too, there were good times and hard times. The {bestAD} sub-period was the best of them — {bestFact} The {worstAD} sub-period was the hardest — {worstFact}',
+    t15good:'{lord} sits in the {h} house, on the side of {theme} — some relief came from that side in those days.',
+    t15bad:'{lord} sits in the {h} house, on the side of {theme} — the most pressure came from that side in those days, didn’t it.',
+    tStrong:'Your strongest planet is {planet}.',
+    mFa:'{lord} is in {sign}, in the {h} house — the side of {theme}.',
+    mFd:'The lord of the sign {lord} sits in, {disp}, is in the {h} house — the side of {theme}.',
+    mFs:'{q} also aspects {lord}.',
     t16:'Now let us look at the times ahead. These are said as things that are likely to happen — nobody can say they will happen exactly so, but this is the direction your chart shows.',
     t17:'From {startYM}, the {lord} period begins.',
     t18:'In that time, good things are likely to come through {themes}. Chances can come from those sides — if you make the effort, it is a time when you can get good results from them.',
@@ -1194,6 +1208,503 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     t21s:'Your strongest planet is {planet}, sitting on the side of {houseTheme}. Its condition on that side is {bandWord}.',
     r3:'With Rahu’s influence in this period, opportunities can also come through new technology and online work.'
    } };
+  /* Combination-method clause library (writing-method-proposal.md, 2026-12-09).
+     The composer below writes Part 1 (Present) for adult/elder readings from
+     the chart's own combinations. Every clause is tendency-level ("ඉඩ තියෙනවා"
+     / "can, tends to") — declarations stay owned by the verdict layer
+     (FR / MARR / CHILDREN / EARLY / FATHER / MOTHER), and the gate map in
+     comboBlock caps or replaces any clause that would praise a side a
+     verdict has already judged. Child readings keep the legacy Part 1
+     (RULES #20 parent framing). */
+  const COMBO = {
+   si: {
+    opener:'ඉතිං {name}, දැන් යන්නේ {md} මහා දශාව ඇතුළේ {ad} අන්තර් දශාව — {adStart} ඉඳන් {adEnd} වෙනකම්. දැන් ඔයාට වැඩිපුරම දැනෙන්නේ මේ අන්තර් දශාවේ ග්‍රහයාගේ තත්ත්වයයි.',
+    mdIntro:'ඒ අතරේ ලොකු කාලය විදියට {md} මහා දශාව {mdEnd} වෙනකම් තියෙනවා — ඒකේ ස්වභාවය පසුබිමේ හැම වෙලේම වැඩ කරනවා.',
+    anchor:'{p} ඉන්නේ {s} රාශියේ, {h} වැනි භාවයේ — {theme} පැත්තේ. {phala}',
+    lordHead:'{p} තමයි ඔයාගේ {otheme} පැත්ත බාර ග්‍රහයා',
+    lordIn:'ඒ ග්‍රහයා {h} වැනි භාවයේ, {theme} පැත්තේ ඉන්න නිසා {clause}',
+    strain7:'{p} තමයි ඔයාගේ විවාහය පැත්ත බාර ග්‍රහයා — ඒ ග්‍රහයා {h} වැනි භාවයේ, {theme} පැත්තේ ඉන්නවා. විවාහය ගැන කේන්දරේ පේන අමාරු තත්ත්වයත් එක්ක බලනකොට, මේ තැන ඒ පැත්ත තවත් බර කරනවා.',
+    capMix7:'විවාහය පැත්තේ එකඟතාව හදාගන්න අමතර උත්සාහයක් ඕන වෙන ස්වභාවයක් තියෙනවා — ඒ පැත්තේ බරකුත් පේනවා',
+    capMix9:'තාත්තා පැත්තෙයි තමන්ගෙයි අතර දුරස් බවක් පේන නිසා, ඒ පැත්තෙන් ලැබෙන සහය සීමිත වෙන්න ඉඩ තියෙනවා',
+    capMix4:'අම්මා සහ ගෙදර පැත්තේ දුරස් බවක් පේන නිසා, ඒ පැත්තේ සැනසීම අඩු වෙන්න ඉඩ තියෙනවා',
+    capMix5:'ඒ පැත්තේ බාධා පේනවා — ලොකු බලාපොරොත්තු වෙනුවට, ඉගෙනීම සහ නිර්මාණශීලී පැත්තට මේ බලය යන්න ඉඩ තියෙනවා',
+    conjHead:'{p} එක්ක එකම රාශියේ {q}ත් ඉන්නවා',
+    disp:'{p} ඉන්න රාශියේ අධිපති {d} ඉන්නේ {dh} වැනි භාවයේ — {dtheme} පැත්තේ. ඒ නිසා {p}ගේ කාලේ ප්‍රතිඵල අන්තිමේදී {dtheme} පැත්තටත් බර වෙනවා.',
+    relKen:'මේ අන්තර් දශාවේ ග්‍රහයා ලොකු කාලේ ග්‍රහයා ඉන්න තැනින් කේන්ද්‍රයක ඉන්නවා — ඒ නිසා මේ උප කාලය ලොකු කාලේ අරමුණට සහය දෙන විදියට යන්න ඉඩ තියෙනවා.',
+    relTri:'මේ අන්තර් දශාවේ ග්‍රහයා ලොකු කාලේ ග්‍රහයාගෙන් ත්‍රිකෝණයක ඉන්නවා — ඒ නිසා මේ උප කාලේ වාසනාවේ සහයකුත් තියෙනවා.',
+    relDus:'මේ අන්තර් දශාවේ ග්‍රහයා ලොකු කාලේ ග්‍රහයාගෙන් අමාරු තැනක ඉන්නවා — ඒ නිසා මේ උප කාලේ ලොකු කාලේ අරමුණ එක්ක ගැටෙන්න, බාධා එන්න ඉඩ තියෙනවා.',
+    relLink:'මේ අන්තර් දශාවේ ග්‍රහයායි ලොකු කාලේ ග්‍රහයායි එකිනෙකාගේ රාශි අධිපතිකම් වලින් බැඳිලා ඉන්නවා — ඒ නිසා මේ උප කාලේ ප්‍රතිඵල ලොකු කාලේ ප්‍රතිඵල එක්ක තදින්ම බැඳෙනවා.',
+    digExalt:'{p} උච්ච බලයෙන් ඉන්නවා — ඒ නිසා {p}ගේ කාලේ ප්‍රතිඵල හොඳින් දෙන්න ඒ ග්‍රහයාට ශක්තිය තියෙනවා.',
+    digOwn:'{p} තමන්ගේම රාශියේ ඉන්නවා — ඒ නිසා ඒ ග්‍රහයාගේ ප්‍රතිඵල ස්ථිරව, තමන්ගේ බලයෙන් දෙන්න ඉඩ තියෙනවා.',
+    digDebil:'{p} නීච වෙලා, දුර්වල වෙලා ඉන්නවා — ඒ නිසා ඒ ග්‍රහයාගේ කාලේ ප්‍රතිඵල අඩුවෙන්, බාධා මැදින් එන්න ඉඩ තියෙනවා.',
+    digBhanga:'{p} නීච වුණත්, ඒ දුර්වලකම නැති කරන තත්ත්වයකුත් කේන්දරේ තියෙනවා — ඒ නිසා මුලදී අමාරු වුණත් පස්සේ ඒ පැත්ත හදාගන්න ඉඩ තියෙනවා.',
+    digCombust:'{p} ඉරට ළං වෙලා අස්ත වෙලා ඉන්නවා — ඒ නිසා ඒ ග්‍රහයාගේ බලය ටිකක් අඩු වෙලා, ප්‍රතිඵල පරක්කු වෙන්න ඉඩ තියෙනවා.',
+    digVarg:'{p} උපන් කේන්දරෙයි නවාංශකෙයි දෙකේම එකම රාශියේ ඉන්නවා — ඒක ඒ ග්‍රහයාගේ ප්‍රතිඵල ස්ථිර කරනවා.',
+    digD9strong:'නවාංශකෙයිනුත් {p} හොඳ තැනක ඉන්නවා — ඒක ඒ ග්‍රහයාගේ ප්‍රතිඵල වලට අමතර ශක්තියක් දෙනවා.',
+    digD9weak:'නවාංශකේ {p} දුර්වල තැනක ඉන්නවා — ඒ නිසා ඒ ග්‍රහයාගේ ප්‍රතිඵල වල ශක්තිය ටිකක් අඩු වෙනවා.',
+    digMoonWeak:'සඳු ක්ෂීණ වෙලා ඉන්නවා — ඒ නිසා හිතේ ශක්තිය වෙනස් වෙන ස්වභාවයක් තියෙනවා, විවේකය ඕන වෙනවා.',
+    aspJup:'{q}ගේ බැල්මත් {p} දිහා වැටෙනවා — ඒකෙන් {p}ගේ කාලේ ප්‍රතිඵල වලට ආරක්ෂාවක් සහ සහයත් එකතු වෙනවා.',
+    aspSat:'{q}ගේ බැල්මත් {p} දිහා වැටෙනවා — ඒකෙන් {p}ගේ කාලේ දේවල් හිමින්, බරකින් යුතුව යන්න ඉඩ තියෙනවා.',
+    aspMars:'{q}ගේ බැල්මත් {p} දිහා වැටෙනවා — ඒකෙන් {p}ගේ කාලේ පැත්ත රත් වෙන්න, ඉක්මන් වෙන්න ඉඩ තියෙනවා.',
+    aspRahu:'{q}ගේ බැල්මත් {p} දිහා වැටෙනවා — ඒකෙන් {p}ගේ කාලේ බලාපොරොත්තු විශාල වෙන්න ඉඩ තියෙනවා.',
+    aspBen:'{q}ගේ බැල්මත් {p} දිහා වැටෙනවා — ඒකෙන් {p}ගේ කාලේ ප්‍රතිඵල වලට යම් සහයත් එකතු වෙනවා.',
+    c1: {
+'Sun|1':'තමන් ගැන අභිමානය සහ තමන්ගේම තීරණ වලට යන ස්වභාවය ජීවිතේ ඉදිරියෙන්ම තියෙනවා.',
+'Sun|2':'සල්ලි සහ කතාව පැත්තෙන් තමන්ගේ වටිනාකම පෙන්වන්න හිත යනවා — පවුලේ වියදම් ගැන තීරණ තමන් අතට ගන්න ඉඩ තියෙනවා.',
+'Sun|3':'තමන්ගේ උත්සාහයෙන් ඉදිරියට යන ස්වභාවයක් තියෙනවා — සහෝදරයෝ එක්ක බලය ගැන ගැටුම් එන්නත් පුළුවන්.',
+'Sun|4':'ගෙදර ඇතුළේ තමන්ගේ තීරණය තමයි අන්තිම වචනය වෙන්න ඕන කියන ස්වභාවයක් තියෙනවා — අම්මා පැත්තෙයි තමන්ගෙයි අතර බරකුත් එන්න පුළුවන්.',
+'Sun|5':'ඉගෙනීම සහ දරුවෝ පැත්තෙන් අභිමානයක් තියෙනවා — තමන්ගේ දරුවෝ හොඳ තැනකට යනවා බලන්න ලොකු ආසාවක් තියෙනවා.',
+'Sun|6':'ලෙඩ රෝග, ණය සහ සතුරෝ එක්ක සටන් කරලා ජයගන්න ස්වභාවයක් තියෙනවා — හැබැයි ශරීරයේ රත් වෙන, දැවිල්ල තියෙන පැති ගැන සැලකිල්ල ඕන වෙනවා.',
+'Sun|7':'විවාහයේදී සහකරුට සමාන තැනක් දෙන්න අමාරු වෙන්න පුළුවන් — හවුල් වැඩ වලදී තමන්ගේ තීරණය ඉදිරියට දාන්න හිත යනවා.',
+'Sun|8':'හදිසි වෙනස්කම් වලදීත් තමන්ගේ අභිමානය රැකගන්න සටන් කරන්න වෙනවා — උරුම දේපළ පැත්තෙන් ගැටුම් එන්න පුළුවන්.',
+'Sun|9':'තාත්තා පැත්තෙයි තමන්ගෙයි අතර අදහස් දෙකක් තියෙන්න ඉඩ තියෙනවා — වාසනාව එන්නේ තමන්ගේම උත්සාහයෙන් කියන විශ්වාසයක් තියෙනවා.',
+'Sun|10':'රැකියාවේ ඉහළ තැනක් සහ ගෞරවයක් හොයන ස්වභාවයක් තියෙනවා — රජයේ හෝ ලොකු ආයතන එක්ක ගනුදෙනු එන්න ඉඩ තියෙනවා.',
+'Sun|11':'ආදායම සහ මිතුරෝ පැත්තෙන් ගෞරවය හොයනවා — වැඩිහිටි මිතුරන්ගෙන් සහය ලැබෙන්න ඉඩ තියෙනවා.',
+'Sun|12':'වියදම් පැත්තේ තමන්ගේ සැප වෙනුවෙන් යන මුදල වැඩි වෙන්න පුළුවන් — විදේශ ජීවිතය පැත්තට හිත යනවා, ඇස් ගැන සැලකිල්ලකුත් ඕන වෙනවා.',
+'Moon|1':'හිත තමයි ජීවිතේ මැද — හැඟීම් ඉක්මනින් වෙනස් වෙනවා, මිනිස්සුන්ගේ හැඟීම් තේරුම් ගන්න දක්ෂතාවයකුත් තියෙනවා.',
+'Moon|2':'පවුලේ සැනසීම සහ කතාව මෘදු විදියට තියාගන්න හිත යනවා — සල්ලි පැත්තේ හැඟීම් එක්ක වියදම් වෙනස් වෙන්න පුළුවන්.',
+'Moon|3':'සහෝදරයෝ සහ ළඟම අය එක්ක හැඟීම් බැඳීම් වැඩියි — කෙටි ගමන් වලට හිත යනවා.',
+'Moon|4':'ගෙදර සහ අම්මා තමයි හිතේ ලොකුම තැන — ගෙදර සැනසීම නැත්නම් හිතට මොකුත් හරියන්නේ නෑ වගේ දැනෙනවා.',
+'Moon|5':'දරුවෝ සහ ඉගෙනීම පැත්තට හිත ගොඩක් බැඳෙනවා — නිර්මාණශීලී පැත්තටත් හිත යනවා.',
+'Moon|6':'ලෙඩ රෝග සහ එදිනෙදා බර හිතටත් බලපානවා — හිතේ නොසන්සුන්තාවය ශරීරයටත් දැනෙන්න පුළුවන්.',
+'Moon|7':'විවාහයේදී හැඟීම් තේරුම් ගන්න සහකරුවෙක් ඕන වෙනවා — හවුල් වැඩ වලදී හිතේ තත්ත්වය අනුව තීරණ වෙනස් වෙන්න පුළුවන්.',
+'Moon|8':'හිතට හදිසි බිය සහ නොසන්සුන්තාවය එන්න පුළුවන් — අම්මාගේ පැත්තෙන් උරුම වෙන දේවල් ගැනත් ගැටුම් එන්න ඉඩ තියෙනවා.',
+'Moon|9':'දුර ගමන් සහ අධ්‍යාත්මික පැත්තට හිත යනවා — තාත්තා එක්ක හැඟීම් බැඳීමක් තියෙන්න ඉඩ තියෙනවා.',
+'Moon|10':'රැකියාවේ මිනිස්සු එක්ක ගනුදෙනු කරන පැත්තට හිත යනවා — රැකියාවේ තත්ත්වය අනුව හිතත් වෙනස් වෙනවා.',
+'Moon|11':'මිතුරෝ සහ ආදායම පැත්තෙන් හිතට සැනසීමක් එනවා — කණ්ඩායම් එක්ක ඉන්න කැමැත්තක් තියෙනවා.',
+'Moon|12':'හිත තනිව ඉන්න, නිදාගන්න, දුර හිතන්න කැමති වෙනවා — විදේශ ජීවිතය හිතට සැනසීමක් ගේන්න පුළුවන්, වියදම් හිතේ තත්ත්වය අනුව වෙනස් වෙනවා.',
+'Mars|1':'ධෛර්යය සහ ඉක්මන් තීරණ ජීවිතේ ඉදිරියෙන් තියෙනවා — කේන්තිය සහ තුවාල ගැන සැලකිල්ලකුත් ඕන වෙනවා.',
+'Mars|2':'සල්ලි වෙනුවෙන් සටන් කරන ස්වභාවයක් තියෙනවා — කතාව තියුණු වෙන්න, වියදම් ඉක්මන් වෙන්න පුළුවන්.',
+'Mars|3':'සහෝදරයෝ එක්ක තරගය හෝ ගැටුම් එන්න පුළුවන් — තමන්ගේම උත්සාහයෙන් ඉදිරියට යන ශක්තිය වැඩියි.',
+'Mars|4':'ගෙදර ඇතුළේ රත් වෙන තත්ත්වයන් එන්න පුළුවන් — ඉඩම් සහ ගෙදර දේපළ ගැන ගැටුම් එන්න ඉඩ තියෙනවා.',
+'Mars|5':'දරුවෝ පැත්තේ ඉක්මන් තීරණ සහ රත් වෙන තත්ත්වයන් එන්න පුළුවන් — ඉගෙනීමේ තරගකාරී ස්වභාවයක් තියෙනවා.',
+'Mars|6':'සතුරෝ, ණය සහ ලෙඩ රෝග එක්ක සටන් කරලා ජයගන්න හොඳ ශක්තියක් තියෙනවා — ඒක මේ ග්‍රහයාගේ හොඳම තැන් වලින් එකක්.',
+'Mars|7':'විවාහයේ සහ හවුල් වැඩ වලදී රත් වීම් සහ බලය ගැන ගැටුම් එන්න ඉඩ තියෙනවා — සහකරු එක්ක එකඟතාව හදාගන්න උත්සාහය ඕන වෙනවා.',
+'Mars|8':'හදිසි සිදුවීම්, තුවාල සහ සැත්කම් වැනි දේවල් ගැන සැලකිල්ල ඕන වෙනවා — උරුම දේපළ පැත්තෙන් ගැටුම් එන්න පුළුවන්.',
+'Mars|9':'තාත්තා එක්ක අදහස් ගැටෙන්න පුළුවන් — වාසනාව එන්නේ සටන් කරලා, උත්සාහයෙන්.',
+'Mars|10':'රැකියාවේ ධෛර්යයෙන් ඉදිරියට යනවා — තාක්ෂණික, යන්ත්‍ර සහ අත් වැඩ පැත්තට දක්ෂතාවයක් පේනවා.',
+'Mars|11':'ආදායම වෙනුවෙන් තරග කරන ස්වභාවයක් තියෙනවා — මිතුරෝ එක්ක ගැටුම් එන්නත් පුළුවන්.',
+'Mars|12':'වියදම් ඉක්මනින්, හිතුවක්කාර විදියට යන්න පුළුවන් — නින්ද අඩු වීම සහ රහස් සතුරෝ ගැන සැලකිල්ල ඕන වෙනවා.',
+'Mercury|1':'බුද්ධිය සහ කතාව තමයි ශක්තිය — තමන් ගැන හිතන්නේ බුද්ධිමත්, විමසන කෙනෙක් විදියට.',
+'Mercury|2':'කතාවෙන් සහ බුද්ධියෙන් සල්ලි හොයන දක්ෂතාවයක් තියෙනවා — පවුලේ ගණන් මිනුම් තමන් අතට යනවා.',
+'Mercury|3':'ලිවීම, කතාව සහ සහෝදරයෝ එක්ක ගනුදෙනු වලට දක්ෂයි — කෙටි ගමන් වැඩි වෙන්න පුළුවන්.',
+'Mercury|4':'ගෙදර ඉඳන් ඉගෙන ගන්න, වැඩ කරන්න හිත යනවා — අම්මා එක්ක කතාබහ සහ බුද්ධිමය බැඳීමක් තියෙනවා.',
+'Mercury|5':'ඉගෙනීමට හොඳ බුද්ධියක් තියෙනවා — දරුවෝ පැත්තෙත් බුද්ධිමය දක්ෂතා පේනවා, නිර්මාණ ලිවීමටත් හිත යනවා.',
+'Mercury|6':'ණය සහ සතුරෝ එක්ක බුද්ධියෙන් ගනුදෙනු කරනවා — විස්තර හොයලා බලන ස්වභාවය නිසා ගැටලු විසඳගන්න පුළුවන්, හැබැයි ස්නායු සහ හිතේ වෙහෙස ගැන සැලකිල්ල ඕන වෙනවා.',
+'Mercury|7':'හවුල් වැඩ සහ වෙළඳාමට හොඳ බුද්ධියක් තියෙනවා — සහකරු එක්ක කතාබහෙන් දේවල් විසඳගන්න පුළුවන්.',
+'Mercury|8':'රහස් සහ පරීක්ෂණ පැත්තට බුද්ධිය යනවා — හදිසි වෙනස්කම් වලදීත් බුද්ධියෙන් හිතලා තීරණ ගන්න පුළුවන්.',
+'Mercury|9':'උසස් ඉගෙනීම සහ ගුරුවරුන්ගෙන් ලැබෙන දැනුමට හිත යනවා — තාත්තා එක්ක බුද්ධිමය බැඳීමක් තියෙන්න පුළුවන්.',
+'Mercury|10':'රැකියාව බුද්ධිය, කතාව, ගණන් මිනුම් හෝ වෙළඳාම වටා ගොඩනැගෙන්න ඉඩ තියෙනවා.',
+'Mercury|11':'මිතුරෝ සහ ආදායම බුද්ධිමය සම්බන්ධතා වලින් එනවා — ජාලගත වැඩ වලට දක්ෂයි.',
+'Mercury|12':'වියදම් ගණන් මිනුම් වලින් පාලනය කරන්න අමාරු වෙන්න පුළුවන් — පරීක්ෂණ සහ ලිවීම තනිව කරන්න හිත යනවා, නින්දේදීත් හිත වැඩ කරනවා.',
+'Jupiter|1':'උපදෙස් දෙන, ගෞරවය හොයන ස්වභාවයක් තියෙනවා — ජීවිතේ දිහා බලන්නේ විශාල චිත්‍රයෙන්.',
+'Jupiter|2':'පවුලේ වර්ධනය සහ සල්ලි පැත්තට වාසනාවේ සහයක් තියෙනවා — කතාවෙන් අනුන්ට උපදෙස් දෙන්න හිත යනවා.',
+'Jupiter|3':'සහෝදරයෝ පැත්තට උපදෙස් සහ සහය දෙන තැනක් ගන්නවා — ලිවීමෙන් දැනුම බෙදන්න හිත යනවා.',
+'Jupiter|4':'ගෙදර සැනසීමට සහ අම්මාට ගෞරවයක් තියෙනවා — ගෙදර විශාල වෙන්න, වාහන වැනි සැප දේවල් වලට ආසාවක් තියෙනවා.',
+'Jupiter|5':'දරුවෝ සහ ඉගෙනීම පැත්තට මේ ග්‍රහයාගේ හොඳම ආශිර්වාදයක් තියෙනවා — උගත්කම සහ හොඳ විනිශ්චය පේනවා.',
+'Jupiter|6':'සතුරෝ සහ ණය පැත්තේදී උපදෙස් සහ නීතිමය සහයෙන් ජයගන්න ඉඩ තියෙනවා — අක්මාව සහ බර ගැන සැලකිල්ලකුත් ඕන වෙනවා.',
+'Jupiter|7':'විවාහයේදී උගත්, ගෞරවනීය සහකරුවෙක් ලැබෙන්න ඉඩ තියෙනවා — හවුල් වැඩ වලදී සාධාරණත්වය මුල් වෙනවා.',
+'Jupiter|8':'උරුමය සහ අනුන්ගේ සල්ලි පැත්තෙන් සහයක් එන්න පුළුවන් — අධ්‍යාත්මික සහ රහස් දැනුමට හිත යනවා.',
+'Jupiter|9':'තාත්තා, ගුරුවරු සහ වාසනාව පැත්තට මේ ග්‍රහයාගේ සම්පූර්ණ ආශිර්වාදය තියෙනවා — ධර්මයට හිත බර වෙනවා.',
+'Jupiter|10':'රැකියාවේ ගෞරවය සහ උපදේශක තැනක් ලැබෙන්න ඉඩ තියෙනවා — ලොකු ආයතන එක්ක වැඩ කරන්න පුළුවන්.',
+'Jupiter|11':'ආදායම සහ මිතුරෝ පැත්තට වාසනාවේ සහය හොඳින් තියෙනවා — වැඩිහිටි, උගත් මිතුරන්ගෙන් සහය ලැබෙනවා.',
+'Jupiter|12':'වියදම් හොඳ වැඩ සහ දාන පිංකම් වලට යන්න පුළුවන් — විදේශයේ අධ්‍යාත්මික හෝ උගත් වැඩ වලට හිත යනවා.',
+'Venus|1':'සැප පහසුවට සහ ලස්සනට හිත යනවා — මිනිස්සු ආකර්ෂණය කරගන්න ස්වභාවයක් තියෙනවා.',
+'Venus|2':'පවුලේ සැප සහ හොඳ කෑම, ලස්සන දේවල් වලට වියදම් යනවා — කතාව මෘදුයි, මිහිරියි.',
+'Venus|3':'සහෝදරයෝ එක්ක ලෙන්ගතුකම වැඩියි — කලාත්මක කෙටි ගමන් සහ විනෝදයට හිත යනවා.',
+'Venus|4':'ගෙදර ලස්සනට, සැපට තියාගන්න ලොකු ආසාවක් තියෙනවා — වාහනයක් වැනි සැප දේවල් ගෙදරට එන්න ඉඩ තියෙනවා.',
+'Venus|5':'ආදරය, කලාව සහ නිර්මාණ පැත්තට හිත යනවා — දරුවෝ පැත්තෙත් ලෙන්ගතුකම සහ සැප පැත්ත ඉදිරියෙන් තියෙනවා.',
+'Venus|6':'සැප පහසුකම් අඩු කරගන්න අමාරු නිසා සෞඛ්‍යය ගැන — විශේෂයෙන් සීනි සහ කෑම පාලනය ගැන — සැලකිල්ල ඕන වෙනවා; වැඩ කරන තැන කාන්තා සහය ලැබෙන්නත් පුළුවන්.',
+'Venus|7':'විවාහය සහ ආදරය ජීවිතේ මැද තැනක් ගන්නවා — සහකරු එක්ක සැප සහ එකඟතාව හොයනවා, හවුල් වැඩ වලදීත් මිනිස්සු එක්ක ලෙන්ගතුව වැඩ කරන්න පුළුවන්.',
+'Venus|8':'අනුන්ගේ සල්ලි සහ උරුමය පැත්තෙන් සැප දේවල් එන්න පුළුවන් — ආදරය පැත්තේ රහස් සම්බන්ධතා ගැන සැලකිල්ල ඕන වෙනවා.',
+'Venus|9':'වාසනාව සැප සහ කලා පැත්තෙන් එනවා — තාත්තා එක්ක ලෙන්ගතු බැඳීමක් තියෙන්න පුළුවන්, දුර ගමන් සැප විදියට යනවා.',
+'Venus|10':'රැකියාව කලාව, ලස්සන දේවල්, මිනිස්සු එක්ක ගනුදෙනු හෝ සැප භාණ්ඩ වටා ගොඩනැගෙන්න ඉඩ තියෙනවා.',
+'Venus|11':'ආදායම සහ මිතුරෝ සැප පැත්තෙන් බැඳෙනවා — කාන්තා මිතුරියන්ගෙන් සහය ලැබෙන්න පුළුවන්.',
+'Venus|12':'වියදම් සැප දේවල් වලට ගොඩක් යනවා — විදේශයේ සැප ජීවිතයක් ගැන ආසාවක් තියෙනවා, රහස් ආදර සම්බන්ධතා ගැන සැලකිල්ල ඕන වෙනවා.',
+'Saturn|1':'ජීවිතේ හිමින්, වෙහෙසෙන් ගොඩනගන්න වෙනවා — ඉවසීම සහ විනය තමයි ශක්තිය, හැබැයි තමන් ගැන විශ්වාසය එන්න පරක්කු වෙනවා.',
+'Saturn|2':'සල්ලි එන්නේ හිමින්, වෙහෙසෙන් — පවුලේ බර තමන් පිටට එනවා, කතාව බරපතල වෙනවා.',
+'Saturn|3':'සහෝදරයෝ එක්ක දුරස් බවක් හෝ බරක් එන්න පුළුවන් — තමන්ගේ උත්සාහය විතරක් විශ්වාස කරගන්න වෙනවා.',
+'Saturn|4':'ගෙදර සැනසීම පරක්කු වෙලා එනවා — අම්මා පැත්තේ බරක් හෝ දුරස් බවක් ඇති වෙන්න පුළුවන්, ගෙදර දේපළ හිමින් හැදෙනවා.',
+'Saturn|5':'දරුවෝ සහ ඉගෙනීම පැත්තේ ප්‍රමාදයන් එන්න පුළුවන් — ඉගෙනීම වෙහෙසෙන්, හිමින් තමයි හැදෙන්නේ.',
+'Saturn|6':'සතුරෝ සහ ණය පරදින්න, ලෙඩ රෝග දරාගන්න හොඳම ශක්තිය තියෙනවා — දිගුකාලීන වෙහෙස තමයි මිල.',
+'Saturn|7':'විවාහය පරක්කු වෙන්න හෝ සහකරු එක්ක බරක්, දුරස් බවක් දැනෙන්න ඉඩ තියෙනවා — හවුල් වැඩ වලදී ඉවසීම අත්‍යවශ්‍ය වෙනවා.',
+'Saturn|8':'දිගු ආයුෂට ශක්තියක් තියෙනවා — හැබැයි හදිසි වෙනස්කම් හිමින්, බරකින් එනවා, උරුමය පරක්කු වෙන්න පුළුවන්.',
+'Saturn|9':'වාසනාව එන්නේ පරක්කුවෙලා, වෙහෙසෙන් පස්සේ — තාත්තා එක්ක දුරස් බවක් හෝ බරක් ඇති වෙන්න පුළුවන්.',
+'Saturn|10':'රැකියාවේ හිමින්, ස්ථිරව ඉහළට යනවා — බර වැඩ සහ වගකීම් තමයි මාර්ගය, ප්‍රතිඵල පරක්කු වුණත් ස්ථිරයි.',
+'Saturn|11':'ආදායම හිමින් වැඩි වෙනවා — වැඩිහිටි, බරපතල මිතුරෝ ලැබෙනවා, බලාපොරොත්තු ඉටු වෙන්න කාලය යනවා.',
+'Saturn|12':'වියදම් පාලනය හොඳින් කරන්න පුළුවන් — විදේශයේ වෙහෙසෙන් වැඩ කරන්න වෙනවා, තනිව ඉන්න කාලය ඕන වෙනවා.',
+'Rahu|1':'ලොකු බලාපොරොත්තු සහ අනුන්ට වඩා වෙනස් වෙන්න ඕන කියන ආසාව ජීවිතේ ඉදිරියෙන් තියෙනවා — තමන් කවුද කියන එක ගැන නොසන්සුන්තාවයකුත් එන්න පුළුවන්.',
+'Rahu|2':'සල්ලි ගැන ලොකු ආසාවක් තියෙනවා — කතාවෙන් අනුන්ව වශී කරන්න පුළුවන්, හැබැයි වියදම් සහ කෑම ගැන පාලනය ඕන වෙනවා.',
+'Rahu|3':'තමන්ගේම අලුත් මාර්ගයකින් ඉදිරියට යනවා — සහෝදරයෝ එක්ක අසාමාන්‍ය බැඳීම් හෝ දුරස් වීම් එන්න පුළුවන්.',
+'Rahu|4':'ගෙදරින් දුරස් වෙලා, විදේශයක හෝ අලුත් තැනක ජීවිතේ හදන්න හිත යනවා — අම්මා පැත්තේ අසාමාන්‍ය තත්ත්වයක් තියෙන්න පුළුවන්.',
+'Rahu|5':'දරුවෝ සහ ඉගෙනීම පැත්තේ අසාමාන්‍ය මාර්ග — නව තාක්ෂණය වැනි — වලට හිත යනවා; ආදරයේදී හදිසි ආකර්ෂණ ගැන සැලකිල්ල ඕන වෙනවා.',
+'Rahu|6':'සතුරෝ සහ ණය පරදින්න අසාමාන්‍ය ක්‍රම හොයනවා — විදේශ රැකියා පැත්තටත් මේක සහය වෙනවා, හැබැයි සෞඛ්‍යයේ අමුතු රෝග ලක්ෂණ ගැන සැලකිල්ල ඕන වෙනවා.',
+'Rahu|7':'විවාහයේදී විදේශීය හෝ අසාමාන්‍ය සහකරුවෙක් පැත්තට හිත යන්න පුළුවන් — හවුල් වැඩ වලදී ලොකු බලාපොරොත්තු එක්ක අවදානමකුත් එනවා.',
+'Rahu|8':'හදිසි නැගීම් සහ බැසීම් දෙකම ලොකුවට එන්න පුළුවන් — රහස් සහ අනුන්ගේ සල්ලි පැත්තට ලොකු ආසාවක් තියෙනවා.',
+'Rahu|9':'වාසනාව හොයන්නේ විදේශයේ සහ අලුත් මාර්ග වලින් — තාත්තා එක්ක අදහස් වෙනස් වෙන්න පුළුවන්, සම්ප්‍රදායෙන් පිට යන්න හිත යනවා.',
+'Rahu|10':'රැකියාවේ ලොකු තැනක් ගැන ආසාව වැඩියි — නව තාක්ෂණය, විදේශ සමාගම් වැනි පැති වලින් ඉහළට යන්න ඉඩ තියෙනවා.',
+'Rahu|11':'ආදායම ගැන ලොකු බලාපොරොත්තු තියෙනවා — ලොකු ජාල සහ විදේශ මිතුරෝ එක්ක බැඳීම් හැදෙනවා.',
+'Rahu|12':'විදේශ ජීවිතය ජීවිතේ ලොකු අරමුණක් වෙනවා — වියදම් පාලනය අමාරු වෙන්න පුළුවන්, නින්දේදීත් හිත නොසන්සුන් වෙන්න පුළුවන්.',
+'Ketu|1':'තමන් ගැන අනුන්ට තේරුම් ගන්න අමාරු, ඇතුළාන්තයෙන් හිතන ස්වභාවයක් තියෙනවා — අත්හරින එක ලේසියෙන්ම කරන්න පුළුවන්.',
+'Ketu|2':'සල්ලි සහ පවුලේ දේවල් වලට ඇල්ම අඩු වෙන්න පුළුවන් — කතාවේ අඩුපාඩු හෝ ඇස් ගැන සැලකිල්ල ඕන වෙනවා.',
+'Ketu|3':'සහෝදරයෝ එක්ක දුරස් බවක් එන්න පුළුවන් — තමන්ගේ උත්සාහයත් අත්හරින්න හිතෙන වෙලාවල් එනවා.',
+'Ketu|4':'ගෙදර සැනසීම හොයන්නේ ඇතුළාන්තයෙන් — ගෙදරින් දුරස් වෙන්න හිත යනවා, අම්මා පැත්තේ දුරස් බවකුත් ඇති වෙන්න පුළුවන්.',
+'Ketu|5':'ඉගෙනීම සහ දරුවෝ පැත්තේ අත්හරින ස්වභාවයක් එන්න පුළුවන් — අධ්‍යාත්මික සහ පරීක්ෂණ පැත්තට බුද්ධිය යනවා.',
+'Ketu|6':'සතුරෝ ගැන ඇල්මක් නැති නිසා ඔවුන් අතහැරෙනවා — හැබැයි හඳුනාගන්න අමාරු සෞඛ්‍ය ගැටලු ගැන සැලකිල්ල ඕන වෙනවා.',
+'Ketu|7':'විවාහයේදී සහකරු එක්ක දුරස් බවක් හෝ අත්හරින ස්වභාවයක් දැනෙන්න ඉඩ තියෙනවා — හවුල් වැඩ වලට ඇල්ම අඩු වෙන්න පුළුවන්.',
+'Ketu|8':'අධ්‍යාත්මික සහ රහස් දැනුමට හිත යනවා — හදිසි අලාභ වලදීත් අත්හරින්න පුළුවන් ශක්තියක් තියෙනවා.',
+'Ketu|9':'ධර්මය සහ අධ්‍යාත්මික සෙවීම ජීවිතේ ලොකු තැනක් ගන්නවා — තාත්තා එක්ක දුරස් බවක් ඇති වෙන්න පුළුවන්.',
+'Ketu|10':'රැකියාවේ තනතුරු වලට ඇල්ම අඩු වෙන්න පුළුවන් — පරීක්ෂණ, තාක්ෂණික රහස් වැඩ පැත්තට දක්ෂතාවයක් පේනවා.',
+'Ketu|11':'මිතුරෝ සහ ආදායම ගැන ලොකු බලාපොරොත්තු නෑ — බලාපොරොත්තු ඉටු වෙන්නේ අත්හැරියම වගේ අමුතු විදියට.',
+'Ketu|12':'තනිව ඉන්න සහ අධ්‍යාත්මික පැත්තට හිත ගොඩක් යනවා — වියදම් අඩුයි, විදේශයේ තනිව ඉන්න එක සැනසීමක් වෙන්න පුළුවන්.'
+    },
+    c2: {
+'kendra|kendra':'ඒ පැත්තට හොඳ පිටිවහලක් ලැබෙනවා — ඒ පැත්තේ දේවල් ජීවිතේ ස්ථිරව ගොඩනැගෙන්න ඉඩ තියෙනවා',
+'kendra|trikona':'ඒ පැත්තට වාසනාවේ සහයත් එකතු වෙනවා — උත්සාහය හොඳ ප්‍රතිඵල වලට යන්න ඉඩ තියෙනවා',
+'kendra|dusthana':'ඒ පැත්තේ දේවල් වලට බාධා සහ අමතර වෙහෙසක් එන්න ඉඩ තියෙනවා — ඒ පැත්ත රැකගන්න විශේෂ උත්සාහයක් ඕන වෙනවා',
+'kendra|upachaya':'ඒ පැත්ත කාලයත් එක්ක, උත්සාහයත් එක්ක හිමින් හැදෙනවා — මුලදී ප්‍රතිඵල අඩු වුණත් පස්සේ හොඳ වෙන ස්වභාවයක් තියෙනවා',
+'kendra|other':'ඒ පැත්ත ජීවිතේ සාමාන්‍ය විදියට, ලොකු නැගීම් බැසීම් නැතුව ගලාගෙන යන්න ඉඩ තියෙනවා',
+'trikona|kendra':'ඒ පැත්තට ශක්තිමත් තැනක් ලැබෙනවා — වාසනාව ක්‍රියාත්මක වෙන්න හොඳ පදනමක් හැදෙනවා',
+'trikona|trikona':'ඒ පැත්තට වාසනාවේ සහය දෙගුණයක් එකතු වෙනවා — ඒ පැත්තේ දේවල් හොඳින් සිද්ද වෙන්න ඉඩ තියෙනවා',
+'trikona|dusthana':'ඒ පැත්තේ වාසනාව තිබුණත්, ඒක පාවිච්චි කරන්න අමාරු තත්ත්වයක් තියෙනවා — වාසනාව අතට එන්න කලින් බාධා එන්න ඉඩ තියෙනවා',
+'trikona|upachaya':'ඒ පැත්තේ වාසනාව කාලයත් එක්ක වැඩි වෙනවා — වයස යන්න යන්න ඒ පැත්ත හොඳ වෙන්න ඉඩ තියෙනවා',
+'trikona|other':'ඒ පැත්තට වාසනාවේ සහය සාමාන්‍ය විදියට ලැබෙනවා — ලොකු බාධා නැතුව ඒ පැත්ත ගලා යනවා',
+'dusthana|kendra':'ඒ අමාරු පැත්ත ජීවිතේ මැදටම එනවා — ඒක එක්ක සටන් කරන්නයි, ඒක පාලනය කරන්නයි ජීවිතේ ලොකු කොටසක් යනවා',
+'dusthana|trikona':'ඒ අමාරු පැත්ත පවා අන්තිමේදී යම් හොඳකට හැරෙන්න ඉඩ තියෙනවා — අමාරුකම් වලින් පාඩම් සහ අත්දැකීම් ලැබෙනවා',
+'dusthana|dusthana':'ඒ පැත්තේ බර තවත් වැඩි වෙනවා — ඒ පැත්ත ගැන සැලකිලිමත් වෙන්න, වෙහෙස අඩු කරගන්න ක්‍රම හොයන්න වෙනවා',
+'dusthana|upachaya':'ඒ අමාරු පැත්ත කාලයත් එක්ක පාලනය කරගන්න පුළුවන් වෙනවා — මුලදී අමාරු වුණත් අත්දැකීමත් එක්ක ඒක හසුරුවාගන්න ඉඩ තියෙනවා',
+'dusthana|other':'ඒ අමාරු පැත්ත ජීවිතේ පැත්තකින් තියෙනවා — ලොකු හානියක් නැතත්, ඒ ගැන සැලකිල්ලෙන් ඉන්න වෙනවා',
+'upachaya|kendra':'ඒ පැත්ත උත්සාහයෙන් ගොඩනගන්න පුළුවන් තැනක තියෙනවා — වෙහෙසෙන තරමට ප්‍රතිඵල එනවා',
+'upachaya|trikona':'ඒ පැත්තට උත්සාහයයි වාසනාවයි දෙකම එකතු වෙනවා — කාලය යන්න යන්න ඒ පැත්ත ශක්තිමත් වෙන්න ඉඩ තියෙනවා',
+'upachaya|dusthana':'ඒ පැත්තේ උත්සාහය මුලදී බාධා වලට මුහුණ දෙනවා — ප්‍රතිඵල එන්න කාලය සහ ඉවසීම ඕන වෙනවා',
+'upachaya|upachaya':'ඒ පැත්ත සම්පූර්ණයෙන්ම උත්සාහය මත රඳා පවතිනවා — වෙහෙසෙන තරමටයි ඒ පැත්ත හැදෙන්නේ',
+'upachaya|other':'ඒ පැත්ත හිමින්, ස්ථාවරව හැදෙන ස්වභාවයක් තියෙනවා',
+'other|kendra':'ඒ පැත්ත ජීවිතේ ස්ථිර තැනක් අරගන්නවා — ඒ පැත්තේ දේවල් දෛනික ජීවිතේ කොටසක් වෙනවා',
+'other|trikona':'ඒ පැත්තට යම් වාසනාවක් එකතු වෙනවා — ඒ පැත්තෙන් අනපේක්ෂිත සහය එන්න ඉඩ තියෙනවා',
+'other|dusthana':'ඒ පැත්තෙන් වියදම් සහ අලාභ වෙන්න ඉඩ තියෙනවා — ඒ පැත්ත ගැන සැලකිලිමත් වෙන්න වෙනවා',
+'other|upachaya':'ඒ පැත්ත කාලයත් එක්ක හිමින් දියුණු වෙන්න ඉඩ තියෙනවා',
+'other|other':'ඒ පැත්ත සාමාන්‍ය විදියට ගලා යනවා — විශේෂ නැගීමක් බැසීමක් ඒ පැත්තෙන් පේන්නේ නෑ'
+    },
+    c2x: {
+'7|6':'විවාහය පැත්තේ එකඟ නොවීම් සහ වැඩ බර නිසා ඇතිවෙන පීඩනයක් එන්න ඉඩ තියෙනවා',
+'7|8':'විවාහය පැත්තේ හදිසි වෙනස්කම් සහ බිඳීම් වලට ඉඩ තියෙනවා — ඒ පැත්ත ඉතාම සියුම් තැනක්',
+'7|12':'විවාහය පැත්තෙන් වියදම් සහ දුරස් වීම් එන්න ඉඩ තියෙනවා — සහකරු එක්ක දුරකින් ඉන්න තත්ත්වයකුත් ඇති වෙන්න පුළුවන්',
+'1|6':'සෞඛ්‍යය සහ එදිනෙදා සටන් ජීවිතේ කොටසක් වෙනවා — හැබැයි ඒකෙන් මානසික ශක්තියත් හැදෙනවා',
+'1|8':'තමන්ගේ ශරීරය සහ හිත ගැන හදිසි වෙනස්කම් වලට මුහුණ දෙන්න වෙනවා — සෞඛ්‍යය ගැන සැලකිල්ල අත්‍යවශ්‍යයි',
+'1|12':'තමන් ගැන හිතන එකට වඩා අත්හරින, තනිව ඉන්න කැමති ස්වභාවයක් එන්න ඉඩ තියෙනවා — වියදම් පාලනය ඕන වෙනවා',
+'2|6':'සල්ලි ණය පැත්තට යන්න ඉඩ තියෙනවා — ණය ගැන සැලකිලිමත් වෙන්න වෙනවා',
+'2|8':'සල්ලි පැත්තේ හදිසි නැගීම් බැසීම් එන්න ඉඩ තියෙනවා',
+'2|12':'සල්ලි පැත්තෙන් වියදම් පාලනය අමාරු වෙන්න ඉඩ තියෙනවා — ඉතිරි කරන එකට විශේෂ උත්සාහයක් ඕන වෙනවා',
+'3|12':'සහෝදරයෝ පැත්තෙන් දුරස් වීම් හෝ වියදම් එන්න ඉඩ තියෙනවා',
+'4|8':'ගෙදර සහ අම්මා පැත්තේ හදිසි වෙනස්කම් සහ නොසන්සුන්තාවයක් එන්න ඉඩ තියෙනවා',
+'4|12':'ගෙදරින් දුරස් වෙලා ඉන්න තත්ත්වයක් එන්න ඉඩ තියෙනවා — විදේශ ජීවිතය ඒකට හේතු වෙන්න පුළුවන්',
+'5|6':'ඉගෙනීම සහ දරුවෝ පැත්තේ බාධා සහ අමතර වෙහෙසක් එන්න ඉඩ තියෙනවා',
+'5|8':'දරුවෝ සහ ඉගෙනීම පැත්තේ හදිසි වෙනස්කම් වලට ඉඩ තියෙනවා — ඒ පැත්ත ගැන සැලකිල්ල ඕන වෙනවා',
+'5|12':'දරුවෝ පැත්තෙන් දුරස් වීම් හෝ වියදම් එන්න ඉඩ තියෙනවා',
+'6|8':'ලෙඩ රෝග සහ ණය පැත්තේ බර වැඩි වෙන්න ඉඩ තියෙනවා — සෞඛ්‍යය ගැන සැලකිල්ල අත්‍යවශ්‍යයි',
+'6|12':'සතුරෝ සහ ණය පැත්ත වියදමට හේතු වෙනවා — රහසිගත බරකුත් එන්න පුළුවන්',
+'8|6':'හදිසි වෙනස්කම් සටනක් බවට හැරෙනවා — ඒවා ජයගන්න උත්සාහය වැඩි වෙනවා',
+'8|12':'හදිසි වෙනස්කම් සහ වියදම් එකට එනවා — අලාභ ගැන සැලකිල්ල ඕන වෙනවා',
+'9|6':'තාත්තා පැත්තෙයි තමන්ගෙයි අදහස් ගැටෙන්න ඉඩ තියෙනවා — වාසනාව එන්නේත් වෙහෙසෙන් පස්සේ',
+'9|8':'තාත්තා පැත්තේ හදිසි වෙනස්කම් සහ වාසනාවේ බිඳීම් එන්න ඉඩ තියෙනවා',
+'9|12':'වාසනාව වියදම් පැත්තට යන්න ඉඩ තියෙනවා — තාත්තා එක්ක දුරස් බවකුත් ඇති වෙන්න පුළුවන්',
+'10|6':'රැකියාවේ තරගය සහ සතුරුකම් එක්ක ඉදිරියට යන්න වෙනවා — වෙහෙස වැඩියි',
+'10|8':'රැකියාවේ හදිසි වෙනස්කම් — රැකියා මාරු වීම්, බිඳ වැටීම් වලට ඉඩ තියෙනවා',
+'10|12':'රැකියාව පැත්තෙන් වියදම්, දුර බැහැර වැඩ හෝ රහස්‍ය බරක් එන්න ඉඩ තියෙනවා',
+'11|12':'ආදායම එන තරමටම වියදමත් යන ස්වභාවයක් එන්න ඉඩ තියෙනවා',
+'12|6':'වියදම් පැත්ත පාලනය කරගන්න අමාරුකම් වලින් පාඩම් ලැබෙනවා — සතුරෝ පරදින්න ඉඩ තියෙනවා',
+'12|8':'වියදම් සහ හදිසි වෙනස්කම් එකට බැඳෙනවා — ඒ දෙපැත්තම ගැන සැලකිල්ල ඕන වෙනවා',
+'12|10':'වියදම් සහ විදේශ පැත්ත රැකියාව එක්ක බැඳෙනවා — විදේශ සහ දුර වැඩ වලින් ජීවිතේ ගොඩනැගෙන්න ඉඩ තියෙනවා'
+    },
+    c5: {
+'Sun|Moon':'හිතයි අභිමානයයි එකට ගැටෙනවා — හැඟීම් සහ තීරණ අතර සමබරතාව හොයන්න වෙනවා',
+'Sun|Mars':'ධෛර්යය සහ බලය පැත්ත ඉදිරියට එනවා — කේන්තිය පාලනය කරගත්තොත් ඒක ශක්තියක් වෙනවා',
+'Sun|Mercury':'බුද්ධිය සහ කතාව පැත්තට හොඳ සහයක් තියෙනවා — ඉගෙනීම සහ ගණන් මිනුම් පැත්තට හිත යනවා',
+'Sun|Jupiter':'ගුරුවරුන්ගේ සහ වැඩිහිටියන්ගේ සහය ලැබෙන්න ඉඩ තියෙනවා — ධර්මය පැත්තට හිත බර වෙනවා',
+'Sun|Venus':'සැප සහ කලා පැත්තට හිත යනවා — වියදමත් ඒ එක්කම වැඩි වෙන්න ඉඩ තියෙනවා',
+'Sun|Saturn':'බර වැඩ සහ ප්‍රමාදයන් එක්ක ජීවිතේ ගොඩනගන්න වෙනවා — තාත්තා පැත්තෙයි තමන්ගෙයි අතර බරකුත් එන්න පුළුවන්',
+'Sun|Rahu':'ලොකු බලාපොරොත්තු සහ විදේශ, නව තාක්ෂණ පැත්තට හිත යනවා — අවදානම් තීරණ වලට ඉක්මන් වෙන්න ඉඩකුත් තියෙනවා',
+'Sun|Ketu':'අත්හරින ස්වභාවය සහ අධ්‍යාත්මික පැත්තට බරක් එනවා — බලය පැත්තට තියෙන කැමැත්ත අඩු වෙනවා',
+'Moon|Mars':'හැඟීම් ඉක්මනින් රත් වෙනවා — ධෛර්යය තියෙනවා, හැබැයි කේන්තිය හිතට කලින් එන්න ඉඩ තියෙනවා',
+'Moon|Mercury':'හිතයි බුද්ධියයි එකට වැඩ කරනවා — කතාව, ලිවීම, ඉගෙනීම පැත්තට දක්ෂතාවයක් පේනවා',
+'Moon|Jupiter':'හිතට කරුණාව සහ විශාල හිතක් තියෙනවා — ගුරු සහය සහ හොඳ උපදෙස් ලැබෙන්න ඉඩ තියෙනවා',
+'Moon|Venus':'සැප පහසුවට සහ කලාවට හිත යනවා — හැඟීම් මෘදුයි, මිනිස්සු එක්ක ලෙන්ගතු වෙන්න ඉඩ තියෙනවා',
+'Moon|Saturn':'හිතට බරක් සහ ප්‍රමාද වුණු හැඟීම් එන්න ඉඩ තියෙනවා — අම්මා පැත්තෙයි තමන්ගෙයි අතර දුරස් බවකුත් ඇති වෙන්න පුළුවන්',
+'Moon|Rahu':'හිත ලොකු දේවල් පස්සේ යනවා — විදේශ ජීවිතය සහ නව දේවල් ගැන ආසාව වැඩියි, හිත එක තැන තියාගන්න අමාරු වෙන්න පුළුවන්',
+'Moon|Ketu':'හිත අත්හරින පැත්තට බර වෙනවා — තනිව ඉන්න කැමත්ත සහ අධ්‍යාත්මික සෙවීමක් එන්න ඉඩ තියෙනවා',
+'Mars|Mercury':'බුද්ධිය තියුණුයි, වාද විවාද වලට දක්ෂයි — කතාව ඉක්මන් වැඩි වෙන්න ඉඩ තියෙනවා',
+'Mars|Jupiter':'ධෛර්යයට උපදෙසකුත් එකතු වෙනවා — නිවැරදි දේ වෙනුවෙන් සටන් කරන ස්වභාවයක් පේනවා',
+'Mars|Venus':'ආදරය සහ ආසාව පැත්ත රත් වෙනවා — වියදම සහ සතුට හොයන එක පාලනය ඕන වෙනවා',
+'Mars|Saturn':'වෙහෙස සහ බාධා එක්ක සටන් කරන ජීවිතයක් — ඉවසීම තිබ්බොත් ඒක ලොකු ශක්තියක් වෙනවා',
+'Mars|Rahu':'ධෛර්යය අතිශයෝක්තියට යන්න ඉඩ තියෙනවා — අවදානම් තීරණ වලදී දෙපාරක් හිතන්න වෙන තත්ත්වයක් තියෙනවා',
+'Mars|Ketu':'කේන්තිය ඇතුළට හැරෙනවා — හදිසි තීරණ සහ තුවාල ගැන සැලකිල්ල ඕන වෙනවා',
+'Mercury|Jupiter':'ඉගෙනීමට ගුරු සහය ලැබෙනවා — උගත්කම සහ හොඳ විනිශ්චයක් පේනවා',
+'Mercury|Venus':'කතාවට සහ කලාවට දක්ෂතාවයක් තියෙනවා — වෙළඳාම සහ මිනිස්සු එක්ක ගනුදෙනු වලට හිත යනවා',
+'Mercury|Saturn':'බුද්ධිය ගැඹුරුයි, හැබැයි තීරණ හිමින් එනවා — ගණන් මිනුම් සහ ක්‍රමවත් වැඩ වලට දක්ෂයි',
+'Mercury|Rahu':'බුද්ධිය නව තාක්ෂණය සහ විදේශ පැත්තට යනවා — හැබැයි සැකය සහ අතිශයෝක්ති සිතුවිලිත් එන්න ඉඩ තියෙනවා',
+'Mercury|Ketu':'බුද්ධිය පරීක්ෂණ සහ රහස් පැත්තට යනවා — කතාවේ අඩුපාඩු හෝ අමතක වීම් එන්න පුළුවන්',
+'Jupiter|Venus':'සැප, වාසනාව සහ හොඳ මිනිස්සුන්ගේ සහය එකට එනවා — වියදමත් ඒ එක්ක වැඩි වෙන්න ඉඩ තියෙනවා',
+'Jupiter|Saturn':'වාසනාව එන්නේ වෙහෙසෙන් පස්සේ — ගුරු උපදෙස් සහ ඉවසීම දෙකම ඕන වෙනවා',
+'Jupiter|Rahu':'වාසනාව ලොකු මාර්ග වලින් හොයනවා — විදේශ සහ නව ක්‍රම පැත්තට යන්න ඉඩ තියෙනවා, හැබැයි සම්ප්‍රදායික උපදෙස් එක්ක ගැටෙන්නත් පුළුවන්',
+'Jupiter|Ketu':'අධ්‍යාත්මික සහ අත්හරින පැත්තට වාසනාව බර වෙනවා — ලෞකික දේවල් වලට තියෙන ඇල්ම අඩු වෙන්න පුළුවන්',
+'Venus|Saturn':'ආදරය සහ සැප පැත්තේ ප්‍රමාදයන් සහ බරක් එන්න ඉඩ තියෙනවා — හැබැයි ඒ පැත්තේ සම්බන්ධකම් ස්ථිර වෙන්නත් ඉඩ තියෙනවා',
+'Venus|Rahu':'සැප සහ ආදරය පැත්තේ ලොකු ආසාවක් තියෙනවා — විදේශ සහ නව විලාසිතා පැත්තට හිත යනවා, වියදම පාලනය ඕන වෙනවා',
+'Venus|Ketu':'ආදරය පැත්තේ අත්හරින හෝ දුරස් වෙන ස්වභාවයක් එන්න ඉඩ තියෙනවා',
+'Saturn|Rahu':'වෙහෙසයි ලොකු බලාපොරොත්තුයි එකට එනවා — විදේශ වැඩ සහ නව තාක්ෂණය එක්ක ජීවිතේ ගොඩනැගෙන්න ඉඩ තියෙනවා',
+'Saturn|Ketu':'වැඩ පැත්තේ අත්හරින ස්වභාවයක් සහ තනිව වැඩ කරන කැමැත්තක් එන්න ඉඩ තියෙනවා'
+    },
+    c5g: {
+'bb':'ඒ එකතුව ඒ පැත්තට මෘදු සහයක් දෙනවා',
+'bm':'ඒ එකතුව ඒ පැත්තේ හොඳයි අමාරුයි දෙකම මිශ්‍ර කරනවා — ප්‍රතිඵල ඒ පැත්තේ සමබරතාවය මත රඳා පවතිනවා',
+'mm':'ඒ එකතුව ඒ පැත්තේ බර වැඩි කරනවා — ඒ පැත්ත ගැන සැලකිල්ලෙන් ඉන්න වෙනවා',
+'node':'ඒ එකතුව ඒ පැත්තට හදිසි නැගීම් බැසීම් ගේන්න ඉඩ තියෙනවා'
+    }
+   },
+   en: {
+    opener:'So {name}, you are now in the {ad} sub-period inside the {md} great period — from {adStart} to {adEnd}. What you feel most strongly now is the condition of this sub-period’s planet.',
+    mdIntro:'In the background, the great period of {md} runs until {mdEnd} — its nature is at work the whole time.',
+    anchor:'{p} is in {s}, in the {h} house — the side of {theme}. {phala}',
+    lordHead:'{p} is the planet in charge of your {otheme} side',
+    lordIn:'because that planet is in the {h} house, on the side of {theme}, {clause}',
+    strain7:'{p} is the planet in charge of your marriage side — that planet is in the {h} house, on the side of {theme}. Together with the hard marriage picture the chart already shows, this placement adds more weight to that side.',
+    capMix7:'agreement on the marriage side needs extra effort — a weight shows on that side too',
+    capMix9:'a distance shows between you and the father side, so support from that side can be limited',
+    capMix4:'a distance shows on the mother and home side, so peace from that side can be reduced',
+    capMix5:'obstacles show on the children side, so instead of big hopes there, this strength tends to flow to learning and creative work',
+    conjHead:'{q} is in the same sign as {p}',
+    disp:'The lord of the sign {p} sits in, {d}, is in the {dh} house — the side of {dtheme}. So the results of {p}’s time lean, in the end, towards the side of {dtheme} too.',
+    relKen:'This sub-period’s planet stands in a kendra from the great-period planet — so this sub-period tends to support the great period’s purpose.',
+    relTri:'This sub-period’s planet stands in a trikona from the great-period planet — so this sub-period also carries some support of fortune.',
+    relDus:'This sub-period’s planet stands in a hard place from the great-period planet — so this sub-period can clash with the great period’s purpose, and obstacles can come.',
+    relLink:'This sub-period’s planet and the great-period planet are bound through each other’s sign lordships — so this sub-period’s results are tightly bound to the great period’s results.',
+    digExalt:'{p} is exalted — so in {p}’s time, that planet has the strength to give its results well.',
+    digOwn:'{p} is in its own sign — so its results tend to come steadily, by its own strength.',
+    digDebil:'{p} is debilitated, weakened — so in that planet’s time, results tend to come less, and through obstacles.',
+    digBhanga:'{p} is debilitated, but the chart also holds the condition that cancels that weakness — so after early difficulty, that side can be rebuilt.',
+    digCombust:'{p} sits very close to the Sun and is combust — so its strength is somewhat dimmed, and results can be delayed.',
+    digVarg:'{p} is in the same sign in the birth chart and the navamsa — that makes its results stable.',
+    digD9strong:'In the navamsa too, {p} is in a good place — that adds extra strength to its results.',
+    digD9weak:'In the navamsa, {p} is in a weak place — so the strength of its results is somewhat less.',
+    digMoonWeak:'The Moon is waning — so the mind’s strength varies, and rest is needed.',
+    aspJup:'{q} also aspects {p} — that adds protection and support to {p}’s results.',
+    aspSat:'{q} also aspects {p} — so in {p}’s time, things tend to move slowly and with weight.',
+    aspMars:'{q} also aspects {p} — so in {p}’s time, that side tends to heat up and move fast.',
+    aspRahu:'{q} also aspects {p} — so in {p}’s time, ambitions tend to grow large.',
+    aspBen:'{q} also aspects {p} — that adds some support to {p}’s results.',
+    c1: {
+'Sun|1':'Self-respect and making your own decisions stand at the front of life.',
+'Sun|2':'You want to show your worth through money and speech — decisions about family expenses tend to come into your hands.',
+'Sun|3':'You push forward by your own effort — clashes with siblings over authority can come too.',
+'Sun|4':'At home, your word tends to want to be final — some weight can come between you and the mother side too.',
+'Sun|5':'There is pride in learning and children — a strong wish to see your children reach a good place.',
+'Sun|6':'You fight illness, debts and rivals and can win — but heat and inflammation in the body need care.',
+'Sun|7':'In marriage it can be hard to give the partner an equal place — in partnerships you push your own decision forward.',
+'Sun|8':'Through sudden changes you still fight to keep your self-respect — disputes over inheritance can come.',
+'Sun|9':'Two opinions can stand between you and the father side — you believe fortune comes by your own effort.',
+'Sun|10':'You seek a high place and honour in work — dealings with government or large institutions can come.',
+'Sun|11':'You seek respect through income and friends — support can come from elder friends.',
+'Sun|12':'Spending on your own comforts can grow — the mind turns to foreign life, and the eyes need some care.',
+'Moon|1':'The mind is the centre of life — feelings change quickly, and you read other people’s feelings well.',
+'Moon|2':'You keep family peace and speech gentle — spending moves with your feelings.',
+'Moon|3':'Emotional bonds with siblings and close ones are strong — the mind turns to short journeys.',
+'Moon|4':'Home and mother hold the biggest place in the mind — without peace at home, nothing feels right.',
+'Moon|5':'The mind binds strongly to children and learning — it also turns to creative work.',
+'Moon|6':'Illness and daily burdens affect the mind too — restlessness of mind can be felt in the body.',
+'Moon|7':'In marriage you need a partner who understands feelings — decisions in partnerships move with the mind’s state.',
+'Moon|8':'Sudden fears and restlessness can come to the mind — disputes over what comes from the mother’s side can arise.',
+'Moon|9':'The mind turns to long journeys and the spiritual side — an emotional bond with the father can be there.',
+'Moon|10':'The mind turns to work that deals with people — the mind changes with the state of the work.',
+'Moon|11':'Friends and income bring the mind peace — you like being with groups.',
+'Moon|12':'The mind likes being alone, sleeping, thinking far — foreign life can bring the mind peace, and spending moves with feelings.',
+'Mars|1':'Courage and quick decisions stand at the front — anger and injuries need care.',
+'Mars|2':'You fight for money — speech can turn sharp, and spending can be quick.',
+'Mars|3':'Competition or clashes with siblings can come — the strength to push forward by your own effort is high.',
+'Mars|4':'Heated situations can come inside the home — disputes over land and house property can arise.',
+'Mars|5':'Quick decisions and heated moments can come on the children side — a competitive streak shows in learning.',
+'Mars|6':'There is strong power to defeat rivals and debts and to endure illness — one of this planet’s best places.',
+'Mars|7':'Heat and clashes over power can come in marriage and partnerships — agreement with the partner needs effort.',
+'Mars|8':'Sudden events, injuries and operations need care — disputes over inheritance can come.',
+'Mars|9':'Opinions can clash with the father — fortune comes by fighting, by effort.',
+'Mars|10':'You advance at work with courage — skill shows in technical, machine and hand work.',
+'Mars|11':'You compete for income — clashes with friends can come too.',
+'Mars|12':'Spending can rush out impulsively — less sleep and hidden rivals need care.',
+'Mercury|1':'Intellect and speech are the strength — you think of yourself as a questioning, intelligent person.',
+'Mercury|2':'There is skill in earning by speech and intellect — the family accounts come into your hands.',
+'Mercury|3':'You are skilled in writing, speech and dealings with siblings — short journeys can increase.',
+'Mercury|4':'The mind turns to learning and working from home — a talking, intellectual bond with the mother.',
+'Mercury|5':'A good intellect for learning — intellectual talent shows on the children side too, and the mind turns to writing.',
+'Mercury|6':'You handle debts and rivals with intellect — a detail-checking nature solves problems, but nerves and mental tiredness need care.',
+'Mercury|7':'A good intellect for partnerships and trade — things can be settled with the partner by talking.',
+'Mercury|8':'The intellect turns to secrets and research — even in sudden changes you can decide by thinking.',
+'Mercury|9':'The mind turns to higher learning and knowledge from teachers — an intellectual bond with the father can be there.',
+'Mercury|10':'Work tends to be built around intellect, speech, accounts or trade.',
+'Mercury|11':'Friends and income come through intellectual connections — you are skilled at networked work.',
+'Mercury|12':'Spending is hard to control by accounts — research and writing alone attract you, and the mind works even in sleep.',
+'Jupiter|1':'An advising nature, seeking respect — you look at life in the large picture.',
+'Jupiter|2':'Fortune supports family growth and money — you advise others through speech.',
+'Jupiter|3':'You take the place of adviser and support to siblings — you share knowledge by writing.',
+'Jupiter|4':'Respect for home peace and the mother — a wish for a larger home and comforts like vehicles.',
+'Jupiter|5':'This planet’s best blessing falls on children and learning — scholarship and good judgement show.',
+'Jupiter|6':'Victory over rivals and debts can come through advice and legal support — the liver and weight need care.',
+'Jupiter|7':'A learned, respected partner can come in marriage — fairness leads in partnerships.',
+'Jupiter|8':'Support can come through inheritance and others’ money — the mind turns to spiritual and secret knowledge.',
+'Jupiter|9':'This planet’s full blessing falls on father, teachers and fortune — the mind leans to dharma.',
+'Jupiter|10':'Honour and an adviser’s place can come at work — work with large institutions is possible.',
+'Jupiter|11':'Fortune supports income and friends well — support comes from elder, learned friends.',
+'Jupiter|12':'Spending can go to good work and giving — the mind turns to spiritual or learned work abroad.',
+'Venus|1':'The mind turns to comfort and beauty — you naturally attract people.',
+'Venus|2':'Family comforts, good food and beautiful things draw spending — speech is soft and sweet.',
+'Venus|3':'Affection with siblings is strong — the mind turns to artistic short trips and pleasure.',
+'Venus|4':'A strong wish to keep the home beautiful and comfortable — comforts like a vehicle can come to the home.',
+'Venus|5':'The mind turns to love, art and creation — affection and comfort lead on the children side too.',
+'Venus|6':'Because comforts are hard to give up, health — especially sugar and food control — needs care; support from women at work can come too.',
+'Venus|7':'Marriage and love hold a central place in life — you seek comfort and agreement with the partner, and work warmly with people in partnerships.',
+'Venus|8':'Comforts can come through others’ money and inheritance — secret love connections need care.',
+'Venus|9':'Fortune comes through comfort and art — an affectionate bond with the father can be there, and long journeys are taken in comfort.',
+'Venus|10':'Work tends to be built around art, beautiful things, dealing with people, or comfort goods.',
+'Venus|11':'Income and friends bind through the comfort side — support can come from women friends.',
+'Venus|12':'Much spending goes to comforts — a wish for a comfortable life abroad, and secret love connections need care.',
+'Saturn|1':'Life must be built slowly, with effort — patience and discipline are the strength, but self-confidence arrives late.',
+'Saturn|2':'Money comes slowly, by effort — the family’s weight falls on you, and speech turns serious.',
+'Saturn|3':'Distance or weight can come with siblings — you must rely on your own effort alone.',
+'Saturn|4':'Peace at home comes late — weight or distance can arise on the mother side, and house property builds slowly.',
+'Saturn|5':'Delays can come on the children and learning side — learning builds slowly, by effort.',
+'Saturn|6':'The best strength to defeat rivals and debts and to endure illness — long effort is the price.',
+'Saturn|7':'Marriage can be delayed, or weight and distance felt with the partner — patience is essential in partnerships.',
+'Saturn|8':'There is strength for long life — but sudden changes come slowly and with weight, and inheritance can be delayed.',
+'Saturn|9':'Fortune comes late, after effort — distance or weight can arise with the father.',
+'Saturn|10':'You rise at work slowly and steadily — heavy work and responsibility are the path; results are late but lasting.',
+'Saturn|11':'Income grows slowly — elder, serious friends are gained, and hopes take time to ripen.',
+'Saturn|12':'Spending can be controlled well — work abroad is by effort, and time alone is needed.',
+'Rahu|1':'Big ambitions and a wish to be different from others stand at the front — restlessness about who you are can come too.',
+'Rahu|2':'A big appetite for money — speech can mesmerise others, but spending and food need control.',
+'Rahu|3':'You advance by your own new path — unusual bonds or distances with siblings can come.',
+'Rahu|4':'The mind turns to building life away from home, abroad or in a new place — an unusual situation can show on the mother side.',
+'Rahu|5':'Unusual paths — like new technology — attract you on the children and learning side; sudden attractions in love need care.',
+'Rahu|6':'You find unusual ways to defeat rivals and debts — this supports foreign work too, but strange health symptoms need care.',
+'Rahu|7':'A foreign or unusual partner can attract you in marriage — in partnerships, big hopes come with risk.',
+'Rahu|8':'Sudden rises and falls can both come large — a big appetite for secrets and others’ money.',
+'Rahu|9':'You seek fortune abroad and by new paths — opinions can differ from the father, and the mind leaves tradition.',
+'Rahu|10':'A big appetite for a high place at work — rising through new technology or foreign companies is possible.',
+'Rahu|11':'Big hopes for income — bonds form with large networks and foreign friends.',
+'Rahu|12':'Foreign life becomes a big aim of life — spending is hard to control, and the mind can be restless in sleep.',
+'Ketu|1':'A nature others find hard to read, thinking inwardly — letting go comes easily.',
+'Ketu|2':'Attachment to money and family things can lessen — speech faults or the eyes need care.',
+'Ketu|3':'Distance can come with siblings — times come when you feel like giving up your own effort too.',
+'Ketu|4':'Home peace is sought inwardly — the mind turns away from home, and distance can arise on the mother side too.',
+'Ketu|5':'A letting-go nature can come on the learning and children side — the intellect turns to spiritual and research work.',
+'Ketu|6':'Having no attachment to rivals, they fall away — but health problems that are hard to identify need care.',
+'Ketu|7':'Distance or a letting-go feeling can be felt with the partner in marriage — attachment to partnerships can lessen.',
+'Ketu|8':'The mind turns to spiritual and secret knowledge — there is a strength to let go even in sudden loss.',
+'Ketu|9':'Dharma and spiritual seeking hold a big place in life — distance can arise with the father.',
+'Ketu|10':'Attachment to titles at work can lessen — skill shows in research and technical secret work.',
+'Ketu|11':'No big hopes about friends and income — hopes ripen in a strange way, as if when let go.',
+'Ketu|12':'The mind turns much to being alone and the spiritual side — spending is low, and being alone abroad can be a peace.'
+    },
+    c2: {
+'kendra|kendra':'that side gets good backing — the things of that side tend to be built firmly in life',
+'kendra|trikona':'fortune’s support joins that side too — effort tends to turn into good results',
+'kendra|dusthana':'obstacles and extra effort can come to the things of that side — keeping that side safe needs special effort',
+'kendra|upachaya':'that side builds slowly with time and effort — results are less at first, but the nature improves later',
+'kendra|other':'that side flows in an ordinary way in life, without big rises or falls',
+'trikona|kendra':'that side gets a strong place — a good foundation forms for fortune to act',
+'trikona|trikona':'fortune’s support doubles for that side — the things of that side tend to happen well',
+'trikona|dusthana':'fortune is there for that side, but hard to use — obstacles can come before fortune reaches the hand',
+'trikona|upachaya':'that side’s fortune grows with time — as age advances, that side tends to improve',
+'trikona|other':'fortune’s support comes to that side in an ordinary way — that side flows without big obstacles',
+'dusthana|kendra':'that hard side comes to the very centre of life — much of life goes to fighting it and controlling it',
+'dusthana|trikona':'even that hard side can turn, in the end, to some good — lessons and experience come from difficulties',
+'dusthana|dusthana':'the weight of that side grows further — care is needed for that side, and ways to lessen the effort must be found',
+'dusthana|upachaya':'that hard side can be brought under control with time — hard at first, but with experience it can be managed',
+'dusthana|other':'that hard side stays at the side of life — no great damage, but care must be kept for it',
+'upachaya|kendra':'that side stands where effort can build it — results come in the measure of the effort',
+'upachaya|trikona':'effort and fortune join for that side — with time, that side tends to strengthen',
+'upachaya|dusthana':'the effort of that side first meets obstacles — results need time and patience',
+'upachaya|upachaya':'that side depends entirely on effort — it builds in the measure you work',
+'upachaya|other':'that side has a nature to build slowly and steadily',
+'other|kendra':'that side takes a firm place in life — its things become part of daily life',
+'other|trikona':'some fortune joins that side — unexpected support can come from that side',
+'other|dusthana':'spending and loss can come from that side — care is needed for it',
+'other|upachaya':'that side can slowly improve with time',
+'other|other':'that side flows ordinarily — no special rise or fall shows from it'
+    },
+    c2x: {
+'7|6':'disagreements on the marriage side, and pressure from work load, can come',
+'7|8':'sudden changes and breakings can come on the marriage side — that side is a very delicate place',
+'7|12':'spending and distances can come from the marriage side — a situation of living apart from the partner can also arise',
+'1|6':'health and daily battles become part of life — but mental strength builds from that too',
+'1|8':'sudden changes about your own body and mind must be faced — care for health is essential',
+'1|12':'a letting-go nature, liking to be alone, can come — control of spending is needed',
+'2|6':'money can go towards debts — care is needed about loans',
+'2|8':'sudden rises and falls can come on the money side',
+'2|12':'controlling spending on the money side can be hard — saving needs special effort',
+'3|12':'distance or spending can come from the siblings side',
+'4|8':'sudden changes and unrest can come on the home and mother side',
+'4|12':'a situation of living away from home can come — foreign life can be the reason',
+'5|6':'obstacles and extra effort can come on the learning and children side',
+'5|8':'sudden changes can come on the children and learning side — care is needed for that side',
+'5|12':'distance or spending can come from the children side',
+'6|8':'the weight of illness and debts can grow — care for health is essential',
+'6|12':'the rivals and debt side causes spending — a hidden weight can come too',
+'8|6':'sudden changes turn into a battle — the effort to win them grows',
+'8|12':'sudden changes and spending come together — care is needed about loss',
+'9|6':'opinions can clash between you and the father side — fortune comes only after effort too',
+'9|8':'sudden changes on the father side and breaks in fortune can come',
+'9|12':'fortune can flow to the spending side — distance with the father can also arise',
+'10|6':'you must advance at work through competition and rivalry — the effort is high',
+'10|8':'sudden changes at work — job changes and breakings can come',
+'10|12':'spending, far-away work or a hidden weight can come from the work side',
+'11|12':'a nature where spending goes as fast as income comes can arise',
+'12|6':'lessons come from the difficulty of controlling the spending side — rivals can be defeated',
+'12|8':'spending and sudden changes bind together — care is needed for both sides',
+'12|10':'the spending and foreign side binds with work — life can be built through foreign and distant work'
+    },
+    c5: {
+'Sun|Moon':'mind and self-respect clash together — balance between feelings and decisions must be found',
+'Sun|Mars':'courage and authority come forward — if anger is controlled, it becomes strength',
+'Sun|Mercury':'good support for intellect and speech — the mind turns to learning and accounts',
+'Sun|Jupiter':'support from teachers and elders can come — the mind leans to dharma',
+'Sun|Venus':'the mind turns to comfort and art — spending grows with it',
+'Sun|Saturn':'life must be built through heavy work and delays — weight can come between you and the father side too',
+'Sun|Rahu':'big ambitions, and the mind turns to foreign and new-technology sides — hasty risky decisions can come too',
+'Sun|Ketu':'a letting-go nature and weight to the spiritual side come — the liking for power lessens',
+'Moon|Mars':'feelings heat up quickly — there is courage, but anger can come before the mind',
+'Moon|Mercury':'mind and intellect work together — talent shows in speech, writing and learning',
+'Moon|Jupiter':'kindness and a large heart — teacher support and good advice can come',
+'Moon|Venus':'the mind turns to comfort and art — feelings are soft, and warmth with people comes easily',
+'Moon|Saturn':'weight and delayed feelings can come to the mind — distance can arise between you and the mother side too',
+'Moon|Rahu':'the mind runs after big things — the desire for foreign life and new things is high, and keeping the mind in one place can be hard',
+'Moon|Ketu':'the mind leans to letting go — a liking to be alone and a spiritual seeking can come',
+'Mars|Mercury':'the intellect is sharp, skilled in argument — speech can become too quick',
+'Mars|Jupiter':'advice joins courage — a nature that fights for what is right shows',
+'Mars|Venus':'the love and desire side heats up — spending and the seeking of pleasure need control',
+'Mars|Saturn':'a life of fighting through effort and obstacles — with patience it becomes a great strength',
+'Mars|Rahu':'courage can go to excess — a state where risky decisions need a second thought',
+'Mars|Ketu':'anger turns inward — sudden decisions and injuries need care',
+'Mercury|Jupiter':'teacher support comes for learning — scholarship and good judgement show',
+'Mercury|Venus':'talent for speech and art — the mind turns to trade and dealings with people',
+'Mercury|Saturn':'the intellect is deep, but decisions come slowly — skill in accounts and systematic work',
+'Mercury|Rahu':'the intellect turns to new technology and the foreign side — but suspicion and exaggerated thoughts can come too',
+'Mercury|Ketu':'the intellect turns to research and secrets — speech faults or forgetfulness can come',
+'Jupiter|Venus':'comfort, fortune and the support of good people come together — spending grows with it too',
+'Jupiter|Saturn':'fortune comes after effort — teacher advice and patience are both needed',
+'Jupiter|Rahu':'fortune is sought by large paths — going to foreign and new ways is possible, but it can clash with traditional advice',
+'Jupiter|Ketu':'fortune leans to the spiritual, letting-go side — attachment to worldly things can lessen',
+'Venus|Saturn':'delays and weight can come on the love and comfort side — but bonds on that side can also become lasting',
+'Venus|Rahu':'a big desire on the comfort and love side — the mind turns to foreign and new fashions, and spending needs control',
+'Venus|Ketu':'a letting-go or distancing nature can come on the love side',
+'Saturn|Rahu':'effort and big ambitions come together — life can be built with foreign work and new technology',
+'Saturn|Ketu':'a letting-go nature on the work side, and a liking to work alone, can come'
+    },
+    c5g: {
+'bb':'that combination gives that side a gentle support',
+'bm':'that combination mixes good and hard on that side — results depend on that side’s balance',
+'mm':'that combination increases the weight of that side — care must be kept for it',
+'node':'that combination can bring sudden rises and falls to that side'
+    }
+   }
+  };
+
   function buildStory(){
     const pn = PN(), u = UI[LANG], signs = SG();
     const [Y, M, D] = dv.split('-').map(Number); const [hh, mm] = tv.split(':').map(Number);
@@ -1307,7 +1818,26 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       let timed = false;
       for (const p of dt.periods) { if (p.start >= now) break; const cand = [p].concat(antardashas(p)); for (const q of cand) { const a0 = (q.start - b0c)/365.25/864e5, a1 = (q.end - b0c)/365.25/864e5; if (a1 > 20 && a0 < 45 && set.has(q.lord) && J.bandOf(q.lord) >= -1) { timed = true; break; } } if (timed) break; }
       const direct5 = ben5 || J.houseOf(c.sid.Rahu) === 5 || J.houseOf(c.sid.Ketu) === 5 || [1,2,4,5,9,10,11].includes(J.houseOf(c.sid[L5]));
-      return { score: sc, declare: (sc >= 4 || (sc >= 3 && direct5)) && timed && !veto }; })();
+      // C9 Beeja/Kshetra sphuta STRONG form (Phaladeepika ch. 12) as a +1
+      // score support — integrated 2026-12-09 within the bounds set in
+      // study/sphuta-test-results.md: positive-only, never overrides the
+      // veto in the declare line below, never produces a negative claim.
+      // Sex is read ONLY from an explicit sx parameter ('m'/'f'); the public
+      // form collects no sex today, so for ordinary visitors this block
+      // never fires — it activates only if a sex field is ever approved.
+      // Verified before integration on the famous-58 + ground truth with
+      // this copy's own detector: TP 35 -> 37, FP stays 0 (new catches
+      // Trump and Grace Kelly, both true), no ground-truth case flips.
+      const SX = new URLSearchParams(location.search).get('sx');
+      if (SX === 'm' || SX === 'f') {
+        const spParts = SX === 'm' ? ['Sun', 'Venus', 'Jupiter'] : ['Moon', 'Mars', 'Jupiter'];
+        const spLon = (spParts.reduce((a, k) => a + c.sid[k], 0)) % 360;
+        const spSign = Math.floor(spLon / 30);
+        const spNav = (spSign * 9 + Math.floor((spLon % 30) / (10 / 3))) % 12;
+        const spOddS = spSign % 2 === 0, spOddN = spNav % 2 === 0;
+        if (SX === 'm' ? (spOddS && spOddN) : (!spOddS && !spOddN)) sc += 1;
+      }
+      return { score: sc, veto, declare: (sc >= 4 || (sc >= 3 && direct5)) && timed && !veto }; })();
     // RULES #28 — early marriage by own choice (Venus/7th-lord great period across ages 14-20 + a hard link on Venus)
     const EARLY = (() => { if (MODE === 'child' || ageNow < 21) return false;
       const b0e = dt.periods[0].start; const mdYoung = dt.periods.some(p => (p.lord === 'Venus' || p.lord === J.lordOfHouse(7)) && J.bandOf(p.lord) >= 1 && (p.start - b0e) < 20*365.25*864e5 && (p.end - b0e) > 14*365.25*864e5);
@@ -1330,6 +1860,78 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       if (g.hard.length) s += ' ' + fill(mode==='past' ? pk('t12') : mode==='fut' ? pk('t19') : pk('t6'), {themes: th(g.hard)});
       if (g.mix.length) s += ' ' + fill(mode==='past' ? pk('t13') : mode==='fut' ? pk('t18m') : pk('t7'), {themes: th(g.mix)});
       return s; };
+    const classOfH = h => [1,4,7,10].includes(h) ? 'kendra' : [5,9].includes(h) ? 'trikona' : [6,8,12].includes(h) ? 'dusthana' : [3,11].includes(h) ? 'upachaya' : 'other';
+    const BENCLS = ['Moon','Mercury','Jupiter','Venus'];
+    const ORD2 = ['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th','11th','12th'];
+    const ordH = n => LANG === 'en' ? ORD2[n-1] : n;
+    // houseOk (optional, Phase 2): a stage filter (RULES #20) — sentences
+    // tied to a house it rejects (anchor / lordship / dispositor) are left
+    // out. Part 1 passes no filter, so its output is unchanged.
+    const comboBlock = (L, otherLord, cap, houseOk) => {
+      const C = COMBO[LANG], out = [];
+      const sL = J.signOf(L), hL = J.houseOf(c.sid[L]);
+      const ORD = ['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th','11th','12th'];
+      const hN = n => LANG === 'en' ? ORD[n-1] : n;
+      // 1 — anchor: the lord's own placement (C1 planet-in-house)
+      if (!houseOk || houseOk(hL)) out.push(fill(C.anchor, {p: pn[L], s: signs[sL], h: hN(hL), theme: PH[LANG][hL-1], phala: C.c1[L + '|' + hL] || ''}));
+      // 2 — the sub-period lord's relationship to the great-period lord (C9, AD block only)
+      if (otherLord && otherLord !== L) {
+        const relH = ((sL - J.signOf(otherLord) + 12) % 12) + 1;
+        if (SIGN_LORD[sL] === otherLord || SIGN_LORD[J.signOf(otherLord)] === L) out.push(C.relLink);
+        else if ([1,4,7,10].includes(relH)) out.push(C.relKen);
+        else if ([5,9].includes(relH)) out.push(C.relTri);
+        else if ([6,8,12].includes(relH)) out.push(C.relDus);
+      }
+      // 3 — lordships (C2 matrix + overrides), with the verdict gate map:
+      // a verdict owns its side; the composer may not praise what a verdict
+      // has judged (RULES #28 one-verdict discipline).
+      for (const oh of (J.ownsHouses[L] || [])) {
+        if (houseOk && !houseOk(oh)) continue;
+        if (oh === 7 && MARR.declare) { out.push(fill(C.strain7, {p: pn[L], h: hN(hL), theme: PH[LANG][hL-1]})); continue; }
+        let clause = C.c2x[oh + '|' + hL] || C.c2[classOfH(oh) + '|' + classOfH(hL)];
+        if (oh === 7 && MARR.score >= 3) clause = C.capMix7;
+        else if (oh === 9 && FATHER.afflicted) clause = C.capMix9;
+        else if (oh === 4 && MOTHER.afflicted) clause = C.capMix4;
+        else if (oh === 5 && CHILDREN.veto) clause = C.capMix5;
+        out.push(fill(C.lordHead, {p: pn[L], otheme: PH[LANG][oh-1].replace(/^ඔයාගේම /, '').replace(/^your own /, 'your ')}) + ' — ' + fill(C.lordIn, {h: hN(hL), theme: PH[LANG][hL-1], clause}) + '.');
+      }
+      // 4 — conjunctions in the lord's sign (C5 named pairs + class fallbacks)
+      const ORDER = ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'];
+      let conjN = 0;
+      for (const Q of ORDER) {
+        if (Q === L || J.signOf(Q) !== sL || conjN >= 2) continue;
+        const key = ORDER.indexOf(L) < ORDER.indexOf(Q) ? L + '|' + Q : Q + '|' + L;
+        let clause = C.c5[key];
+        if (!clause) {
+          const cls = k => (k === 'Rahu' || k === 'Ketu') ? 'node' : BENCLS.includes(k) ? 'b' : 'm';
+          const a = cls(L), b = cls(Q);
+          clause = (a === 'node' || b === 'node') ? C.c5g.node : C.c5g[a === 'b' && b === 'b' ? 'bb' : (a === 'm' && b === 'm') ? 'mm' : 'bm'];
+        }
+        out.push(fill(C.conjHead, {p: pn[L], q: pn[Q]}) + ' — ' + clause + '.');
+        conjN++;
+      }
+      // 5 — aspects the lord receives (C6)
+      const asp = J.aspectsOn(L);
+      let aspN = 0;
+      for (const [Q, key] of [['Jupiter','aspJup'],['Saturn','aspSat'],['Mars','aspMars'],['Rahu','aspRahu']])
+        if (asp.includes(Q) && aspN < 2) { out.push(fill(C[key], {p: pn[L], q: pn[Q]})); aspN++; }
+      if (!aspN) { const bq = asp.find(k => BENCLS.includes(k)); if (bq) out.push(fill(C.aspBen, {p: pn[L], q: pn[bq]})); }
+      // 6 — dignity and condition (C4)
+      const dg = J.dignity(L);
+      if (dg.kind === 'exalt') out.push(fill(C.digExalt, {p: pn[L]}));
+      else if (dg.kind === 'own') out.push(fill(C.digOwn, {p: pn[L]}));
+      else if (dg.kind === 'debil') out.push(fill(dg.bhanga ? C.digBhanga : C.digDebil, {p: pn[L]}));
+      if (!['Sun','Moon','Rahu','Ketu'].includes(L) && J.combust(L)) out.push(fill(C.digCombust, {p: pn[L]}));
+      if (L === 'Moon' && J.moonWeak()) out.push(C.digMoonWeak);
+      const d9n = J.d9note(L);
+      if (d9n === 'varg') out.push(fill(C.digVarg, {p: pn[L]}));
+      else if (d9n === 'strong') out.push(fill(C.digD9strong, {p: pn[L]}));
+      else if (d9n === 'weak') out.push(fill(C.digD9weak, {p: pn[L]}));
+      // 7 — dispositor chain (C7)
+      const dispL = SIGN_LORD[sL];
+      if (dispL !== L) { const dh = J.houseOf(c.sid[dispL]); if (!houseOk || houseOk(dh)) out.push(fill(C.disp, {p: pn[L], d: pn[dispL], dh: hN(dh), dtheme: PH[LANG][dh-1]})); }
+      return out.slice(0, cap).join(' ');
+    };
     const eduPlain = (p, lord) => { if (!J.eduLineFor(p, lord, 'past')) return ''; const ea = J.eduAssess(); if (!ea || !ea.grade || !ea.keys) return '';
       const PC = { si: { ketu4:'කේතු ගෙදර පැත්තේ ඉන්න එක', rahu4:'රාහු ගෙදර පැත්තේ ඉන්න එක', ms4:(J.houseOf(c.sid.Mars)===4 ? pn.Mars : pn.Saturn) + ' ගෙදර පැත්තේ ඉන්න එක', l4dust:'ගෙදර පැත්ත බාර ග්‍රහයා අමාරු තැනක ඉන්න එක', l4deb:'ගෙදර පැත්ත බාර ග්‍රහයා දුර්වල වෙලා ඉන්න එක', l5dust:'ඉගෙනීම බාර ග්‍රහයා අමාරු තැනක ඉන්න එක', l5deb:'ඉගෙනීම බාර ග්‍රහයා දුර්වල වෙලා ඉන්න එක' },
                    en: { ketu4:'Ketu sitting on the home side', rahu4:'Rahu sitting on the home side', ms4:(J.houseOf(c.sid.Mars)===4 ? pn.Mars : pn.Saturn) + ' sitting on the home side', l4dust:'the planet in charge of the home side being in a hard place', l4deb:'the planet in charge of the home side being weakened', l5dust:'the planet in charge of learning being in a hard place', l5deb:'the planet in charge of learning being weakened' } };
@@ -1346,8 +1948,19 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     h += '<div class="card"><h2>' + (LANG==='si' ? (MODE==='child' ? 'පළමු කොටස — දැන් දරුවා ඉන්න තත්ත්වය' : 'පළමු කොටස — දැන් ඔයා ඉන්න තත්ත්වය') : (MODE==='child' ? 'Part 1 — Where Your Child Is Now' : 'Part 1 — Where You Are Now')) + '</h2>';
     const adBand = J.bandOf(curAD.lord);
     const opener = MODE==='child' ? ((adBand < 0 || sade || J.moonWeak()) ? T.t1c : (adBand > 0 && J.bandOf(curMD.lord) >= 0) ? T.t2c : T.t3c) : (adBand < 0 || sade || J.moonWeak()) ? T.t1 : (adBand > 0 && J.bandOf(curMD.lord) >= 0) ? T.t2 : T.t3;
-    h += para(fill(opener, {name: nm || '', adStartYM: fmtM(curAD.start)}).replace('ඉතිං , ', 'ඉතිං, ').replace('So , ', 'So, '));
-    h += para(fill(MODE==='child' ? T.t4c : T.t4, {lord: pn[curMD.lord], adLord: pn[curAD.lord]}));
+    if (MODE === 'child') {
+      h += para(fill(opener, {name: nm || '', adStartYM: fmtM(curAD.start)}).replace('ඉතිං , ', 'ඉතිං, ').replace('So , ', 'So, '));
+      h += para(fill(T.t4c, {lord: pn[curMD.lord], adLord: pn[curAD.lord]}));
+    } else {
+      // Combination-method Part 1 (2026-12-09): factual opener, then the AD
+      // lord's own combination block, then the MD lord's. No band verdicts,
+      // no theme lists — every sentence is computed from this chart.
+      const CB = COMBO[LANG];
+      h += para(fill(CB.opener, {name: nm || '', md: pn[curMD.lord], ad: pn[curAD.lord], adStart: fmtM(curAD.start), adEnd: fmtM(curAD.end)}).replace('ඉතිං , ', 'ඉතිං, ').replace('So , ', 'So, '));
+      const adBlock = comboBlock(curAD.lord, curMD.lord, 7); if (adBlock) h += para(adBlock);
+      if (curMD.lord !== curAD.lord) { const mdBlock = comboBlock(curMD.lord, null, 8); if (mdBlock) h += para(fill(CB.mdIntro, {md: pn[curMD.lord], mdEnd: fmtM(curMD.end)}) + ' ' + mdBlock); }
+      else h += para(fill(CB.mdIntro, {md: pn[curMD.lord], mdEnd: fmtM(curMD.end)}));
+    }
     if (opener === T.t1 || adBand <= 0){
       let sEnd = fill(MODE==='child' ? T.tEndC : T.tEnd, {adLord: pn[curAD.lord], endYM: fmtM(curAD.end)});
       const nxAD = ads[ads.indexOf(curAD) + 1];
@@ -1355,12 +1968,13 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       h += para(sEnd);
     }
     const gNow = groupsOf(curMD.lord, 'now', curMD);
-    const nowLines = grpLines(gNow, 'now'); if (nowLines) h += para(nowLines.trim());
+    if (MODE === 'child') { const nowLines = grpLines(gNow, 'now'); if (nowLines) h += para(nowLines.trim()); }
     if (sade) h += para(T.t8);
     if (FR.pts >= 6 && (FR.tied(curMD.lord) || FR.tied(curAD.lord))) h += para(MODE==='child' ? (LANG==='si' ? 'තව දෙයක් පැහැදිලිවම පේනවා — මේ දරුවා දැන් ඉන්නේ උපන් රටෙන් පිට, විදේශයක. කේන්දරේ පැති කිහිපයකින්ම ඒක තහවුරු වෙනවා.' : 'One more thing shows clearly — this child is now living away from the birth country, in a foreign land. Several sides of the chart confirm it.') : MODE==='elder' ? (LANG==='si' ? 'තව දෙයක් පැහැදිලිවම පේනවා — ජන්මපත්‍ර හිමියා දැන් ඉන්නේ උපන් රටෙන් පිට, විදේශයක. කේන්දරේ පැති කිහිපයකින්ම ඒක තහවුරු වෙනවා.' : 'One more thing shows clearly — the chart owner is now living away from the birth country, in a foreign land. Several sides of the chart confirm it.') : (LANG==='si' ? 'තව දෙයක් පැහැදිලිවම පේනවා — ඔයා දැන් ඉන්නේ උපන් රටෙන් පිට, විදේශයක. කේන්දරේ පැති කිහිපයකින්ම ඒක තහවුරු වෙනවා.' : 'One more thing shows clearly — you are now living away from your birth country, in a foreign land. Several sides of the chart confirm it.'));
-    const dc = document.getElementById('deepcard');
-    if (dc){ const ms = [...dc.innerHTML.matchAll(/<p class="txt">([\s\S]*?)<\/p>/g)].map(m => m[1]); if (ms[2]) h += '<p class="txt">' + ms[2].replace(/අධිපති /g, '').replace(/භාවයේ/g, 'පැත්තේ').replace(/භාවය/g, 'පැත්ත') + '</p>'; }
-    if (MODE !== 'child' && !(MODE === 'elder' && !elderSelf)) { if (BEL.S >= 3 && BEL.B <= 1) h += para(LANG==='si' ? 'තව දෙයක් මුලින්ම කියන්න ඕනී — මේ කියවීම බලන්නේ ජන්මපත්‍ර හිමියාම නෙමෙයි වෙන්න ඕනී. මොකද මේ කේන්දරේ හැටියට හිමියා මේ වගේ දේවල් විශ්වාස කරන කෙනෙක් නෙමෙයි. එයා වෙනුවෙන් කවුරු හරි වෙන කෙනෙක් මේක බලනවා වෙන්න ඕනී.' : 'One thing should be said first — this reading is most likely not being read by the chart owner. By this chart, the owner is not someone who believes in such things. Someone else is most likely reading it for them.'); else if (BEL.B >= 4 && BEL.S === 0) h += para(LANG==='si' ? 'ඔයා මේ වගේ දේවල් විශ්වාස කරන, ඒ ගැන හොයලා බලන කෙනෙක් කියලත් කේන්දරේ පැහැදිලිව පේනවා.' : 'The chart also shows clearly that you are someone who believes in these things and looks into them.'); }
+    // (2026-12-09: the old lift of a stock period paragraph out of the deep
+    // card into Part 1 is removed — Part 1 is now written by the composer
+    // from this chart's own combinations, and the deep card keeps its own
+    // text on its own surface.)    if (MODE !== 'child' && !(MODE === 'elder' && !elderSelf)) { if (BEL.S >= 3 && BEL.B <= 1) h += para(LANG==='si' ? 'තව දෙයක් මුලින්ම කියන්න ඕනී — මේ කියවීම බලන්නේ ජන්මපත්‍ර හිමියාම නෙමෙයි වෙන්න ඕනී. මොකද මේ කේන්දරේ හැටියට හිමියා මේ වගේ දේවල් විශ්වාස කරන කෙනෙක් නෙමෙයි. එයා වෙනුවෙන් කවුරු හරි වෙන කෙනෙක් මේක බලනවා වෙන්න ඕනී.' : 'One thing should be said first — this reading is most likely not being read by the chart owner. By this chart, the owner is not someone who believes in such things. Someone else is most likely reading it for them.'); else if (BEL.B >= 4 && BEL.S === 0) h += para(LANG==='si' ? 'ඔයා මේ වගේ දේවල් විශ්වාස කරන, ඒ ගැන හොයලා බලන කෙනෙක් කියලත් කේන්දරේ පැහැදිලිව පේනවා.' : 'The chart also shows clearly that you are someone who believes in these things and looks into them.'); }
     if (MARR.declare) h += para(MODE==='elder' ? (LANG==='si' ? 'විවාහය ගැන කියනවා නම් — මේ කේන්දරේ පැහැදිලිවම පේනවා විවාහ ජීවිතේ ලොකු කැඩීමක්, වෙන්වීමක් වෙලා තියෙනවා කියලා. ඒක එක පැත්තකින් විතරක් නෙමෙයි, පැති කිහිපයකින්ම තහවුරු වෙනවා.' : 'About marriage — this chart shows clearly that the marriage has broken, that a separation has happened. It is confirmed from several sides, not just one.') : (LANG==='si' ? 'විවාහය ගැන කියනවා නම් — මේ කේන්දරේ පැහැදිලිවම පේනවා ඔයාගේ විවාහ ජීවිතේ ලොකු කැඩීමක්, වෙන්වීමක් වෙලා තියෙනවා කියලා. ඒක එක පැත්තකින් විතරක් නෙමෙයි, පැති කිහිපයකින්ම තහවුරු වෙනවා.' : 'About marriage — this chart shows clearly that your marriage has broken, that a separation has happened. It is confirmed from several sides, not just one.'));
     if (CHILDREN.declare) h += para(LANG==='si' ? 'තව දෙයක් පේනවා — ඔයාට දරුවෝ ඉන්නවා කියලා. දරුවෝ පැත්ත ඔයාගේ ජීවිතේ ලොකු තැනක් අරන් තියෙනවා කියලා කේන්දරේ පැහැදිලිව පේනවා.' : 'One more thing shows — you have children. The chart clearly shows that children hold a large place in your life.');
     if (EARLY) h += para(LANG==='si' ? 'තව දෙයක් පේනවා — ඔයාගේ පළමු විවාහය වුණේ ඉතා ලාබාල වයසේදී, අවුරුදු විස්සටත් කලින්. ඒක ගෙදර අයගේ සාමාන්‍ය විදියට වුණු විවාහයක් නෙමෙයි — හිත ගිය කෙනෙක් එක්ක, තමන්ගේ කැමැත්තට ගිය එකක් කියලා පේනවා.' : 'One more thing shows — your first marriage happened very young, before the age of twenty. It was not a marriage made in the family’s usual way — the chart shows you followed your own heart.');
@@ -1378,14 +1992,34 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     } else {
       h += para(T.t9);
       for (const p of pastPs){
-        const g = groupsOf(p.lord, 'past', p);
         let s = fill(T.t10, {startYM: fmtM(p.start), endYM: fmtM(p.end), lord: pn[p.lord]});
-        s += grpLines(g, 'past', p);
+        if (MODE === 'child') {
+          const g = groupsOf(p.lord, 'past', p);
+          s += grpLines(g, 'past', p);
+        } else {
+          // Combination-method Part 2 (Phase 2, 2026-12-09): the finished
+          // period is narrated from its lord's own combinations — anchor,
+          // lordships, conjunctions, aspects, dignity, dispositor — with the
+          // RULES #20 life-stage filter on every house-tied sentence. No
+          // band theme lists, no stock life-event sentences.
+          const blk = comboBlock(p.lord, null, 4, hh2 => stageOk(hh2, p));
+          if (blk) s += ' ' + blk;
+        }
         const sk = stageKey(p); if (sk) s += ' ' + T['t14'+sk];
         const edu = eduPlain(p, p.lord); if (edu) s += ' ' + edu;
         const ads2 = antardashas(p); let best = null, worst = null;
         for (const a of ads2){ const b = J.bandOf(a.lord); if (!best || b > best.b) best = {lord: a.lord, b}; if (!worst || b < worst.b) worst = {lord: a.lord, b}; }
-        if (best && worst && best.lord !== worst.lord && best.b > worst.b) s += ' ' + fill(T.t15, {bestAD: pn[best.lord], worstAD: pn[worst.lord]});
+        if (best && worst && best.lord !== worst.lord && best.b > worst.b) {
+          // the best/worst sub-periods are illustrated by each sub-lord's
+          // own placement fact, not just named (proposal §2.5) — whenever
+          // both facts pass the period's life-stage filter (RULES #20);
+          // otherwise the plain named note is kept.
+          const ahB = J.houseOf(c.sid[best.lord]), ahW = J.houseOf(c.sid[worst.lord]);
+          if (MODE !== 'child' && stageOk(ahB, p) && stageOk(ahW, p)) {
+            const factOf = (a, tpl) => { const ah = J.houseOf(c.sid[a.lord]); return fill(tpl, {lord: pn[a.lord], h: ordH(ah), theme: PH[LANG][ah-1]}); };
+            s += ' ' + fill(T.t15f, {bestAD: pn[best.lord], worstAD: pn[worst.lord], bestFact: factOf(best, T.t15good), worstFact: factOf(worst, T.t15bad)});
+          } else s += ' ' + fill(T.t15, {bestAD: pn[best.lord], worstAD: pn[worst.lord]});
+        }
         h += para(s);
       }
     }
@@ -1396,6 +2030,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     const gCache = {};
     const groupsFor = (p) => { if (!gCache[p.lord + p.start]) gCache[p.lord + p.start] = groupsOf(p.lord, 'fut', p); return gCache[p.lord + p.start]; };
     let lastTheme = 0;
+    const usedFacts = new Set();
     for (let mi = 0; mi < 24; mi++){
       const mid = new Date(now.getFullYear(), now.getMonth() + mi, 15, 12, 0);
       const mdP = dt.periods.find(p => mid >= p.start && mid < p.end); if (!mdP) continue;
@@ -1411,6 +2046,45 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         if ([3,6,10,11].includes(uH)) adj += 0.25; if ([8,12].includes(uH)) adj -= 0.25;
       } catch(e) {}
       const score = J.bandOf(adP.lord) + 0.5 * (pdP ? J.bandOf(pdP.lord) : J.bandOf(adP.lord)) + adj;
+      let tpl;
+      if (score >= 1) tpl = mi % 2 ? T.mGood2 : T.mGood;
+      else if (score <= -1) tpl = mi % 2 ? T.mHard2 : T.mHard;
+      else tpl = mi % 2 ? T.mMix2 : T.mMix;
+      if (MODE !== 'child') {
+        // Combination-method months (Phase 2, 2026-12-09): the band label
+        // mechanics above are unchanged, but the month's content is one
+        // fact about the running sub-period lords' own combinations
+        // (RULES #34 — the sub-periods, not the great period): the lord's
+        // placement, its dispositor's placement, an aspect it receives, or
+        // its planet-in-house phala. Lords rotate PD -> AD -> MD by month
+        // and every fact sentence is used at most once, so no month line
+        // repeats and no theme repeats in consecutive months (RULES #21).
+        const lords = []; for (const Ld of [pdP ? pdP.lord : adP.lord, adP.lord, mdP.lord]) if (!lords.includes(Ld)) lords.push(Ld);
+        const rot = lords.map((_, i2) => lords[(i2 + mi) % lords.length]);
+        const cand = [];
+        for (const Ld of rot) {
+          const lh = J.houseOf(c.sid[Ld]), ls = J.signOf(Ld), dispL = SIGN_LORD[ls], dh = J.houseOf(c.sid[dispL]);
+          cand.push({ house: lh, sent: fill(T.mFa, {lord: pn[Ld], sign: signs[ls], h: ordH(lh), theme: PH[LANG][lh-1]}) });
+          if (dispL !== Ld) cand.push({ house: dh, sent: fill(T.mFd, {lord: pn[Ld], disp: pn[dispL], h: ordH(dh), theme: PH[LANG][dh-1]}) });
+          const aspL = J.aspectsOn(Ld); const aq = ['Jupiter','Saturn','Mars','Rahu'].find(q2 => aspL.includes(q2)) || aspL.find(q2 => ['Moon','Mercury','Venus'].includes(q2));
+          if (aq) cand.push({ house: lh, sent: fill(T.mFs, {q: pn[aq], lord: pn[Ld]}) });
+          const ph = COMBO[LANG].c1[Ld + '|' + lh]; if (ph) cand.push({ house: lh, sent: ph });
+        }
+        const pick = cand.find(cd => !usedFacts.has(cd.sent) && cd.house !== lastTheme && stageOk(cd.house, mdP))
+                  || cand.find(cd => !usedFacts.has(cd.sent) && stageOk(cd.house, mdP))
+                  || cand.find(cd => stageOk(cd.house, mdP));
+        if (pick) {
+          usedFacts.add(pick.sent); lastTheme = pick.house;
+          // the band label is fused with the theme clause into one sentence,
+          // so no free-standing stock sentence remains in the line — every
+          // sentence of the month line carries this chart's own theme/fact.
+          let bandLine = fill(tpl, {ym: fmtM(mid), theme: PH[LANG][pick.house - 1]});
+          bandLine = bandLine.replace(/\. ([^ ])/, (m, ch) => ' — ' + (LANG === 'en' ? ch.toLowerCase() : ch));
+          h += para(bandLine + ' ' + pick.sent);
+          continue;
+        }
+        // no stage-clean fact available: fall through to the legacy pool line
+      }
       const gA = groupsFor(adP);
       const gP = pdP ? groupsFor(pdP) : gA;
       const fb = pref => { for (const hn of pref) if (stageOk(hn, mdP)) return hn; return 1; };
@@ -1424,10 +2098,6 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       if (!themeH) themeH = fb(score >= 1 ? [10,11,9,5,2,1,4,6] : score <= -1 ? [6,8,12,1,4] : [1,4,5,9,2]);
       if (themeH === lastTheme) { const alt = fb([10,11,2,5,9,4,1,6,12,3,7,8].filter(x => x !== lastTheme)); if (alt !== lastTheme) themeH = alt; }
       lastTheme = themeH;
-      let tpl;
-      if (score >= 1) tpl = mi % 2 ? T.mGood2 : T.mGood;
-      else if (score <= -1) tpl = mi % 2 ? T.mHard2 : T.mHard;
-      else tpl = mi % 2 ? T.mMix2 : T.mMix;
       h += para(fill(tpl, {ym: fmtM(mid), theme: PH[LANG][themeH - 1]}));
     }
     h += '</div>';
@@ -1436,9 +2106,16 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     h += para(T.t16);
     if (MODE !== 'child' && ageNow < 60 && FR.pts >= 5 && !(FR.pts >= 6 && (FR.tied(curMD.lord) || FR.tied(curAD.lord)))) { let win = null; outer: for (const p of dt.periods) { if (p.end <= now) continue; if (p.start - now > 12*365.25*864e5) break; for (const a of antardashas(p)) { if (a.end <= now) continue; if (FR.tied(a.lord)) { win = a; break outer; } } } if (win) h += para(LANG==='si' ? 'විදේශගත වීම ගැන කියනවා නම් — ඒකට හොඳම අවස්ථාව එන්නේ ' + fmtM(win.start) + ' ඉඳන් ' + fmtM(win.end) + ' වෙනකම් තියෙන ' + pn[win.lord] + ' උප කාලේ ඇතුළතයි. ඒ කාලේදී විදේශයකට යන්න, එහේ පදිංචි වෙන්න පාර ඇරෙන්න ඉඩ තියෙනවා.' : 'About going abroad — the best opening for it comes inside the ' + pn[win.lord] + ' sub-period, from ' + fmtM(win.start) + ' to ' + fmtM(win.end) + '. In that window, the road to travel to a foreign country and settle there can open.'); }
     for (const p of dt.periods){ if (p.start > now && (p.start - dt.periods[0].start) < 90*365.25*864e5){
-      const g = groupsOf(p.lord, 'fut', p);
       let s = fill(T.t17, {startYM: fmtM(p.start), lord: pn[p.lord]});
-      s += grpLines(g, 'fut');
+      if (MODE === 'child') { const g = groupsOf(p.lord, 'fut', p); s += grpLines(g, 'fut'); }
+      else {
+        // Combination-method Part 4 (Phase 2, 2026-12-09): each coming
+        // period is written from its lord's own combinations, stage-filtered
+        // for the owner's age in that period (RULES #20), capped at the
+        // age-90 line by the loop condition above (RULES #11a).
+        const blk = comboBlock(p.lord, null, 6, hh2 => stageOk(hh2, p));
+        if (blk) s += ' ' + blk;
+      }
       h += para(s);
     } }
     h += '</div>';
@@ -1446,10 +2123,26 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     h += '<div class="card"><h2>' + (LANG==='si' ? 'පස්වැනි කොටස — ඔයාගේ පදනම' : 'Part 5 — Your Foundation') + '</h2>';
     const usedP = new Set();
     const lagLord = J.lordOfHouse(1); usedP.add(lagLord);
-    h += para((LANG==='si' ? 'ඔයා ඉපදුනේ ' + signs[lagSign] + ' ලග්නයෙන්. ' : 'You were born with ' + signs[lagSign] + ' as your lagna. ') + fill(T.t21, {planet: pn[lagLord], houseTheme: PH[LANG][J.houseOf(c.sid[lagLord])-1], bandWord: BW2[LANG][J.bandOf(lagLord)]}));
-    if (!usedP.has('Moon')){ usedP.add('Moon'); h += para(fill(T.t21, {planet: pn.Moon, houseTheme: PH[LANG][J.houseOf(c.sid.Moon)-1], bandWord: BW2[LANG][J.bandOf('Moon')]})); }
+    const lagHead = LANG==='si' ? 'ඔයා ඉපදුනේ ' + signs[lagSign] + ' ලග්නයෙන්. ' : 'You were born with ' + signs[lagSign] + ' as your lagna. ';
+    if (MODE === 'child') {
+      h += para(lagHead + fill(T.t21, {planet: pn[lagLord], houseTheme: PH[LANG][J.houseOf(c.sid[lagLord])-1], bandWord: BW2[LANG][J.bandOf(lagLord)]}));
+    } else {
+      // Combination-method Part 5 heads (Phase 2, 2026-12-09): the lagna
+      // lord, the Moon and the strongest planet are written from their own
+      // combinations instead of the stock t21 label sentence. The verdict
+      // paragraphs below (mother, father, married life, mind) are the
+      // verdict layer's and stay exactly as they were.
+      const lb = comboBlock(lagLord, null, 4); h += para(lagHead + lb);
+    }
+    if (!usedP.has('Moon')){ usedP.add('Moon');
+      if (MODE === 'child') h += para(fill(T.t21, {planet: pn.Moon, houseTheme: PH[LANG][J.houseOf(c.sid.Moon)-1], bandWord: BW2[LANG][J.bandOf('Moon')]}));
+      else { const mb = comboBlock('Moon', null, 3); if (mb) h += para(mb); }
+    }
     let strongK = null; for (const k of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) if (!usedP.has(k) && (strongK === null || J.bandOf(k) > J.bandOf(strongK))) strongK = k;
-    if (strongK) h += para(LANG==='si' ? 'ඔයාගේ ශක්තිමත්ම ග්‍රහයා ' + fill(T.t21, {planet: pn[strongK], houseTheme: PH[LANG][J.houseOf(c.sid[strongK])-1], bandWord: BW2[LANG][J.bandOf(strongK)]}) : fill(T.t21s, {planet: pn[strongK], houseTheme: PH[LANG][J.houseOf(c.sid[strongK])-1], bandWord: BW2[LANG][J.bandOf(strongK)]}));
+    if (strongK) {
+      if (MODE === 'child') h += para(LANG==='si' ? 'ඔයාගේ ශක්තිමත්ම ග්‍රහයා ' + fill(T.t21, {planet: pn[strongK], houseTheme: PH[LANG][J.houseOf(c.sid[strongK])-1], bandWord: BW2[LANG][J.bandOf(strongK)]}) : fill(T.t21s, {planet: pn[strongK], houseTheme: PH[LANG][J.houseOf(c.sid[strongK])-1], bandWord: BW2[LANG][J.bandOf(strongK)]}));
+      else { const sb = comboBlock(strongK, null, 4); h += para(fill(T.tStrong, {planet: pn[strongK]}) + (sb ? ' ' + sb : '')); }
+    }
     if (MODE !== 'child' && MOTHER.afflicted) h += para((LANG==='si' ? '<b>අම්මා ගැන:</b> ' : '<b>About the mother:</b> ') + (LANG==='si' ? 'අම්මා ගැන ගැඹුරින් බලනවා නම් — අම්මා එක්ක සම්බන්ධය දුරස් වෙලා, එයාගේ සෙනෙහසයි සහයෝගයයි ජීවිතේට ලැබිලා තියෙන්නේ අඩුවෙන් කියලා පේනවා.' : 'Looking deeply at the mother — the bond with the mother has grown distant, and her love and support have reached this life only a little.'));
     if (MODE !== 'child' && MOTHER.supportive) h += para((LANG==='si' ? '<b>අම්මා ගැන:</b> ' : '<b>About the mother:</b> ') + (LANG==='si' ? 'අම්මා ඔයාගේ ජීවිතේ ලොකුම හයියක් — එයාගේ සෙනෙහසයි සහයෝගයයි ඔයාට හොඳින්ම ලැබිලා තියෙනවා කියලා පේනවා.' : 'The mother is one of the greatest strengths in your life — her love and support have reached you well.'));
     if (MODE !== 'child' && FATHER.afflicted) h += para((LANG==='si' ? '<b>තාත්තා ගැන:</b> ' : '<b>About the father:</b> ') + (LANG==='si' ? 'තාත්තා ගැන ගැඹුරින් බලනවා නම් — තාත්තා එක්ක සම්බන්ධය දුරස් වෙලා, එයාගේ සහයෝගයයි උපකාරයයි ජීවිතේට ලැබිලා තියෙන්නේ අඩුවෙන් කියලා පේනවා.' : 'Looking deeply at the father — the bond with the father has grown distant, and his support and help have reached this life only a little.'));
@@ -1479,10 +2172,22 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     h += '<div class="card"><h2>' + (LANG==='si' ? 'හයවැනි කොටස — ඔයාගේ ග්‍රහයෝ' : 'Part 6 — Your Planets') + '</h2>';
     h += para(T.t20);
     for (const k of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']){
-      let s = fill(T.t21, {planet: pn[k], houseTheme: PH[LANG][J.houseOf(c.sid[k])-1], bandWord: BW2[LANG][J.bandOf(k)]});
-      if (!['Sun','Rahu','Ketu'].includes(k) && J.combust(k) && !(k==='Moon' && J.moonWeak())) s += ' ' + fill(T.t22a, {planet: pn[k]});
+      let s;
+      if (MODE === 'child') {
+        s = fill(T.t21, {planet: pn[k], houseTheme: PH[LANG][J.houseOf(c.sid[k])-1], bandWord: BW2[LANG][J.bandOf(k)]});
+        if (!['Sun','Rahu','Ketu'].includes(k) && J.combust(k) && !(k==='Moon' && J.moonWeak())) s += ' ' + fill(T.t22a, {planet: pn[k]});
+        if (k==='Moon' && J.moonWeak()) s += ' ' + T.t22c;
+      } else {
+        // Combination-method Part 6 (Phase 2, 2026-12-09): each planet's
+        // paragraph is composed from that planet's own combinations —
+        // placement, lordships, conjunctions, aspects received, dignity,
+        // dispositor. Dignity is stated from dignity() itself (the
+        // composer's dignity sentences), never as a stock band label:
+        // a debilitated planet can only ever receive the debilitated /
+        // bhanga sentence, an exalted planet only the exalted sentence.
+        s = '<b>' + pn[k] + '</b> — ' + comboBlock(k, null, 7);
+      }
       if ((k==='Rahu' || k==='Ketu') && J.houseOf(c.sid[k]) === 4) s += ' ' + fill(T.t22b, {planet: pn[k]});
-      if (k==='Moon' && J.moonWeak()) s += ' ' + T.t22c;
       const mnk = J.modernNote(k); if (mnk) s += ' ' + mnk;
       h += para(s);
     }
