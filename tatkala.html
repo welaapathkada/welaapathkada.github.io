@@ -110,7 +110,6 @@ th{color:var(--gold2);background:rgba(201,162,39,.12)}
 
 <label class="tklab"><span class="tx-si">ඔබ සිටින ස්ථානය</span><span class="tx-en">Where you are now</span></label>
 <select id="tk-place" class="tksel"></select>
-<button type="button" id="tk-geo" class="tkbtn2">📍 <span class="tx-si">මා සිටින ස්ථානය භාවිතා කරන්න</span><span class="tx-en">Use my current location</span></button>
 
 <button type="button" id="tk-cast" class="tkbtn"><span class="tx-si">මේ මොහොතේ සටහන බලන්න</span><span class="tx-en">See this moment's chart</span></button>
 
@@ -344,8 +343,12 @@ function karanaName(elong){
 }
 
 var TK_GEO = null;
+var TK_LAST_PLACE = null;
 function fillPlaces(){
   var sel = tkEl('tk-place'); sel.innerHTML='';
+  var go = document.createElement('option');
+  go.value = 'geo'; go.textContent = '📍 ' + (TK_LANG==='si' ? 'මගේ වර්තමාන ස්ථානය' : 'My current location');
+  sel.appendChild(go);
   var defIdx = 0;
   HOSPITALS.forEach(function(h, i){
     var o = document.createElement('option');
@@ -523,18 +526,40 @@ function renderTatkala(){
 }
 
 tkEl('tk-cast').addEventListener('click', castTatkala);
-tkEl('tk-geo').addEventListener('click', function(){
-  if (!navigator.geolocation) return;
-  navigator.geolocation.getCurrentPosition(function(pos){
-    TK_GEO = {label: TK_LANG==='si' ? 'මගේ වර්තමාන ස්ථානය' : 'My current location', lat: pos.coords.latitude, lon: pos.coords.longitude, tz: -new Date().getTimezoneOffset()/60, sl: false};
-    var sel = tkEl('tk-place');
-    var o = document.createElement('option'); o.value='geo'; o.textContent = TK_GEO.label;
-    sel.appendChild(o); sel.value = 'geo';
-  });
+function tkSetGeo(pos){
+  var lat = pos.coords.latitude, lon = pos.coords.longitude;
+  var best = null, bd = 1e9;
+  HOSPITALS.forEach(function(h){ var d = (h[3]-lat)*(h[3]-lat) + (h[4]-lon)*(h[4]-lon); if (d < bd){ bd = d; best = h; } });
+  var near = best ? best[0]+' — '+best[2] : '';
+  TK_GEO = {label: (TK_LANG==='si' ? 'මගේ වර්තමාන ස්ථානය' : 'My current location') + (near ? ' ('+(TK_LANG==='si'?'ආසන්නතම':'nearest')+': '+near+')' : ''), lat: lat, lon: lon, tz: -new Date().getTimezoneOffset()/60, sl: false, nearLat: best?best[3]:lat, nearLon: best?best[4]:lon};
+  // If the nearest known place is within ~25 km and the device clock is not on Sri Lanka time, still use device tz; if it IS a Sri Lanka place and device tz differs, prefer the place tz.
+  var sel = tkEl('tk-place');
+  var old = sel.querySelector('option[value="geo"]'); if (old) old.remove();
+  var o = document.createElement('option'); o.value='geo'; o.textContent = TK_GEO.label;
+  sel.appendChild(o); sel.value = 'geo';
+}
+tkEl('tk-place').addEventListener('change', function(){
+  var sel = tkEl('tk-place');
+  if (sel.value === 'geo'){
+    if (TK_GEO){ return; }
+    if (!navigator.geolocation){ if (TK_LAST_PLACE) sel.value = TK_LAST_PLACE; return; }
+    navigator.geolocation.getCurrentPosition(tkSetGeo, function(){ if (TK_LAST_PLACE) sel.value = TK_LAST_PLACE; }, {timeout: 10000});
+  } else {
+    TK_LAST_PLACE = sel.value;
+  }
 });
+// If location permission was already granted before, use the current location automatically.
+if (navigator.permissions && navigator.permissions.query){
+  navigator.permissions.query({name:'geolocation'}).then(function(st){
+    if (st.state === 'granted' && navigator.geolocation){
+      navigator.geolocation.getCurrentPosition(tkSetGeo, function(){}, {timeout: 8000});
+    }
+  }).catch(function(){});
+}
 document.getElementById('lb-en').addEventListener('click', function(){ TK_LANG='en'; renderTatkala(); });
 document.getElementById('lb-si').addEventListener('click', function(){ TK_LANG='si'; renderTatkala(); });
 fillPlaces();
+TK_LAST_PLACE = tkEl('tk-place').value;
 
 </script>
 <script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
