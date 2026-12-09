@@ -425,6 +425,95 @@ function antardashas(md){
 if (typeof module !== 'undefined') module.exports = { computeChart, dashaTimeline, antardashas, SIGNS_SI, NAK, PNAME_SI };
 </script>
 <script src="hospitals.js"></script>
+<style>
+.wk-wall{margin:22px -10px 0;border:1px solid rgba(201,162,39,.55);border-radius:14px;padding:24px 12px 18px;text-align:center;background:radial-gradient(ellipse 85% 55% at 50% -5%,rgba(230,198,92,.22),rgba(230,198,92,0) 70%),linear-gradient(180deg,var(--panel2),var(--panel));box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.wk-motif{display:block;width:50px;height:50px;margin:0 auto 10px}
+#story .wk-wall h2,.wk-wall h2{border-bottom:0;padding-bottom:0;margin:0 0 8px;text-align:center}
+.wk-wall p.wk-body{margin:0 auto;max-width:32em;text-align:center}
+#story .wk-wall p.wk-body{font-size:1rem;line-height:1.7}
+.wk-note{margin:10px 0 0;font-size:.85rem;color:#b8ab84;text-align:center}
+.wk-deep{margin:14px 0 0;text-align:center;color:#e6c65c;font-size:1rem;font-weight:600}
+.wk-dia{display:inline-block;width:9px;height:9px;vertical-align:middle;margin:0 9px}
+.wk-btnrow{text-align:center;margin:16px 0 0}
+.wk-gbtn{display:inline-flex;align-items:center;gap:5px;background:#ffffff;color:#1f1f1f;border:1px solid #dadce0;border-radius:999px;padding:10px 11px;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.35);white-space:nowrap;max-width:100%}
+.wk-gbtn svg{width:15px;height:15px;flex:0 0 auto;display:block}
+.wk-gmain{font-size:.82rem;font-weight:700;white-space:nowrap;letter-spacing:-.015em}
+.wk-gsub{font-size:.65rem;font-weight:600;color:#5f6368;white-space:nowrap}
+.wk-inline-auth{font-size:.92rem;text-align:right;color:#b8ab84}
+</style>
+<script>
+/* Welapathkada — Google sign-in via Supabase GoTrue REST (no SDK).
+   Session lives in localStorage 'wk-auth' {access_token, refresh_token,
+   expires_at, name, email}. The chart and Part 1 of a reading stay free;
+   Parts 2–6 open only with a session. */
+(function(){
+  var SB='https://wnmpwgtxhelhmmjdmtyl.supabase.co', KEY='sb_publishable_rTQKUOU5Apze560o0uZEaQ_OeNQs2MX', LS='wk-auth';
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function load(){ try{ var s=JSON.parse(localStorage.getItem(LS)||'null'); return (s&&s.access_token)?s:null; }catch(e){ return null; } }
+  function save(s){ try{ if(s) localStorage.setItem(LS,JSON.stringify(s)); else localStorage.removeItem(LS); }catch(e){} }
+  function expired(s){ return !s.expires_at || Date.now() > s.expires_at*1000 - 30000; }
+  function session(){ var s=load(); if(!s) return null; if(expired(s)) return null; return s; }
+  function nameOf(u){ var m=(u&&u.user_metadata)||{}; return m.full_name||m.name||''; }
+  function adopt(d){
+    if(!d||!d.access_token) return false;
+    save({access_token:d.access_token, refresh_token:d.refresh_token||'', expires_at:d.expires_at||(Math.floor(Date.now()/1000)+(d.expires_in||3600)), name:nameOf(d.user), email:(d.user&&d.user.email)||''});
+    return true;
+  }
+  var ready=(function(){
+    var h=location.hash||'';
+    if(h.indexOf('access_token=')>=0){
+      var p=new URLSearchParams(h.replace(/^#\/?/,''));
+      var at=p.get('access_token'), rt=p.get('refresh_token')||'', ex=parseInt(p.get('expires_at')||'0',10), ei=parseInt(p.get('expires_in')||'0',10);
+      try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+      if(at){
+        return fetch(SB+'/auth/v1/user',{headers:{'apikey':KEY,'Authorization':'Bearer '+at}})
+          .then(function(r){ return r.ok?r.json():null; })
+          .then(function(u){
+            if(u&&u.id) save({access_token:at, refresh_token:rt, expires_at:ex||(Math.floor(Date.now()/1000)+(ei||3600)), name:nameOf(u), email:u.email||''});
+            else save(null);
+          }).catch(function(){ save(null); });
+      }
+    }
+    var s=load();
+    if(s&&expired(s)&&s.refresh_token){
+      return fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})})
+        .then(function(r){ return r.ok?r.json():null; })
+        .then(function(d){ if(!adopt(d)) save(null); })
+        .catch(function(){ save(null); });
+    }
+    return Promise.resolve();
+  })();
+  function signIn(){
+    var redir=location.href.split('#')[0];
+    location.href=SB+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(redir);
+  }
+  function signOut(){ save(null); location.reload(); }
+  var G='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+  function gbtn(){
+    return '<button type="button" class="wk-gbtn" onclick="WKAuth.signIn()">'+G+'<span class="wk-gmain">Google එකෙන් log වෙන්න</span><span class="wk-gsub">· Continue with Google</span></button>';
+  }
+  var WKMOTIF='<svg class="wk-motif" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#c9a227" stroke-width="1.3" opacity=".8"/><circle cx="26" cy="26" r="20.5" fill="none" stroke="#c9a227" stroke-width=".6" opacity=".4"/><path d="M21.2 25.2v-3a4.8 4.8 0 0 1 9.6 0v3" fill="none" stroke="#e6c65c" stroke-width="1.8" stroke-linecap="round"/><rect x="19.2" y="25.2" width="13.6" height="10.4" rx="2.2" fill="none" stroke="#e6c65c" stroke-width="1.8"/><circle cx="26" cy="29.4" r="1.6" fill="#e6c65c"/><path d="M26 30.8v1.8" stroke="#e6c65c" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var WKDIA='<svg class="wk-dia" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z" fill="#e6c65c"/></svg>';
+  function wallHTML(lang){
+    var si=(lang!=='en');
+    return '<div class="wk-wall">'+WKMOTIF+'<h2>'+(si?'සම්පූර්ණ කතාව අගුළු අරින්න':'Unlock the full reading')+'</h2>'
+      +'<p class="txt wk-body">'+(si
+        ? 'අතීතය, මාසෙන් මාසෙ කියවීම සහ ඉදිරියත් ඇතුළු සම්පූර්ණ කතාවම නොමිලේයි.'
+        : 'The complete reading — past, month by month and future — is free.')+'</p>'
+      +'<p class="wk-btnrow">'+gbtn()+'</p>'
+      +'<p class="wk-note">'+(si
+        ? 'Google ගිණුමෙන් log වෙන්න — තත්පර කීපයයි යන්නේ.'
+        : 'Sign in with Google — it takes a few seconds.')+'</p></div>'
+      +'<p class="wk-deep">'+WKDIA+(si?'ගැඹුරු විමර්ශනය ලඹාගන්න':'To receive the deep analysis')+WKDIA+'</p>';
+  }
+  function userLineHTML(lang){
+    var s=session(); if(!s) return '';
+    var si=(lang!=='en');
+    return '<p class="txt wk-inline-auth">'+(si?'Log වෙලා ඉන්නේ: ':'Signed in as ')+'<b>'+esc(s.name||s.email||'')+'</b> · <a href="#" onclick="WKAuth.signOut();return false;">Log out</a></p>';
+  }
+  window.WKAuth={ready:ready, session:session, signIn:signIn, signOut:signOut, wallHTML:wallHTML, userLineHTML:userLineHTML, gbtn:gbtn};
+})();
+</script>
 <script>
 const PLACES = [
 ['කොළඹ','Colombo',6.9271,79.8612],
@@ -897,6 +986,7 @@ function render(L){
   const curMD=dt.periods.find(p=>now>=p.start&&now<p.end);
   const ads=antardashas(curMD); const curAD=ads.find(a=>now>=a.start&&now<a.end);
   rd+='<p class="txt"><b>'+u.now+':</b> '+pn[curMD.lord]+' '+(LANG==='si'?'මහා දශාව':'mahadasha')+' ('+fmtM(curMD.start)+' – '+fmtM(curMD.end)+'), '+pn[curAD.lord]+' '+(LANG==='si'?'අන්තර් දශාව':'antardasha')+' ('+fmtM(curAD.start)+' – '+fmtM(curAD.end)+'). '+periodJudge(curMD.lord, 'now', curMD)+' '+(LANG==='si'?pn[curAD.lord]+' අන්තර් දශාවේ බලපෑම: ':'Antardasha of '+pn[curAD.lord]+': ')+periodJudge(curAD.lord, 'now', curAD)+'</p>';
+  if (window.WKAuth && WKAuth.session()) {
   const notes=[]; const Y=YOGA_TXT[LANG];
   const jupFromMoon=((signOf('Jupiter')-moonS+12)%12)+1;
   if ([1,4,7,10].includes(jupFromMoon)) notes.push(Y.gaja);
@@ -921,6 +1011,9 @@ function render(L){
   for (const p of dt.periods){ if (p.end<=now && (p.start - dt.periods[0].start) < 90*365.25*864e5){ const st = J.stageFor(p); rd+='<p class="txt">• <b>'+pn[p.lord]+'</b> ('+fmtM(p.start)+' – '+fmtM(p.end)+'): '+periodJudge(p.lord, 'past', p)+' '+adStrip(p)+(st?' '+st:'')+'</p>'; } }
   const fut=dt.periods.find(p=>p.start>now);
   if (fut) rd+='<p class="txt" style="margin-top:10px"><b>'+u.future+':</b> '+pn[fut.lord]+' — '+fmtM(fut.start)+' '+u.starts+'. '+periodJudge(fut.lord, 'fut', fut)+'</p>';
+  } else {
+    rd += WKAuth.wallHTML(LANG);
+  }
   document.getElementById('reading').innerHTML=rd;
   const db=document.querySelector('#dtable tbody'); db.innerHTML='';
   for (const p of dt.periods){ if (!((p.start - dt.periods[0].start) < 90*365.25*864e5)) continue; const tr=document.createElement('tr'); if (now>=p.start&&now<p.end) tr.className='now'; tr.innerHTML='<td>'+pn[p.lord]+'</td><td>'+fmtM(p.start)+'</td><td>'+fmtM(p.end)+'</td>'; db.appendChild(tr); }
