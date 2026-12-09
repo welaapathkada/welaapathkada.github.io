@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>විවාහ පොරොන්දම බලන හැටි | Marriage Matching (Porondam) — වේලාපත්කඩ</title>
+<link rel="canonical" href="https://welaapathkada.github.io/porondam.html">
+<meta name="description" content="How traditional marriage matching (Ashtakoota porondam) is calculated: the eight kutas out of 36 points — varna, vashya, tara, yoni, graha maitri, gana, bhakoota, nadi — and its limits. In Sinhala and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Sinhala:wght@600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05081a;--bg2:#0a1030;--panel:#0c142e;--panel2:#131f42;--gold:#c9a227;--gold2:#f0d47a;--gold3:#ffe9a8;--text:#f2f4fa;--muted:#a7b2cc;--line:#26355e;--violet:#5b3a9e;--radius:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background-color:var(--bg);background-image:radial-gradient(1100px 520px at 88% -60px,rgba(201,162,39,.14),transparent 60%),radial-gradient(900px 620px at -10% 30%,rgba(91,58,158,.28),transparent 60%),radial-gradient(1px 1px at 22px 34px,rgba(255,255,255,.55) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 130px 90px,rgba(255,255,255,.35) 50%,transparent 51%),radial-gradient(1px 1px at 240px 150px,rgba(255,255,255,.45) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 320px 60px,rgba(255,255,255,.3) 50%,transparent 51%),radial-gradient(1px 1px at 70px 190px,rgba(255,255,255,.4) 50%,transparent 51%);background-size:auto,auto,380px 260px,380px 260px,380px 260px,380px 260px,380px 260px;color:var(--text);font-family:'Noto Sans Sinhala',system-ui,sans-serif;line-height:1.65}
+.topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid rgba(201,162,39,.45);background:rgba(5,8,26,.82);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+.topbar .wm{height:44px;width:auto}
+.topbar nav{display:flex;gap:20px;margin-left:auto;flex-wrap:wrap}
+.topbar nav a{color:var(--text);text-decoration:none;font-size:.95rem;font-weight:600}
+.topbar nav a:hover{color:var(--gold2)}
+.langbar{display:flex;gap:6px}
+.langbar button{width:auto;padding:7px 16px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:700;cursor:pointer;font-family:inherit;font-size:.92rem}
+.langbar button.on{background:linear-gradient(180deg,#e6c65c,#b8860b);color:#0a1120;border-color:transparent}
+.band{height:56px;background:radial-gradient(760px 220px at 82% 0%,rgba(201,162,39,.20),transparent 62%),radial-gradient(680px 260px at 8% 115%,rgba(91,58,158,.38),transparent 62%),linear-gradient(180deg,#081026 0%,#05081a 100%);border-bottom:1px solid rgba(201,162,39,.28)}
+.wrap{max-width:760px;margin:0 auto;padding:26px 16px 60px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:28px;margin-top:22px;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+h1{font-family:'Noto Serif Sinhala',Georgia,serif;color:var(--gold3);font-size:1.55rem;margin-bottom:12px}
+h2{font-family:'Noto Serif Sinhala',Georgia,serif;color:var(--gold2);font-size:1.25rem;margin:22px 0 8px}
+p.txt{margin:12px 0;font-size:1.02rem;line-height:1.9}
+.tx-en{display:none}
+.back{display:inline-block;margin-top:18px;color:var(--gold2);font-weight:700;text-decoration:none}
+.back:hover{color:var(--gold3)}
+.foot-wrap{margin-top:44px;border-top:1px solid rgba(201,162,39,.35);padding-top:26px;text-align:center}
+.foot-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 24px;margin-bottom:14px}
+.foot-nav a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:600}
+.foot-nav a:hover{color:var(--gold2)}
+footer{text-align:center;color:var(--muted);font-size:.85rem}
+@media (max-width:720px){.topbar{justify-content:center}.topbar nav{flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-left:0}.card{padding:22px 18px}}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.98rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{color:var(--gold2);background:rgba(201,162,39,.12)}
+.note{border-left:3px solid var(--gold);background:rgba(201,162,39,.06);border-radius:0 12px 12px 0;padding:10px 14px;margin:16px 0;color:var(--muted);font-size:.97rem}
+
+</style>
+<link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+<div class="topbar">
+<img class="wm" src="wordmark.png" alt="Welapathkada">
+<nav>
+<a href="index.html">Chart</a>
+<a href="index.html#offers">Services</a>
+<a href="reading.html">Reading</a>
+<a href="articles.html">Articles</a>
+<a href="contact.html">Contact</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+<div class="langbar"><button id="lb-si" class="on">සිංහල</button><button id="lb-en">English</button></div>
+</div>
+
+<div class="band"></div>
+<div class="wrap">
+<div class="card">
+
+<h1><span class="tx-si">විවාහ පොරොන්දම බලන හැටි</span><span class="tx-en">How Marriage Matching (Porondam) Is Checked</span></h1>
+
+<p class="txt tx-si">විවාහයකට පෙර දෙදෙනෙකුගේ කේන්දර ගැළපේදැයි බැලීම ලංකාවේ සහ ඉන්දියාවේ පැරණි සම්ප්‍රදායකි. එහි ප්‍රධාන ක්‍රමය "පොරොන්දම්" බැලීමයි — එය පදනම් වන්නේ බොහෝ දුරට දෙදෙනාගේම <b>සඳු සහ උපන් නැකත</b> මතය. වැඩිපුරම භාවිතා වන ක්‍රමය උතුරු ඉන්දියානු සම්ප්‍රදායේ "අෂ්ටකූට" ක්‍රමයයි: කරුණු අටක් පරීක්ෂා කර, මුළු ලකුණු 36කින් ලකුණු දෙනු ලැබේ.</p>
+<p class="txt tx-en">Checking whether two people's charts agree before a marriage is an old tradition in Sri Lanka and India. Its main method is "porondam" matching — based mostly on the two people's <b>Moon and birth nakshatra</b>. The most widely used system is the North Indian "Ashtakoota" method: eight factors are checked and points are given out of a total of 36.</p>
+
+<h2><span class="tx-si">අෂ්ටකූට — කරුණු අට</span><span class="tx-en">Ashtakoota — the Eight Factors</span></h2>
+
+<div class="tx-si"><table><tr><th>කූටය</th><th>උපරිම ලකුණු</th><th>කුමක්ද බලන්නේ</th></tr><tr><td>වර්ණ</td><td>1</td><td>දෙදෙනාගේ ස්වභාවයේ සහ ජීවිත අරමුණු වල මට්ටම</td></tr><tr><td>වශ්‍ය</td><td>2</td><td>එකිනෙකා කෙරෙහි ඇති ආකර්ෂණය සහ බලපෑම</td></tr><tr><td>තාරා (දින)</td><td>3</td><td>උපන් නැකත් දෙක අතර ඇති සුබ සම්බන්ධය</td></tr><tr><td>යෝනි</td><td>4</td><td>ශාරීරික සහ ස්වභාවික ගැළපීම (නැකතේ සත්ත්ව සංකේතයෙන්)</td></tr><tr><td>ග්‍රහ මෛත්‍රී</td><td>5</td><td>සඳු සිටි රාශි අධිපතියන් දෙදෙනා අතර මිත්‍රත්වය — හිතේ ගැළපීම</td></tr><tr><td>ගණ</td><td>6</td><td>ස්වභාව වර්ගය — දේව, මනුෂ්‍ය, රාක්ෂස ගණ</td></tr><tr><td>භකූට (රාශි)</td><td>7</td><td>සඳු රාශි දෙක අතර දුර සහ සම්බන්ධය</td></tr><tr><td>නාඩි</td><td>8</td><td>ආදි, මධ්‍ය, අන්ත නාඩි — සෞඛ්‍ය සහ පරම්පරාව සම්බන්ධ සාම්ප්‍රදායික මිනුම</td></tr></table></div>
+<div class="tx-en"><table><tr><th>Kuta</th><th>Max points</th><th>What it checks</th></tr><tr><td>Varna</td><td>1</td><td>The level of temperament and life aims of the two</td></tr><tr><td>Vashya</td><td>2</td><td>Attraction and influence over each other</td></tr><tr><td>Tara (Dina)</td><td>3</td><td>The auspicious relation between the two birth stars</td></tr><tr><td>Yoni</td><td>4</td><td>Physical and instinctive compatibility (from the nakshatra's animal symbol)</td></tr><tr><td>Graha Maitri</td><td>5</td><td>Friendship between the two Moon-sign lords — mental compatibility</td></tr><tr><td>Gana</td><td>6</td><td>Temperament class — Deva, Manushya, Rakshasa gana</td></tr><tr><td>Bhakoota (Rashi)</td><td>7</td><td>The distance and relation between the two Moon signs</td></tr><tr><td>Nadi</td><td>8</td><td>Adi, Madhya, Antya nadi — the traditional measure tied to health and lineage</td></tr></table></div>
+
+<p class="txt tx-si">ලකුණු එකතු කර මුළු එකතුව 36න් කීයදැයි බලනු ලැබේ. සාම්ප්‍රදායිකව ලකුණු 18ක් හෝ ඊට වැඩි නම් ගැළපීම "හොඳ" ලෙස සැලකේ; 18ට අඩු නම් දුර්වල ලෙස සැලකේ. මේ අටෙන් <b>ගණ</b> සහ <b>නාඩි</b> කරුණු දෙකට විශේෂ බරක් දෙනු ලැබේ — නාඩි දෙකම එකම වීම (නාඩි දෝෂය) සාම්ප්‍රදායිකව බරපතළ අගැළපීමක් ලෙස සැලකේ.</p>
+<p class="txt tx-en">The points are added and the total out of 36 is seen. Traditionally, 18 points or more is considered a "good" match; below 18, a weak one. Of the eight, special weight is given to <b>Gana</b> and <b>Nadi</b> — both partners having the same nadi (Nadi dosha) is traditionally treated as a serious mismatch.</p>
+
+<h2><span class="tx-si">ගණ පොරොන්දම</span><span class="tx-en">The Gana Match</span></h2>
+
+<p class="txt tx-si">නැකත් 27 ස්වභාවය අනුව වර්ග තුනකට බෙදේ: <b>දේව ගණ</b> (මෘදු, සාමකාමී ස්වභාවය), <b>මනුෂ්‍ය ගණ</b> (ප්‍රායෝගික, මිශ්‍ර ස්වභාවය) සහ <b>රාක්ෂස ගණ</b> (තීව්‍ර, දැඩි ස්වභාවය). එකම ගණයට ලකුණු හයම ලැබේ; දේව-මනුෂ්‍ය සංයෝජනයට අර්ධ ලකුණු ලැබේ; රාක්ෂස-දේව සංයෝජනයට සාම්ප්‍රදායිකව ලකුණු නොලැබේ. මෙය කෙනෙකු "හොඳ" හෝ "නරක" යැයි තීරණය කිරීමක් නොවේ — එය ස්වභාවයන් දෙක එකට ජීවත් වීමේ පහසුව මැනීමේ සාම්ප්‍රදායික උත්සාහයක් පමණි.</p>
+<p class="txt tx-en">The 27 nakshatras are divided by temperament into three classes: <b>Deva gana</b> (gentle, peace-loving), <b>Manushya gana</b> (practical, mixed) and <b>Rakshasa gana</b> (intense, strong-willed). The same gana gets all six points; a Deva–Manushya pairing gets half; a Rakshasa–Deva pairing traditionally gets none. This is not a judgement that anyone is "good" or "bad" — it is only a traditional attempt to measure how easily two temperaments live together.</p>
+
+<h2><span class="tx-si">පොරොන්දමේ සීමාව — අවංකව</span><span class="tx-en">The Limit of Porondam — Honestly</span></h2>
+
+<p class="txt tx-si">මෙහිදී අවංකව කිව යුතු දෙයක් තිබේ. පොරොන්දම් ක්‍රමය බලන්නේ සඳු සහ නැකත පමණි — එය සම්ප්‍රදායේ <b>එක් ස්ථරයක් පමණි</b>. එය දෙදෙනාගේ මුළු කේන්දර දෙකම බලන්නේ නැත: 7 වන භාවය (විවාහ භාවය), එහි අධිපතියා, සිකුරුගේ තැන, කුජගේ පිහිටීම, සහ දෙදෙනාගේ දශා කාලයන් එකට ගැළපේද යන්න පොරොන්දමෙන් නොපෙනේ. ඒ නිසා ලකුණු අඩු වීම විවාහයක් අසාර්ථක වන බවට තීරණයක් නොවේ; ලකුණු වැඩි වීමත් සාර්ථකත්වයට සහතිකයක් නොවේ. සම්පූර්ණ විග්‍රහයකදී පොරොන්දම ආරම්භක පරීක්ෂාවක් ලෙස ගෙන, ඉන් පසුව කේන්දර දෙකම ගැඹුරින් බැලිය යුතුය.</p>
+<p class="txt tx-en">Something must be said honestly here. The porondam system looks only at the Moon and the nakshatra — it is <b>one layer of the tradition only</b>. It does not examine the two full charts: the 7th house (the house of marriage), its lord, Venus's placement, Mars's position, and whether the two people's dasha periods fit together do not appear in porondam. So a low score is not a verdict that a marriage will fail, and a high score is not a guarantee of success either. In a complete analysis, porondam is taken as a first check, and then both charts must be read deeply.</p>
+
+<p class="note tx-si">මෙම ලිපිය සම්ප්‍රදායික ක්‍රමය පැහැදිලි කිරීමක් පමණි. කිසිම ලකුණු ගණනක් මිනිසුන් දෙදෙනෙකුගේ අනාගතය තීරණය කරන්නේ නැත.</p>
+<p class="note tx-en">This article only explains the traditional method. No points total decides the future of two people.</p>
+
+<a class="back" href="articles.html"><span class="tx-si">← ලිපි වෙත</span><span class="tx-en">← Back to articles</span></a>
+<a class="back" href="index.html" style="margin-left:16px"><span class="tx-si">ඔබේ කේන්දරය බලන්න →</span><span class="tx-en">Get your reading →</span></a>
+</div>
+<div class="foot-wrap"><nav class="foot-nav"><a href="index.html">Chart</a><a href="index.html#offers">Services</a><a href="articles.html">Articles</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
+<footer>Welapathkada — calculated by the traditional Lahiri method.</footer></div>
+</div>
+
+<script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+var BLOCK_TAGS={P:1,DIV:1,TABLE:1,H1:1,H2:1,H3:1,UL:1,OL:1,LI:1,SECTION:1,ARTICLE:1};
+function txLang(en){document.querySelectorAll('.tx-si').forEach(function(e){e.style.display=en?'none':(BLOCK_TAGS[e.tagName]?'block':'inline')});document.querySelectorAll('.tx-en').forEach(function(e){e.style.display=en?(BLOCK_TAGS[e.tagName]?'block':'inline'):'none'});document.getElementById('lb-si').classList.toggle('on',!en);document.getElementById('lb-en').classList.toggle('on',en);}
+document.getElementById('lb-en').addEventListener('click',function(){txLang(true)});
+document.getElementById('lb-si').addEventListener('click',function(){txLang(false)});
+</script>
+</body>
+</html>
