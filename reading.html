@@ -115,7 +115,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
 </style><link rel="icon" type="image/png" href="favicon.png">
 </head><body>
 <div class="topbar">
-<span class="wmshine"><img class="wm" src="wordmark.png" alt="වේලාපත්කඩ — Welapathkada"></span>
+<a href="index.html" class="wmlink" aria-label="Welapathkada — Home"><span class="wmshine"><img class="wm" src="wordmark.png" alt="වේලාපත්කඩ — Welapathkada"></span></a>
 <nav>
 <a href="index.html">Chart</a>
 <a href="index.html">Home</a>
@@ -182,7 +182,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
 
 <div style="display:none">
 <div class="topbar">
-<span class="wmshine"><img class="wm" src="wordmark.png" alt="වේලාපත්කඩ — Welapathkada"></span>
+<a href="index.html" class="wmlink" aria-label="Welapathkada — Home"><span class="wmshine"><img class="wm" src="wordmark.png" alt="වේලාපත්කඩ — Welapathkada"></span></a>
 <nav>
 <a href="#formcard"><span class="tx-si">කේන්දරය</span><span class="tx-en">Chart</span></a>
 <a href="#offers"><span class="tx-si">සේවා</span><span class="tx-en">Services</span></a>
@@ -240,7 +240,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
 
 <div class="card">
 <h2 id="t-dasha">දශා කාල සටහන</h2>
-<div class="small" id="t-dnote">සඳු ඉන්න නැකතෙන් පටන් ගන්න විංශෝත්තරී දශාව. දැන් යන කාලය තදින් පෙන්වා ඇත.</div>
+<div class="small" id="t-dnote">සඳු සිටින නැකතෙන් ආරම්භ වන විංශෝත්තරී දශාව. දැනට පවතින කාලය තදින් පෙන්වා ඇත.</div>
 <table id="dtable" style="margin-top:10px"><thead><tr><th id="t-d1">දශාව</th><th id="t-d2">පටන්</th><th id="t-d3">අවසන්</th></tr></thead><tbody></tbody></table>
 <div id="adbox" style="margin-top:14px"></div>
 </div>
@@ -554,7 +554,7 @@ const PNAME_EN = {Sun:'Sun',Moon:'Moon',Mars:'Mars',Mercury:'Mercury',Jupiter:'J
 const MONTHS_SI = ['ජනවාරි','පෙබරවාරි','මාර්තු','අප්‍රේල්','මැයි','ජූනි','ජූලි','අගෝස්තු','සැප්තැම්බර්','ඔක්තෝබර්','නොවැම්බර්','දෙසැම්බර්'];
 const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const UI = {
- si:{title:'වේලාපත්කඩ',tag:'ගැඹුරු විමර්ශනයකින් — ඔබේ ජන්ම පත්‍රයේ සැබෑ සත්‍යය',form:'ඔබේ විස්තර දාන්න',name:'නම',dob:'උපන් දිනය',tob:'උපන් වෙලාව',pob:'උපන් ස්ථානය',btn:'කේන්දරය බලන්න',chart:'ඔබේ කේන්දර සටහන',pos:'ග්‍රහ පිහිටීම',p1:'ග්‍රහයා',p2:'රාශිය',p3:'අංශක',p4:'භාවය',read:'කියවීම',dasha:'දශා කාල සටහන',dnote:'සඳු ඉන්න නැකතෙන් පටන් ගන්න විංශෝත්තරී දශාව. දැන් යන කාලය තදින් පෙන්වා ඇත.',d1:'දශාව',d2:'පටන්',d3:'අවසන්',foot:'Welapathkada — calculated by the traditional Lahiri method.',lagna:'ලග්නය',rashi:'රාශිය (සඳු)',nak:'නැකත',pada:'පාදය',bdasha:'උපන් දශාව',alert:'උපන් දිනයයි වෙලාවයි දෙකම දාන්න',now:'දැන් යන කාලය',adasha:'අන්තර් දශාව',past:'අතීත දශා — මොනවද වුණේ',future:'ඉදිරියට',special:'විශේෂ කරුණු',deep:'ග්‍රහයෝ භාව වල — ගැඹුරු කියවීම',mdOf:'මහා දශාවේ අන්තර් දශා',starts:'පටන් ගන්නවා',inHouse:'වැනි භාවයේ',owns:'ඔයාගේ ලග්නයෙන්',owns2:'වැනි භාව වල අධිපති නිසා ස්වභාවය',strong:'මේක ශක්තිමත් පිහිටීමක්.',hard:'මේක අමාරු පිහිටීමක් — ඒ පැත්තෙන් ප්‍රශ්න එන්න පුළුවන්.',mid:'මේක මධ්‍යම පිහිටීමක්.',ben:'ඔයාට හිතකර',mal:'ඔයාට අමාරු',mix:'මිශ්‍ර',avg:'සාමාන්‍ය',affects:'ඒ පැත්තට බලපානවා.',came:'මේ කාලයේ මේ පැති ඉදිරියට ආවා:',lc:'ලග්න සටහන',nc:'නවාංශක සටහන'},
+ si:{title:'වේලාපත්කඩ',tag:'ගැඹුරු විමර්ශනයකින් — ඔබේ ජන්ම පත්‍රයේ සැබෑ සත්‍යය',form:'ඔබේ උපන් විස්තර ඇතුළත් කරන්න',name:'නම',dob:'උපන් දිනය',tob:'උපන් වෙලාව',pob:'උපන් ස්ථානය',btn:'කේන්දරය බලන්න',chart:'ඔබේ කේන්දර සටහන',pos:'ග්‍රහ පිහිටීම',p1:'ග්‍රහයා',p2:'රාශිය',p3:'අංශක',p4:'භාවය',read:'කියවීම',dasha:'දශා කාල සටහන',dnote:'සඳු සිටින නැකතෙන් ආරම්භ වන විංශෝත්තරී දශාව. දැනට පවතින කාලය තදින් පෙන්වා ඇත.',d1:'දශාව',d2:'පටන්',d3:'අවසන්',foot:'Welapathkada — calculated by the traditional Lahiri method.',lagna:'ලග්නය',rashi:'රාශිය (සඳු)',nak:'නැකත',pada:'පාදය',bdasha:'උපන් දශාව',alert:'උපන් දිනය සහ වෙලාව යන දෙකම ඇතුළත් කරන්න',now:'දැන් යන කාලය',adasha:'අන්තර් දශාව',past:'අතීත දශා — මොනවද වුණේ',future:'ඉදිරියට',special:'විශේෂ කරුණු',deep:'ග්‍රහයෝ භාව වල — ගැඹුරු කියවීම',mdOf:'මහා දශාවේ අන්තර් දශා',starts:'පටන් ගන්නවා',inHouse:'වැනි භාවයේ',owns:'ඔයාගේ ලග්නයෙන්',owns2:'වැනි භාව වල අධිපති නිසා ස්වභාවය',strong:'මේක ශක්තිමත් පිහිටීමක්.',hard:'මේක අමාරු පිහිටීමක් — ඒ පැත්තෙන් ප්‍රශ්න එන්න පුළුවන්.',mid:'මේක මධ්‍යම පිහිටීමක්.',ben:'ඔයාට හිතකර',mal:'ඔයාට අමාරු',mix:'මිශ්‍ර',avg:'සාමාන්‍ය',affects:'ඒ පැත්තට බලපානවා.',came:'මේ කාලයේ මේ පැති ඉදිරියට ආවා:',lc:'ලග්න සටහන',nc:'නවාංශක සටහන'},
  en:{title:'Welapathkada',tag:'The real truth of your birth chart — through deep analysis',form:'Enter your details',name:'Name',dob:'Date of birth',tob:'Time of birth',pob:'Place of birth',btn:'See my chart',chart:'Your birth chart',pos:'Planetary positions',p1:'Planet',p2:'Sign',p3:'Degrees',p4:'House',read:'Reading',dasha:'Dasha timeline',dnote:'Vimshottari dasha, counted from the Moon\u2019s nakshatra. The current period is highlighted.',d1:'Dasha',d2:'Starts',d3:'Ends',foot:'Welapathkada — calculated by the traditional Lahiri system.',lagna:'Lagna (Ascendant)',rashi:'Moon sign',nak:'Nakshatra',pada:'pada',bdasha:'Birth dasha',alert:'Please enter both date and time of birth',now:'Current period',adasha:'Antardasha',past:'Past dashas — what happened',future:'Ahead',special:'Special points',deep:'Planets in houses — deep reading',mdOf:'mahadasha — antardashas',starts:'begins',inHouse:'in house',owns:'From your lagna it rules houses',owns2:'so its nature for you is',strong:'This is a strong placement.',hard:'This is a difficult placement — problems can come through that area.',mid:'This is a middling placement.',ben:'favourable',mal:'hard',mix:'mixed',avg:'neutral',affects:'influences that area.',came:'In this period these areas came forward:',lc:'Lagna chart',nc:'Navamsha (D9) chart'}
 };
 const LAGNA_TXT = {
@@ -977,7 +977,7 @@ function transitSidereal(){
   return computeChart(n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate(), n.getUTCHours() + n.getUTCMinutes()/60, 0, 0, 0).sid;
 }
 const DT = {
-si:{ title:'දැන් ඔබේ තත්ත්වය — ගැඹුරු විග්‍රහය', today:'අද අහසේ ග්‍රහයෝ — සඳු ඉන්න රාශියෙන් ගණන් කරලා',
+si:{ title:'දැන් ඔබේ තත්ත්වය — ගැඹුරු විග්‍රහය', today:'අද අහසේ ග්‍රහයෝ — සඳු සිටින රාශියෙන් ගණනය කර',
   pd:'දැන් යන ප්‍රත්‍යන්තර දශාව', house:'වැනි භාවයේ', good:'හිතකර', blocked:'හිතකර වුණාට වේදාවෙන් අවහිරයි', hard:'අභියෝගාත්මක',
   blockedBy:'අවහිර කරන්නා', bindu:'එම රාශියේ තම බින්දු', strong:'ශක්තිමත් ආධාරය', mid:'මධ්‍යම ආධාරය', weak:'දුර්වල ආධාරය',
   sadeRise:'ශනි සාදේ සාතී — නැගෙන අවධිය: සඳුට දොළොස්වැනි භාවයේ ශනි. වියදම්, පිටත් වීම් සහ නින්දට බාධා වැඩි විය හැකි කාලය.',
@@ -1174,7 +1174,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
   function userLineHTML(lang){
     var s=session(); if(!s) return '';
     var si=(lang!=='en');
-    return '<p class="txt wk-inline-auth">'+(si?'Log වෙලා ඉන්නේ: ':'Signed in as ')+'<b>'+esc(s.name||s.email||'')+'</b> · <a href="dashboard.html">'+(si?'මගේ පිටුව':'My page')+'</a> · <a href="#" onclick="WKAuth.signOut();return false;">Log out</a></p>';
+    return '<p class="txt wk-inline-auth">'+(si?'Log වී සිටී: ':'Signed in as ')+'<b>'+esc(s.name||s.email||'')+'</b> · <a href="dashboard.html">'+(si?'මගේ පිටුව':'My page')+'</a> · <a href="#" onclick="WKAuth.signOut();return false;">Log out</a></p>';
   }
   function topNav(){
     var a=document.querySelector('.topbar nav a.wk-topnav'); if(!a) return;
