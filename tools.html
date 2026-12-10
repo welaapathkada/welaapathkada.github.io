@@ -79,6 +79,25 @@ td.conj{background:rgba(201,162,39,.22);font-weight:700}
 .sectline{margin:10px 0 2px;color:var(--muted)}
 .sectline b{color:var(--gold3)}
 </style>
+<!-- print-pdf v1 -->
+<style>
+.print-btn{display:inline-block;margin:14px 0 4px;padding:9px 18px;border:1.5px solid #B8860B;border-radius:999px;background:#FFFDF6;color:#7C5C05;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+.print-btn:active{background:#F6F2E9}
+#print-root{display:none}
+@media print{
+  body.printing>*:not(#print-root){display:none!important}
+  #print-root{display:block!important;background:#fff;color:#1D2536;padding:6mm 4mm}
+  #print-root button,#print-root input,#print-root select,#print-root textarea,#print-root .trow,#print-root .no-print,#print-root #reviews,#print-root #offers,#print-root #adbox{display:none!important}
+  #print-root table{width:100%;border-collapse:collapse;font-size:.74rem}
+  #print-root td,#print-root th{padding:3px 4px;white-space:nowrap}
+  @page land{size:A4 landscape;margin:8mm}
+  #print-root.land{page:land}
+  #print-root thead{display:table-header-group}
+  #print-root tr{page-break-inside:avoid}
+  #print-root .print-foot{margin-top:18px;padding-top:8px;border-top:1px solid #B8860B;text-align:center;color:#7C5C05;font-size:.85rem}
+  @page{margin:10mm}
+}
+</style>
 </head>
 <body>
 <div class="topbar">
@@ -631,5 +650,35 @@ document.getElementById('houses-go').addEventListener('click',function(){
 });
 </script>
 
+
+<script>
+(function(){
+  function printArea(el,land){
+    var old=document.getElementById('print-root'); if(old) old.remove();
+    var root=document.createElement('div'); root.id='print-root'; if(land) root.className='land';
+    root.appendChild(el.cloneNode(true));
+    var foot=document.createElement('div'); foot.className='print-foot';
+    foot.textContent='වේලාපත්කඩ — Welapathkada · welaapathkada.github.io';
+    root.appendChild(foot);
+    document.body.appendChild(root);
+    document.body.classList.add('printing');
+    function cleanup(){ document.body.classList.remove('printing'); var r=document.getElementById('print-root'); if(r) r.remove(); window.removeEventListener('afterprint',cleanup); }
+    window.addEventListener('afterprint',cleanup);
+    setTimeout(function(){ window.print(); },60);
+    setTimeout(cleanup,300000);
+  }
+  function mkBtn(target,land){
+    var b=document.createElement('button'); b.type='button'; b.className='print-btn no-print';
+    b.innerHTML='🖨 <span class="tx-si">මුද්‍රණය / PDF ලෙස බාගන්න</span><span class="tx-en">Print / Download PDF</span>';
+    b.addEventListener('click',function(){ printArea(target,land); });
+    return b;
+  }
+  window.__mkPrintBtn=mkBtn;
+})();
+</script>
+
+<script>
+document.querySelectorAll('.tool').forEach(function(sec){ sec.appendChild(window.__mkPrintBtn(sec,true)); });
+</script>
 </body>
 </html>
