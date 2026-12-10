@@ -96,6 +96,14 @@ table.eph td:first-child{font-weight:700;text-align:center}
 @media (max-width:640px){.hada table{font-size:.86rem}.hada th,.hada td{padding:7px 5px}.kv{grid-template-columns:1fr}.charts2{grid-template-columns:1fr}.hada{padding:24px 14px 20px}}
 @media print{.topbar,.band,.no-print,.foot-wrap{display:none!important}body{background:#fff}.wrap{max-width:none;padding:0}.hada{box-shadow:none;margin:0}}
 </style>
+<!-- home-birth v1 -->
+<style>
+.hb-row{display:flex;gap:8px;margin:6px 0 8px}
+.hb-btn{flex:1;padding:9px 4px;border-radius:12px;border:1px solid #d8c690;background:#FFFDF6;color:#7C5C05;font-size:.95rem;cursor:pointer;font-family:inherit}
+.hb-btn.on{background:linear-gradient(180deg,#E6C65C,#B8860B);color:#0A1120;font-weight:700;border-color:transparent}
+.hb-panel label{display:block;margin:8px 0 3px;font-size:.92rem;color:#7C5C05}
+.hb-panel select{width:100%}
+</style>
 </head>
 <body>
 <div class="topbar">
@@ -409,6 +417,92 @@ function txLang(en){document.querySelectorAll('.tx-si').forEach(function(e){e.st
 document.getElementById('lb-en').addEventListener('click',function(){txLang(true);location.reload();});
 document.getElementById('lb-si').addEventListener('click',function(){txLang(false);location.reload();});
 if(LANG==='en')txLang(true);
+</script>
+
+<script>
+(function(){
+  var loaded=false, loading=false, waiters=[];
+  function loadVillages(cb){
+    if(loaded){cb();return;}
+    waiters.push(cb);
+    if(loading)return; loading=true;
+    var s=document.createElement('script'); s.src='villages.js';
+    s.onload=function(){loaded=true;loading=false;waiters.splice(0).forEach(function(f){f();});};
+    s.onerror=function(){loading=false;waiters.splice(0).forEach(function(f){f(true);});};
+    document.head.appendChild(s);
+  }
+  function tx(si,en){return '<span class="tx-si">'+si+'</span><span class="tx-en">'+en+'</span>';}
+  function enhance(sel){
+    if(!sel||sel.dataset.hb)return; sel.dataset.hb='1';
+    var hospVal=sel.value, homeIdx=-1;
+    var row=document.createElement('div'); row.className='hb-row no-print';
+    var bH=document.createElement('button'); bH.type='button'; bH.className='hb-btn on';
+    bH.innerHTML=tx('🏥 රෝහලේ උපත','🏥 Born in a hospital');
+    var bHome=document.createElement('button'); bHome.type='button'; bHome.className='hb-btn';
+    bHome.innerHTML=tx('🏠 නිවසේ උපත','🏠 Born at home');
+    row.appendChild(bH); row.appendChild(bHome);
+    var panel=document.createElement('div'); panel.className='hb-panel no-print'; panel.style.display='none';
+    panel.innerHTML=
+      '<label>'+tx('දිස්ත්‍රික්කය','District')+'</label><select class="hb-dist"></select>'+
+      '<label>'+tx('ප්‍රාදේශීය ලේකම් කොට්ඨාසය','Divisional Secretariat')+'</label><select class="hb-ds"></select>'+
+      '<label>'+tx('ගම (ග්‍රාම නිලධාරී වසම)','Village (GN Division)')+'</label><select class="hb-gn"></select>'+
+      '<div class="hb-load" style="display:none;font-size:.9rem;color:#5D6A82">'+tx('ගම් පූරණය වෙමින් පවතී...','Loading villages...')+'</div>';
+    sel.parentNode.insertBefore(row, sel);
+    sel.parentNode.insertBefore(panel, sel.nextSibling);
+    var dSel=panel.querySelector('.hb-dist'), dsSel=panel.querySelector('.hb-ds'),
+        gnSel=panel.querySelector('.hb-gn'), loadEl=panel.querySelector('.hb-load');
+    function applyVillage(){
+      var parts=gnSel.value.split(',');
+      if(parts.length<2)return;
+      var nm=gnSel.options[gnSel.selectedIndex].textContent;
+      var entry=[nm+' ('+dsSel.value+', '+dSel.value+')','HOME',dSel.value,Number(parts[0]),Number(parts[1])];
+      if(homeIdx<0){homeIdx=HOSPITALS.length;HOSPITALS.push(entry);
+        var o=document.createElement('option');o.value=homeIdx;o.textContent=entry[0];sel.appendChild(o);}
+      else{HOSPITALS[homeIdx]=entry;sel.options[sel.options.length-1].textContent=entry[0];}
+      sel.value=homeIdx;
+      sel.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    function fillGN(){
+      var list=(typeof VDATA!=='undefined'&&VDATA[dSel.value]&&VDATA[dSel.value][dsSel.value])||[];
+      gnSel.innerHTML=list.map(function(v){return '<option value="'+v[1]+','+v[2]+'">'+v[0]+'</option>';}).join('');
+      applyVillage();
+    }
+    function fillDS(){
+      var ds=Object.keys(VDATA[dSel.value]||{}).sort();
+      dsSel.innerHTML=ds.map(function(x){return '<option>'+x+'</option>';}).join('');
+      if(dSel.value==='Colombo'&&VDATA.Colombo['Seethawaka'])dsSel.value='Seethawaka';
+      fillGN();
+    }
+    function fillDist(){
+      var ds=Object.keys(VDATA).sort();
+      dSel.innerHTML=ds.map(function(x){return '<option>'+x+'</option>';}).join('');
+      if(VDATA['Colombo'])dSel.value='Colombo';
+      fillDS();
+    }
+    dSel.addEventListener('change',fillDS);
+    dsSel.addEventListener('change',fillGN);
+    gnSel.addEventListener('change',applyVillage);
+    bH.addEventListener('click',function(){
+      bH.classList.add('on');bHome.classList.remove('on');
+      panel.style.display='none';sel.style.display='';
+      if(hospVal!==''&&+hospVal!==homeIdx){sel.value=hospVal;sel.dispatchEvent(new Event('change',{bubbles:true}));}
+    });
+    bHome.addEventListener('click',function(){
+      if(+sel.value!==homeIdx)hospVal=sel.value;
+      bHome.classList.add('on');bH.classList.remove('on');
+      sel.style.display='none';panel.style.display='block';
+      if(!loaded){loadEl.style.display='block';
+        loadVillages(function(err){loadEl.style.display='none';
+          if(err){loadEl.style.display='block';loadEl.textContent='ගම් ලෝඩ් වුණේ නෑ — පිටුව refresh කරන්න. / Villages failed to load — please refresh.';return;}
+          fillDist();});
+      } else if(!dSel.options.length){fillDist();}
+      else{applyVillage();}
+    });
+  }
+  ['bc-place','d60-place','calc-place','stars-place','rect-place','houses-place'].forEach(function(id){
+    enhance(document.getElementById(id));
+  });
+})();
 </script>
 </body>
 </html>
