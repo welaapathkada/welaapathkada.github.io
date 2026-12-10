@@ -40,7 +40,7 @@ body{background-color:var(--bg);background-image:radial-gradient(1100px 520px at
 .wk-tn-main{font-weight:700;font-size:.92rem}
 .wk-tn-sub{font-size:.7rem;font-weight:600;opacity:.72;letter-spacing:.03em}
 .langbar{display:flex;gap:6px}
-.langbar button{width:auto;padding:7px 16px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:700;cursor:pointer;font-family:inherit;font-size:.92rem}
+.langbar button{width:auto;padding:3px 10px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:700;cursor:pointer;font-family:inherit;font-size:.78rem}
 .langbar button.on{background:linear-gradient(180deg,#e6c65c,#b8860b);color:#0a1120;border-color:transparent}
 .wrap{max-width:1120px;margin:0 auto;padding:10px 20px 64px}
 /* ---------- HERO (template: full-bleed cosmic band, eyebrow + serif headline + CTA) ---------- */
@@ -192,7 +192,18 @@ footer{text-align:center;color:var(--muted);font-size:.85rem}
   <meta name="google-site-verification" content="hgvU8BIcbA2C1R5y5HWHZfHqHdLXvNVO9Di2_BKrm4Q" />
 <meta name="google-site-verification" content="CygjCvZTBfgzIUxdC9Y1VfqLW1Newbdjwlk5cG9dvHU" />
 <link rel="icon" type="image/png" href="favicon.png">
-</head>
+<style>/* compact topbar v1 */
+.topbar{padding:6px 14px!important;gap:8px 12px!important;justify-content:flex-start!important}
+.topbar .wm{height:30px!important}
+.topbar nav{order:3;flex-basis:100%;display:flex;gap:11px;white-space:nowrap;flex-wrap:wrap!important;justify-content:center!important;row-gap:4px;padding:2px 0 4px;scrollbar-width:none}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar nav a{font-size:.79rem!important;flex:none}.topbar nav{justify-content:flex-start!important}
+.topbar .langbar{margin-left:auto}
+.topbar .wk-topnav{padding:2px 10px!important;margin:0 auto}
+.topbar .wk-tn-main{font-size:.8rem!important}
+.topbar .wk-tn-sub{display:none!important}
+@media(min-width:900px){.topbar nav{order:2;flex-basis:auto;margin-left:auto}.topbar .langbar{margin-left:0}}
+</style></head>
 <body>
 <div class="topbar">
 <a href="index.html" class="wmlink" aria-label="Welapathkada — Home"><span class="wmshine"><img class="wm" src="wordmark.png" alt="වේලාපත්කඩ — Welapathkada"></span></a>
@@ -206,7 +217,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem}
 <a href="privacy.html">Privacy</a>
 <a class="wk-topnav" href="dashboard.html"><span class="wk-tn-main">Log වෙන්න</span><span class="wk-tn-sub">Login</span></a>
 </nav>
-<div class="langbar"><button id="lb-si" class="on">සිංහල</button><button id="lb-en">English</button></div>
+<div class="langbar"><button id="lb-si" class="on">සිං</button><button id="lb-en">En</button></div>
 </div>
 
 <div class="hero-band">
@@ -1071,8 +1082,8 @@ function render(L){
   { const mh=houseOf(c.sid.Moon), msl=SIGN_LORD[moonS], mslh=houseOf(c.sid[msl]);
     rd+='<p class="txt"><b>'+pn.Moon+' — '+signs[moonS]+':</b> '+(LANG==='si' ? 'සඳු '+mh+' වැනි භාවයේ ('+HOUSE_TXT[LANG][mh-1]+') ඉන්නවා. සඳු ඉන්න රාශියේ අධිපති '+pn[msl]+' '+mslh+' වැනි භාවයේ ඉන්නවා.'+(moonWeak()?' සඳු හිරුට ඉතා ළඟ නිසා (අමාවකට ළඟ) මනසේ ස්ථාවරත්වය අඩු වෙන්න පුළුවන්.':'') : 'The Moon sits in the '+mh+' house ('+HOUSE_TXT[LANG][mh-1]+'). The lord of the Moon’s sign, '+pn[msl]+', sits in the '+mslh+' house.'+(moonWeak()?' The Moon is very close to the Sun (near new moon), so mental steadiness can be lower.':''))+'</p>'; }
   const now=new Date();
-  const curMD=dt.periods.find(p=>now>=p.start&&now<p.end);
-  const ads=antardashas(curMD); const curAD=ads.find(a=>now>=a.start&&now<a.end);
+  const curMD=dt.periods.find(p=>now>=p.start&&now<p.end)||dt.periods[dt.periods.length-1];
+  const ads=antardashas(curMD); const curAD=ads.find(a=>now>=a.start&&now<a.end)||ads[ads.length-1];
   rd+='<p class="txt"><b>'+u.now+':</b> '+pn[curMD.lord]+' '+(LANG==='si'?'මහා දශාව':'mahadasha')+' ('+fmtM(curMD.start)+' – '+fmtM(curMD.end)+'), '+pn[curAD.lord]+' '+(LANG==='si'?'අන්තර් දශාව':'antardasha')+' ('+fmtM(curAD.start)+' – '+fmtM(curAD.end)+'). '+periodJudge(curMD.lord, 'now', curMD)+' '+(LANG==='si'?pn[curAD.lord]+' අන්තර් දශාවේ බලපෑම: ':'Antardasha of '+pn[curAD.lord]+': ')+periodJudge(curAD.lord, 'now', curAD)+'</p>';
   if (window.WKAuth && WKAuth.session()) {
   const notes=[]; const Y=YOGA_TXT[LANG];

@@ -25,7 +25,7 @@ body{background-color:var(--bg);background-image:radial-gradient(1100px 520px at
 .wk-tn-main{font-weight:700;font-size:.92rem}
 .wk-tn-sub{font-size:.7rem;font-weight:600;opacity:.72;letter-spacing:.03em}
 .langbar{display:flex;gap:6px}
-.langbar button{width:auto;padding:7px 16px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:700;cursor:pointer;font-family:inherit;font-size:.92rem}
+.langbar button{width:auto;padding:3px 10px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:700;cursor:pointer;font-family:inherit;font-size:.78rem}
 .langbar button.on{background:linear-gradient(180deg,#e6c65c,#b8860b);color:#0a1120;border-color:transparent}
 .band{height:56px;background:radial-gradient(760px 220px at 82% 0%,rgba(201,162,39,.20),transparent 62%),radial-gradient(680px 260px at 8% 115%,rgba(201,162,39,.12),transparent 62%),linear-gradient(180deg,#fffdf6 0%,#f6f2e9 100%);border-bottom:1px solid rgba(201,162,39,.28)}
 .wrap{max-width:760px;margin:0 auto;padding:26px 16px 60px}
@@ -129,7 +129,18 @@ table.eph td:first-child{font-weight:700;text-align:center}
   #print-root .hada{box-shadow:none!important;margin:0}
 }
 </style>
-</head>
+<style>/* compact topbar v1 */
+.topbar{padding:6px 14px!important;gap:8px 12px!important;justify-content:flex-start!important}
+.topbar .wm{height:30px!important}
+.topbar nav{order:3;flex-basis:100%;display:flex;gap:11px;white-space:nowrap;flex-wrap:wrap!important;justify-content:center!important;row-gap:4px;padding:2px 0 4px;scrollbar-width:none}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar nav a{font-size:.79rem!important;flex:none}.topbar nav{justify-content:flex-start!important}
+.topbar .langbar{margin-left:auto}
+.topbar .wk-topnav{padding:2px 10px!important;margin:0 auto}
+.topbar .wk-tn-main{font-size:.8rem!important}
+.topbar .wk-tn-sub{display:none!important}
+@media(min-width:900px){.topbar nav{order:2;flex-basis:auto;margin-left:auto}.topbar .langbar{margin-left:0}}
+</style></head>
 <body>
 <div class="topbar">
 <a href="index.html" class="wmlink" aria-label="Welapathkada — Home"><img class="wm" src="wordmark.png" alt="Welapathkada"></a>
@@ -143,7 +154,7 @@ table.eph td:first-child{font-weight:700;text-align:center}
 <a href="privacy.html">Privacy</a>
 <a class="wk-topnav" href="dashboard.html"><span class="wk-tn-main">Log වෙන්න</span><span class="wk-tn-sub">Login</span></a>
 </nav>
-<div class="langbar"><button id="lb-si" class="on">සිංහල</button><button id="lb-en">English</button></div>
+<div class="langbar"><button id="lb-si" class="on">සිං</button><button id="lb-en">En</button></div>
 </div>
 
 <div class="band"></div>
@@ -902,8 +913,17 @@ function build2(){
   var now=new Date();
   var curMd=tl.periods.find(function(p){return now>=p.start&&now<p.end;})||tl.periods[0];
   function fmtD(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function pratyantardashas(ad){
+    var span=ad.end-ad.start,sIdx=DORDER.indexOf(ad.lord),res=[],t=new Date(ad.start);
+    for(var i=0;i<9;i++){
+      var lord=DORDER[(sIdx+i)%9];
+      var end=new Date(t.getTime()+span*DYEAR[lord]/120);
+      res.push({lord:lord,start:new Date(t),end:end});t=end;
+    }
+    return res;
+  }
   var vdRows=antardashas(curMd).map(function(ad){
-    var pds=antardashas(ad).map(function(pd){return pn(pd.lord)+' '+fmtD(pd.end);}).join(' · ');
+    var pds=pratyantardashas(ad).map(function(pd){return pn(pd.lord)+' '+fmtD(pd.end);}).join(' · ');
     return '<tr><td><b>'+pn(curMd.lord)+' – '+pn(ad.lord)+'</b><br>'+fmtD(ad.start)+' → '+fmtD(ad.end)+'</td><td style="white-space:normal">'+pds+'</td></tr>';
   }).join('');
   html+='<div class="hf-sec"><h3>'+L('විදශා වගුව','Vidasha Table')+' ('+pn(curMd.lord)+' '+L('මහා දශාව','Mahadasha')+')</h3><div class="hf-scroll"><table class="hf-table"><thead><tr><th>'+L('අන්තර් දශාව','Antardasha')+'</th><th>'+L('විදශා අවසන් දින','Vidasha end dates')+'</th></tr></thead><tbody>'+vdRows+'</tbody></table></div></div>';

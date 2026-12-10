@@ -15,7 +15,7 @@ body{background-color:var(--bg);background-image:radial-gradient(1px 1px at 22px
 .wk-tn-main{font-weight:700;font-size:.92rem}
 .wk-tn-sub{font-size:.7rem;font-weight:600;opacity:.72;letter-spacing:.03em}
 .langbar{display:flex;gap:6px}
-.langbar button{width:auto;padding:7px 16px;border-radius:20px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:700;cursor:pointer;font-family:inherit;font-size:.92rem}
+.langbar button{width:auto;padding:3px 10px;border-radius:20px;border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:700;cursor:pointer;font-family:inherit;font-size:.78rem}
 .langbar button.on{background:var(--gold);color:#0a1120}
 .zstrip{display:flex;justify-content:center;gap:2px;flex-wrap:nowrap;overflow-x:auto;padding:14px 8px 4px;max-width:1060px;margin:0 auto}
 .zs{display:flex;flex-direction:column;align-items:center;min-width:56px;flex:1}
@@ -149,7 +149,18 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
   #print-root .hada{box-shadow:none!important;margin:0}
 }
 </style>
-</head><body>
+<style>/* compact topbar v1 */
+.topbar{padding:6px 14px!important;gap:8px 12px!important;justify-content:flex-start!important}
+.topbar .wm{height:30px!important}
+.topbar nav{order:3;flex-basis:100%;display:flex;gap:11px;white-space:nowrap;flex-wrap:wrap!important;justify-content:center!important;row-gap:4px;padding:2px 0 4px;scrollbar-width:none}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar nav a{font-size:.79rem!important;flex:none}.topbar nav{justify-content:flex-start!important}
+.topbar .langbar{margin-left:auto}
+.topbar .wk-topnav{padding:2px 10px!important;margin:0 auto}
+.topbar .wk-tn-main{font-size:.8rem!important}
+.topbar .wk-tn-sub{display:none!important}
+@media(min-width:900px){.topbar nav{order:2;flex-basis:auto;margin-left:auto}.topbar .langbar{margin-left:0}}
+</style></head><body>
 <div class="topbar">
 <a href="index.html" class="wmlink" aria-label="Welapathkada — Home"><span class="wmshine"><img class="wm" src="wordmark.png" alt="වේලාපත්කඩ — Welapathkada"></span></a>
 <nav>
@@ -158,7 +169,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
 <a href="privacy.html">Privacy</a>
 <a class="wk-topnav" href="dashboard.html"><span class="wk-tn-main">Log වෙන්න</span><span class="wk-tn-sub">Login</span></a>
 </nav>
-<div class="langbar"><button id="lb-si" class="on">සිංහල</button><button id="lb-en">English</button></div>
+<div class="langbar"><button id="lb-si" class="on">සිං</button><button id="lb-en">En</button></div>
 </div>
 <div class="shero">
 <div class="wheel-wrap mini"><img class="wheel-bg" src="wheel-bg.jpg" alt=""><img class="wheel-ring" src="wheel-ring.png" alt=""></div>
@@ -224,7 +235,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
 <a href="#offers"><span class="tx-si">සේවා</span><span class="tx-en">Services</span></a>
 <a href="#result"><span class="tx-si">කියවීම</span><span class="tx-en">Reading</span></a>
 </nav>
-<div class="langbar"><button id="lb-si" class="on">සිංහල</button><button id="lb-en">English</button></div>
+<div class="langbar"><button id="lb-si" class="on">සිං</button><button id="lb-en">En</button></div>
 </div>
 
 <div class="wrap">
@@ -897,8 +908,8 @@ function render(L){
   { const mh=houseOf(c.sid.Moon), msl=SIGN_LORD[moonS], mslh=houseOf(c.sid[msl]);
     rd+='<p class="txt"><b>'+pn.Moon+' — '+signs[moonS]+':</b> '+(LANG==='si' ? 'සඳු '+mh+' වැනි භාවයේ ('+HOUSE_TXT[LANG][mh-1]+') ඉන්නවා. සඳු ඉන්න රාශියේ අධිපති '+pn[msl]+' '+mslh+' වැනි භාවයේ ඉන්නවා.'+(moonWeak()?' සඳු හිරුට ඉතා ළඟ නිසා (අමාවකට ළඟ) මනසේ ස්ථාවරත්වය අඩු වෙන්න පුළුවන්.':'') : 'The Moon sits in the '+mh+' house ('+HOUSE_TXT[LANG][mh-1]+'). The lord of the Moon’s sign, '+pn[msl]+', sits in the '+mslh+' house.'+(moonWeak()?' The Moon is very close to the Sun (near new moon), so mental steadiness can be lower.':''))+'</p>'; }
   const now=new Date();
-  const curMD=dt.periods.find(p=>now>=p.start&&now<p.end);
-  const ads=antardashas(curMD); const curAD=ads.find(a=>now>=a.start&&now<a.end);
+  const curMD=dt.periods.find(p=>now>=p.start&&now<p.end)||dt.periods[dt.periods.length-1];
+  const ads=antardashas(curMD); const curAD=ads.find(a=>now>=a.start&&now<a.end)||ads[ads.length-1];
   rd+='<p class="txt"><b>'+u.now+':</b> '+pn[curMD.lord]+' '+(LANG==='si'?'මහා දශාව':'mahadasha')+' ('+fmtM(curMD.start)+' – '+fmtM(curMD.end)+'), '+pn[curAD.lord]+' '+(LANG==='si'?'අන්තර් දශාව':'antardasha')+' ('+fmtM(curAD.start)+' – '+fmtM(curAD.end)+'). '+periodJudge(curMD.lord, 'now', curMD)+' '+(LANG==='si'?pn[curAD.lord]+' අන්තර් දශාවේ බලපෑම: ':'Antardasha of '+pn[curAD.lord]+': ')+periodJudge(curAD.lord, 'now', curAD)+'</p>';
   const notes=[]; const Y=YOGA_TXT[LANG];
   const jupFromMoon=((signOf('Jupiter')-moonS+12)%12)+1;
@@ -2030,7 +2041,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     const stageKey = p => { const aS=(p.start-dt.periods[0].start)/3.15576e10, aE=(p.end-dt.periods[0].start)/3.15576e10, mid=(aS+aE)/2; return mid<5?'baby':mid<12.5?'school':mid<18?'teen':''; };
     const groupsOf = (lord, mode, p) => { J.periodJudge(lord, mode, p); const g = J.LG.cur || {good:[],mix:[],hard:[]}; const f = a => a.filter(x=>stageOk(x,p)); let good = f(g.good), mix = f(g.mix); const hard = f(g.hard); if (good.includes(9) && FATHER.afflicted) { good = good.filter(x => x !== 9); if (!mix.includes(9)) mix.push(9); } if (good.includes(4) && MOTHER.afflicted) { good = good.filter(x => x !== 4); if (!mix.includes(4)) mix.push(4); } if (good.includes(7) && MARR.score >= 5) { good = good.filter(x => x !== 7); if (!mix.includes(7)) mix.push(7); } return { good, mix, hard }; };
     const grpLines = (g, mode, p) => { let s = ''; const baby = mode==='past' && p && stageKey(p)==='baby';
-      const pk = b => (MODE==='child' && T[b+'c']) ? T[b+'c'] : T[b];
+      const pk = b => (MODE==='child' && T[b+'c'] && !(mode==='fut' && p && (p.start-dt.periods[0].start)>18*365.25*864e5)) ? T[b+'c'] : T[b];
       if (g.good.length) s += ' ' + fill(mode==='past' ? (baby && MODE!=='child' ? T.t11b : pk('t11')) : mode==='fut' ? pk('t18') : pk('t5'), {themes: th(g.good)});
       if (g.hard.length) s += ' ' + fill(mode==='past' ? pk('t12') : mode==='fut' ? pk('t19') : pk('t6'), {themes: th(g.hard)});
       if (g.mix.length) s += ' ' + fill(mode==='past' ? pk('t13') : mode==='fut' ? pk('t18m') : pk('t7'), {themes: th(g.mix)});
@@ -2254,11 +2265,25 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
           if (dispL !== Ld) cand.push({ house: dh, sent: fill(T.mFd, {lord: pn[Ld], disp: pn[dispL], h: ordH(dh), theme: PH[LANG][dh-1]}) });
           const aspL = J.aspectsOn(Ld); const aq = ['Jupiter','Saturn','Mars','Rahu'].find(q2 => aspL.includes(q2)) || aspL.find(q2 => ['Moon','Mercury','Venus'].includes(q2));
           if (aq) cand.push({ house: lh, sent: fill(T.mFs, {q: pn[aq], lord: pn[Ld]}) });
-          const ph = COMBO[LANG].c1[Ld + '|' + lh]; if (ph) cand.push({ house: lh, sent: ph });
+          const ph = COMBO[LANG].c1[Ld + '|' + lh]; if (ph) cand.push({ house: lh, sent: ph, phala: true });
         }
-        const pick = cand.find(cd => !usedFacts.has(cd.sent) && cd.house !== lastTheme && stageOk(cd.house, mdP))
-                  || cand.find(cd => !usedFacts.has(cd.sent) && stageOk(cd.house, mdP))
-                  || cand.find(cd => stageOk(cd.house, mdP));
+        // Polarity guard (2026-12-11, Dilshan's catch): a hard month must
+        // never carry a glowing phala sentence ("be careful at work" +
+        // "honour and an advisory post may come"), and a good month must
+        // never carry a dark phala or a dusthana theme.
+        const POSW = /ගෞරව|උසස්|දියුණු|සාර්ථක|වාසනා|සැප|හොඳ|ශක්ති|ලැබෙන්න ඉඩ|ඉහළට|ජය/;
+        const NEGW = /අමාරු|බාධා|දුක්|අහිමි|ප්‍රමාද|රණ්ඩු|බර|පීඩන|කනස්සල|රත් වෙන|ගැටුම්|අඩු වෙන්න|නොසන්සුන්/;
+        const polOk = cd => {
+          if (score >= 1 && [6,8,12].includes(cd.house)) return false;
+          if (!cd.phala) return true;
+          if (score <= -1 && POSW.test(cd.sent) && !NEGW.test(cd.sent)) return false;
+          if (score >= 1 && NEGW.test(cd.sent) && !POSW.test(cd.sent)) return false;
+          return true;
+        };
+        const pick = cand.find(cd => polOk(cd) && !usedFacts.has(cd.sent) && cd.house !== lastTheme && stageOk(cd.house, mdP))
+                  || cand.find(cd => polOk(cd) && !usedFacts.has(cd.sent) && stageOk(cd.house, mdP))
+                  || cand.find(cd => polOk(cd) && stageOk(cd.house, mdP))
+                  || cand.find(cd => !cd.phala && stageOk(cd.house, mdP));
         if (pick) {
           usedFacts.add(pick.sent); lastTheme = pick.house;
           // the band label is fused with the theme clause into one sentence,
@@ -2293,7 +2318,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     if (MODE !== 'child' && ageNow < 60 && FR.pts >= 5 && !(FR.pts >= 6 && (FR.tied(curMD.lord) || FR.tied(curAD.lord)))) { let win = null; outer: for (const p of dt.periods) { if (p.end <= now) continue; if (p.start - now > 12*365.25*864e5) break; for (const a of antardashas(p)) { if (a.end <= now) continue; if (FR.tied(a.lord)) { win = a; break outer; } } } if (win) h += para(LANG==='si' ? 'විදේශගත වීම ගැන කියනවා නම් — ඒකට හොඳම අවස්ථාව එන්නේ ' + fmtM(win.start) + ' ඉඳන් ' + fmtM(win.end) + ' වෙනකම් තියෙන ' + pn[win.lord] + ' උප කාලේ ඇතුළතයි. ඒ කාලේදී විදේශයකට යන්න, එහේ පදිංචි වෙන්න පාර ඇරෙන්න ඉඩ තියෙනවා.' : 'About going abroad — the best opening for it comes inside the ' + pn[win.lord] + ' sub-period, from ' + fmtM(win.start) + ' to ' + fmtM(win.end) + '. In that window, the road to travel to a foreign country and settle there can open.'); }
     for (const p of dt.periods){ if (p.start > now && (p.start - dt.periods[0].start) < 90*365.25*864e5){
       let s = fill(T.t17, {startYM: fmtM(p.start), lord: pn[p.lord]});
-      if (MODE === 'child') { const g = groupsOf(p.lord, 'fut', p); s += grpLines(g, 'fut'); }
+      if (MODE === 'child') { const g = groupsOf(p.lord, 'fut', p); s += grpLines(g, 'fut', p); }
       else {
         // Combination-method Part 4 (Phase 2, 2026-12-09): each coming
         // period is written from its lord's own combinations, stage-filtered
