@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ජෝතිෂ්‍ය උපකරණ | Astrology Tools — Welapathkada</title>
-<link rel="canonical" href="https://welaapathkada.github.io/method.html">
+<link rel="canonical" href="https://welaapathkada.github.io/tools.html">
 <meta name="description" content="How Welapathkada calculates your chart: Lahiri ayanamsa, Swiss Ephemeris verification results, the 100,000-chart consistency test, and why we never claim a percentage of accuracy. In Sinhala and English.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,6 +67,17 @@ table.eph td:first-child{font-weight:700;text-align:center}
 .soon{opacity:.75;border-style:dashed}
 .tagsoon{display:inline-block;padding:2px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold3);font-size:.78rem;font-weight:700;margin-left:8px}
 .tnote{color:var(--muted);font-size:.88rem;margin-top:10px}
+
+input[type=range].tslider{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:linear-gradient(90deg,#e6c65c,#b8860b);outline:none;margin:14px 0 6px}
+input[type=range].tslider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;border-radius:50%;background:#fffdf6;border:3px solid #b8860b;box-shadow:0 2px 8px rgba(90,70,10,.35);cursor:pointer}
+input[type=range].tslider::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fffdf6;border:3px solid #b8860b;cursor:pointer}
+.bigtime{font-family:'Noto Serif Sinhala',serif;font-size:1.9rem;font-weight:800;color:var(--gold3);text-align:center;margin:8px 0 0}
+.rectinfo{text-align:center;color:var(--text);font-size:1.02rem;line-height:1.9}
+.rectinfo b{color:var(--gold3)}
+td.diff{background:rgba(240,125,26,.16);font-weight:700}
+td.conj{background:rgba(201,162,39,.22);font-weight:700}
+.sectline{margin:10px 0 2px;color:var(--muted)}
+.sectline b{color:var(--gold3)}
 </style>
 </head>
 <body>
@@ -126,7 +137,7 @@ table.eph td:first-child{font-weight:700;text-align:center}
 </div>
 <p class="tnote"><span class="tx-si">සටහන: සූක්ෂම ලග්නය මිනිත්තු දෙකකට වරක් පමණ වෙනස් වෙනවා — උපන් වේලාව නිවැරදි විය යුතුමයි.</span><span class="tx-en">Note: the sukshma lagna changes about every two minutes — the birth time must be exact.</span></p>
 <div id="d60-out"></div></div>
-<div class="tool soon"><h2>⚙ <span class="tx-si">ගණන් ක්‍රම තේරීම</span><span class="tx-en">Calculation Options</span><span class="tagsoon"><span class="tx-si">ඉදිරියේදී</span><span class="tx-en">Coming soon</span></span></h2><p class="desc"><span class="tx-si">භාව ක්‍රම, අයනාංශ සහ රාහු ක්‍රම තේරීම.</span><span class="tx-en">House system, ayanamsa and node choices.</span></p></div><div class="tool soon"><h2>✦ <span class="tx-si">තරු සහ ලොට්</span><span class="tx-en">Stars & Lots</span><span class="tagsoon"><span class="tx-si">ඉදිරියේදී</span><span class="tx-en">Coming soon</span></span></h2><p class="desc"><span class="tx-si">නිශ්චල තරු වගු, අරාබි ලොට් සහ කුඩා ග්‍රහ.</span><span class="tx-en">Fixed-star tables, Arabic lots and asteroids.</span></p></div><div class="tool soon"><h2>◷ <span class="tx-si">උපන් වෙලාව නිවැරදි කිරීම</span><span class="tx-en">Rectification</span><span class="tagsoon"><span class="tx-si">ඉදිරියේදී</span><span class="tx-en">Coming soon</span></span></h2><p class="desc"><span class="tx-si">වෙලාව වෙනස් කරමින් සටහන පරීක්ෂා කිරීම.</span><span class="tx-en">Test the chart as the birth time slides.</span></p></div><div class="tool soon"><h2>♄ <span class="tx-si">භාව ක්‍රම සංසන්දනය</span><span class="tx-en">House Comparison</span><span class="tagsoon"><span class="tx-si">ඉදිරියේදී</span><span class="tx-en">Coming soon</span></span></h2><p class="desc"><span class="tx-si">භාව ක්‍රම කිහිපයක් එකවර සංසන්දනය.</span><span class="tx-en">Compare several house systems at once.</span></p></div><p class="tnote"><span class="tx-si">ගණනය අපේම එන්ජිමෙන් — Swiss Ephemeris සමඟ සසඳා තහවුරු කළ සංඛ්‍යා </span><span class="tx-en">Calculations by our own engine — verification figures against Swiss Ephemeris on the </span><a href="method.html"><span class="tx-si">ක්‍රමය පිටුවේ</span><span class="tx-en">methodology page</span></a>.</p><script>
+<div class="tool" id="calc"><h2>⚙ <span class="tx-si">ගණන් ක්‍රම තේරීම</span><span class="tx-en">Calculation Options</span></h2><p class="desc"><span class="tx-si">අයනාංශය, රාහු ක්‍රමය සහ භාව ක්‍රමය ඔබ කැමති විදියට තෝරා සටහන නැවත ගණන් කරන්න. අපේ සම්මත ක්‍රමයෙන් (ලාහිරි, මධ්‍ය රාහු, රාශි භාව) වෙනස් වන තැන් සලකුණු කර පෙන්වනවා.</span><span class="tx-en">Recalculate the chart with your choice of ayanamsa, node type and house system. Differences from our standard (Lahiri, mean node, whole-sign houses) are highlighted.</span></p><div class="trow"><div><label><span class="tx-si">උපන් දිනය</span><span class="tx-en">Birth date</span></label><input type="date" id="calc-date"></div><div><label><span class="tx-si">උපන් වේලාව</span><span class="tx-en">Birth time</span></label><input type="time" id="calc-time"></div><div><label><span class="tx-si">උපන් ස්ථානය</span><span class="tx-en">Birth place</span></label><select id="calc-place" style="max-width:260px"></select></div><div><label><span class="tx-si">අයනාංශය</span><span class="tx-en">Ayanamsa</span></label><select id="calc-ay"><option value="lahiri">Lahiri</option><option value="raman">Raman</option><option value="kp">Krishnamurti (KP)</option><option value="fagan">Fagan-Bradley</option></select></div><div><label><span class="tx-si">රාහු ක්‍රමය</span><span class="tx-en">Node</span></label><select id="calc-node"><option value="mean"><span class="tx-si">මධ්‍ය රාහු</span><span class="tx-en">Mean node</span></option><option value="true"><span class="tx-si">සත්‍ය රාහු</span><span class="tx-en">True node</span></option></select></div><div><label><span class="tx-si">භාව ක්‍රමය</span><span class="tx-en">House system</span></label><select id="calc-house"></select></div><button class="tbtn" id="calc-go"><span class="tx-si">ගණන් කරන්න</span><span class="tx-en">Calculate</span></button></div><div id="calc-out"></div></div><div class="tool" id="stars"><h2>✦ <span class="tx-si">තරු සහ ලොට්</span><span class="tx-en">Stars &amp; Lots</span></h2><p class="desc"><span class="tx-si">හර්මෙටික් ලොට් හත සහ විවාහ ලොට් එක, දිවා/රාත්‍රී උපත අනුව නිවැරදි සූත්‍රයෙන්. ප්‍රධාන නිශ්චල තරු තිස්හයක ලාහිරි පිහිටුම් වගුවත්, ඔබේ ග්‍රහයින් සමඟ එකතුවන තරුත් පෙන්වනවා.</span><span class="tx-en">The seven Hermetic lots and the Lot of Marriage, with day/night formulas applied. Plus a table of 36 principal fixed stars in Lahiri longitudes, marking any that conjunct your planets.</span></p><div class="trow"><div><label><span class="tx-si">උපන් දිනය</span><span class="tx-en">Birth date</span></label><input type="date" id="stars-date"></div><div><label><span class="tx-si">උපන් වේලාව</span><span class="tx-en">Birth time</span></label><input type="time" id="stars-time"></div><div><label><span class="tx-si">උපන් ස්ථානය</span><span class="tx-en">Birth place</span></label><select id="stars-place" style="max-width:260px"></select></div><div><label><span class="tx-si">එකතුවීමේ අවකාශය</span><span class="tx-en">Conjunction orb</span></label><select id="stars-orb"><option value="1">1°</option><option value="2">2°</option></select></div><button class="tbtn" id="stars-go"><span class="tx-si">බලන්න</span><span class="tx-en">Show</span></button></div><div id="stars-out"></div></div><div class="tool" id="rect"><h2>◷ <span class="tx-si">උපන් වෙලාව නිවැරදි කිරීම</span><span class="tx-en">Rectification</span></h2><p class="desc"><span class="tx-si">උපන් වේලාව අවිනිශ්චිත නම්, වේලාව ටිකෙන් ටික වෙනස් කරමින් ලග්නය සහ සටහන වෙනස් වන ආකාරය බලන්න. ලග්නය මාරු වන වේලාවන් ද පෙන්වනවා.</span><span class="tx-en">If the birth time is uncertain, slide it minute by minute and watch the lagna and chart change. The times at which the lagna sign changes are listed too.</span></p><div class="trow"><div><label><span class="tx-si">උපන් දිනය</span><span class="tx-en">Birth date</span></label><input type="date" id="rect-date"></div><div><label><span class="tx-si">උපන් වේලාව</span><span class="tx-en">Birth time</span></label><input type="time" id="rect-time"></div><div><label><span class="tx-si">උපන් ස්ථානය</span><span class="tx-en">Birth place</span></label><select id="rect-place" style="max-width:260px"></select></div><button class="tbtn" id="rect-go"><span class="tx-si">ආරම්භ කරන්න</span><span class="tx-en">Start</span></button></div><div id="rect-out"></div></div><div class="tool" id="houses"><h2>♄ <span class="tx-si">භාව ක්‍රම සංසන්දනය</span><span class="tx-en">House Comparison</span></h2><p class="desc"><span class="tx-si">භාව ක්‍රම හතක භාව ආරම්භක අංශක එකම වගුවක සංසන්දනය කරන්න. ග්‍රහයෙක් ක්‍රමය අනුව වෙනස් භාවයකට යන තැන් සලකුණු කර පෙන්වනවා.</span><span class="tx-en">Compare house cusps from seven systems side by side. Places where a planet changes house between systems are highlighted.</span></p><div class="trow"><div><label><span class="tx-si">උපන් දිනය</span><span class="tx-en">Birth date</span></label><input type="date" id="houses-date"></div><div><label><span class="tx-si">උපන් වේලාව</span><span class="tx-en">Birth time</span></label><input type="time" id="houses-time"></div><div><label><span class="tx-si">උපන් ස්ථානය</span><span class="tx-en">Birth place</span></label><select id="houses-place" style="max-width:260px"></select></div><button class="tbtn" id="houses-go"><span class="tx-si">සංසන්දනය කරන්න</span><span class="tx-en">Compare</span></button></div><div id="houses-out"></div></div><p class="tnote"><span class="tx-si">ගණනය අපේම එන්ජිමෙන් — Swiss Ephemeris සමඟ සසඳා තහවුරු කළ සංඛ්‍යා </span><span class="tx-en">Calculations by our own engine — verification figures against Swiss Ephemeris on the </span><a href="method.html"><span class="tx-si">ක්‍රමය පිටුවේ</span><span class="tx-en">methodology page</span></a>.</p><script>
 // Welapathkada calculation engine v1 — Schlyter planetary algorithms + Lahiri ayanamsa
 // Verified against Swiss Ephemeris on Dilshan's chart (see RULES.md).
 function rev(x){ x = x % 360; if (x < 0) x += 360; return x; }
@@ -372,5 +383,253 @@ document.getElementById('d60-go').addEventListener('click',function(){
   out.innerHTML=chart60(map,lagD.sign)+'<div class="tscroll"><table class="eph"><tr><th>'+L('ග්‍රහයා','Planet')+'</th><th>'+L('උපන් සටහනේ','In birth chart')+'</th><th>'+L('කොටස','Part')+'</th><th>'+L('අධිපති නම','Deity')+'</th><th>'+L('සූක්ෂම රාශිය','Sukshma sign')+'</th></tr>'+lagRow+rows+'</table></div>';
 });
 </script>
+<script>
+// ---------- shared helpers for calc / stars / rectification / houses ----------
+var HOUSE_SYSTEMS=[
+ ['whole','රාශි භාව','Whole Sign'],['equal','සමාන භාව','Equal'],
+ ['porphyry','ශ්‍රීපති (පෝර්ෆිරි)','Sripathi / Porphyry'],['placidus','ප්ලැසිඩස්','Placidus'],
+ ['koch','කොක්','Koch'],['regio','රෙජියොමොන්ටානස්','Regiomontanus'],['campanus','කැම්පානස්','Campanus']];
+function hsName(k){var s=HOUSE_SYSTEMS.find(function(x){return x[0]===k});return LANG==='en'?s[2]:s[1];}
+function fillPlace(p){var sel=document.getElementById(p+'-place');if(!sel||sel.options.length)return;
+  HOSPITALS.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent=h[0]+' — '+h[2];sel.appendChild(o);});
+  var di=HOSPITALS.findIndex(function(h){return h[0].indexOf('Avissawella')>=0;});if(di>=0)sel.value=di;}
+['calc','stars','rect','houses'].forEach(fillPlace);
+function readBirth(p){
+  var dv=document.getElementById(p+'-date').value,tv=document.getElementById(p+'-time').value;
+  var out=document.getElementById(p+'-out');
+  if(!dv||!tv){out.innerHTML='<p class="tnote">'+L('උපන් දිනය සහ වේලාව දාන්න.','Enter the birth date and time.')+'</p>';return null;}
+  var h=HOSPITALS[+document.getElementById(p+'-place').value];
+  var dp=dv.split('-').map(Number),tp=tv.split(':').map(Number);
+  var tz=slTZ(dv),hour=tp[0]+tp[1]/60;
+  var c=computeChart(dp[0],dp[1],dp[2],hour,tz,h[3],h[4]);
+  var ut=hour-tz,d=schlyterD(dp[0],dp[1],dp[2],0)+ut/24,sun=sunPos(d);
+  var gmst0=rev(sun.M+sun.w+180)/15,lst=((gmst0+ut+h[4]/15)%24+24)%24,ramc=lst*15;
+  var eps=23.4393-3.563E-7*d;
+  var ascT=rev(atan2d(cosd(ramc),-(sind(ramc)*cosd(eps)+Math.tan(h[3]*Math.PI/180)*sind(eps))));
+  var mcT=rev(atan2d(sind(ramc),cosd(ramc)*cosd(eps)));
+  return {dv:dv,tv:tv,dp:dp,tp:tp,h:h,tz:tz,hour:hour,c:c,ramc:ramc,eps:eps,ascT:ascT,mcT:mcT,sunT:sun.lon};
+}
+function ascAt(t,lat,eps){return rev(atan2d(cosd(t),-(sind(t)*cosd(eps)+Math.tan(lat*Math.PI/180)*sind(eps))));}
+function clamp1(x){return Math.max(-1,Math.min(1,x));}
+function cuspsTrop(sys,ramc,lat,eps,asc,mc){
+  var c=new Array(12);c[0]=asc;c[9]=mc;c[3]=rev(mc+180);c[6]=rev(asc+180);
+  var tanPhi=Math.tan(lat*Math.PI/180);
+  function setOpp(i,v){c[i]=rev(v);c[(i+6)%12]=rev(v+180);}
+  if(sys==='porphyry'){
+    var d1=rev(asc-mc),d2=rev(mc+180-asc);
+    setOpp(10,mc+d1/3);setOpp(11,mc+2*d1/3);setOpp(1,asc+d2/3);setOpp(2,asc+2*d2/3);
+  }else if(sys==='placidus'){
+    var defs=[[10,function(ad){return ramc+(90+ad)/3;}],[11,function(ad){return ramc+2*(90+ad)/3;}],
+              [1,function(ad){return ramc+180-2*(90-ad)/3;}],[2,function(ad){return ramc+180-(90-ad)/3;}]];
+    defs.forEach(function(df){
+      var ra=ramc+30*(df[0]===10?1:df[0]===11?2:df[0]===1?4:5);
+      for(var i=0;i<15;i++){
+        var tanD=sind(ra)*Math.tan(eps*Math.PI/180);
+        var ad=Math.asin(clamp1(tanPhi*tanD))*180/Math.PI;
+        var nra=df[1](ad);if(Math.abs(nra-ra)<1e-7){ra=nra;break;}ra=nra;
+      }
+      setOpp(df[0],atan2d(sind(ra),cosd(ra)*cosd(eps)));
+    });
+  }else if(sys==='koch'){
+    var sinD=sind(eps)*sind(mc),tanD=sinD/Math.sqrt(1-sinD*sinD);
+    var adMc=Math.asin(clamp1(tanPhi*tanD))*180/Math.PI,D=90+adMc;
+    setOpp(10,ascAt(ramc-2*D/3,lat,eps));setOpp(11,ascAt(ramc-D/3,lat,eps));
+    setOpp(1,ascAt(ramc+D/3,lat,eps));setOpp(2,ascAt(ramc+2*D/3,lat,eps));
+  }else if(sys==='regio'||sys==='campanus'){
+    [[10,30],[11,60],[1,120],[2,150]].forEach(function(pr){
+      var D=pr[1],H=(sys==='regio')?D:rev(atan2d(sind(D)*cosd(lat),cosd(D)));
+      var P=Math.atan(tanPhi*sind(H))*180/Math.PI;
+      setOpp(pr[0],ascAt(ramc+H-90,P,eps));
+    });
+  }
+  return c;
+}
+function cuspsSid(sys,b,ay,lagSid){
+  var i,out=new Array(12);
+  if(sys==='whole'){var base=Math.floor(lagSid/30)*30;for(i=0;i<12;i++)out[i]=rev(base+i*30);return out;}
+  if(sys==='equal'){for(i=0;i<12;i++)out[i]=rev(lagSid+i*30);return out;}
+  var ct=cuspsTrop(sys,b.ramc,b.h[3],b.eps,b.ascT,b.mcT);
+  for(i=0;i<12;i++)out[i]=rev(ct[i]-ay);
+  return out;
+}
+function houseOf(lon,cusps){
+  for(var i=0;i<12;i++){var arc=rev(cusps[(i+1)%12]-cusps[i]);if(rev(lon-cusps[i])<arc)return i+1;}
+  return 12;
+}
+function ayanamsaOf(sys,jd){
+  var base={lahiri:23.8571,raman:22.4000,kp:23.7605,fagan:24.7393}[sys];
+  return base+0.0139697*(jd-2451545)/365.25;
+}
+function trueNodeCorr(jd){
+  var T=(jd-2451545)/36525;
+  var D=297.8501921+445267.1114034*T,M=357.5291092+35999.0502909*T,
+      Mp=134.9633964+477198.8675055*T,F=93.2720950+483202.0175233*T;
+  return -1.4979*sind(2*(D-F))-0.1500*sind(M)-0.1226*sind(2*D)+0.1176*sind(2*F)-0.0801*sind(2*(Mp-F));
+}
+function d9sign2(lon){var s=Math.floor(lon/30),part=Math.floor((lon%30)/(30/9));return ([0,9,6,3][s%4]+part)%12;}
+
+// ---------- Calculation Options ----------
+(function(){
+  var sel=document.getElementById('calc-house');
+  HOUSE_SYSTEMS.forEach(function(s){var o=document.createElement('option');o.value=s[0];o.textContent=LANG==='en'?s[2]:s[1];sel.appendChild(o);});
+})();
+document.getElementById('calc-go').addEventListener('click',function(){
+  var b=readBirth('calc');if(!b)return;
+  var aySys=document.getElementById('calc-ay').value,
+      node=document.getElementById('calc-node').value,
+      hs=document.getElementById('calc-house').value;
+  var ay=ayanamsaOf(aySys,b.c.jd),corr=(node==='true')?trueNodeCorr(b.c.jd):0;
+  var lagSid=rev(b.ascT-ay);
+  var cusps=cuspsSid(hs,b,ay,lagSid);
+  var stdCusps=cuspsSid('whole',b,b.c.ayanamsa,b.c.lagna);
+  function chosen(k){
+    var trop=rev(b.c.sid[k]+b.c.ayanamsa);
+    if(k==='Rahu'||k==='Ketu')trop=rev(trop+corr);
+    return rev(trop-ay);
+  }
+  var rows='<tr'+(Math.floor(lagSid/30)!==Math.floor(b.c.lagna/30)?' class="diff"':'')+'><td style="text-align:left"><b>'+L('ලග්නය','Lagna')+'</b></td><td>'+fmtLon(lagSid)+'</td><td>1</td><td>'+fmtLon(b.c.lagna)+'</td></tr>';
+  PLS.forEach(function(p){
+    var lon=chosen(p[0]),house=houseOf(lon,cusps),stdHouse=houseOf(b.c.sid[p[0]],stdCusps);
+    var diff=(Math.floor(lon/30)!==Math.floor(b.c.sid[p[0]]/30))||house!==stdHouse;
+    rows+='<tr><td style="text-align:left">'+pn(p[0])+'</td><td'+(diff?' class="diff"':'')+'>'+fmtLon(lon)+'</td><td'+(house!==stdHouse?' class="diff"':'')+'>'+house+'</td><td>'+fmtLon(b.c.sid[p[0]])+'</td></tr>';
+  });
+  var cuspRows='';
+  for(var i=0;i<12;i++)cuspRows+='<tr><td>'+(i+1)+'</td><td>'+fmtLon(cusps[i])+'</td></tr>';
+  document.getElementById('calc-out').innerHTML=
+    '<p class="sectline">'+L('අයනාංශ අගය','Ayanamsa')+': <b>'+ay.toFixed(4)+'°</b> · '+
+    L('රාහු','Node')+': <b>'+(node==='true'?L('සත්‍ය','True'):L('මධ්‍ය','Mean'))+'</b> · '+
+    L('භාව ක්‍රමය','Houses')+': <b>'+hsName(hs)+'</b></p>'+
+    '<div class="tscroll"><table class="eph"><tr><th style="text-align:left">'+L('ග්‍රහයා','Planet')+'</th><th>'+L('තෝරාගත් ක්‍රමයෙන්','Chosen')+'</th><th>'+L('භාවය','House')+'</th><th>'+L('සම්මත ක්‍රමයෙන්','Standard')+'</th></tr>'+rows+'</table></div>'+
+    '<div class="tscroll"><table class="eph"><tr><th>'+L('භාවය','House')+'</th><th>'+L('ආරම්භක අංශකය','Cusp')+'</th></tr>'+cuspRows+'</table></div>'+
+    '<p class="tnote">'+L('සම්මත ක්‍රමය = ලාහිරි අයනාංශය, මධ්‍ය රාහු, රාශි භාව. තැඹිලි පැහැයෙන් සලකුණු කළේ සම්මතයෙන් වෙනස් වන තැන්.','Standard = Lahiri ayanamsa, mean node, whole-sign houses. Orange marks differences from the standard.')+'</p>';
+});
+
+// ---------- Stars & Lots ----------
+var NAK_EN2=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+var FIXED_STARS=[
+ ['Mirach',0.767],['Sheratan',34.333],['Hamal',38.017],['Almach',44.583],['Algol',56.533],
+ ['Alcyone',60.350],['Aldebaran',70.150],['Rigel',77.200],['Capella',82.233],['Polaris',88.933],
+ ['Betelgeuse',89.117],['Sirius',104.433],['Canopus',105.333],['Castor',110.600],['Pollux',113.567],
+ ['Procyon',116.150],['Regulus',150.183],['Denebola',171.967],['Alkaid',177.300],['Vindemiatrix',190.300],
+ ['Algorab',193.800],['Spica',204.200],['Arcturus',204.583],['Acrux',222.217],['Alphecca',222.650],
+ ['Zubenelgenubi',225.383],['Zubeneschamali',229.717],['Antares',250.117],['Shaula',264.933],
+ ['Vega',285.667],['Altair',302.133],['Deneb Algedi',323.900],['Fomalhaut',334.217],
+ ['Achernar',345.667],['Markab',353.833],['Scheat',359.733]];
+document.getElementById('stars-go').addEventListener('click',function(){
+  var b=readBirth('stars');if(!b)return;
+  var orb=+document.getElementById('stars-orb').value;
+  var c=b.c,asc=c.lagna;
+  // sect from Sun altitude
+  var sinD=sind(b.eps)*sind(b.sunT),dec=Math.asin(sinD)*180/Math.PI;
+  var raSun=rev(atan2d(sind(b.sunT)*cosd(b.eps),cosd(b.sunT)));
+  var H=b.ramc-raSun,phi=b.h[3];
+  var sinAlt=sind(phi)*sind(dec)+cosd(phi)*cosd(dec)*cosd(H);
+  var day=sinAlt>0;
+  var S=c.sid;
+  var fortune=rev(asc+(day?S.Moon-S.Sun:S.Sun-S.Moon));
+  var spirit=rev(asc+(day?S.Sun-S.Moon:S.Moon-S.Sun));
+  var lots=[
+    [L('භාග්‍ය ලොට් එක','Lot of Fortune'),fortune,day?'Asc + Moon − Sun':'Asc + Sun − Moon'],
+    [L('ආත්ම ලොට් එක','Lot of Spirit'),spirit,day?'Asc + Sun − Moon':'Asc + Moon − Sun'],
+    [L('කාම ලොට් එක','Lot of Eros'),rev(asc+(day?S.Venus-spirit:spirit-S.Venus)),day?'Asc + Venus − Spirit':'Asc + Spirit − Venus'],
+    [L('අවශ්‍යතා ලොට් එක','Lot of Necessity'),rev(asc+(day?fortune-S.Mercury:S.Mercury-fortune)),day?'Asc + Fortune − Mercury':'Asc + Mercury − Fortune'],
+    [L('ධෛර්ය ලොට් එක','Lot of Courage'),rev(asc+(day?fortune-S.Mars:S.Mars-fortune)),day?'Asc + Fortune − Mars':'Asc + Mars − Fortune'],
+    [L('ජය ලොට් එක','Lot of Victory'),rev(asc+(day?S.Jupiter-spirit:spirit-S.Jupiter)),day?'Asc + Jupiter − Spirit':'Asc + Spirit − Jupiter'],
+    [L('කර්ම ලොට් එක','Lot of Nemesis'),rev(asc+(day?fortune-S.Saturn:S.Saturn-fortune)),day?'Asc + Fortune − Saturn':'Asc + Saturn − Fortune'],
+    [L('විවාහ ලොට් එක','Lot of Marriage'),rev(asc+rev(asc+180)-S.Venus),'Asc + Desc − Venus']];
+  var stdCusps=cuspsSid('whole',b,c.ayanamsa,asc);
+  var lotRows=lots.map(function(x){
+    return '<tr><td style="text-align:left"><b>'+x[0]+'</b></td><td>'+fmtLon(x[1])+'</td><td>'+houseOf(x[1],stdCusps)+'</td><td style="text-align:left">'+x[2]+'</td></tr>';
+  }).join('');
+  var points=[['Lagna',asc]].concat(PLS.map(function(p){return [pn(p[0]),S[p[0]]];}));
+  var starRows=FIXED_STARS.map(function(st){
+    var lon=rev(st[1]+0.0139697*(c.jd-2461041.5)/365.25-c.ayanamsa);
+    var nakI2=Math.floor(lon/(360/27))%27;var nak=(LANG==='en'?NAK_EN2[nakI2]:NAK[nakI2]);
+    var conj=[];
+    points.forEach(function(pt){
+      var dd=Math.abs(((lon-pt[1])%360+540)%360-180);
+      if(dd<=orb)conj.push((pt[0]==='Lagna'?L('ලග්නය','Lagna'):pt[0])+' '+dd.toFixed(2)+'°');
+    });
+    return '<tr><td style="text-align:left">'+st[0]+'</td><td>'+fmtLon(lon)+'</td><td>'+(LANG==='en'?nak:nak)+'</td><td'+(conj.length?' class="conj"':'')+' style="text-align:left">'+conj.join(', ')+'</td></tr>';
+  }).join('');
+  document.getElementById('stars-out').innerHTML=
+    '<p class="sectline">'+L('උපත','Birth')+': <b>'+(day?L('දිවා උපතකි (රවි ක්ෂිතිජයට ඉහළින්)','Day birth (Sun above horizon)'):L('රාත්‍රී උපතකි (රවි ක්ෂිතිජයට පහළින්)','Night birth (Sun below horizon)'))+'</b></p>'+
+    '<div class="tscroll"><table class="eph"><tr><th style="text-align:left">'+L('ලොට් එක','Lot')+'</th><th>'+L('පිහිටුම','Position')+'</th><th>'+L('භාවය','House')+'</th><th style="text-align:left">'+L('සූත්‍රය','Formula')+'</th></tr>'+lotRows+'</table></div>'+
+    '<div class="tscroll"><table class="eph"><tr><th style="text-align:left">'+L('නිශ්චල තරුව','Fixed star')+'</th><th>'+L('ලාහිරි පිහිටුම','Lahiri position')+'</th><th>'+L('නැකත','Nakshatra')+'</th><th style="text-align:left">'+L('එකතුවීම','Conjunction')+'</th></tr>'+starRows+'</table></div>'+
+    '<p class="tnote">'+L('ලොට් සූත්‍ර හර්මෙටික් සම්ප්‍රදායෙනි (පාවුලස් ඇලෙක්සැන්ඩ්‍රිනස්). තරු පිහිටුම් 2026 වසරේ නාමාවලි අගයන්ගෙන් උපන් දිනයට ගෙන එන ලදී.','Lot formulas follow the Hermetic tradition (Paulus Alexandrinus). Star positions are carried from 2026 catalogue values to the birth date.')+'</p>';
+});
+
+// ---------- Rectification ----------
+document.getElementById('rect-go').addEventListener('click',function(){
+  var b=readBirth('rect');if(!b)return;
+  var out=document.getElementById('rect-out');
+  var baseMin=b.tp[0]*60+b.tp[1];
+  function chartAt(off){
+    var tot=baseMin+off,dayShift=Math.floor(tot/1440),mins=((tot%1440)+1440)%1440;
+    var dt=new Date(b.dp[0],b.dp[1]-1,b.dp[2]+dayShift);
+    var hh=Math.floor(mins/60),mm=mins%60;
+    var c=computeChart(dt.getFullYear(),dt.getMonth()+1,dt.getDate(),hh+mm/60,b.tz,b.h[3],b.h[4]);
+    return {c:c,hh:hh,mm:mm};
+  }
+  // lagna change times in window
+  var changes=[],prevSign=null;
+  for(var off=-180;off<=180;off+=2){
+    var s=Math.floor(chartAt(off).c.lagna/30);
+    if(prevSign!==null&&s!==prevSign){
+      var lo=off-2,hi=off;
+      while(hi-lo>1){var mid=Math.floor((lo+hi)/2);
+        if(Math.floor(chartAt(mid).c.lagna/30)===prevSign)lo=mid;else hi=mid;}
+      var r=chartAt(hi);
+      changes.push({off:hi,hh:r.hh,mm:r.mm,sign:Math.floor(r.c.lagna/30)});
+    }
+    prevSign=s;
+  }
+  out.innerHTML='<div class="bigtime" id="rect-time"></div><div class="rectinfo" id="rect-info"></div>'+
+    '<input type="range" class="tslider" id="rect-slider" min="-180" max="180" step="1" value="0">'+
+    '<div style="display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem"><span>'+L('පැය 3ක් පෙර','3h earlier')+'</span><span>'+L('දුන් වේලාව','Given time')+'</span><span>'+L('පැය 3ක් පසු','3h later')+'</span></div>'+
+    '<div id="rect-chart"></div>'+
+    (changes.length?'<p class="sectline"><b>'+L('ලග්නය මාරු වන වේලාවන්','Lagna change times')+'</b></p><div class="tlist">'+
+      changes.map(function(x){return '<div>'+String(x.hh).padStart(2,'0')+':'+String(x.mm).padStart(2,'0')+' — <b>'+(LANG==='en'?SIGN_EN[x.sign]:SIGN_SI[x.sign])+'</b> '+L('ලග්නය ආරම්භ වේ','lagna begins')+'</div>';}).join('')+'</div>':'');
+  function render(off){
+    var r=chartAt(off),c=r.c,lagS=Math.floor(c.lagna/30);
+    var nakI=Math.floor(c.sid.Moon/(360/27))%27,pada=Math.floor((c.sid.Moon%(360/27))/((360/27)/4))+1;
+    document.getElementById('rect-time').textContent=String(r.hh).padStart(2,'0')+':'+String(r.mm).padStart(2,'0');
+    document.getElementById('rect-info').innerHTML=
+      L('ලග්නය','Lagna')+': <b>'+(LANG==='en'?SIGN_EN[lagS]:SIGN_SI[lagS])+' '+(c.lagna%30).toFixed(1)+'°</b> · '+
+      L('නවාංශක ලග්නය','Navamsa lagna')+': <b>'+(LANG==='en'?SIGN_EN[d9sign2(c.lagna)]:SIGN_SI[d9sign2(c.lagna)])+'</b> · '+
+      L('සඳු නැකත','Moon nakshatra')+': <b>'+NAK[nakI]+' '+pada+'</b>';
+    var map={};PLS.forEach(function(p){var s=Math.floor(c.sid[p[0]]/30);(map[s]=map[s]||[]).push(p[0]);});
+    document.getElementById('rect-chart').innerHTML=chart60(map,lagS);
+  }
+  var slider=document.getElementById('rect-slider');
+  slider.addEventListener('input',function(){render(+slider.value);});
+  render(0);
+});
+
+// ---------- House Comparison ----------
+document.getElementById('houses-go').addEventListener('click',function(){
+  var b=readBirth('houses');if(!b)return;
+  var all={};
+  HOUSE_SYSTEMS.forEach(function(s){all[s[0]]=cuspsSid(s[0],b,b.c.ayanamsa,b.c.lagna);});
+  var head='<tr><th>'+L('භාවය','House')+'</th>'+HOUSE_SYSTEMS.map(function(s){return '<th>'+(LANG==='en'?s[2]:s[1])+'</th>';}).join('')+'</tr>';
+  var rows='';
+  for(var i=0;i<12;i++){
+    rows+='<tr><td><b>'+(i+1)+'</b></td>'+HOUSE_SYSTEMS.map(function(s){return '<td>'+fmtLon(all[s[0]][i])+'</td>';}).join('')+'</tr>';
+  }
+  var prows=PLS.map(function(p){
+    var std=houseOf(b.c.sid[p[0]],all.whole);
+    return '<tr><td style="text-align:left">'+pn(p[0])+'</td>'+HOUSE_SYSTEMS.map(function(s){
+      var hh=houseOf(b.c.sid[p[0]],all[s[0]]);
+      return '<td'+(hh!==std?' class="diff"':'')+'>'+hh+'</td>';
+    }).join('')+'</tr>';
+  }).join('');
+  document.getElementById('houses-out').innerHTML=
+    '<div class="tscroll"><table class="eph">'+head+rows+'</table></div>'+
+    '<div class="tscroll"><table class="eph"><tr><th style="text-align:left">'+L('ග්‍රහයා','Planet')+'</th>'+
+    HOUSE_SYSTEMS.map(function(s){return '<th>'+(LANG==='en'?s[2]:s[1])+'</th>';}).join('')+'</tr>'+prows+'</table></div>'+
+    '<p class="tnote">'+L('දෙවන වගුවේ තැඹිලි පැහැයෙන් සලකුණු කළේ රාශි භාව ක්‍රමයට වඩා වෙනස් භාවයකට යන ග්‍රහයින්. සියලු අංශක ලාහිරි ක්‍රමයෙනි.','Orange in the second table marks planets that fall in a different house than in whole-sign. All degrees are Lahiri sidereal.')+'</p>';
+});
+</script>
+
 </body>
 </html>
