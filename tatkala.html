@@ -156,7 +156,7 @@ th{color:var(--gold2);background:rgba(201,162,39,.12)}
 </select>
 
 <label class="tklab"><span class="tx-si">ඔබ සිටින ස්ථානය</span><span class="tx-en">Where you are now</span></label>
-<select id="tk-place" class="tksel"></select>
+<select id="tk-place" class="tksel"></select><div id="tk-geo-msg" style="font-size:.82rem;color:#8a6d1f;margin-top:6px"></div>
 
 <button type="button" id="tk-cast" class="tkbtn"><span class="tx-si">මේ මොහොතේ සටහන බලන්න</span><span class="tx-en">See this moment's chart</span></button>
 
@@ -589,8 +589,13 @@ tkEl('tk-place').addEventListener('change', function(){
   var sel = tkEl('tk-place');
   if (sel.value === 'geo'){
     if (TK_GEO){ return; }
-    if (!navigator.geolocation){ if (TK_LAST_PLACE) sel.value = TK_LAST_PLACE; return; }
-    navigator.geolocation.getCurrentPosition(tkSetGeo, function(){ if (TK_LAST_PLACE) sel.value = TK_LAST_PLACE; }, {timeout: 10000});
+    var msg = tkEl('tk-geo-msg');
+    if (!navigator.geolocation){ msg.textContent = TK_LANG==='si' ? 'මේ browser එකේ location පහසුකම නෑ. ළඟම නගරය තෝරන්න.' : 'Location is not available in this browser. Please choose the nearest town.'; if (TK_LAST_PLACE) sel.value = TK_LAST_PLACE; return; }
+    msg.textContent = TK_LANG==='si' ? '📍 ස්ථානය හොයනවා… browser එක permission ඉල්ලුවොත් Allow කරන්න.' : '📍 Finding your location… tap Allow if the browser asks.';
+    navigator.geolocation.getCurrentPosition(function(pos){ msg.textContent=''; tkSetGeo(pos); }, function(err){
+      msg.textContent = TK_LANG==='si' ? 'ස්ථානය ගන්න බැරි වුණා. Phone එකේ Settings වලින් browser එකට Location permission දීලා, ආයෙත් උත්සාහ කරන්න. නැත්නම් ළඟම නගරය තෝරන්න.' : 'Could not get your location. Allow Location permission for the browser in phone Settings and try again, or choose the nearest town.';
+      if (TK_LAST_PLACE) sel.value = TK_LAST_PLACE;
+    }, {timeout: 15000, maximumAge: 300000, enableHighAccuracy: false});
   } else {
     TK_LAST_PLACE = sel.value;
   }
