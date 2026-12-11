@@ -2600,4 +2600,35 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
  });
 })();
 </script>
+<!-- d60-support v1 -->
+<script>
+(function(){
+ var DEITY=['ඝෝර','රාක්ෂස','දේව','කුබේර','යක්ෂ','කින්නර','භ්‍රෂ්ට','කුලඝ්න','ගරල','වහ්නි','මායා','පුරීෂක','අපාම්පති','මරුත්වන්','කාල','සර්ප','අමෘත','ඉන්දු','මෘදු','කෝමල','හේරම්බ','බ්‍රහ්ම','විෂ්ණු','මහේශ්වර','දේව','ආර්ද්‍ර','කලිනාශ','ක්ෂිතිශ','කමලාකර','ගුලික','මෘත්‍යු','කාල','දාවාග්නි','ඝෝර','යම','කණ්ටක','ශුද්ධ','අමෘත','පූර්ණචන්ද්‍ර','විෂදග්ධ','කුලනාශ','වංශක්ෂය','උත්පාත','කාල','සෞම්‍ය','කෝමල','ශීතල','කරාලදාංෂ්ට්‍ර','චන්ද්‍රමුඛී','ප්‍රවීණ','කාලපාක','දණ්ඩායුධ','නිර්මල','සෞම්‍ය','ක්‍රූර','අතිශීතල','අමෘත','පයෝධි','භ්‍රමණ','චන්ද්‍රරේඛා'];
+ function d60(lon){var sign=Math.floor(lon/30),deg=lon-sign*30,part=Math.floor(deg*2)+1;
+   var idx=(sign%2===0)?part-1:60-part;
+   return {sign:(sign+part-1)%12,part:part,deity:DEITY[idx]};}
+ document.getElementById('btn').addEventListener('click',function(){
+  setTimeout(function(){
+   try{
+    if(typeof LAST==='undefined'||!LAST) return;
+    var story=document.getElementById('story'); if(!story||document.getElementById('d60-sec')) return;
+    var c=LAST.c, si=(typeof LANG!=='undefined'&&LANG==='si');
+    var lag=d60(c.lagna), moon=d60(c.sid.Moon), sun=d60(c.sid.Sun);
+    var html='<div id="d60-sec" class="card" style="margin-top:18px">'
+      +'<h2 style="font-size:1.05rem">'+(si?'සූක්ෂම සටහන (D-60) — සහාය විමර්ශනය':'Sukshma Chart (D-60) — Supporting View')+'</h2>'
+      +'<p class="txt">'+(si
+        ?'සම්ප්‍රදායේ සූක්ෂම සටහන කේන්දරයේ ගැඹුරුම ස්ථරය ලෙස සැලකේ. මෙය ප්‍රධාන කියවීමේ තීරණ වෙනස් නොකරයි; ඒවාට සහායක් ලෙස පමණක් මෙහි දක්වයි.'
+        :'In tradition the Sukshma chart is the deepest layer of the horoscope. It does not change the main reading; it is shown here only as support.')+'</p>'
+      +'<p class="txt">'+(si
+        ?'සූක්ෂම ලග්නය <b>'+SIGNS_SI[lag.sign]+'</b> ('+lag.deity+' කොටස). සූක්ෂම සඳු <b>'+SIGNS_SI[moon.sign]+'</b> ('+moon.deity+' කොටස). සූක්ෂම රවි <b>'+SIGNS_SI[sun.sign]+'</b> ('+sun.deity+' කොටස).'
+        :'Sukshma Lagna <b>'+lag.sign+'</b>, Sukshma Moon sign index <b>'+moon.sign+'</b>, Sukshma Sun sign index <b>'+sun.sign+'</b>.')+'</p>'
+      +'<p class="note">'+(si
+        ?'සටහන: උපන් වේලාවේ විනාඩි දෙක තුනක වෙනසකින් වුව සූක්ෂම සටහන වෙනස් විය හැකිය. එබැවින් මෙය සහාය විමර්ශනයක් පමණි.'
+        :'Note: a difference of two or three minutes in birth time can change this chart, so it is a supporting view only.')+'</p></div>';
+    story.insertAdjacentHTML('beforeend',html);
+   }catch(e){}
+  },600);
+ });
+})();
+</script>
 </body></html>
