@@ -403,7 +403,7 @@ function fillPlaces(){
     sel.appendChild(o);
     if (h[0].indexOf('Colombo')>=0 && defIdx===0) defIdx = i;
   });
-  sel.value = 'h'+defIdx;
+  sel.value = 'geo';
 }
 function currentPlace(){
   var v = tkEl('tk-place').value;
@@ -577,8 +577,7 @@ function tkSetGeo(pos){
   var lat = pos.coords.latitude, lon = pos.coords.longitude;
   var best = null, bd = 1e9;
   HOSPITALS.forEach(function(h){ var d = (h[3]-lat)*(h[3]-lat) + (h[4]-lon)*(h[4]-lon); if (d < bd){ bd = d; best = h; } });
-  var near = best ? best[0]+' — '+best[2] : '';
-  TK_GEO = {label: (TK_LANG==='si' ? 'මගේ වර්තමාන ස්ථානය' : 'My current location') + (near ? ' ('+(TK_LANG==='si'?'ආසන්නතම':'nearest')+': '+near+')' : ''), lat: lat, lon: lon, tz: -new Date().getTimezoneOffset()/60, sl: false, nearLat: best?best[3]:lat, nearLon: best?best[4]:lon};
+  TK_GEO = {label: (TK_LANG==='si' ? 'මගේ වර්තමාන ස්ථානය' : 'My current location'), lat: lat, lon: lon, tz: -new Date().getTimezoneOffset()/60, sl: false, nearLat: best?best[3]:lat, nearLon: best?best[4]:lon};
   // If the nearest known place is within ~25 km and the device clock is not on Sri Lanka time, still use device tz; if it IS a Sri Lanka place and device tz differs, prefer the place tz.
   var sel = tkEl('tk-place');
   var old = sel.querySelector('option[value="geo"]'); if (old) old.remove();
@@ -608,13 +607,11 @@ tkEl('tk-place').addEventListener('change', function(){
   }
 });
 // If location permission was already granted before, use the current location automatically.
-if (navigator.permissions && navigator.permissions.query){
-  navigator.permissions.query({name:'geolocation'}).then(function(st){
-    if (st.state === 'granted' && navigator.geolocation){
-      navigator.geolocation.getCurrentPosition(tkSetGeo, function(){}, {timeout: 8000});
-    }
-  }).catch(function(){});
-}
+// Current location is selected by default: request it on page load.
+(function(){
+  var sel = tkEl('tk-place'); sel.value = 'geo';
+  sel.dispatchEvent(new Event('change'));
+})();
 document.getElementById('lb-en').addEventListener('click', function(){ TK_LANG='en'; renderTatkala(); });
 document.getElementById('lb-si').addEventListener('click', function(){ TK_LANG='si'; renderTatkala(); });
 fillPlaces();
