@@ -802,5 +802,33 @@ document.querySelectorAll('.tool').forEach(function(sec){ sec.appendChild(window
   });
 })();
 </script>
+<!-- easy-time v1 -->
+<style>
+.et-wrap{display:flex;gap:8px;align-items:center}
+.et-wrap select{flex:1;padding:12px 10px;font-size:1.05rem;border:1px solid #d8cfb8;border-radius:10px;background:#fff;color:#1d2536}
+.et-wrap span{font-weight:700;color:#7c5c05}
+</style>
+<script>
+(function(){
+ function pad(n){return (n<10?'0':'')+n;}
+ document.querySelectorAll('input[type="time"]').forEach(function(inp){
+   if(inp.dataset.etDone) return; inp.dataset.etDone='1';
+   var wrap=document.createElement('div'); wrap.className='et-wrap';
+   var hs=document.createElement('select'); hs.setAttribute('aria-label','Hour');
+   var ms=document.createElement('select'); ms.setAttribute('aria-label','Minute');
+   var ph=document.createElement('option');ph.value='';ph.textContent='පැය';hs.appendChild(ph);var pm=document.createElement('option');pm.value='';pm.textContent='විනාඩි';ms.appendChild(pm);for(var h=1;h<=12;h++){var o=document.createElement('option');o.value=pad(h);o.textContent=pad(h);hs.appendChild(o);}var ap=document.createElement('select');ap.setAttribute('aria-label','AM PM');['AM','PM'].forEach(function(x){var oo=document.createElement('option');oo.value=x;oo.textContent=x;ap.appendChild(oo);});
+   for(var m=0;m<60;m++){var o2=document.createElement('option');o2.value=pad(m);o2.textContent=pad(m);ms.appendChild(o2);}
+   var colon=document.createElement('span'); colon.textContent=':';
+   inp.parentNode.insertBefore(wrap,inp);
+   wrap.appendChild(hs); wrap.appendChild(colon); wrap.appendChild(ms); wrap.appendChild(ap);
+   inp.type='hidden'; wrap.appendChild(inp);
+   function fromInput(){var v=(inp.value||'').split(':'); if(v.length===2){var H=parseInt(v[0],10);ap.value=H>=12?'PM':'AM';var h12=H%12;if(h12===0)h12=12;hs.value=pad(h12);ms.value=v[1];}}
+   function toInput(){if(!hs.value||!ms.value){inp.value='';return;} var H=parseInt(hs.value,10)%12; if(ap.value==='PM')H+=12; inp.value=pad(H)+':'+ms.value; inp.dispatchEvent(new Event('change',{bubbles:true}));}
+   hs.addEventListener('change',toInput); ms.addEventListener('change',toInput); ap.addEventListener('change',toInput);
+   fromInput();
+   setInterval(fromInput,1500);
+ });
+})();
+</script>
 </body>
 </html>
