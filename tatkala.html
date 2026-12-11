@@ -593,9 +593,16 @@ tkEl('tk-place').addEventListener('change', function(){
     if (!navigator.geolocation){ msg.textContent = TK_LANG==='si' ? 'මේ browser එකේ location පහසුකම නෑ. ළඟම නගරය තෝරන්න.' : 'Location is not available in this browser. Please choose the nearest town.'; if (TK_LAST_PLACE) sel.value = TK_LAST_PLACE; return; }
     msg.textContent = TK_LANG==='si' ? '📍 ස්ථානය හොයනවා… browser එක permission ඉල්ලුවොත් Allow කරන්න.' : '📍 Finding your location… tap Allow if the browser asks.';
     navigator.geolocation.getCurrentPosition(function(pos){ msg.textContent=''; tkSetGeo(pos); }, function(err){
-      msg.textContent = TK_LANG==='si' ? 'ස්ථානය ගන්න බැරි වුණා. Phone එකේ Settings වලින් browser එකට Location permission දීලා, ආයෙත් උත්සාහ කරන්න. නැත්නම් ළඟම නගරය තෝරන්න.' : 'Could not get your location. Allow Location permission for the browser in phone Settings and try again, or choose the nearest town.';
-      if (TK_LAST_PLACE) sel.value = TK_LAST_PLACE;
-    }, {timeout: 15000, maximumAge: 300000, enableHighAccuracy: false});
+      msg.textContent = TK_LANG==='si' ? 'GPS එකෙන් ගන්න බැරි වුණා — internet එකෙන් ආසන්න ස්ථානය හොයනවා…' : 'GPS failed — finding approximate location from your connection…';
+      fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){
+        if(d && d.latitude){ msg.textContent = TK_LANG==='si' ? 'ආසන්න ස්ථානය ලැබුණා ('+(d.city||'')+'). හරියටම ඕනේ නම් ළඟම නගරය තෝරන්න.' : 'Approximate location found ('+(d.city||'')+'). For exactness choose the nearest town.';
+          tkSetGeo({coords:{latitude:d.latitude,longitude:d.longitude}});
+        } else { throw 0; }
+      }).catch(function(){
+        msg.textContent = TK_LANG==='si' ? 'ස්ථානය ගන්න බැරි වුණා. ළඟම නගරය තෝරන්න.' : 'Could not get your location. Please choose the nearest town.';
+        if (TK_LAST_PLACE) sel.value = TK_LAST_PLACE;
+      });
+    }, {timeout: 12000, maximumAge: 600000, enableHighAccuracy: false});
   } else {
     TK_LAST_PLACE = sel.value;
   }
