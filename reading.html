@@ -2631,4 +2631,49 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
  });
 })();
 </script>
+<!-- present-hook v1 -->
+<script>
+(function(){
+ var THEME={1:'ඔබ ගැනම සහ ශරීරය ගැන',2:'මුදල් සහ පවුල ගැන',3:'උත්සාහය සහ සහෝදරයන් ගැන',4:'නිවස සහ මව ගැන',5:'දරුවන් සහ අධ්‍යාපනය ගැන',6:'රැකියාවේ බාධා, ණය සහ සෞඛ්‍යය ගැන',7:'විවාහය සහ සහකරු ගැන',8:'හදිසි වෙනස්කම් සහ සැඟවුණු කරුණු ගැන',9:'වාසනාව සහ දුර ගමන් ගැන',10:'රැකියාව සහ ගෞරවය ගැන',11:'ආදායම සහ ලාභ ගැන',12:'වියදම් සහ පිටරට කරුණු ගැන'};
+ var THEME_EN={1:'yourself and your body',2:'money and family',3:'effort and siblings',4:'home and mother',5:'children and education',6:'work obstacles, debts and health',7:'marriage and partner',8:'sudden changes and hidden matters',9:'fortune and long journeys',10:'career and respect',11:'income and gains',12:'expenses and foreign matters'};
+ document.getElementById('btn').addEventListener('click',function(){
+  setTimeout(function(){
+   try{
+    if(typeof LAST==='undefined'||!LAST||document.getElementById('present-hook')) return;
+    var story=document.getElementById('story'); if(!story) return;
+    var now=new Date(), dt=LAST.dt, c=LAST.c;
+    var md=dt.periods.find(function(p){return now>=p.start&&now<p.end;}); if(!md) return;
+    var ad=antardashas(md).find(function(p){return now>=p.start&&now<p.end;}); if(!ad) return;
+    var pd=(typeof pratyantardashas==='function'?pratyantardashas(ad):antardashas(ad)).find(function(p){return now>=p.start&&now<p.end;}); if(!pd) return;
+    var sd=sukshmashas(pd).find(function(p){return now>=p.start&&now<p.end;}); if(!sd) return;
+    var lagS=Math.floor(c.lagna/30), lordSign=Math.floor(c.sid[sd.lord]/30);
+    var house=((lordSign-lagS+12)%12)+1;
+    var LORDS=['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
+    var owns=[]; for(var h=1;h<=12;h++){ if(LORDS[(lagS+h-1)%12]===sd.lord) owns.push(h); }
+    var dusthanaLord=owns.some(function(x){return [6,8,12].indexOf(x)>=0;});
+    var trikonaLord=owns.some(function(x){return [1,5,9].indexOf(x)>=0;});
+    var score=0;
+    if([1,4,5,7,9,10,11].indexOf(house)>=0) score+=1;
+    if([6,8,12].indexOf(house)>=0) score-=1;
+    if(trikonaLord) score+=1;
+    if(dusthanaLord) score-=1;
+    var hard=score<0, good=score>0;
+    var si=(typeof LANG!=='undefined'&&LANG==='si');
+    var endStr=sd.end.getFullYear()+'-'+String(sd.end.getMonth()+1).padStart(2,'0')+'-'+String(sd.end.getDate()).padStart(2,'0');
+    var txt;
+    if(si){
+      txt='මේ දවස්වල ඔබේ ජීවිතයේ අවධානය යොමු වී ඇත්තේ <b>'+THEME[house]+'</b> පැත්තටයි. '
+        +(hard?'මේ කාලය ටිකක් අමාරු, බරක් දැනෙන කාලයක්. ':good?'මේ කාලය ඔබට හිතකර, ඉදිරියට යන්න පුළුවන් කාලයක්. ':'මේ කාලය මිශ්‍රයි — හොඳත් අමාරුත් දෙකම තියෙනවා. ')
+        +'මේ තත්ත්වය <b>'+endStr+'</b> වෙනකම් තියිලා, ඊට පස්සේ ඊළඟ අදියරට මාරු වෙනවා.';
+    }else{
+      txt='These days your life is focused on <b>'+THEME_EN[house]+'</b>. '
+        +(hard?'This is a heavier, more difficult stretch. ':good?'This is a favourable stretch for moving forward. ':'This stretch is mixed — good and difficult together. ')
+        +'It runs until <b>'+endStr+'</b>, then shifts to the next phase.';
+    }
+    story.insertAdjacentHTML('afterbegin','<div id="present-hook" class="card" style="border:2px solid #b8860b;margin-bottom:18px"><h2 style="font-size:1.05rem">'+(si?'මේ මොහොතේ ඔබ':'You, right now')+'</h2><p class="txt">'+txt+'</p></div>');
+   }catch(e){}
+  },700);
+ });
+})();
+</script>
 </body></html>
