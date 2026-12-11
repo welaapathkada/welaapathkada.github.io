@@ -342,8 +342,8 @@ var MONTHS_SI=['ජනවාරි','පෙබරවාරි','මාර්ත�
 var LANG=(localStorage.getItem('wk-lang')==='en')?'en':'si';
 function L(si,en){return LANG==='en'?en:si;}
 function pn(k){var p=PLS.find(function(x){return x[0]===k});return LANG==='en'?p[2]:p[1];}
-function fmtLon(lon){var s=Math.floor(lon/30),d=lon-s*30,dd=Math.floor(d),mm=Math.round((d-dd)*60);if(mm===60){mm=0;dd++;}return (LANG==='en'?SIGN_EN[s]:SIGN_SI[s])+' '+dd+'°'+(mm<10?'0':'')+mm+"'";}
-function posAt(y,m,d){return computeChart(y,m,d,0,5.5,6.9271,79.8612).sid;}
+function fmtLon(lon){var s=Math.floor(lon/30),d=lon-s*30,dd=Math.floor(d),mm=Math.round((d-dd)*60);if(mm===60){mm=0;dd++;}if(dd===30){dd=0;s=(s+1)%12;}return (LANG==='en'?SIGN_EN[s]:SIGN_SI[s])+' '+dd+'°'+(mm<10?'0':'')+mm+"'";}
+function posAt(y,m,d){var tz=(typeof slTZ==='function')?slTZ(dstr(y,m,d)):5.5;return computeChart(y,m,d,0,tz,6.9271,79.8612).sid;}
 function daysIn(y,m){return new Date(Date.UTC(y,m,0)).getUTCDate();}
 function dstr(y,m,d){return y+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d;}
 function fillSel(id,items,vals){var s=document.getElementById(id);s.innerHTML='';items.forEach(function(it,i){var o=document.createElement('option');o.value=vals?vals[i]:i;o.textContent=it;s.appendChild(o);});}
@@ -364,7 +364,7 @@ document.getElementById('eph-go').addEventListener('click',function(){
     var nd=daysIn(y,m), rows='';
     var prev=null;
     for(var d=1;d<=nd;d++){
-      var sid=posAt(y,m,d), nxt=(d<nd)?posAt(y,m,d+1):posAt(y,m+(m===12?1:0),1);
+      var sid=posAt(y,m,d), nxt=(d<nd)?posAt(y,m,d+1):posAt(m===12?y+1:y,m===12?1:m+1,1);
       rows+='<tr><td>'+d+'</td>';
       PLS.forEach(function(p){var lon=sid[p[0]];var diff=((nxt[p[0]]-lon+540)%360)-180;var r=(diff<0&&['Mars','Mercury','Jupiter','Venus','Saturn'].indexOf(p[0])>=0)?' <span class="retro">R</span>':'';rows+='<td>'+fmtLon(lon)+r+'</td>';});
       rows+='</tr>';
