@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded',function(){var t=document.querySele
 #wk-signin{margin-left:auto;color:#b08d57;font-weight:600;text-decoration:none;font-size:.95rem}
 .topbar .langbar{margin-left:8px}
 </style><script>
-document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t||document.getElementById('wk-signin'))return;var a=document.createElement('a');a.id='wk-signin';a.href='login.html';a.textContent='Sign In';var l=t.querySelector('.langbar');if(l)t.insertBefore(a,l);else t.appendChild(a)});
+document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t||document.getElementById('wk-signin'))return;var a=document.createElement('a');a.id='wk-signin';var _s=null;try{_s=JSON.parse(localStorage.getItem('wk-auth')||'null')}catch(e){} if(_s&&_s.access_token&&_s.expires_at&&Date.now()<_s.expires_at*1000-30000){a.href='dashboard.html';a.textContent='My Page';}else{a.href='login.html';a.textContent='Sign In';}var l=t.querySelector('.langbar');if(l)t.insertBefore(a,l);else t.appendChild(a)});
 </script><style id="wk-lang-v1">
 .topbar .langbar{display:flex;align-items:center;gap:2px}
 .topbar .langbar button{background:none!important;border:0!important;color:#555!important;font-size:.85rem;padding:4px 6px;cursor:pointer}
@@ -388,7 +388,7 @@ html,body{overflow-x:hidden!important}
 
 <div class="wk-cs" id="wk-cs" role="status">
 <b><span class="wk-cs-pill">PRO</span><span class="tx-si">ඉක්මනින්ම පැමිණේ — වේලාපත්කඩ Pro සංස්කරණය</span><span class="tx-en">Coming soon — Welapathkada Pro</span></b>
-<p><span class="tx-si">තව දින කිහිපයකින් සම්පූර්ණ අත්දැකීම ඔබ වෙත ගෙන එන්නෙමු. එතෙක් වත්මන් සේවාවන් සියල්ල භාවිත කළ හැකිය.</span><span class="tx-en">The full experience arrives in a few days. You can keep using everything here until then.</span></p>
+<p><span class="tx-si">වත්මන් සේවාවන්හි යම් ගැටලු ඇති විය හැකිය. තව දින කිහිපයකින් සම්පූර්ණ Pro අත්දැකීම ඔබ වෙත ගෙන එන්නෙමු. එතෙක් වත්මන් සේවාවන් භාවිත කළ හැකිය.</span><span class="tx-en">Some current services may have issues. The full Pro experience arrives in a few days. You can keep using everything here until then.</span></p>
 <button class="wk-cs-x" id="wk-cs-x" aria-label="Close">&times;</button>
 </div>
 <div class="hero-band">
