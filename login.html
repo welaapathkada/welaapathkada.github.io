@@ -432,16 +432,19 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
   var formLang='en'; /* login page always English */
   function applyFormLang(){
     var en=formLang==='en';
-    var T={in:en?'Sign in':'පිවිසෙන්න',up:en?'Create account':'ගිණුමක් ආරම්භ කරන්න',reset:en?'New password':'නව මුරපදය'};
+    var T={in:'Sign in',up:'Create account',reset:'New password',forgot:'Forgot password'};
     document.getElementById('wk-title').textContent=T[mode];
-    document.getElementById('wk-go').textContent=mode==='reset'?(en?'Change password':'මුරපදය වෙනස් කරන්න'):T[mode];
+    document.getElementById('wk-go').textContent=mode==='reset'?'Change password':(mode==='forgot'?'Send reset link':T[mode]);
     document.getElementById('wk-name-lab').textContent=en?'Name':'නම';
     document.getElementById('wk-bday-lab').textContent=en?'Date of birth (optional)':'උපන් දිනය (අවශ්‍ය නම් පමණක්)';
     document.getElementById('wk-email-lab').textContent=en?'Email':'විද්‍යුත් තැපෑල';
     document.getElementById('wk-pass-lab').textContent=mode==='reset'?(en?'New password':'නව මුරපදය'):(en?'Password':'මුරපදය');
     document.getElementById('wk-pass2-lab').textContent=mode==='reset'?(en?'Enter the new password again':'නව මුරපදය නැවත ඇතුළත් කරන්න'):(en?'Enter the password again':'මුරපදය නැවත ඇතුළත් කරන්න');
     document.getElementById('wk-or').textContent=en?'or':'හෝ';
-    if(mode!=='reset'){
+    if(mode==='forgot'){
+      document.getElementById('wk-toggle').innerHTML='<a id="wk-switch2">Back to sign in</a>';
+      var swf=document.getElementById('wk-switch2'); if(swf) swf.onclick=function(){location.href='login.html';};
+    } else if(mode!=='reset'){
       document.getElementById('wk-toggle').innerHTML=(mode==='in')
         ?(en?'No account yet? <a id="wk-switch2">Create account</a>':'ගිණුමක් නැද්ද? <a id="wk-switch2">ගිණුමක් ආරම්භ කරන්න</a>')
         :(en?'Already have an account? <a id="wk-switch2">Sign in</a>':'දැනටමත් ගිණුමක් තිබේද? <a id="wk-switch2">පිවිසෙන්න</a>');
@@ -455,18 +458,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
     applyFormLang();
   };
   document.getElementById('wk-switch').onclick=wkToggle;
-  document.getElementById('wk-forgot').onclick=function(){
-    var email=document.getElementById('wk-email').value.trim(),msg=document.getElementById('wk-msg'),link=document.getElementById('wk-forgot');
-    if(link.dataset.busy) return;
-    if(!email){msg.style.color='#b00020';msg.textContent=formLang==='en'?'Enter your email.':'විද්‍යුත් තැපෑල ඇතුළත් කරන්න.';return;}
-    link.dataset.busy='1'; link.style.opacity='.5';
-    msg.style.color='#555'; msg.textContent=formLang==='en'?'Please wait...':'කරුණාකර රැඳී සිටින්න...';
-    WKAuth.recoverPassword(email).then(function(r){
-      delete link.dataset.busy; link.style.opacity='';
-      if(r.ok){msg.style.color='#1a7a2e';msg.textContent=formLang==='en'?'If an account exists for that email, a password reset link will be sent to it.':'එම විද්‍යුත් තැපෑලට ගිණුමක් තිබේ නම්, මුරපදය වෙනස් කරන සබැඳිය එයට යවනු ලැබේ.';}
-      else{msg.style.color='#b00020';msg.textContent=r.msg;}
-    });
-  };
+  document.getElementById('wk-forgot').onclick=function(){location.href='login.html?forgot=1';};
   function safeNext2(){
     var n=new URLSearchParams(location.search).get('next')||'';
     if(n && n.indexOf('://')<0 && /^(reading|dashboard|index)\.html([?#].*)?$/.test(n)) return n;
@@ -485,6 +477,16 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
     var email=document.getElementById('wk-email').value.trim(), pass=document.getElementById('wk-pass').value, name=document.getElementById('wk-name').value.trim(), msg=document.getElementById('wk-msg'), go=document.getElementById('wk-go');
     if(go.disabled) return;
     var en=formLang==='en';
+    if(mode==='forgot'){
+      if(!email){msg.style.color='#b00020';msg.textContent='Enter your email.';return;}
+      go.disabled=true; msg.style.color='#555'; msg.textContent='Please wait...';
+      WKAuth.recoverPassword(email).then(function(r){
+        go.disabled=false;
+        if(r.ok){msg.style.color='#1a7a2e';msg.textContent='If an account exists for that email, a password reset link will be sent to it. Open the link in the email to set a new password.';}
+        else{msg.style.color='#b00020';msg.textContent=r.msg;}
+      });
+      return;
+    }
     if(mode==='reset'){
       if(!pass||pass.length<6){msg.style.color='#b00020';msg.textContent=en?'The password must be at least six characters.':'Password must be at least 6 characters.';return;}
       if(pass!==document.getElementById('wk-pass2').value){msg.style.color='#b00020';msg.textContent=en?'The two passwords do not match.':'මුරපද දෙක නොගැලපේ.';return;}
@@ -528,6 +530,11 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
       document.getElementById('wk-email-lab').style.display='none';document.getElementById('wk-email').style.display='none';
       document.getElementById('wk-pass2-row').style.display='block';document.getElementById('wk-forgot-row').style.display='none';document.getElementById('wk-toggle').style.display='none';
       document.getElementById('wk-pass').setAttribute('autocomplete','new-password');
+    } else if(new URLSearchParams(location.search).get('forgot')==='1'){
+      mode='forgot';
+      document.getElementById('wk-google-btn').style.display='none';document.getElementById('wk-or').style.display='none';
+      document.getElementById('wk-pass-lab').style.display='none';document.getElementById('wk-pass').style.display='none';
+      document.getElementById('wk-pass2-row').style.display='none';document.getElementById('wk-forgot-row').style.display='none';
     } else if(new URLSearchParams(location.search).get('reset')==='1'){
       msg.style.color='#b00020';msg.textContent=formLang==='en'?'This reset link has expired. Please request a new one with Forgot password?':'මෙම සබැඳියේ කාලය ඉකුත් වී ඇත. Forgot password? ඔබා නව සබැඳියක් ලබාගන්න.';
     }
