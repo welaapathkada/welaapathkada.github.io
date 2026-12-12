@@ -317,7 +317,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 .hm-card{flex:0 0 42%;max-width:238px;aspect-ratio:4/5;border-radius:20px;margin:0 -5%;position:relative;overflow:hidden;text-decoration:none;display:block;border:none;box-shadow:0 12px 26px rgba(0,0,0,.20),0 2px 8px rgba(0,0,0,.12);box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:none;transform-origin:bottom center;transition:transform .75s cubic-bezier(.65,0,.35,1),opacity .75s ease;background:#ffffff;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform}
 .hm-card img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:1;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .hm-card::after{content:'';position:absolute;top:0;left:0;right:0;height:56px;background:linear-gradient(180deg,rgba(20,14,4,.50),rgba(20,14,4,0));pointer-events:none;z-index:1}
-.hm-name{position:absolute;top:13px;left:15px;right:10px;z-index:2;color:#fff;font-weight:700;font-size:16px;line-height:1.35;text-align:left;text-shadow:0 1px 6px rgba(0,0,0,.65);font-family:'Noto Sans Sinhala',sans-serif}
+.hm-name{position:absolute;top:13px;left:15px;right:10px;z-index:2;color:#2a1c05;font-weight:800;font-size:16px;line-height:1.35;text-align:left;text-shadow:0 0 6px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.95),0 1px 2px rgba(255,255,255,.9);font-family:'Noto Sans Sinhala',sans-serif}
 .hm-pos0{transform:scale(1) translateZ(0);z-index:5;opacity:1}.hm-pos1{transform:scale(.92) translateZ(0);z-index:4;opacity:1}.hm-pos2{transform:scale(.84) translateZ(0);z-index:3;opacity:1}.hm-pos3{transform:scale(.80) translateZ(0);z-index:2;opacity:1}.hm-far{position:absolute;left:50%;bottom:0;width:42%;max-width:238px;margin:0;transform:translateX(-50%) scale(.8) translateZ(0);opacity:0;pointer-events:none;z-index:1}
 @media (max-width:720px){
  .hero.hm{grid-template-columns:116px 1fr;grid-template-areas:"wheel car" "copy copy";column-gap:10px;row-gap:14px;padding:26px 14px 30px;text-align:left}
@@ -341,17 +341,18 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <link rel="preload" as="image" href="carousel-assets2/tatkala.jpg">
 <style id="hm-hero-robust">
 :root{color-scheme:light only}
-html,body{background-color:#ffffff!important;background-image:none!important;color:#111111!important}
-.hero-band{background-color:#ffffff!important;background-image:radial-gradient(760px 420px at 82% 30%,rgba(201,162,39,.10),rgba(201,162,39,0) 62%),linear-gradient(180deg,#fffdf4 0%,#ffffff 78%,#ffffff 100%)!important;border-bottom:none!important;box-shadow:none!important}
-.hero.hm{background-color:transparent!important;color:#111111!important}
-.hm .tag{color:#111111!important}
-.hm .hero-sub{color:#333333!important}
-.hm .eyebrow{background-color:#fdf6e0!important;color:#7a5806!important}
-.hm .badge{background-color:#ffffff!important;color:#333333!important}
-.hm-car{-webkit-mask-image:none!important;mask-image:none!important;-webkit-mask-composite:initial!important;mask-composite:initial!important;background-color:transparent!important}
-.hm-card{background-color:#ffffff!important;box-shadow:0 8px 20px rgba(120,90,10,.18)!important}
+html,body{background:#ffffff!important;background-image:none!important;color:#111111!important}
+.hero-band,.hero,.hero.hm,.hm-wheel,.hm-copy,.hm-car,.hm-track,.zodiac,.zstrip{background:#ffffff!important;background-image:none!important;border:none!important;box-shadow:none!important;clip-path:none!important}
+.hero-band::before,.hero-band::after,.hero::before,.hero::after,.hm-wheel::before,.hm-wheel::after,.hm-copy::before,.hm-copy::after,.hm-car::before,.hm-car::after{content:none!important;display:none!important;background:none!important}
+.hm .tag{background:#ffffff!important;color:#111111!important}
+.hm .hero-sub{background:#ffffff!important;color:#333333!important}
+.hm .eyebrow{background:#ffffff!important;color:#7a5806!important}
+.hm .badge{background:#ffffff!important;color:#333333!important}
+.hm .wheel-wrap{background:#ffffff!important;border:none!important;box-shadow:none!important}
+.hm-car{-webkit-mask-image:none!important;mask-image:none!important}
+.hm-card{background-color:#ffffff!important;box-shadow:0 8px 20px rgba(0,0,0,.14)!important}
+.hm-card::after{content:none!important;display:none!important;background:none!important}
 .hm-card img{opacity:1!important;filter:none!important}
-.zstrip{background-color:#ffffff!important;background-image:none!important}
 </style>
 </head>
 <body>
