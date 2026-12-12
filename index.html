@@ -304,30 +304,40 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 .svc-tile::after{content:"→";margin-top:auto;padding-top:8px;color:#b8860b;font-weight:800;font-size:1.05rem;line-height:1}
 </style><style id="wk-tools-lavender">.svc-tile{background:linear-gradient(160deg,#f7f3ff,#e7defa)!important;border:1px solid #cfc0f0!important;box-shadow:0 8px 22px rgba(107,79,184,.14)!important}.svc-tile:hover{border-color:#a98fe0!important;box-shadow:0 14px 30px rgba(107,79,184,.20)!important}.svc-pic{box-shadow:0 0 0 2px #fff,0 0 0 4px #a98fe0,0 8px 18px rgba(107,79,184,.14)!important}.svc-tile::after{color:#6b4fb8!important}</style>
 <style id="hm-hero">
+.hero-band{border-bottom:none;background:linear-gradient(180deg,rgba(255,255,255,0) 62%,#ffffff 100%),radial-gradient(760px 420px at 82% 30%,rgba(201,162,39,.06),transparent 62%),radial-gradient(680px 480px at 8% 115%,rgba(201,162,39,.04),transparent 62%),linear-gradient(180deg,#ffffff 0%,#ffffff 100%)}
 .hero.hm{display:grid;grid-template-columns:.92fr 1.08fr;grid-template-areas:"wheel car" "copy car";column-gap:28px;row-gap:6px;align-items:center;max-width:1180px;padding:46px 20px 44px;text-align:left}
 .hm-wheel{grid-area:wheel;justify-self:start;align-self:center;margin-top:34px}
 .hm .wheel-wrap{width:198px;box-shadow:0 0 44px rgba(201,162,39,.35),0 16px 34px rgba(0,0,0,.28)}
 .hm-copy{grid-area:copy;min-width:0}
 .hm .tag{font-size:2.15rem;margin-top:14px}
 .hm .hero-sub{margin-left:0;text-align:left}
-.hm-car{grid-area:car;overflow:hidden;padding:10px 0 22px;min-width:0}
-.hm-track{display:flex;align-items:flex-end;justify-content:center}
-.hm-card{flex:0 0 42%;max-width:238px;aspect-ratio:4/5;border-radius:20px;margin:0 -5%;position:relative;overflow:hidden;text-decoration:none;display:block;box-shadow:0 16px 34px rgba(20,10,50,.30);transform-origin:bottom center;transition:transform .75s cubic-bezier(.65,0,.35,1),opacity .75s;background:#ffffff}
-.hm-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;z-index:0;opacity:1}
-.hm-card::after{content:"";position:absolute;top:0;left:0;right:0;height:58px;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(30,16,64,.58),rgba(30,16,64,0))}
+.hm-car{grid-area:car;overflow:hidden;padding:18px 0 42px;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+.hm-track{display:flex;align-items:flex-end;justify-content:center;position:relative}
+.hm-card{flex:0 0 42%;max-width:238px;aspect-ratio:4/5;border-radius:20px;margin:0 -5%;position:relative;overflow:hidden;text-decoration:none;display:block;border:none;box-shadow:0 12px 26px rgba(0,0,0,.20),0 2px 8px rgba(0,0,0,.12);box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:none;transform-origin:bottom center;transition:transform .75s cubic-bezier(.65,0,.35,1),opacity .75s ease;background:#ffffff;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform}
+.hm-card img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:1;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.hm-card::after{content:'';position:absolute;top:0;left:0;right:0;height:56px;background:linear-gradient(180deg,rgba(20,14,4,.50),rgba(20,14,4,0));pointer-events:none;z-index:1}
 .hm-name{position:absolute;top:13px;left:15px;right:10px;z-index:2;color:#fff;font-weight:700;font-size:16px;line-height:1.35;text-align:left;text-shadow:0 1px 6px rgba(0,0,0,.65);font-family:'Noto Sans Sinhala',sans-serif}
-.hm-pos0{transform:scale(1);z-index:5}.hm-pos1{transform:scale(.92);z-index:4}.hm-pos2{transform:scale(.84);z-index:3}.hm-pos3{transform:scale(.80);z-index:2}
+.hm-pos0{transform:scale(1) translateZ(0);z-index:5;opacity:1}.hm-pos1{transform:scale(.92) translateZ(0);z-index:4;opacity:1}.hm-pos2{transform:scale(.84) translateZ(0);z-index:3;opacity:1}.hm-pos3{transform:scale(.80) translateZ(0);z-index:2;opacity:1}.hm-far{position:absolute;left:50%;bottom:0;width:42%;max-width:238px;margin:0;transform:translateX(-50%) scale(.8) translateZ(0);opacity:0;pointer-events:none;z-index:1}
 @media (max-width:720px){
  .hero.hm{grid-template-columns:116px 1fr;grid-template-areas:"wheel car" "copy copy";column-gap:10px;row-gap:14px;padding:26px 14px 30px;text-align:left}
  .hm .wheel-wrap{width:112px}
- .hm-car{padding:4px 0 16px}
- .hm-card{flex-basis:60%;max-width:168px;margin:0 -11%;border-radius:16px}
+ .hm-car{padding:20px 0 44px}
+ .hm-card{flex-basis:60%;max-width:168px;margin:0 -11%;border-radius:16px} .hm-far{width:60%;max-width:168px}
  .hm-name{font-size:13.5px;top:10px;left:11px}
  .hm-copy{text-align:left}
  .hm .tag{font-size:1.72rem;line-height:1.42;margin-top:10px}
  .hm .badges{justify-content:flex-start}
 }
 </style>
+<link rel="preload" as="image" href="carousel-assets2/eph.jpg">
+<link rel="preload" as="image" href="carousel-assets2/ingress.jpg">
+<link rel="preload" as="image" href="carousel-assets2/d60.jpg">
+<link rel="preload" as="image" href="carousel-assets2/method.jpg">
+<link rel="preload" as="image" href="carousel-assets2/stars.jpg">
+<link rel="preload" as="image" href="carousel-assets2/rectify.jpg">
+<link rel="preload" as="image" href="carousel-assets2/houses.jpg">
+<link rel="preload" as="image" href="carousel-assets2/chart.jpg">
+<link rel="preload" as="image" href="carousel-assets2/tatkala.jpg">
 </head>
 <body>
 <div class="topbar">
@@ -1675,16 +1685,16 @@ var CARDS=[
 var track=document.getElementById('hm-track'),centre=0,timer=null;
 CARDS.forEach(function(c,i){
  var a=document.createElement('a');a.className='hm-card';a.href=c[2];a.dataset.i=i;
- a.innerHTML='<img src="carousel-assets2/'+c[1]+'.jpg" alt=""><span class="hm-name">'+c[0]+'</span>';
+ var pre=new Image();pre.src='carousel-assets2/'+c[1]+'.jpg';
+ a.style.backgroundImage="url('carousel-assets2/"+c[1]+".jpg')";a.style.backgroundSize='cover';a.style.backgroundPosition='top center';
+ a.innerHTML='<img src="carousel-assets2/'+c[1]+'.jpg" alt="" width="640" height="800" loading="eager" decoding="async"><span class="hm-name">'+c[0]+'</span>';
  a.addEventListener('click',function(e){var d=dist(i);if(d!==0){e.preventDefault();centre=i;render();restart();}});
  track.appendChild(a);
 });
 function dist(i){var n=CARDS.length,d=(i-centre)%n;if(d>n/2)d-=n;if(d<-n/2)d+=n;return d;}
 function render(){
- var cards=[].slice.call(track.children);
- cards.sort(function(a,b){return dist(+a.dataset.i)-dist(+b.dataset.i);});
- cards.forEach(function(el){track.appendChild(el);var d=Math.abs(dist(+el.dataset.i));
-  el.className='hm-card hm-pos'+Math.min(d,3);el.style.display=d>3?'none':'block';});
+ [].slice.call(track.children).forEach(function(el){var dd=dist(+el.dataset.i),d=Math.abs(dd);
+  el.style.order=dd+4;el.className='hm-card '+(d<=3?'hm-pos'+d:'hm-far');el.style.display='block';});
  track.dataset.centre=CARDS[centre][0];
 }
 function next(){centre=(centre+1)%CARDS.length;render();}
