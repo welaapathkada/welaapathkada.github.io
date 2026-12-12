@@ -106,7 +106,52 @@ body.en .tx-si{display:none}
 .topbar .wk-tn-main{font-size:.8rem!important}
 .topbar .wk-tn-sub{display:none!important}
 @media(min-width:900px){.topbar nav{order:2;flex-basis:auto;margin-left:auto}.topbar .langbar{margin-left:0}}
-</style></head>
+</style><style id="wk-nav-v1">
+.topbar{position:sticky;top:10px;z-index:999;margin:10px 12px;border-radius:18px;background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.12);padding:8px 14px!important;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.topbar nav{display:none;width:100%;order:5}
+.topbar.open nav{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 4px;border-top:1px solid #eee}
+.topbar.open nav a{padding:10px 6px;font-size:1rem;width:100%}
+#wk-burger{background:none;border:0;font-size:1.4rem;cursor:pointer;padding:4px 8px;color:#111}
+.topbar .langbar{margin-left:auto}
+@media(min-width:900px){#wk-burger{display:none}.topbar nav{display:flex!important;width:auto;order:0;flex-direction:row}}
+</style><script>
+document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t)return;var b=document.createElement('button');b.id='wk-burger';b.textContent='☰';b.onclick=function(){t.classList.toggle('open');b.textContent=t.classList.contains('open')?'✕':'☰'};t.insertBefore(b,t.firstChild)});
+</script><style id="wk-nav-v2">
+.topbar .login-pill,.topbar a[href*="login"]{order:4}
+.topbar nav a[href*="login"]{display:none}
+#wk-signin{margin-left:auto;color:#b08d57;font-weight:600;text-decoration:none;font-size:.95rem}
+.topbar .langbar{margin-left:8px}
+</style><script>
+document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t||document.getElementById('wk-signin'))return;var a=document.createElement('a');a.id='wk-signin';a.href='login.html';a.textContent='Sign In';var l=t.querySelector('.langbar');if(l)t.insertBefore(a,l);else t.appendChild(a)});
+</script><style id="wk-lang-v1">
+.topbar .langbar{display:flex;align-items:center;gap:2px}
+.topbar .langbar button{background:none!important;border:0!important;color:#555!important;font-size:.85rem;padding:4px 6px;cursor:pointer}
+.topbar .langbar button.active,.topbar .langbar button[aria-pressed="true"]{color:#b08d57!important;font-weight:700}
+</style><script>
+document.addEventListener('DOMContentLoaded',function(){var l=document.querySelector('.topbar .langbar');if(l&&!l.dataset.globe){l.dataset.globe=1;var s=document.createElement('span');s.textContent='🌐';s.style.fontSize='.9rem';l.insertBefore(s,l.firstChild)}});
+</script><style id="wk-lang-v2">.topbar .langbar button{font-size:.72rem;padding:2px 3px}.topbar .langbar{gap:0}#wk-signin{font-size:.85rem}</style><style id="wk-sign-v1">#wk-signin{display:none}.topbar.open #wk-signin{display:block;order:6;width:100%;padding:10px 6px;border-top:1px solid #eee;margin-left:0}</style><style id="wk-fix-v1">
+#wk-signin{display:block!important;order:3;margin-left:auto}
+.topbar .langbar{order:4;margin-left:0;width:auto}
+.topbar{row-gap:2px}
+@media(max-width:899px){.topbar .langbar{position:absolute;right:14px;top:38px}}
+.topbar{position:sticky}
+</style><style id="wk-fix-v2">
+@media(max-width:899px){
+.topbar{min-height:64px;align-content:center}
+#wk-signin{position:absolute;right:16px;top:10px}
+.topbar .langbar{position:absolute;right:14px;top:34px}
+}
+</style><style id="wk-lang-v3">
+.topbar .langbar{background:#f3efe6;border-radius:999px;padding:2px}
+.topbar .langbar button{border-radius:999px;padding:2px 8px}
+.topbar .langbar button.active{background:#b08d57;color:#fff!important}
+</style><style id="wk-fix-v3">
+@media(max-width:899px){
+#wk-signin{top:12px}
+.topbar .langbar{top:36px}
+.topbar{min-height:68px}
+}
+</style><style id="wk-fix-v4">@media(max-width:899px){#wk-signin{right:26px}}</style></head>
 <body>
 <div class="topbar">
 <a href="index.html" class="wmlink" aria-label="Welapathkada — Home"><img class="wm" src="logo-horizontal-scorpion3.png" alt="Welapathkada"></a>
