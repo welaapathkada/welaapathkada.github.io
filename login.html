@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
 .topbar .langbar button{opacity:.45}
 .topbar .langbar button.active{opacity:1;background:#111!important;color:#fff!important;font-weight:800}
 @media(max-width:899px){.topbar{min-height:76px}#wk-signin{top:14px}.topbar .langbar{top:42px}}
-</style><style id="wk-fix-v6">.topbar .langbar button.active{background:#b8860b!important;color:#fff!important;box-shadow:0 2px 8px rgba(184,134,11,.5);transform:scale(1.08)}</style><style id="wk-fix-v7">.topbar .langbar button.on{background:#b8860b!important;color:#fff!important;opacity:1!important;box-shadow:0 2px 8px rgba(184,134,11,.5);font-weight:800}</style><style id="wk-fix-v8">.topbar.open #wk-signin{display:none!important}</style></head>
+</style><style id="wk-fix-v6">.topbar .langbar button.active{background:#b8860b!important;color:#fff!important;box-shadow:0 2px 8px rgba(184,134,11,.5);transform:scale(1.08)}</style><style id="wk-fix-v7">.topbar .langbar button.on{background:#b8860b!important;color:#fff!important;opacity:1!important;box-shadow:0 2px 8px rgba(184,134,11,.5);font-weight:800}</style><style id="wk-fix-v8">.topbar.open #wk-signin{display:none!important}</style><style id="wk-fix-v9">.topbar .wm{height:56px!important}.topbar{min-height:88px!important}</style></head>
 <body>
 <div class="topbar">
 <a href="index.html" class="wmlink" aria-label="Welapathkada — Home"><img class="wm" src="logo-horizontal-scorpion3.png" alt="Welapathkada"></a>
@@ -310,7 +310,7 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
    +'<label>මුරපදය</label><input id="wk-pass" type="password" autocomplete="current-password">'
    +'<div id="wk-pass2-row" style="display:none"><label>මුරපදය නැවත ඇතුළත් කරන්න</label><input id="wk-pass2" type="password" autocomplete="new-password"></div>'
    +'<button id="wk-go">පිවිසෙන්න</button><div id="wk-msg"></div>'
-   +'<p id="wk-toggle">ගිණුමක් නැද්ද? <a id="wk-switch">ගිණුමක් ආරම්භ කරන්න</a></p>';
+   +'<p style="text-align:right;margin:-6px 2px 0"><a id="wk-forgot" style="color:#b8860b;font-size:.88rem;font-weight:600;cursor:pointer;text-decoration:none">Forgot password?</a></p><p id="wk-toggle">ගිණුමක් නැද්ද? <a id="wk-switch">ගිණුමක් ආරම්භ කරන්න</a></p>';
   w.parentNode.insertBefore(d,w.nextSibling);
   function wkToggle(){
     mode=(mode==='in')?'up':'in';
@@ -321,6 +321,7 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
     document.getElementById('wk-switch2').onclick=wkToggle;
   };
   document.getElementById('wk-switch').onclick=wkToggle;
+  document.getElementById('wk-forgot').onclick=function(){var email=document.getElementById('wk-email').value.trim(),msg=document.getElementById('wk-msg');if(!email){msg.style.color='#b00020';msg.textContent='විද්‍යුත් තැපෑල ඇතුළත් කරන්න.';return;}msg.style.color='#555';msg.textContent='කරුණාකර රැඳී සිටින්න...';fetch('https://wnmpwgtxhelhmmjdmtyl.supabase.co/auth/v1/recover',{method:'POST',headers:{'apikey':'sb_publishable_rTQKUOU5Apze560o0uZEaQ_OeNQs2MX','Content-Type':'application/json'},body:JSON.stringify({email:email})}).then(function(r){msg.style.color='#1a7a2e';msg.textContent='මුරපදය වෙනස් කරන ලින්ක් එක විද්‍යුත් තැපෑලට යැව්වා.';});};
   document.getElementById('wk-go').onclick=function(){
     var email=document.getElementById('wk-email').value.trim(), pass=document.getElementById('wk-pass').value, name=document.getElementById('wk-name').value.trim(), msg=document.getElementById('wk-msg');
     if(!email||!pass){msg.textContent='විද්‍යුත් තැපෑල සහ මුරපදය ඇතුළත් කරන්න.';return;} if(mode==='up'&&pass!==document.getElementById('wk-pass2').value){msg.style.color='#b00020';msg.textContent='මුරපද දෙක නොගැලපේ.';return;}
