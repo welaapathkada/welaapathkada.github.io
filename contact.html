@@ -163,7 +163,7 @@ document.getElementById('cform').addEventListener('submit', async (e) => {
   st.textContent = en ? 'Sending...' : 'එවමින්...';
   try {
     const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 15000);
-    const r = await fetch('https://formsubmit.co/ajax/welaapathkada@gmail.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, signal: ctl.signal,
+    const r = await fetch('https://formsubmit.co/ajax/welapathkada@outlook.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, signal: ctl.signal,
       body: JSON.stringify({ name: document.getElementById('c-name').value, email: document.getElementById('c-email').value, message: document.getElementById('c-msg').value, _subject: 'Welapathkada contact form' }) });
     clearTimeout(to);
     if (!r.ok) throw new Error('send failed');
