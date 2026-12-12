@@ -1235,10 +1235,11 @@ function buildDeep(){
   const old = document.getElementById('deepcard'); if (old) old.remove();
   const card = document.createElement('div');
   card.className = 'card'; card.id = 'deepcard';
-  card.innerHTML = '<h2>' + u.title + '</h2>' + pdHtml +
+  var _locked = !(window.WKAuth && WKAuth.session());
+  card.innerHTML = '<h2>' + u.title + '</h2>' + (_locked ? '<div class="wk-blurwrap" aria-hidden="true"><div class="wk-blur">' + '<div class="wk-skel" style="width:92%"></div><div class="wk-skel" style="width:100%"></div><div class="wk-skel" style="width:84%"></div><div class="wk-skel" style="width:96%"></div><div class="wk-skel" style="width:70%"></div><div class="wk-skel" style="width:90%"></div><div class="wk-skel" style="width:78%"></div>' + '</div></div>' : pdHtml +
     '<p class="txt">' + sadeHtml + sadeExtra + '</p>' + savHtml +
     '<h2 style="margin-top:14px">' + u.transitHead + '</h2><div class="small">' + u.today + ' · ' + fmt(now) + '</div>' +
-    '<table style="margin-top:8px"><thead><tr><th>' + u.cols[0] + '</th><th>' + u.cols[1] + '</th><th>' + u.cols[2] + '</th><th>' + u.cols[3] + '</th></tr></thead><tbody>' + rows + '</tbody></table>' + '<p class="txt" style="margin-top:8px">' + (LANG === 'si' ? 'සටහන: රාහු/කේතු ගෝචරය සම්මත ක්‍රමයකින් පෙන්වා ඇත. "වේදාවෙන් අවහිරයි" යනු වෙනත් ග්‍රහයෙකුගේ පිහිටීම නිසා එම ග්‍රහයාගේ හොඳ බලපෑම අවහිර වීමයි.' : 'Note: Rahu/Ketu transits are shown by a conventional method. "Blocked by vedha" means another planet’s position obstructs that planet’s good effect.') + '</p>';
+    '<table style="margin-top:8px"><thead><tr><th>' + u.cols[0] + '</th><th>' + u.cols[1] + '</th><th>' + u.cols[2] + '</th><th>' + u.cols[3] + '</th></tr></thead><tbody>' + rows + '</tbody></table>' + '<p class="txt" style="margin-top:8px">' + (LANG === 'si' ? 'සටහන: රාහු/කේතු ගෝචරය සම්මත ක්‍රමයකින් පෙන්වා ඇත. "වේදාවෙන් අවහිරයි" යනු වෙනත් ග්‍රහයෙකුගේ පිහිටීම නිසා එම ග්‍රහයාගේ හොඳ බලපෑම අවහිර වීමයි.' : 'Note: Rahu/Ketu transits are shown by a conventional method. "Blocked by vedha" means another planet’s position obstructs that planet’s good effect.') + '</p>');
   const res = document.getElementById('result');
   res.insertBefore(card, res.children[3] || null);
   deepBuilt = true;
@@ -1272,6 +1273,15 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
 .wk-ctabtn{display:inline-block;background:linear-gradient(180deg,#e6c65c,#b8860b);color:#0a1120;font-weight:800;text-decoration:none;border-radius:999px;padding:13px 26px;font-size:1rem;box-shadow:0 10px 26px rgba(0,0,0,.5);white-space:nowrap;max-width:100%}
 @media (max-width:430px){.wk-gsub{display:none}.wk-gbtn{padding:11px 20px}.wk-gmain{font-size:.86rem}.wk-card{padding:64px 14px 24px}.wk-ctabtn{padding:12px 20px;font-size:.95rem}}
 .wk-inline-auth{font-size:.92rem;text-align:right;color:#b8ab84}
+.wk-locked-note{margin:0 auto 4px;max-width:30em;text-align:center;color:#444;font-size:.92rem;line-height:1.6}
+.wk-or{display:flex;align-items:center;gap:12px;max-width:340px;margin:14px auto 0;color:#888;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.wk-or::before,.wk-or::after{content:"";flex:1;height:1px;background:#ddd3b8}
+.wk-ebtn{display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;margin:14px auto 0;padding:14px 20px;border:1.5px solid #8a6408;border-radius:999px;background:#fff;color:#6b4e06;font-weight:800;font-size:1rem;text-decoration:none;box-sizing:border-box}
+.wk-ebtn:active{background:#fdf6e0}
+.wk-blurwrap{position:relative;max-height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.wk-blur{filter:blur(7px);pointer-events:none;user-select:none;-webkit-user-select:none}
+.wk-skel{height:15px;border-radius:7px;background:#d8d2c2;margin:14px 0}
+.wk-locktag{display:inline-block;margin:2px auto 10px;padding:4px 14px;border-radius:999px;background:#111;color:#f0d47a;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 </style>
 <script>
 /* Welapathkada — Google sign-in via Supabase GoTrue REST (no SDK).
@@ -1343,22 +1353,19 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
   var WKDIA='<svg class="wk-dia" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z" fill="#e6c65c"/></svg>';
   function wallHTML(lang){
     var si=false; /* login/privacy always English (Dilshan 2026-12-12) */
+    var emailHref=(/login\.html$/.test(location.pathname)?'#wk-form':'login.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search));
     return '<div class="wk-wall"><img class="wk-ring" src="wheel-light.jpg" alt=""><div class="wk-wall-bg"></div><div class="wk-card">'
-      +'<h2>'+(si?'ආයුබෝවන්!':'Welcome!')+'</h2>'
-      +'<p class="wk-sub">'+(si?'ගැබුරු විමර්ශනය සහ අනෙකුත් පහසුකම් සඳහා පිවිසෙන්න':'Sign in for the deep analysis and other features')+'</p>'
+      +'<p style="text-align:center;margin:0"><span class="wk-locktag">\uD83D\uDD12 Locked</span></p>'
+      +'<h2>Your deep reading is locked</h2>'
+      +'<p class="wk-locked-note">Sign in free to unlock the full deep analysis below. Your chart and the first part above stay free.</p>'
       +'<p class="wk-btnrow">'+gbtn(lang)+'</p>'
-      +'<p class="wk-haveacc" style="display:block"><a href="'+(/login\.html$/.test(location.pathname)?'#wk-form':'login.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search))+'">'+(si?'විද්‍යුත් තැපෑලෙන් පිවිසෙන්න':'Sign in with email')+'</a></p>'
-      +(si?'<p class="wk-terms">ඉදිරියට යාමෙන් ඔබ අපගේ <a href="privacy.html">පෞද්ගලිකත්ව ප්‍රතිපත්තියට</a> එකඟ වේ.</p>':'<p class="wk-terms">By continuing, you agree to our <a href="privacy.html">Privacy Policy</a>.</p>')
-      +'</div></div>'
-      +'<p class="wk-deep">'+WKDIA+(si?'ගැබුරු විමර්ශනය ලබාගන්න':'To receive the deep analysis')+WKDIA+'</p>';
+      +'<div class="wk-or">or</div>'
+      +'<a class="wk-ebtn" href="'+emailHref+'">Sign in with email</a>'
+      +'<p class="wk-terms">By continuing, you agree to our <a href="privacy.html">Privacy Policy</a>.</p>'
+      +'</div></div>';
   }
   function ctaHTML(lang){
-    var si=(lang!=='en');
-    var next='login.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search);
-    return '<div class="wk-wall"><img class="wk-ring" src="wheel-light.jpg" alt=""><div class="wk-wall-bg"></div><div class="wk-card">'
-      +'<h2>'+(si?'ගැබුරු විමර්ශනය':'Deep Analysis')+'</h2>'
-      +'<p class="wk-btnrow"><a class="wk-ctabtn" href="'+next+'">'+(si?'ගැබුරු විමර්ශනය ලබාගන්න':'Get the deep analysis')+'</a></p>'
-      +'</div></div>';
+    return wallHTML(lang);
   }
   function userLineHTML(lang){
     var s=session(); if(!s) return '';
