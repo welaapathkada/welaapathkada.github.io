@@ -292,7 +292,9 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
     else if(!/login\.html$/.test(location.pathname)){ a.href='login.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search); }
   }
   ready.then(topNav);
-  window.WKAuth={ready:ready, session:session, signIn:signIn, signOut:signOut, wallHTML:wallHTML, ctaHTML:ctaHTML, userLineHTML:userLineHTML, gbtn:gbtn};
+  function signInPassword(email,password){return fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password})}).then(function(r){return r.json().then(function(d){if(r.ok&&adopt(d))return{ok:true};return{ok:false,msg:(d&&(d.error_description||d.msg||d.message))||'Login failed'};});}).catch(function(){return{ok:false,msg:'Network error'};});}
+  function signUpPassword(email,password,name,birthday){return fetch(SB+'/auth/v1/signup',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password,data:{full_name:name||'',birthday:birthday||''}})}).then(function(r){return r.json().then(function(d){if(r.ok&&d.access_token&&adopt(d))return{ok:true};if(r.ok)return{ok:true,confirm:true};return{ok:false,msg:(d&&(d.error_description||d.msg||d.message))||'Sign up failed'};});}).catch(function(){return{ok:false,msg:'Network error'};});}
+  window.WKAuth={ready:ready, session:session, signIn:signIn, signOut:signOut, signInPassword:signInPassword, signUpPassword:signUpPassword, wallHTML:wallHTML, ctaHTML:ctaHTML, userLineHTML:userLineHTML, gbtn:gbtn};
 })();
 </script>
 <script>

@@ -249,7 +249,9 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
     else if(!/login\.html$/.test(location.pathname)){ a.href='login.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search); }
   }
   ready.then(topNav);
-  window.WKAuth={ready:ready, session:session, signIn:signIn, signOut:signOut, wallHTML:wallHTML, ctaHTML:ctaHTML, userLineHTML:userLineHTML, gbtn:gbtn};
+  function signInPassword(email,password){return fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password})}).then(function(r){return r.json().then(function(d){if(r.ok&&adopt(d))return{ok:true};return{ok:false,msg:(d&&(d.error_description||d.msg||d.message))||'Login failed'};});}).catch(function(){return{ok:false,msg:'Network error'};});}
+  function signUpPassword(email,password,name,birthday){return fetch(SB+'/auth/v1/signup',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password,data:{full_name:name||'',birthday:birthday||''}})}).then(function(r){return r.json().then(function(d){if(r.ok&&d.access_token&&adopt(d))return{ok:true};if(r.ok)return{ok:true,confirm:true};return{ok:false,msg:(d&&(d.error_description||d.msg||d.message))||'Sign up failed'};});}).catch(function(){return{ok:false,msg:'Network error'};});}
+  window.WKAuth={ready:ready, session:session, signIn:signIn, signOut:signOut, signInPassword:signInPassword, signUpPassword:signUpPassword, wallHTML:wallHTML, ctaHTML:ctaHTML, userLineHTML:userLineHTML, gbtn:gbtn};
 })();
 </script>
 <script>
@@ -286,3 +288,62 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
 <script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
+<style>
+#wk-form{max-width:380px;margin:18px auto;background:#fff;border:1px solid #eee;border-radius:18px;padding:22px;box-shadow:0 4px 24px rgba(0,0,0,.08);text-align:left}
+#wk-form label{display:block;font-size:.9rem;margin:12px 0 4px;color:#111}
+#wk-form input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:1rem}
+#wk-form button{width:100%;padding:13px;margin-top:16px;border:0;border-radius:999px;background:linear-gradient(180deg,#e6c65c,#b8860b);font-weight:800;cursor:pointer;font-size:1rem}
+#wk-msg{margin-top:12px;font-size:.9rem;color:#b00020;min-height:1.2em}
+#wk-toggle{text-align:center;margin-top:12px;font-size:.9rem}
+#wk-toggle a{color:#b8860b;font-weight:700;cursor:pointer}
+</style>
+<script>
+(function(){
+ var mode='in';
+ function build(){
+  var w=document.getElementById('login-wall'); if(!w||document.getElementById('wk-form'))return;
+  var d=document.createElement('div'); d.id='wk-form';
+  d.innerHTML='<h2 id="wk-title" style="text-align:center;margin:0">පිවිසෙන්න</h2>'
+   +'<div id="wk-name-row" style="display:none"><label>නම</label><input id="wk-name" autocomplete="name"></div>'
+   +'<div id="wk-bday-row" style="display:none"><label>උපන් දිනය</label><input id="wk-bday" type="date"></div>'
+   +'<label>Email</label><input id="wk-email" type="email" autocomplete="email" placeholder="you@example.com">'
+   +'<label>Password</label><input id="wk-pass" type="password" autocomplete="current-password">'
+   +'<div id="wk-pass2-row" style="display:none"><label>Password එක නැවත</label><input id="wk-pass2" type="password" autocomplete="new-password"></div>'
+   +'<button id="wk-go">පිවිසෙන්න</button><div id="wk-msg"></div>'
+   +'<p id="wk-toggle">ගිණුමක් නැද්ද? <a id="wk-switch">ගිණුමක් ආරම්භ කරන්න</a></p>';
+  w.parentNode.insertBefore(d,w.nextSibling);
+  document.getElementById('wk-switch').onclick=function(){
+    mode=(mode==='in')?'up':'in';
+    document.getElementById('wk-title').textContent=(mode==='in')?'පිවිසෙන්න':'ගිණුමක් ආරම්භ කරන්න';
+    document.getElementById('wk-go').textContent=(mode==='in')?'පිවිසෙන්න':'ගිණුමක් ආරම්භ කරන්න';
+    document.getElementById('wk-name-row').style.display=(mode==='up')?'block':'none';document.getElementById('wk-bday-row').style.display=(mode==='up')?'block':'none';document.getElementById('wk-pass2-row').style.display=(mode==='up')?'block':'none';
+    document.getElementById('wk-toggle').innerHTML=(mode==='in')?'ගිණුමක් නැද්ද? <a id="wk-switch2">ගිණුමක් ආරම්භ කරන්න</a>':'දැනටමත් ගිණුමක් තිබේද? <a id="wk-switch2">පිවිසෙන්න</a>';
+    document.getElementById('wk-switch2').onclick=document.getElementById('wk-switch').onclick;
+  };
+  document.getElementById('wk-go').onclick=function(){
+    var email=document.getElementById('wk-email').value.trim(), pass=document.getElementById('wk-pass').value, name=document.getElementById('wk-name').value.trim(), msg=document.getElementById('wk-msg');
+    if(!email||!pass){msg.textContent='Email එකයි password එකයි දාන්න.';return;} if(mode==='up'&&pass!==document.getElementById('wk-pass2').value){msg.style.color='#b00020';msg.textContent='Password දෙක ගැලපෙන්නේ නෑ.';return;}
+    msg.style.color='#555'; msg.textContent='ටිකක් ඉන්න...';
+    var p=(mode==='in')?WKAuth.signInPassword(email,pass):WKAuth.signUpPassword(email,pass,name,document.getElementById('wk-bday').value);
+    p.then(function(r){
+      if(r.ok&&r.confirm){msg.style.color='#1a7a2e';msg.textContent='Email එකට confirmation link එකක් එව්වා. ඒක ඔබලා පිවිසෙන්න.';}
+      else if(r.ok){location.replace('dashboard.html');}
+      else{msg.style.color='#b00020';msg.textContent=r.msg;}
+    });
+  };
+ }
+ document.addEventListener('DOMContentLoaded',build); setTimeout(build,300);
+})();
+</script>
+<style>
+.wk-wall .wk-ring,.wk-wall .wk-wall-bg,.wk-deep,.wk-sub,.wk-terms,.wk-haveacc{display:none!important}
+.wk-wall{background:none!important;box-shadow:none!important}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){var c=document.querySelector('.wk-card'),f=document.getElementById('wk-form');if(c&&f)c.appendChild(f);},400);});
+</script>
+<style>.wk-wall .wk-ring{display:block!important;width:110px;height:110px;border-radius:50%;object-fit:cover;margin:0 auto 10px}</style>
+<style>.wk-wall .wk-ring{width:150px;height:150px}</style>
+<style>.wk-wall .wk-ring{margin-top:24px}</style>
+<style>.wk-wall .wk-ring{margin-bottom:2px}.wk-card h2{margin-top:0}</style>
+<style>.wk-card{padding-top:6px!important}.wk-wall .wk-ring{margin-top:0}</style>
