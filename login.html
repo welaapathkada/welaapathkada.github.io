@@ -67,14 +67,14 @@ footer{text-align:center;color:var(--muted);font-size:.85rem}
 .wk-card{position:relative;z-index:2;margin:0 4px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(15px) saturate(150%);backdrop-filter:blur(15px) saturate(150%);border:1px solid rgba(240,212,122,.48);border-radius:26px;padding:66px 20px 26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
 #story .wk-wall h2,.wk-wall h2{border-bottom:0;padding-bottom:0;margin:0 0 6px;text-align:center;color:var(--gold3);font-size:1.38rem;text-shadow:0 2px 14px rgba(0,0,0,.55)}
 .wk-sub{margin:0 auto 10px;max-width:30em;text-align:center;color:var(--gold2);font-weight:600;font-size:.95rem;line-height:1.65}
-.wk-haveacc{margin:0 0 12px;text-align:center;font-size:.92rem;color:#d8d2ba}
+.wk-haveacc{margin:0 0 12px;text-align:center;font-size:.92rem;color:#555}
 .wk-haveacc a,.wk-create a{color:var(--gold2);font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .wk-wall p.wk-body{margin:0 auto;max-width:32em;text-align:center;color:#eef1fa}
 #story .wk-wall p.wk-body{font-size:1rem;line-height:1.7}
 .wk-create{margin:12px 0 0;text-align:center;font-size:.95rem;color:#e8e2cc}
 .wk-note{margin:10px 0 0;font-size:.85rem;color:#cfc294;text-align:center}
 .wk-newnote{margin:12px auto 0;max-width:30em;font-size:.82rem;line-height:1.6;color:#b3ab90;text-align:center}
-.wk-terms{margin:16px auto 0;max-width:32em;font-size:.78rem;line-height:1.6;color:#9a917a;text-align:center}
+.wk-terms{margin:16px auto 0;max-width:32em;font-size:.78rem;line-height:1.6;color:#666;text-align:center}
 .wk-terms a{color:#cfc294;text-decoration:underline;text-underline-offset:3px}
 .wk-deep{margin:14px 0 0;text-align:center;color:#e6c65c;font-size:1rem;font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.7)}
 .wk-dia{display:inline-block;width:9px;height:9px;vertical-align:middle;margin:0 9px}
@@ -251,7 +251,6 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
       +'<p class="wk-sub">'+(si?'ගැබුරු විමර්ශනය සහ අනෙකුත් පහසුකම් සඳහා පිවිසෙන්න':'Sign in for the deep analysis and other features')+'</p>'
       +'<p class="wk-btnrow">'+gbtn(lang)+'</p>'
       +'<p class="wk-haveacc" style="display:block"><a href="'+(/login\.html$/.test(location.pathname)?'#wk-form':'login.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search))+'">'+(si?'විද්‍යුත් තැපෑලෙන් පිවිසෙන්න':'Sign in with email')+'</a></p>'
-      +'<p class="wk-haveacc">'+(si?'දැනටමත් ගිණුමක් තිබේද? ':'Already have an account? ')+'<a href="#" onclick="WKAuth.signIn(\'google\');return false;">'+(si?'පිවිසෙන්න':'Sign in')+'</a>'+(si?' · නව සාමාජිකයෙක්ද? ':' · New here? ')+'<a href="#" onclick="WKAuth.signIn(\'google\');return false;">'+(si?'ගිණුමක් ආරම්භ කරන්න':'Create account')+'</a></p>'
       +(si?'<p class="wk-terms">ඉදිරියට යාමෙන් ඔබ අපගේ <a href="privacy.html">පෞද්ගලිකත්ව ප්‍රතිපත්තියට</a> එකඟ වේ.</p>':'<p class="wk-terms">By continuing, you agree to our <a href="privacy.html">Privacy Policy</a>.</p>')
       +'</div></div>'
       +'<p class="wk-deep">'+WKDIA+(si?'ගැබුරු විමර්ශනය ලබාගන්න':'To receive the deep analysis')+WKDIA+'</p>';
