@@ -306,27 +306,28 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
   d.innerHTML='<h2 id="wk-title" style="text-align:center;margin:0">පිවිසෙන්න</h2>'
    +'<div id="wk-name-row" style="display:none"><label>නම</label><input id="wk-name" autocomplete="name"></div>'
    +'<div id="wk-bday-row" style="display:none"><label>උපන් දිනය</label><input id="wk-bday" type="date"></div>'
-   +'<label>Email</label><input id="wk-email" type="email" autocomplete="email" placeholder="you@example.com">'
-   +'<label>Password</label><input id="wk-pass" type="password" autocomplete="current-password">'
-   +'<div id="wk-pass2-row" style="display:none"><label>Password එක නැවත</label><input id="wk-pass2" type="password" autocomplete="new-password"></div>'
+   +'<label>විද්‍යුත් තැපෑල</label><input id="wk-email" type="email" autocomplete="email" placeholder="you@example.com">'
+   +'<label>මුරපදය</label><input id="wk-pass" type="password" autocomplete="current-password">'
+   +'<div id="wk-pass2-row" style="display:none"><label>මුරපදය නැවත ඇතුළත් කරන්න</label><input id="wk-pass2" type="password" autocomplete="new-password"></div>'
    +'<button id="wk-go">පිවිසෙන්න</button><div id="wk-msg"></div>'
    +'<p id="wk-toggle">ගිණුමක් නැද්ද? <a id="wk-switch">ගිණුමක් ආරම්භ කරන්න</a></p>';
   w.parentNode.insertBefore(d,w.nextSibling);
-  document.getElementById('wk-switch').onclick=function(){
+  function wkToggle(){
     mode=(mode==='in')?'up':'in';
     document.getElementById('wk-title').textContent=(mode==='in')?'පිවිසෙන්න':'ගිණුමක් ආරම්භ කරන්න';
     document.getElementById('wk-go').textContent=(mode==='in')?'පිවිසෙන්න':'ගිණුමක් ආරම්භ කරන්න';
     document.getElementById('wk-name-row').style.display=(mode==='up')?'block':'none';document.getElementById('wk-bday-row').style.display=(mode==='up')?'block':'none';document.getElementById('wk-pass2-row').style.display=(mode==='up')?'block':'none';
     document.getElementById('wk-toggle').innerHTML=(mode==='in')?'ගිණුමක් නැද්ද? <a id="wk-switch2">ගිණුමක් ආරම්භ කරන්න</a>':'දැනටමත් ගිණුමක් තිබේද? <a id="wk-switch2">පිවිසෙන්න</a>';
-    document.getElementById('wk-switch2').onclick=document.getElementById('wk-switch').onclick;
+    document.getElementById('wk-switch2').onclick=wkToggle;
   };
+  document.getElementById('wk-switch').onclick=wkToggle;
   document.getElementById('wk-go').onclick=function(){
     var email=document.getElementById('wk-email').value.trim(), pass=document.getElementById('wk-pass').value, name=document.getElementById('wk-name').value.trim(), msg=document.getElementById('wk-msg');
-    if(!email||!pass){msg.textContent='Email එකයි password එකයි දාන්න.';return;} if(mode==='up'&&pass!==document.getElementById('wk-pass2').value){msg.style.color='#b00020';msg.textContent='Password දෙක ගැලපෙන්නේ නෑ.';return;}
-    msg.style.color='#555'; msg.textContent='ටිකක් ඉන්න...';
+    if(!email||!pass){msg.textContent='විද්‍යුත් තැපෑල සහ මුරපදය ඇතුළත් කරන්න.';return;} if(mode==='up'&&pass!==document.getElementById('wk-pass2').value){msg.style.color='#b00020';msg.textContent='මුරපද දෙක නොගැලපේ.';return;}
+    msg.style.color='#555'; msg.textContent='කරුණාකර රැඳී සිටින්න...';
     var p=(mode==='in')?WKAuth.signInPassword(email,pass):WKAuth.signUpPassword(email,pass,name,document.getElementById('wk-bday').value);
     p.then(function(r){
-      if(r.ok&&r.confirm){msg.style.color='#1a7a2e';msg.textContent='Email එකට confirmation link එකක් එව්වා. ඒක ඔබලා පිවිසෙන්න.';}
+      if(r.ok&&r.confirm){msg.style.color='#1a7a2e';msg.textContent='විද්‍යුත් තැපෑලට තහවුරු කිරීමේ සබැඳියක් යවා ඇත. එය විවෘත කර පිවිසෙන්න.';}
       else if(r.ok){location.replace('dashboard.html');}
       else{msg.style.color='#b00020';msg.textContent=r.msg;}
     });
