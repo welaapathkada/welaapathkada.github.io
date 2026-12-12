@@ -312,18 +312,21 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 .hm-copy{grid-area:copy;min-width:0}
 .hm .tag{font-size:2.15rem;margin-top:14px}
 .hm .hero-sub{margin-left:0;text-align:left}
-.hm-car{grid-area:car;overflow:visible;padding:18px 0 34px;min-width:0}
+.hm-car{grid-area:car;overflow:visible;padding:6px 0 34px;min-width:0}
 .hm-track{position:relative;overflow:visible;height:300px}
 .hm-card{position:absolute;left:50%;bottom:0;width:42%;max-width:238px;aspect-ratio:4/5;border-radius:20px;margin:0;overflow:hidden;text-decoration:none;display:block;border:none;box-shadow:0 12px 26px rgba(0,0,0,.20),0 2px 8px rgba(0,0,0,.12);box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:none;transform-origin:bottom center;transition:transform .75s cubic-bezier(.65,0,.35,1),opacity .75s cubic-bezier(.65,0,.35,1);background:#ffffff;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform}
 .hm-card img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:1;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .hm-card::after{content:'';position:absolute;top:0;left:0;right:0;height:56px;background:linear-gradient(180deg,rgba(20,14,4,.50),rgba(20,14,4,0));pointer-events:none;z-index:1}
-.hm-name{position:absolute;top:13px;left:15px;right:10px;z-index:2;color:#2a1c05;font-weight:800;font-size:16px;line-height:1.35;text-align:left;text-shadow:0 0 6px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.95),0 1px 2px rgba(255,255,255,.9);font-family:'Noto Sans Sinhala',sans-serif}
+.hm-title{text-align:center;color:#111111;font-weight:800;font-size:17px;line-height:1.35;min-height:23px;margin:0 0 8px;font-family:'Noto Sans Sinhala',sans-serif;transition:opacity .25s ease}
+.hm-title.fade{opacity:0}
+.hm-name{display:none;position:absolute;top:13px;left:15px;right:10px;z-index:2;color:#2a1c05;font-weight:800;font-size:16px;line-height:1.35;text-align:left;text-shadow:0 0 6px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.95),0 1px 2px rgba(255,255,255,.9);font-family:'Noto Sans Sinhala',sans-serif}
 
 @media (max-width:720px){
  .hero.hm{grid-template-columns:116px 1fr;grid-template-areas:"wheel car" "copy copy";column-gap:10px;row-gap:14px;padding:26px 14px 30px;text-align:left}
  .hm-wheel{margin-top:0;align-self:center}
  .hm .wheel-wrap{width:112px}
- .hm-car{padding:14px 0 30px}
+ .hm-car{padding:4px 0 30px}
+ .hm-title{font-size:15.5px;min-height:21px;margin-bottom:6px}
  .hm-track{height:182px}
  .hm-card{width:60%;max-width:168px;margin:0;border-radius:16px}
  .hm-name{font-size:13.5px;top:10px;left:11px}
@@ -332,6 +335,8 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
  .hm .badges{justify-content:flex-start}
 }
 </style>
+<link rel="preload" as="image" href="carousel-assets2/reading.jpg">
+<link rel="preload" as="image" href="carousel-assets2/porondam.jpg">
 <link rel="preload" as="image" href="carousel-assets2/eph.jpg">
 <link rel="preload" as="image" href="carousel-assets2/ingress.jpg">
 <link rel="preload" as="image" href="carousel-assets2/d60.jpg">
@@ -385,7 +390,7 @@ html,body{overflow-x:hidden!important}
 <a class="cta" href="#formcard"><span class="tx-si">ඔබේ කේන්දරය බලන්න</span><span class="tx-en">Get your free reading</span></a>
 <div class="badges"><span class="badge"><b>✓</b><span class="tx-si">සම්පූර්ණයෙන්ම නොමිලේ</span><span class="tx-en">Completely free</span></span><span class="badge"><b>✓</b><span class="tx-si">ලාහිරි ක්‍රමයට ගණනය</span><span class="tx-en">Lahiri calculation</span></span></div>
 </div>
-<div class="hm-car" id="hm-car"><div class="hm-track" id="hm-track"></div></div>
+<div class="hm-car" id="hm-car"><div class="hm-title" id="hm-title" aria-live="polite"></div><div class="hm-track" id="hm-track"></div></div>
 </section>
 </div>
 <div class="zodiac"><div class="zstrip"><div class="zs"><div class="zg">♈</div><div class="zn"><span class="tx-si">මේෂ</span><span class="tx-en">Aries</span></div></div><div class="zs"><div class="zg">♉</div><div class="zn"><span class="tx-si">වෘෂභ</span><span class="tx-en">Taurus</span></div></div><div class="zs"><div class="zg">♊</div><div class="zn"><span class="tx-si">මිථුන</span><span class="tx-en">Gemini</span></div></div><div class="zs"><div class="zg">♋</div><div class="zn"><span class="tx-si">කටක</span><span class="tx-en">Cancer</span></div></div><div class="zs"><div class="zg">♌</div><div class="zn"><span class="tx-si">සිංහ</span><span class="tx-en">Leo</span></div></div><div class="zs"><div class="zg">♍</div><div class="zn"><span class="tx-si">කන්‍යා</span><span class="tx-en">Virgo</span></div></div><div class="zs"><div class="zg">♎</div><div class="zn"><span class="tx-si">තුලා</span><span class="tx-en">Libra</span></div></div><div class="zs"><div class="zg">♏</div><div class="zn"><span class="tx-si">වෘශ්චික</span><span class="tx-en">Scorpio</span></div></div><div class="zs"><div class="zg">♐</div><div class="zn"><span class="tx-si">ධනු</span><span class="tx-en">Sagittarius</span></div></div><div class="zs"><div class="zg">♑</div><div class="zn"><span class="tx-si">මකර</span><span class="tx-en">Capricorn</span></div></div><div class="zs"><div class="zg">♒</div><div class="zn"><span class="tx-si">කුම්භ</span><span class="tx-en">Aquarius</span></div></div><div class="zs"><div class="zg">♓</div><div class="zn"><span class="tx-si">මීන</span><span class="tx-en">Pisces</span></div></div></div></div>
@@ -1692,6 +1697,7 @@ plLang();
 <script>
 (function(){
 var CARDS=[
+ ["ගැඹුරු කියවීම","reading","#formcard"],
  ["ග්‍රහ පිහිටුම් වගු","eph","tools.html#eph"],
  ["ග්‍රහ මාරු සෙවුම","ingress","tools.html#ing"],
  ["සූක්ෂම සටහන","d60","tools.html#d60"],
@@ -1700,13 +1706,14 @@ var CARDS=[
  ["උපන් වෙලාව නිවැරදි කිරීම","rectify","tools.html#rect"],
  ["භාව ක්‍රම සංසන්දනය","houses","tools.html#houses"],
  ["හදහන","chart","chart.html"],
- ["තත්කාල","tatkala","tatkala.html"]];
+ ["තත්කාල","tatkala","tatkala.html"],
+ ["පොරොන්දම්","porondam","porondam.html"]];
 var track=document.getElementById('hm-track'),centre=0,timer=null;
 CARDS.forEach(function(c,i){
- var a=document.createElement('a');a.className='hm-card';a.href=c[2];a.dataset.i=i;
+ var a=document.createElement('a');a.className='hm-card';a.href=c[2];a.dataset.i=i;a.setAttribute('aria-label',c[0]);
  var pre=new Image();pre.src='carousel-assets2/'+c[1]+'.jpg';
  a.style.backgroundImage="url('carousel-assets2/"+c[1]+".jpg')";a.style.backgroundSize='cover';a.style.backgroundPosition='top center';
- a.innerHTML='<img src="carousel-assets2/'+c[1]+'.jpg" alt="" width="640" height="800" loading="eager" decoding="async"><span class="hm-name">'+c[0]+'</span>';
+ a.innerHTML='<img src="carousel-assets2/'+c[1]+'.jpg" alt="" width="640" height="800" loading="eager" decoding="async">';
  a.addEventListener('click',function(e){var d=dist(i);if(d!==0){e.preventDefault();centre=i;render();restart();}});
  track.appendChild(a);
 });
@@ -1719,6 +1726,8 @@ function render(){
   el.style.opacity=d<=1?'1':'0';
   el.style.pointerEvents=d<=1?'auto':'none';});
  track.dataset.centre=CARDS[centre][0];
+ var t=document.getElementById('hm-title');
+ if(t&&t.textContent!==CARDS[centre][0]){if(!t.textContent){t.textContent=CARDS[centre][0];}else{t.classList.add('fade');setTimeout(function(){t.textContent=CARDS[centre][0];t.classList.remove('fade');},250);}}
 }
 function next(){centre=(centre-1+CARDS.length)%CARDS.length;render();}
 function restart(){clearInterval(timer);
