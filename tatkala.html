@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>තත්කාල කියවීම — මේ මොහොතේ හදහන | Tatkala Moment Chart — වේලාපත්කඩ</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="වේලාපත්කඩ — Welapathkada">
+<meta property="og:title" content="තත්කාල කියවීම — මේ මොහොතේ හදහන | Tatkala Moment Chart — වේලාපත්කඩ">
+<meta property="og:description" content="Tatkala reading: a chart cast for this very moment and place, judged by the traditional prashna method — panchanga, hora, rahu kalaya and a graded verdict for one question. No birth details needed. In Sinhala and English.">
+<meta property="og:url" content="https://welaapathkada.github.io/tatkala.html">
+<meta property="og:image" content="https://welaapathkada.github.io/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="තත්කාල කියවීම — මේ මොහොතේ හදහන | Tatkala Moment Chart — වේලාපත්කඩ">
+<meta name="twitter:description" content="Tatkala reading: a chart cast for this very moment and place, judged by the traditional prashna method — panchanga, hora, rahu kalaya and a graded verdict for one question. No birth details needed. In Sinhala and English.">
+<meta name="twitter:image" content="https://welaapathkada.github.io/og-share.jpg">
+
 <link rel="canonical" href="https://welaapathkada.github.io/tatkala.html">
 <meta name="description" content="Tatkala reading: a chart cast for this very moment and place, judged by the traditional prashna method — panchanga, hora, rahu kalaya and a graded verdict for one question. No birth details needed. In Sinhala and English.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,7 +188,7 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
 <a href="articles.html">Articles</a>
 <a href="contact.html">Contact</a>
 <a href="privacy.html">Privacy</a>
-<a class="wk-topnav" href="dashboard.html"><span class="wk-tn-main">Log වෙන්න</span><span class="wk-tn-sub">Login</span></a>
+<a class="wk-topnav" href="dashboard.html"><span class="wk-tn-main">පිවිසෙන්න</span><span class="wk-tn-sub">Login</span></a>
 </nav>
 <div class="langbar"><button id="lb-si" class="on">සිං</button><button id="lb-en">En</button></div>
 </div>
@@ -194,15 +205,15 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
 
 <label class="tklab"><span class="tx-si">විෂයය</span><span class="tx-en">Subject</span></label>
 <select id="tk-subject" class="tksel">
-<option value="general">සාමාන්‍ය · General</option>
-<option value="career">රැකියාව · Career &amp; job</option>
-<option value="money">මුදල් සහ ආදායම · Money &amp; income</option>
-<option value="marriage">විවාහය සහ සබඳතා · Marriage &amp; relationships</option>
-<option value="foreign">විදේශ ගමන · Foreign travel</option>
-<option value="education">අධ්‍යාපනය සහ විභාග · Education &amp; exams</option>
-<option value="children">දරුවන් · Children</option>
-<option value="health">සෞඛ්‍යය · Health</option>
-<option value="property">නිවස සහ ඉඩම් · Home &amp; property</option>
+<option value="general" data-si="සාමාන්‍ය" data-en="General">සාමාන්‍ය</option>
+<option value="career" data-si="රැකියාව" data-en="Career &amp; job">රැකියාව</option>
+<option value="money" data-si="මුදල් සහ ආදායම" data-en="Money &amp; income">මුදල් සහ ආදායම</option>
+<option value="marriage" data-si="විවාහය සහ සබඳතා" data-en="Marriage &amp; relationships">විවාහය සහ සබඳතා</option>
+<option value="foreign" data-si="විදේශ ගමන" data-en="Foreign travel">විදේශ ගමන</option>
+<option value="education" data-si="අධ්‍යාපනය සහ විභාග" data-en="Education &amp; exams">අධ්‍යාපනය සහ විභාග</option>
+<option value="children" data-si="දරුවන්" data-en="Children">දරුවන්</option>
+<option value="health" data-si="සෞඛ්‍යය" data-en="Health">සෞඛ්‍යය</option>
+<option value="property" data-si="නිවස සහ ඉඩම්" data-en="Home &amp; property">නිවස සහ ඉඩම්</option>
 </select>
 
 <label class="tklab"><span class="tx-si">ඔබ සිටින ස්ථානය</span><span class="tx-en">Where you are now</span></label>
@@ -457,8 +468,14 @@ function fillPlaces(){
 }
 function currentPlace(){
   var v = tkEl('tk-place').value;
-  if (v==='geo' && TK_GEO) return TK_GEO;
+  if (v==='geo'){
+    if (TK_GEO) return TK_GEO;
+    var msg = tkEl('tk-geo-msg');
+    if (msg) msg.textContent = TK_LANG==='si' ? 'ස්ථානය තවමත් ලැබී නැත. කරුණාකර රැඳී සිටින්න, නැතහොත් ළඟම නගරය තෝරන්න.' : 'Your location has not arrived yet. Please wait, or choose the nearest town.';
+    return null;
+  }
   var h = HOSPITALS[parseInt(v.slice(1),10)];
+  if (!h) return null;
   return {label: h[0]+' — '+h[2], lat: h[3], lon: h[4], tz: 5.5, sl: true};
 }
 
@@ -488,8 +505,16 @@ function chartSVG_TK(map, lagS){
   return g;
 }
 
+var TK_CAST_DONE = false;
 function castTatkala(){
   var place = currentPlace();
+  if (!place) return;
+  if (TK_CAST_DONE){
+    var m2 = tkEl('tk-geo-msg');
+    if (m2) m2.textContent = TK_LANG==='si' ? 'සටහන දැනටමත් සකසා ඇත. සම්ප්‍රදාය අනුව එම ප්‍රශ්නයම නැවත නැවත නොඇසිය යුතුය — පහත විනිශ්චය එම මොහොතට අදාළ වේ.' : 'The chart has already been cast. By tradition the same question should not be asked again and again — the judgement below belongs to that moment.';
+    return;
+  }
+  TK_CAST_DONE = true;
   var subj = SUBJECTS[tkEl('tk-subject').value];
   var now = new Date();
   var Y, M, D, hourDec, stamp;
@@ -639,16 +664,16 @@ tkEl('tk-place').addEventListener('change', function(){
   if (sel.value === 'geo'){
     if (TK_GEO){ return; }
     var msg = tkEl('tk-geo-msg');
-    if (!navigator.geolocation){ msg.textContent = TK_LANG==='si' ? 'මේ browser එකේ location පහසුකම නෑ. ළඟම නගරය තෝරන්න.' : 'Location is not available in this browser. Please choose the nearest town.'; if (TK_LAST_PLACE) sel.value = TK_LAST_PLACE; return; }
-    msg.textContent = TK_LANG==='si' ? '📍 ස්ථානය හොයනවා… browser එක permission ඉල්ලුවොත් Allow කරන්න.' : '📍 Finding your location… tap Allow if the browser asks.';
+    if (!navigator.geolocation){ msg.textContent = TK_LANG==='si' ? 'මෙම බ්‍රවුසරයේ ස්ථානය ලබාගැනීමේ පහසුකම නැත. ළඟම නගරය තෝරන්න.' : 'Location is not available in this browser. Please choose the nearest town.'; if (TK_LAST_PLACE) sel.value = TK_LAST_PLACE; return; }
+    msg.textContent = TK_LANG==='si' ? '📍 ස්ථානය සොයමින් පවතී. අවසරය ඉල්ලා සිටියහොත් එය ලබා දෙන්න.' : '📍 Finding your location… tap Allow if the browser asks.';
     navigator.geolocation.getCurrentPosition(function(pos){ msg.textContent=''; tkSetGeo(pos); }, function(err){
-      msg.textContent = TK_LANG==='si' ? 'GPS එකෙන් ගන්න බැරි වුණා — internet එකෙන් ආසන්න ස්ථානය හොයනවා…' : 'GPS failed — finding approximate location from your connection…';
+      msg.textContent = TK_LANG==='si' ? 'GPS මගින් ස්ථානය ලබාගත නොහැකි විය. අන්තර්ජාල සම්බන්ධතාවයෙන් ආසන්න ස්ථානය සොයමින් පවතී...' : 'GPS failed — finding approximate location from your connection…';
       fetch('https://ipapi.co/json/').then(function(r){return r.json();}).then(function(d){
-        if(d && d.latitude){ msg.textContent = TK_LANG==='si' ? 'ආසන්න ස්ථානය ලැබුණා ('+(d.city||'')+'). හරියටම ඕනේ නම් ළඟම නගරය තෝරන්න.' : 'Approximate location found ('+(d.city||'')+'). For exactness choose the nearest town.';
+        if(d && d.latitude){ msg.textContent = TK_LANG==='si' ? 'ආසන්න ස්ථානය ලැබිණි ('+(d.city||'')+'). නිවැරදි ස්ථානය අවශ්‍ය නම් ළඟම නගරය තෝරන්න.' : 'Approximate location found ('+(d.city||'')+'). For exactness choose the nearest town.';
           tkSetGeo({coords:{latitude:d.latitude,longitude:d.longitude}});
         } else { throw 0; }
       }).catch(function(){
-        msg.textContent = TK_LANG==='si' ? 'ස්ථානය ගන්න බැරි වුණා. ළඟම නගරය තෝරන්න.' : 'Could not get your location. Please choose the nearest town.';
+        msg.textContent = TK_LANG==='si' ? 'ස්ථානය ලබාගත නොහැකි විය. ළඟම නගරය තෝරන්න.' : 'Could not get your location. Please choose the nearest town.';
         if (TK_LAST_PLACE) sel.value = TK_LAST_PLACE;
       });
     }, {timeout: 12000, maximumAge: 600000, enableHighAccuracy: false});
@@ -662,8 +687,9 @@ tkEl('tk-place').addEventListener('change', function(){
   var sel = tkEl('tk-place'); sel.value = 'geo';
   sel.dispatchEvent(new Event('change'));
 })();
-document.getElementById('lb-en').addEventListener('click', function(){ TK_LANG='en'; renderTatkala(); });
-document.getElementById('lb-si').addEventListener('click', function(){ TK_LANG='si'; renderTatkala(); });
+function tkSubjectLang(){ document.querySelectorAll('#tk-subject option').forEach(function(o){ o.textContent = TK_LANG==='en' ? o.dataset.en : o.dataset.si; }); }
+document.getElementById('lb-en').addEventListener('click', function(){ TK_LANG='en'; tkSubjectLang(); renderTatkala(); });
+document.getElementById('lb-si').addEventListener('click', function(){ TK_LANG='si'; tkSubjectLang(); renderTatkala(); });
 fillPlaces();
 TK_LAST_PLACE = tkEl('tk-place').value;
 
@@ -704,6 +730,43 @@ document.getElementById('lb-si').addEventListener('click',function(){txLang(fals
 
 <script>
 (function(){ var r=document.getElementById('tk-result'); if(r) r.appendChild(window.__mkPrintBtn(r)); })();
+</script>
+
+<!-- wk-audit-v1: nav/footer language, language persistence, AM/PM labels -->
+<script>
+(function(){
+ var MAP={Home:['මුල් පිටුව','Home'],Chart:['කේන්දරය','Chart'],Services:['සේවා','Services'],Reading:['කියවීම','Reading'],Articles:['ලිපි','Articles'],Contact:['සම්බන්ධ වන්න','Contact'],Privacy:['පෞද්ගලිකත්වය','Privacy']};
+ function lang(){ try{return localStorage.getItem('wk-lang')==='en'?'en':'si';}catch(e){return 'si';} }
+ function apply(l){
+   document.querySelectorAll('.topbar nav a, .foot-nav a').forEach(function(a){
+     if(a.classList.contains('wk-topnav')){ var m=a.querySelector('.wk-tn-main'); if(m&&!/මගේ පිටුව|My page/.test(m.textContent)) m.textContent=(l==='en'?'Sign In':'පිවිසෙන්න'); return; }
+     if(a.querySelector('.tx-si,.tx-en')) return;
+     var t=a.textContent.trim();
+     for(var k in MAP){ if(t===MAP[k][0]||t===MAP[k][1]){ a.textContent=(l==='en'?MAP[k][1]:MAP[k][0]); break; } }
+   });
+   document.querySelectorAll('footer').forEach(function(f){
+     if(/calculated by the traditional Lahiri|ලාහිරි ක්‍රමයට ගණනය/.test(f.textContent))
+       f.textContent=(l==='en'?'Welapathkada — calculated by the traditional Lahiri method.':'වේලාපත්කඩ — සාම්ප්‍රදායික ලාහිරි ක්‍රමයට ගණනය කරනු ලැබේ.');
+   });
+   document.querySelectorAll('select[aria-label="AM PM"]').forEach(function(sel){
+     sel.style.fontWeight='800'; sel.style.borderColor='#b8860b';
+     Array.prototype.forEach.call(sel.options,function(o){ o.textContent=(l==='en'?o.value:(o.value==='AM'?'පෙ.ව. (AM)':'ප.ව. (PM)')); });
+   });
+ }
+ function init(){
+   var l=lang();
+   var b1=document.getElementById('lb-si'), b2=document.getElementById('lb-en');
+   if(b1) b1.addEventListener('click',function(){ try{localStorage.setItem('wk-lang','si');}catch(e){} apply('si'); });
+   if(b2) b2.addEventListener('click',function(){ try{localStorage.setItem('wk-lang','en');}catch(e){} apply('en'); });
+   apply(l);
+   var page=location.pathname.split('/').pop();
+   if(l==='en'&&b2&&['chart.html','tools.html'].indexOf(page)<0){
+     setTimeout(function(){ if(!b2.classList.contains('on')) b2.click(); apply('en'); },60);
+   }
+   setTimeout(function(){apply(lang());},700);
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
 </script>
 </body>
 </html>

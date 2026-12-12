@@ -3,7 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact — Welapathkada</title>
+<title>සම්බන්ධ වන්න — Contact · Welapathkada</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="වේලාපත්කඩ — Welapathkada">
+<meta property="og:title" content="සම්බන්ධ වන්න — Contact · Welapathkada">
+<meta property="og:description" content="වේලාපත්කඩ අමතන්න — හදහන සහ ජෝතිෂය ගැන ඔබේ ප්‍රශ්න සහ අදහස් එවන්න. Contact Welapathkada about your free birth chart and horoscope reading.">
+<meta property="og:url" content="https://welaapathkada.github.io/contact.html">
+<meta property="og:image" content="https://welaapathkada.github.io/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="සම්බන්ධ වන්න — Contact · Welapathkada">
+<meta name="twitter:description" content="වේලාපත්කඩ අමතන්න — හදහන සහ ජෝතිෂය ගැන ඔබේ ප්‍රශ්න සහ අදහස් එවන්න. Contact Welapathkada about your free birth chart and horoscope reading.">
+<meta name="twitter:image" content="https://welaapathkada.github.io/og-share.jpg">
+
 <meta name="description" content="වේලාපත්කඩ අමතන්න — හදහන සහ ජෝතිෂය ගැන ඔබේ ප්‍රශ්න සහ අදහස් එවන්න. Contact Welapathkada about your free birth chart and horoscope reading.">
 <link rel="canonical" href="https://welaapathkada.github.io/contact.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -125,7 +136,7 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
 <a href="articles.html">Articles</a>
 <a href="contact.html">Contact</a>
 <a href="privacy.html">Privacy</a>
-<a class="wk-topnav" href="dashboard.html"><span class="wk-tn-main">Log වෙන්න</span><span class="wk-tn-sub">Login</span></a>
+<a class="wk-topnav" href="dashboard.html"><span class="wk-tn-main">පිවිසෙන්න</span><span class="wk-tn-sub">Login</span></a>
 </nav>
 <div class="langbar"><button id="lb-si" class="on">සිං</button><button id="lb-en">En</button></div>
 </div>
@@ -134,17 +145,18 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
 <div class="wrap">
 <div class="card">
 <h2><span class="tx-si">අපට ලියන්න</span><span class="tx-en">Contact us</span></h2>
-<p class="small"><span class="tx-si">ප්‍රශ්නයක්, අදහසක් හෝ වැරැද්දක් දැක්කොත් — මෙතනින් අපට පණිවිඩයක් එවන්න.</span><span class="tx-en">A question, an idea, or something wrong you spotted — send us a message here.</span></p>
+<p class="small"><span class="tx-si">ප්‍රශ්නයක්, අදහසක් හෝ වැරැද්දක් දුටුවහොත් — මෙතැනින් අපට පණිවිඩයක් යවන්න.</span><span class="tx-en">A question, an idea, or something wrong you spotted — send us a message here.</span></p>
 <form id="cform">
 <label><span class="tx-si">නම</span><span class="tx-en">Name</span></label>
 <input type="text" id="c-name" required>
-<label><span class="tx-si">ඊමේල්</span><span class="tx-en">Email</span></label>
+<label><span class="tx-si">විද්‍යුත් තැපෑල</span><span class="tx-en">Email</span></label>
 <input type="email" id="c-email" required>
 <label><span class="tx-si">පණිවිඩය</span><span class="tx-en">Message</span></label>
 <textarea id="c-msg" rows="5" required></textarea>
-<button type="submit" class="go"><span class="tx-si">එවන්න</span><span class="tx-en">Send</span></button>
+<button type="submit" class="go" id="c-send"><span class="tx-si">යවන්න</span><span class="tx-en">Send</span></button>
 <p class="small" id="c-status"></p>
 </form>
+<p class="small"><span class="tx-si">විද්‍යුත් තැපෑල:</span><span class="tx-en">Email:</span> <a href="mailto:welapathkada@outlook.com">welapathkada@outlook.com</a></p>
 </div>
 <div class="foot-wrap"><nav class="foot-nav"><a href="index.html">Chart</a><a href="index.html#offers">Services</a><a href="articles.html">Articles</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
 <footer>Welapathkada — calculated by the traditional Lahiri method.</footer></div>
@@ -160,7 +172,10 @@ document.getElementById('cform').addEventListener('submit', async (e) => {
   e.preventDefault();
   const st = document.getElementById('c-status');
   const en = LANG === 'en';
-  st.textContent = en ? 'Sending...' : 'එවමින්...';
+  const sendBtn = document.getElementById('c-send');
+  if (sendBtn.disabled) return;
+  sendBtn.disabled = true;
+  st.textContent = en ? 'Sending...' : 'යවමින් පවතී...';
   try {
     const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 15000);
     const r = await fetch('https://formsubmit.co/ajax/welapathkada@outlook.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, signal: ctl.signal,
@@ -170,11 +185,49 @@ document.getElementById('cform').addEventListener('submit', async (e) => {
     let okFlag = true;
     try { const j = await r.json(); if (j && j.success !== undefined) okFlag = (j.success === true || j.success === 'true'); } catch (e2) {}
     if (!okFlag) throw new Error('send failed');
-    st.textContent = en ? 'Thank you — your message was sent.' : 'ස්තූතියි — ඔබේ පණිවිඩය එව්වා.';
+    st.textContent = en ? 'Thank you — your message was sent.' : 'ස්තූතියි — ඔබේ පණිවිඩය යවන ලදී.';
     e.target.reset();
-  } catch (err) { st.textContent = en ? 'Sending failed — please try again.' : 'එවීම අසාර්ථකයි — කරුණාකර ආයේ උත්සාහ කරන්න.'; }
+  } catch (err) { st.textContent = en ? 'Sending failed — please try again, or email welapathkada@outlook.com.' : 'යැවීම අසාර්ථක විය — නැවත උත්සාහ කරන්න, නැතහොත් welapathkada@outlook.com වෙත ලියන්න.'; }
+  sendBtn.disabled = false;
 });
 </script>
 <script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<!-- wk-audit-v1: nav/footer language, language persistence, AM/PM labels -->
+<script>
+(function(){
+ var MAP={Home:['මුල් පිටුව','Home'],Chart:['කේන්දරය','Chart'],Services:['සේවා','Services'],Reading:['කියවීම','Reading'],Articles:['ලිපි','Articles'],Contact:['සම්බන්ධ වන්න','Contact'],Privacy:['පෞද්ගලිකත්වය','Privacy']};
+ function lang(){ try{return localStorage.getItem('wk-lang')==='en'?'en':'si';}catch(e){return 'si';} }
+ function apply(l){
+   document.querySelectorAll('.topbar nav a, .foot-nav a').forEach(function(a){
+     if(a.classList.contains('wk-topnav')){ var m=a.querySelector('.wk-tn-main'); if(m&&!/මගේ පිටුව|My page/.test(m.textContent)) m.textContent=(l==='en'?'Sign In':'පිවිසෙන්න'); return; }
+     if(a.querySelector('.tx-si,.tx-en')) return;
+     var t=a.textContent.trim();
+     for(var k in MAP){ if(t===MAP[k][0]||t===MAP[k][1]){ a.textContent=(l==='en'?MAP[k][1]:MAP[k][0]); break; } }
+   });
+   document.querySelectorAll('footer').forEach(function(f){
+     if(/calculated by the traditional Lahiri|ලාහිරි ක්‍රමයට ගණනය/.test(f.textContent))
+       f.textContent=(l==='en'?'Welapathkada — calculated by the traditional Lahiri method.':'වේලාපත්කඩ — සාම්ප්‍රදායික ලාහිරි ක්‍රමයට ගණනය කරනු ලැබේ.');
+   });
+   document.querySelectorAll('select[aria-label="AM PM"]').forEach(function(sel){
+     sel.style.fontWeight='800'; sel.style.borderColor='#b8860b';
+     Array.prototype.forEach.call(sel.options,function(o){ o.textContent=(l==='en'?o.value:(o.value==='AM'?'පෙ.ව. (AM)':'ප.ව. (PM)')); });
+   });
+ }
+ function init(){
+   var l=lang();
+   var b1=document.getElementById('lb-si'), b2=document.getElementById('lb-en');
+   if(b1) b1.addEventListener('click',function(){ try{localStorage.setItem('wk-lang','si');}catch(e){} apply('si'); });
+   if(b2) b2.addEventListener('click',function(){ try{localStorage.setItem('wk-lang','en');}catch(e){} apply('en'); });
+   apply(l);
+   var page=location.pathname.split('/').pop();
+   if(l==='en'&&b2&&['chart.html','tools.html'].indexOf(page)<0){
+     setTimeout(function(){ if(!b2.classList.contains('on')) b2.click(); apply('en'); },60);
+   }
+   setTimeout(function(){apply(lang());},700);
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
 </body>
 </html>

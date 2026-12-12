@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>හදහන සාදන්න — උපන් සටහන | Birth Chart (Hadahana) — Welapathkada</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="වේලාපත්කඩ — Welapathkada">
+<meta property="og:title" content="හදහන සාදන්න — උපන් සටහන | Birth Chart (Hadahana) — Welapathkada">
+<meta property="og:description" content="උපන් දිනය, වේලාව සහ ස්ථානය අනුව ලංකාවේ ක්‍රමයට සම්පූර්ණ හදහන නොමිලේ සාදන්න: රාශි චක්‍රය, නවාංශකය, ග්‍රහ පිහිටුම් වගුව, පංචාංගය සහ විම්ශෝත්තරී දශා කාල සටහන. Free complete Sri Lankan-style birth chart (hadahana): rasi chart, navamsa, planetary positions, panchanga and Vimshottari dasha table.">
+<meta property="og:url" content="https://welaapathkada.github.io/chart.html">
+<meta property="og:image" content="https://welaapathkada.github.io/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="හදහන සාදන්න — උපන් සටහන | Birth Chart (Hadahana) — Welapathkada">
+<meta name="twitter:description" content="උපන් දිනය, වේලාව සහ ස්ථානය අනුව ලංකාවේ ක්‍රමයට සම්පූර්ණ හදහන නොමිලේ සාදන්න: රාශි චක්‍රය, නවාංශකය, ග්‍රහ පිහිටුම් වගුව, පංචාංගය සහ විම්ශෝත්තරී දශා කාල සටහන. Free complete Sri Lankan-style birth chart (hadahana): rasi chart, navamsa, planetary positions, panchanga and Vimshottari dasha table.">
+<meta name="twitter:image" content="https://welaapathkada.github.io/og-share.jpg">
+
 <link rel="canonical" href="https://welaapathkada.github.io/chart.html">
 <meta name="description" content="උපන් දිනය, වේලාව සහ ස්ථානය අනුව ලංකාවේ ක්‍රමයට සම්පූර්ණ හදහන නොමිලේ සාදන්න: රාශි චක්‍රය, නවාංශකය, ග්‍රහ පිහිටුම් වගුව, පංචාංගය සහ විම්ශෝත්තරී දශා කාල සටහන. Free complete Sri Lankan-style birth chart (hadahana): rasi chart, navamsa, planetary positions, panchanga and Vimshottari dasha table.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,7 +213,7 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
 <a href="articles.html">Articles</a>
 <a href="contact.html">Contact</a>
 <a href="privacy.html">Privacy</a>
-<a class="wk-topnav" href="dashboard.html"><span class="wk-tn-main">Log වෙන්න</span><span class="wk-tn-sub">Login</span></a>
+<a class="wk-topnav" href="dashboard.html"><span class="wk-tn-main">පිවිසෙන්න</span><span class="wk-tn-sub">Login</span></a>
 </nav>
 <div class="langbar"><button id="lb-si" class="on">සිං</button><button id="lb-en">En</button></div>
 </div>
@@ -215,7 +226,7 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
 <div class="trow">
 <div><label><span class="tx-si">නම (අවශ්‍ය නම් පමණක්)</span><span class="tx-en">Name (optional)</span></label><input type="text" id="bc-name" style="max-width:210px"></div>
 <div><label><span class="tx-si">කුමාරා / කුමරිය</span><span class="tx-en">Boy / Girl</span></label><select id="bc-gender" style="max-width:150px"><option value="m">කුමාරා</option><option value="f">කුමරිය</option></select></div>
-<div><label><span class="tx-si">උපන් දිනය</span><span class="tx-en">Birth date</span></label><input type="date" id="bc-date"></div>
+<div><label><span class="tx-si">උපන් දිනය</span><span class="tx-en">Birth date</span></label><input type="date" id="bc-date" min="1900-01-01"></div>
 <div><label><span class="tx-si">උපන් වේලාව</span><span class="tx-en">Birth time</span></label><input type="time" id="bc-time"></div>
 <div><label><span class="tx-si">උපන් ස්ථානය</span><span class="tx-en">Birth place</span></label><select id="bc-place" style="max-width:260px"></select></div>
 <button class="tbtn" id="bc-go"><span class="tx-si">හදහන සාදන්න</span><span class="tx-en">Cast chart</span></button>
@@ -412,12 +423,16 @@ function chartSVG(map,lagS,centerTop,centerBot){
   g+='<text x="150" y="166" text-anchor="middle" font-size="11.5" fill="#7c5c05">'+centerBot+'</text></svg>';
   return g;
 }
-(function(){var sel=document.getElementById('bc-place');HOSPITALS.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent=h[0]+' — '+h[2];sel.appendChild(o);});var di=HOSPITALS.findIndex(function(h){return h[0].indexOf('Avissawella')>=0;});if(di>=0)sel.value=di;})();
+(function(){var sel=document.getElementById('bc-place');var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න';sel.appendChild(ph);HOSPITALS.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent=h[0]+' — '+h[2];sel.appendChild(o);});sel.value='';})();
 document.getElementById('bc-go').addEventListener('click',function(){
   var dv=document.getElementById('bc-date').value,tv=document.getElementById('bc-time').value,
       nm=document.getElementById('bc-name').value.trim(),out=document.getElementById('bc-out');
-  if(!dv||!tv){out.innerHTML='<p class="tnote">'+L('උපන් දිනය සහ වේලාව දාන්න.','Enter the birth date and time.')+'</p>';return;}
+  if(!dv||!tv){out.innerHTML='<p class="tnote">'+L('උපන් දිනය සහ වේලාව ඇතුළත් කරන්න.','Enter the birth date and time.')+'</p>';return;}
+  var _dp0=dv.split('-').map(Number),_bd0=new Date(_dp0[0],_dp0[1]-1,_dp0[2]);
+  if(!(_dp0[0]>=1900)||_bd0>new Date()||_bd0.getFullYear()!==_dp0[0]||_bd0.getMonth()!==_dp0[1]-1||_bd0.getDate()!==_dp0[2]){out.innerHTML='<p class="tnote">'+L('උපන් දිනය නිවැරදි දැයි පරීක්ෂා කරන්න.','Please check that the birth date is correct.')+'</p>';return;}
+  if(document.getElementById('bc-place').value===''){out.innerHTML='<p class="tnote">'+L('උපන් ස්ථානය තෝරන්න.','Please choose the place of birth.')+'</p>';return;}
   var h=HOSPITALS[+document.getElementById('bc-place').value];
+  if(!h){out.innerHTML='<p class="tnote">'+L('උපන් ස්ථානය තෝරන්න.','Please choose the place of birth.')+'</p>';return;}
   var dp=dv.split('-').map(Number),tp=tv.split(':').map(Number);
   var hour=tp[0]+tp[1]/60,tz=slTZ(dv);
   var c=computeChart(dp[0],dp[1],dp[2],hour,tz,h[3],h[4]);
@@ -491,7 +506,7 @@ document.getElementById('bc-go').addEventListener('click',function(){
     +'<p class="foot-note">'+L('ගණනය: ලාහිරි අයනාංශය, නිර්වාණ ක්‍රමය. දශා දින මාස මට්ටමින් නිවැරදිය. උපන් වේලාවේ කුඩා වෙනසකින් ලග්නය වෙනස් විය හැක.','Lahiri ayanamsa, sidereal. Dasha dates are accurate to the month. A small birth-time error can change the lagna.')+'<br>welaapathkada.github.io</p>'
     +'</div>'
     +'<div class="sheetbtns no-print"><button class="btn-gold" onclick="window.__printChart()">'+L('A4 මුද්‍රණය / PDF','Print A4 / PDF')+'</button><button class="btn-line" onclick="window.__printChart(\'chartonly\')">'+L('කේන්දරය පමණක්','Chart only')+'</button><button class="btn-line" onclick="window.__printChart(\'a5\')">'+L('පොත් ප්‍රමාණයෙන් මුද්‍රණය (A5)','Print book size (A5)')+'</button>'
-    +'<a class="btn-line" href="index.html">'+L('සම්පූර්ණ කියවීම බලන්න →','Read the full reading →')+'</a></div>';
+    +'<a class="btn-line" href="reading.html?d='+dv+'&t='+tv+'&la='+h[3]+'&lo='+h[4]+'&pl='+encodeURIComponent(h[0])+(nm?'&n='+encodeURIComponent(nm):'')+(LANG==='en'?'&lang=en':'')+'">'+L('සම්පූර්ණ කියවීම බලන්න →','Read the full reading →')+'</a></div>';
   out.innerHTML=html;
   out.scrollIntoView({behavior:'smooth',block:'start'});
 });
@@ -501,9 +516,23 @@ document.getElementById('bc-go').addEventListener('click',function(){
 <script>
 var BLOCK_TAGS={P:1,DIV:1,TABLE:1,H1:1,H2:1,H3:1,UL:1,OL:1,LI:1,SECTION:1,ARTICLE:1};
 function txLang(en){document.querySelectorAll('.tx-si').forEach(function(e){e.style.display=en?'none':(BLOCK_TAGS[e.tagName]?'block':'inline')});document.querySelectorAll('.tx-en').forEach(function(e){e.style.display=en?(BLOCK_TAGS[e.tagName]?'block':'inline'):'none'});document.getElementById('lb-si').classList.toggle('on',!en);document.getElementById('lb-en').classList.toggle('on',en);try{localStorage.setItem('wk-lang',en?'en':'si');}catch(e){}}
-document.getElementById('lb-en').addEventListener('click',function(){txLang(true);location.reload();});
-document.getElementById('lb-si').addEventListener('click',function(){txLang(false);location.reload();});
+function wkSaveChartForm(){ try{ sessionStorage.setItem('wk-chart-form',JSON.stringify({
+  name:document.getElementById('bc-name').value, gender:document.getElementById('bc-gender').value,
+  date:document.getElementById('bc-date').value, time:document.getElementById('bc-time').value,
+  place:document.getElementById('bc-place').value,
+  built:!!document.querySelector('#bc-out .hada') })); }catch(e){} }
+document.getElementById('lb-en').addEventListener('click',function(){wkSaveChartForm();txLang(true);location.reload();});
+document.getElementById('lb-si').addEventListener('click',function(){wkSaveChartForm();txLang(false);location.reload();});
 if(LANG==='en')txLang(true);
+(function(){ try{ var f=JSON.parse(sessionStorage.getItem('wk-chart-form')||'null'); if(!f) return;
+  sessionStorage.removeItem('wk-chart-form');
+  if(f.name)document.getElementById('bc-name').value=f.name;
+  if(f.gender)document.getElementById('bc-gender').value=f.gender;
+  if(f.date)document.getElementById('bc-date').value=f.date;
+  if(f.time)document.getElementById('bc-time').value=f.time;
+  if(f.place!==''&&f.place!=null)document.getElementById('bc-place').value=f.place;
+  if(f.built&&f.date&&f.time&&f.place!=='') setTimeout(function(){document.getElementById('bc-go').click();},60);
+}catch(e){} })();
 </script>
 
 <script>
@@ -539,6 +568,7 @@ if(LANG==='en')txLang(true);
     var dSel=panel.querySelector('.hb-dist'), dsSel=panel.querySelector('.hb-ds'),
         gnSel=panel.querySelector('.hb-gn'), loadEl=panel.querySelector('.hb-load');
     function applyVillage(){
+      if(!gnSel.value){ sel.value=''; return; }
       var parts=gnSel.value.split(',');
       if(parts.length<2)return;
       var nm=gnSel.options[gnSel.selectedIndex].textContent;
@@ -551,19 +581,19 @@ if(LANG==='en')txLang(true);
     }
     function fillGN(){
       var list=(typeof VDATA!=='undefined'&&VDATA[dSel.value]&&VDATA[dSel.value][dsSel.value])||[];
-      gnSel.innerHTML=list.map(function(v){return '<option value="'+v[1]+','+v[2]+'">'+v[0]+'</option>';}).join('');
-      applyVillage();
+      gnSel.innerHTML='<option value="">ගම තෝරන්න</option>'+list.map(function(v){return '<option value="'+v[1]+','+v[2]+'">'+v[0]+'</option>';}).join('');
+      gnSel.value='';
     }
     function fillDS(){
       var ds=Object.keys(VDATA[dSel.value]||{}).sort();
-      dsSel.innerHTML=ds.map(function(x){return '<option>'+x+'</option>';}).join('');
-      if(dSel.value==='Colombo'&&VDATA.Colombo['Seethawaka'])dsSel.value='Seethawaka';
+      dsSel.innerHTML='<option value="">ප්‍රාදේශීය ලේකම් කොට්ඨාසය තෝරන්න</option>'+ds.map(function(x){return '<option>'+x+'</option>';}).join('');
+      dsSel.value='';
       fillGN();
     }
     function fillDist(){
       var ds=Object.keys(VDATA).sort();
-      dSel.innerHTML=ds.map(function(x){return '<option>'+x+'</option>';}).join('');
-      if(VDATA['Colombo'])dSel.value='Colombo';
+      dSel.innerHTML='<option value="">දිස්ත්‍රික්කය තෝරන්න</option>'+ds.map(function(x){return '<option>'+x+'</option>';}).join('');
+      dSel.value='';
       fillDS();
     }
     dSel.addEventListener('change',fillDS);
@@ -580,9 +610,9 @@ if(LANG==='en')txLang(true);
       sel.style.display='none';panel.style.display='block';
       if(!loaded){loadEl.style.display='block';
         loadVillages(function(err){loadEl.style.display='none';
-          if(err){loadEl.style.display='block';loadEl.textContent='ගම් ලෝඩ් වුණේ නෑ — පිටුව refresh කරන්න. / Villages failed to load — please refresh.';return;}
-          fillDist();});
-      } else if(!dSel.options.length){fillDist();}
+          if(err){loadEl.style.display='block';loadEl.textContent='ගම් පූරණය කිරීමට නොහැකි විය. පිටුව නැවත පූරණය කරන්න. / Villages could not be loaded — please reload.';return;}
+          fillDist();sel.value='';});
+      } else if(!dSel.options.length){fillDist();sel.value='';}
       else{applyVillage();}
     });
   }
@@ -724,7 +754,9 @@ function build(){
   var dv=document.getElementById('bc-date').value,tv=document.getElementById('bc-time').value;
   var out=document.getElementById('bc-out');
   if(!dv||!tv||!out.querySelector('.hada'))return;
+  if(document.getElementById('bc-place').value==='')return;
   var h=HOSPITALS[+document.getElementById('bc-place').value];
+  if(!h)return;
   var dp=dv.split('-').map(Number),tp=tv.split(':').map(Number);
   var hour=tp[0]+tp[1]/60,tz=slTZ(dv);
   var c=computeChart(dp[0],dp[1],dp[2],hour,tz,h[3],h[4]);
@@ -887,7 +919,9 @@ function build2(){
   var dv=document.getElementById('bc-date').value,tv=document.getElementById('bc-time').value;
   var out=document.getElementById('bc-out');
   if(!dv||!tv||!out.querySelector('.hada'))return;
+  if(document.getElementById('bc-place').value==='')return;
   var h=HOSPITALS[+document.getElementById('bc-place').value];
+  if(!h)return;
   var dp=dv.split('-').map(Number),tp=tv.split(':').map(Number);
   var hour=tp[0]+tp[1]/60,tz=slTZ(dv);
   var c=computeChart(dp[0],dp[1],dp[2],hour,tz,h[3],h[4]);
@@ -1032,6 +1066,43 @@ document.getElementById('bc-go').addEventListener('click',function(){setTimeout(
    fromInput();
    setInterval(fromInput,1500);
  });
+})();
+</script>
+
+<!-- wk-audit-v1: nav/footer language, language persistence, AM/PM labels -->
+<script>
+(function(){
+ var MAP={Home:['මුල් පිටුව','Home'],Chart:['කේන්දරය','Chart'],Services:['සේවා','Services'],Reading:['කියවීම','Reading'],Articles:['ලිපි','Articles'],Contact:['සම්බන්ධ වන්න','Contact'],Privacy:['පෞද්ගලිකත්වය','Privacy']};
+ function lang(){ try{return localStorage.getItem('wk-lang')==='en'?'en':'si';}catch(e){return 'si';} }
+ function apply(l){
+   document.querySelectorAll('.topbar nav a, .foot-nav a').forEach(function(a){
+     if(a.classList.contains('wk-topnav')){ var m=a.querySelector('.wk-tn-main'); if(m&&!/මගේ පිටුව|My page/.test(m.textContent)) m.textContent=(l==='en'?'Sign In':'පිවිසෙන්න'); return; }
+     if(a.querySelector('.tx-si,.tx-en')) return;
+     var t=a.textContent.trim();
+     for(var k in MAP){ if(t===MAP[k][0]||t===MAP[k][1]){ a.textContent=(l==='en'?MAP[k][1]:MAP[k][0]); break; } }
+   });
+   document.querySelectorAll('footer').forEach(function(f){
+     if(/calculated by the traditional Lahiri|ලාහිරි ක්‍රමයට ගණනය/.test(f.textContent))
+       f.textContent=(l==='en'?'Welapathkada — calculated by the traditional Lahiri method.':'වේලාපත්කඩ — සාම්ප්‍රදායික ලාහිරි ක්‍රමයට ගණනය කරනු ලැබේ.');
+   });
+   document.querySelectorAll('select[aria-label="AM PM"]').forEach(function(sel){
+     sel.style.fontWeight='800'; sel.style.borderColor='#b8860b';
+     Array.prototype.forEach.call(sel.options,function(o){ o.textContent=(l==='en'?o.value:(o.value==='AM'?'පෙ.ව. (AM)':'ප.ව. (PM)')); });
+   });
+ }
+ function init(){
+   var l=lang();
+   var b1=document.getElementById('lb-si'), b2=document.getElementById('lb-en');
+   if(b1) b1.addEventListener('click',function(){ try{localStorage.setItem('wk-lang','si');}catch(e){} apply('si'); });
+   if(b2) b2.addEventListener('click',function(){ try{localStorage.setItem('wk-lang','en');}catch(e){} apply('en'); });
+   apply(l);
+   var page=location.pathname.split('/').pop();
+   if(l==='en'&&b2&&['chart.html','tools.html'].indexOf(page)<0){
+     setTimeout(function(){ if(!b2.classList.contains('on')) b2.click(); apply('en'); },60);
+   }
+   setTimeout(function(){apply(lang());},700);
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
 </body>

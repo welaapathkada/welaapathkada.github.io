@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>නැකත් 27 සහ උපන් නැකත | The 27 Nakshatras — වේලාපත්කඩ</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="වේලාපත්කඩ — Welapathkada">
+<meta property="og:title" content="නැකත් 27 සහ උපන් නැකත | The 27 Nakshatras — වේලාපත්කඩ">
+<meta property="og:description" content="The 27 nakshatras: what they are, how the birth nakshatra is found from the Moon, the four padas, and why the birth star starts the Vimshottari dasha. In Sinhala and English.">
+<meta property="og:url" content="https://welaapathkada.github.io/nakath.html">
+<meta property="og:image" content="https://welaapathkada.github.io/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="නැකත් 27 සහ උපන් නැකත | The 27 Nakshatras — වේලාපත්කඩ">
+<meta name="twitter:description" content="The 27 nakshatras: what they are, how the birth nakshatra is found from the Moon, the four padas, and why the birth star starts the Vimshottari dasha. In Sinhala and English.">
+<meta name="twitter:image" content="https://welaapathkada.github.io/og-share.jpg">
+
 <link rel="canonical" href="https://welaapathkada.github.io/nakath.html">
 <meta name="description" content="The 27 nakshatras: what they are, how the birth nakshatra is found from the Moon, the four padas, and why the birth star starts the Vimshottari dasha. In Sinhala and English.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -111,7 +122,7 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
 .topbar .langbar button{opacity:.45}
 .topbar .langbar button.active{opacity:1;background:#111!important;color:#fff!important;font-weight:800}
 @media(max-width:899px){.topbar{min-height:76px}#wk-signin{top:14px}.topbar .langbar{top:42px}}
-</style><style id="wk-fix-v6">.topbar .langbar button.active{background:#b8860b!important;color:#fff!important;box-shadow:0 2px 8px rgba(184,134,11,.5);transform:scale(1.08)}</style><style id="wk-fix-v7">.topbar .langbar button.on{background:#b8860b!important;color:#fff!important;opacity:1!important;box-shadow:0 2px 8px rgba(184,134,11,.5);font-weight:800}</style><style id="wk-fix-v8">.topbar.open #wk-signin{display:none!important}</style></head>
+</style><style id="wk-fix-v6">.topbar .langbar button.active{background:#b8860b!important;color:#fff!important;box-shadow:0 2px 8px rgba(184,134,11,.5);transform:scale(1.08)}</style><style id="wk-fix-v7">.topbar .langbar button.on{background:#b8860b!important;color:#fff!important;opacity:1!important;box-shadow:0 2px 8px rgba(184,134,11,.5);font-weight:800}</style><style id="wk-fix-v8">.topbar.open #wk-signin{display:none!important}</style><style id="wk-fix-v9">.topbar .wm{height:56px!important}.topbar{min-height:88px!important}</style></head>
 <body>
 <div class="topbar">
 <a href="index.html" class="wmlink" aria-label="Welapathkada — Home"><img class="wm" src="logo-horizontal-scorpion3.png" alt="Welapathkada"></a>
@@ -123,7 +134,7 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
 <a href="articles.html">Articles</a>
 <a href="contact.html">Contact</a>
 <a href="privacy.html">Privacy</a>
-<a class="wk-topnav" href="dashboard.html"><span class="wk-tn-main">Log වෙන්න</span><span class="wk-tn-sub">Login</span></a>
+<a class="wk-topnav" href="dashboard.html"><span class="wk-tn-main">පිවිසෙන්න</span><span class="wk-tn-sub">Login</span></a>
 </nav>
 <div class="langbar"><button id="lb-si" class="on">සිං</button><button id="lb-en">En</button></div>
 </div>
@@ -176,6 +187,43 @@ var BLOCK_TAGS={P:1,DIV:1,TABLE:1,H1:1,H2:1,H3:1,UL:1,OL:1,LI:1,SECTION:1,ARTICL
 function txLang(en){document.querySelectorAll('.tx-si').forEach(function(e){e.style.display=en?'none':(BLOCK_TAGS[e.tagName]?'block':'inline')});document.querySelectorAll('.tx-en').forEach(function(e){e.style.display=en?(BLOCK_TAGS[e.tagName]?'block':'inline'):'none'});document.getElementById('lb-si').classList.toggle('on',!en);document.getElementById('lb-en').classList.toggle('on',en);}
 document.getElementById('lb-en').addEventListener('click',function(){txLang(true)});
 document.getElementById('lb-si').addEventListener('click',function(){txLang(false)});
+</script>
+
+<!-- wk-audit-v1: nav/footer language, language persistence, AM/PM labels -->
+<script>
+(function(){
+ var MAP={Home:['මුල් පිටුව','Home'],Chart:['කේන්දරය','Chart'],Services:['සේවා','Services'],Reading:['කියවීම','Reading'],Articles:['ලිපි','Articles'],Contact:['සම්බන්ධ වන්න','Contact'],Privacy:['පෞද්ගලිකත්වය','Privacy']};
+ function lang(){ try{return localStorage.getItem('wk-lang')==='en'?'en':'si';}catch(e){return 'si';} }
+ function apply(l){
+   document.querySelectorAll('.topbar nav a, .foot-nav a').forEach(function(a){
+     if(a.classList.contains('wk-topnav')){ var m=a.querySelector('.wk-tn-main'); if(m&&!/මගේ පිටුව|My page/.test(m.textContent)) m.textContent=(l==='en'?'Sign In':'පිවිසෙන්න'); return; }
+     if(a.querySelector('.tx-si,.tx-en')) return;
+     var t=a.textContent.trim();
+     for(var k in MAP){ if(t===MAP[k][0]||t===MAP[k][1]){ a.textContent=(l==='en'?MAP[k][1]:MAP[k][0]); break; } }
+   });
+   document.querySelectorAll('footer').forEach(function(f){
+     if(/calculated by the traditional Lahiri|ලාහිරි ක්‍රමයට ගණනය/.test(f.textContent))
+       f.textContent=(l==='en'?'Welapathkada — calculated by the traditional Lahiri method.':'වේලාපත්කඩ — සාම්ප්‍රදායික ලාහිරි ක්‍රමයට ගණනය කරනු ලැබේ.');
+   });
+   document.querySelectorAll('select[aria-label="AM PM"]').forEach(function(sel){
+     sel.style.fontWeight='800'; sel.style.borderColor='#b8860b';
+     Array.prototype.forEach.call(sel.options,function(o){ o.textContent=(l==='en'?o.value:(o.value==='AM'?'පෙ.ව. (AM)':'ප.ව. (PM)')); });
+   });
+ }
+ function init(){
+   var l=lang();
+   var b1=document.getElementById('lb-si'), b2=document.getElementById('lb-en');
+   if(b1) b1.addEventListener('click',function(){ try{localStorage.setItem('wk-lang','si');}catch(e){} apply('si'); });
+   if(b2) b2.addEventListener('click',function(){ try{localStorage.setItem('wk-lang','en');}catch(e){} apply('en'); });
+   apply(l);
+   var page=location.pathname.split('/').pop();
+   if(l==='en'&&b2&&['chart.html','tools.html'].indexOf(page)<0){
+     setTimeout(function(){ if(!b2.classList.contains('on')) b2.click(); apply('en'); },60);
+   }
+   setTimeout(function(){apply(lang());},700);
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
 </script>
 </body>
 </html>

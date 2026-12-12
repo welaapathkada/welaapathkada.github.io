@@ -3,8 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Log වෙන්න — Login · Welapathkada</title>
-<meta name="description" content="වේලාපත්කඩ ගිණුමට log වෙන්න — සම්පූර්ණ කියවීම සහ ගැබුරු විමර්ශනය සඳහා. Sign in to your Welapathkada account for the full reading and deep analysis.">
+<title>පිවිසෙන්න — Login · Welapathkada</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="වේලාපත්කඩ — Welapathkada">
+<meta property="og:title" content="පිවිසෙන්න — Login · Welapathkada">
+<meta property="og:description" content="වේලාපත්කඩ ගිණුමට පිවිසෙන්න — සම්පූර්ණ කියවීම සහ ගැබුරු විමර්ශනය සඳහා. Sign in to your Welapathkada account for the full reading and deep analysis.">
+<meta property="og:url" content="https://welaapathkada.github.io/login.html">
+<meta property="og:image" content="https://welaapathkada.github.io/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="පිවිසෙන්න — Login · Welapathkada">
+<meta name="twitter:description" content="වේලාපත්කඩ ගිණුමට පිවිසෙන්න — සම්පූර්ණ කියවීම සහ ගැබුරු විමර්ශනය සඳහා. Sign in to your Welapathkada account for the full reading and deep analysis.">
+<meta name="twitter:image" content="https://welaapathkada.github.io/og-share.jpg">
+
+<meta name="description" content="වේලාපත්කඩ ගිණුමට පිවිසෙන්න — සම්පූර්ණ කියවීම සහ ගැබුරු විමර්ශනය සඳහා. Sign in to your Welapathkada account for the full reading and deep analysis.">
 <link rel="canonical" href="https://welaapathkada.github.io/login.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,7 +161,7 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
 <a href="articles.html">Articles</a>
 <a href="contact.html">Contact</a>
 <a href="privacy.html">Privacy</a>
-<a class="wk-topnav" href="dashboard.html"><span class="wk-tn-main">Log වෙන්න</span><span class="wk-tn-sub">Login</span></a>
+<a class="wk-topnav" href="dashboard.html"><span class="wk-tn-main">පිවිසෙන්න</span><span class="wk-tn-sub">Login</span></a>
 </nav>
 <div class="langbar"><button id="lb-si" class="on" type="button">සිං</button><button id="lb-en" type="button">En</button></div>
 </div>
@@ -184,26 +195,40 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
     return true;
   }
   var ready=(function(){
+    function setMsg(t,ok){ try{ sessionStorage.setItem('wk-auth-msg',JSON.stringify({t:t,ok:!!ok})); }catch(e){} }
+    window.__wkSetAuthMsg=setMsg;
     var h=location.hash||'';
-    if(h.indexOf('access_token=')>=0){
-      var p=new URLSearchParams(h.replace(/^#\/?/,''));
-      var at=p.get('access_token'), rt=p.get('refresh_token')||'', ex=parseInt(p.get('expires_at')||'0',10), ei=parseInt(p.get('expires_in')||'0',10);
+    var hp=new URLSearchParams(h.replace(/^#\/?/,''));
+    var qs=new URLSearchParams(location.search);
+    var errCode=hp.get('error_code')||qs.get('error_code')||'', err=hp.get('error')||qs.get('error')||'';
+    if(errCode||err){
+      if(errCode==='otp_expired') setMsg('සබැඳියේ කාලය ඉකුත් වී ඇත. නැවත ලියාපදිංචි වී නව සබැඳියක් ලබාගන්න.',false);
+      else setMsg('පිවිසීම සම්පූර්ණ නොවීය. නැවත උත්සාහ කරන්න.',false);
+      try{ var u2=new URL(location.href); ['error','error_code','error_description'].forEach(function(k){u2.searchParams.delete(k);}); history.replaceState(null,'',u2.pathname+u2.search); }catch(e){}
+    } else if(h.indexOf('access_token=')>=0){
+      var p=hp;
+      var at=p.get('access_token'), rt=p.get('refresh_token')||'', ex=parseInt(p.get('expires_at')||'0',10), ei=parseInt(p.get('expires_in')||'0',10), typ=p.get('type')||'';
       try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+      if(at&&typ==='recovery'){
+        try{ sessionStorage.setItem('wk-recovery',JSON.stringify({access_token:at,refresh_token:rt})); }catch(e){}
+        if(!/login\.html$/.test(location.pathname)){ location.replace('login.html?reset=1'); }
+        return Promise.resolve();
+      }
       if(at){
         return fetch(SB+'/auth/v1/user',{headers:{'apikey':KEY,'Authorization':'Bearer '+at}})
-          .then(function(r){ return r.ok?r.json():null; })
+          .then(function(r){ if(r.ok) return r.json(); if(r.status===401||r.status===403) return 'bad'; return null; })
           .then(function(u){
-            if(u&&u.id) save({access_token:at, refresh_token:rt, expires_at:ex||(Math.floor(Date.now()/1000)+(ei||3600)), name:nameOf(u), email:u.email||''});
-            else save(null);
-          }).catch(function(){ save(null); });
+            if(u&&u.id){ save({access_token:at,refresh_token:rt,expires_at:ex||(Math.floor(Date.now()/1000)+ei),name:nameOf(u),email:u.email||''}); if(typ==='signup') setMsg('විද්‍යුත් තැපෑල තහවුරු කරන ලදී.',true); }
+            else if(u==='bad') save(null);
+          }).catch(function(){});
       }
     }
     var s=load();
     if(s&&expired(s)&&s.refresh_token){
       return fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})})
-        .then(function(r){ return r.ok?r.json():null; })
-        .then(function(d){ if(!adopt(d)) save(null); })
-        .catch(function(){ save(null); });
+        .then(function(r){ if(r.ok) return r.json(); if(r.status===400||r.status===401){ save(null); setMsg('ඔබේ පිවිසීමේ කාලය ඉකුත් වී ඇත. නැවත පිවිසෙන්න.',false); } return null; })
+        .then(function(d){ if(d) adopt(d); })
+        .catch(function(){});
     }
     return Promise.resolve();
   })();
@@ -215,7 +240,7 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
   var G='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
   function gbtn(lang){
     var si=(lang!=='en');
-    return '<button type="button" class="wk-gbtn" onclick="WKAuth.signIn(\'google\')">'+G+'<span class="wk-gmain">'+(si?'Log වෙන්න':'Continue with Google')+'</span><span class="wk-gsub">'+(si?'· Continue with Google':'· Login / Create account')+'</span></button>';
+    return '<button type="button" class="wk-gbtn" onclick="WKAuth.signIn(\'google\')">'+G+'<span class="wk-gmain">'+(si?'පිවිසෙන්න':'Continue with Google')+'</span><span class="wk-gsub">'+(si?'· Google ගිණුමෙන්':'· Login / Create account')+'</span></button>';
   }
   var WKMOTIF='<svg class="wk-motif" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#c9a227" stroke-width="1.3" opacity=".8"/><circle cx="26" cy="26" r="20.5" fill="none" stroke="#c9a227" stroke-width=".6" opacity=".4"/><path d="M21.2 25.2v-3a4.8 4.8 0 0 1 9.6 0v3" fill="none" stroke="#e6c65c" stroke-width="1.8" stroke-linecap="round"/><rect x="19.2" y="25.2" width="13.6" height="10.4" rx="2.2" fill="none" stroke="#e6c65c" stroke-width="1.8"/><circle cx="26" cy="29.4" r="1.6" fill="#e6c65c"/><path d="M26 30.8v1.8" stroke="#e6c65c" stroke-width="1.6" stroke-linecap="round"/></svg>';
   var WKDIA='<svg class="wk-dia" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z" fill="#e6c65c"/></svg>';
@@ -225,8 +250,9 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
       +'<h2>'+(si?'ආයුබෝවන්!':'Welcome!')+'</h2>'
       +'<p class="wk-sub">'+(si?'ගැබුරු විමර්ශනය සහ අනෙකුත් පහසුකම් සඳහා පිවිසෙන්න':'Sign in for the deep analysis and other features')+'</p>'
       +'<p class="wk-btnrow">'+gbtn(lang)+'</p>'
-      +'<p class="wk-haveacc">'+(si?'දැනටමත් ගිණුමක් තිබේනවද? ':'Already have an account? ')+'<a href="#" onclick="WKAuth.signIn(\'google\');return false;">'+(si?'පිවිසෙන්න':'Sign in')+'</a>'+(si?' · නව සාමාජිකයෙක්ද? ':' · New here? ')+'<a href="#" onclick="WKAuth.signIn(\'google\');return false;">'+(si?'ගිණුමක් ආරම්භ කරන්න':'Create account')+'</a></p>'
-      +'<p class="wk-terms">By continuing, you agree to our <a href="privacy.html">Privacy Policy</a>.</p>'
+      +'<p class="wk-haveacc" style="display:block"><a href="'+(/login\.html$/.test(location.pathname)?'#wk-form':'login.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search))+'">'+(si?'විද්‍යුත් තැපෑලෙන් පිවිසෙන්න':'Sign in with email')+'</a></p>'
+      +'<p class="wk-haveacc">'+(si?'දැනටමත් ගිණුමක් තිබේද? ':'Already have an account? ')+'<a href="#" onclick="WKAuth.signIn(\'google\');return false;">'+(si?'පිවිසෙන්න':'Sign in')+'</a>'+(si?' · නව සාමාජිකයෙක්ද? ':' · New here? ')+'<a href="#" onclick="WKAuth.signIn(\'google\');return false;">'+(si?'ගිණුමක් ආරම්භ කරන්න':'Create account')+'</a></p>'
+      +(si?'<p class="wk-terms">ඉදිරියට යාමෙන් ඔබ අපගේ <a href="privacy.html">පෞද්ගලිකත්ව ප්‍රතිපත්තියට</a> එකඟ වේ.</p>':'<p class="wk-terms">By continuing, you agree to our <a href="privacy.html">Privacy Policy</a>.</p>')
       +'</div></div>'
       +'<p class="wk-deep">'+WKDIA+(si?'ගැබුරු විමර්ශනය ලබාගන්න':'To receive the deep analysis')+WKDIA+'</p>';
   }
@@ -241,7 +267,7 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
   function userLineHTML(lang){
     var s=session(); if(!s) return '';
     var si=(lang!=='en');
-    return '<p class="txt wk-inline-auth">'+(si?'Log වී සිටී: ':'Signed in as ')+'<b>'+esc(s.name||s.email||'')+'</b> · <a href="dashboard.html">'+(si?'මගේ පිටුව':'My page')+'</a> · <a href="#" onclick="WKAuth.signOut();return false;">Log out</a></p>';
+    return '<p class="txt wk-inline-auth">'+(si?'පිවිසී සිටී: ':'Signed in as ')+'<b>'+esc(s.name||s.email||'')+'</b> · <a href="dashboard.html">'+(si?'මගේ පිටුව':'My page')+'</a> · <a href="#" onclick="WKAuth.signOut();return false;">'+(si?'ඉවත් වන්න':'Sign out')+'</a></p>';
   }
   function topNav(){
     var a=document.querySelector('.topbar nav a.wk-topnav'); if(!a) return;
@@ -249,9 +275,23 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
     else if(!/login\.html$/.test(location.pathname)){ a.href='login.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search); }
   }
   ready.then(topNav);
-  function signInPassword(email,password){return fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password})}).then(function(r){return r.json().then(function(d){if(r.ok&&adopt(d))return{ok:true};return{ok:false,msg:(d&&(d.error_description||d.msg||d.message))||'Login failed'};});}).catch(function(){return{ok:false,msg:'Network error'};});}
-  function signUpPassword(email,password,name,birthday){return fetch(SB+'/auth/v1/signup',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password,data:{full_name:name||'',birthday:birthday||''}})}).then(function(r){return r.json().then(function(d){if(r.ok&&d.access_token&&adopt(d))return{ok:true};var u=(d&&d.user)||d;if(r.ok&&u&&Array.isArray(u.identities)&&u.identities.length===0)return{ok:false,exists:true,msg:'මේ විද්‍යුත් තැපෑලට දැනටමත් ගිණුමක් තිබේ. පිවිසෙන්න. මුරපදය අමතක නම් Forgot password? ඔබන්න.'};if(r.ok)return{ok:true,confirm:true};var code=(d&&(d.code||d.error_code))||'';if(code==='user_already_exists'||code==='email_exists')return{ok:false,exists:true,msg:'මේ විද්‍යුත් තැපෑලට දැනටමත් ගිණුමක් තිබේ. පිවිසෙන්න. මුරපදය අමතක නම් Forgot password? ඔබන්න.'};if(code==='over_email_send_rate_limit'||code==='over_request_rate_limit')return{ok:false,msg:'විද්‍යුත් තැපෑල යැවීමේ සීමාව ඉක්මවා ඇත. ටික වේලාවකින් නැවත උත්සාහ කරන්න.'};return{ok:false,msg:(d&&(d.error_description||d.msg||d.message))||'ගිණුම ආරම්භ කිරීමට නොහැකි විය.'};});}).catch(function(){return{ok:false,msg:'Network error'};});}
-  window.WKAuth={ready:ready, session:session, signIn:signIn, signOut:signOut, signInPassword:signInPassword, signUpPassword:signUpPassword, verifyOtp:function(email,token){return fetch(SB+'/auth/v1/verify',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({type:'signup',email:email,token:token})}).then(function(r){return r.json().then(function(d){if(r.ok&&adopt(d))return{ok:true};return{ok:false,msg:(d&&(d.error_description||d.msg||d.message))||'Code එක වැරදියි'};});}).catch(function(){return{ok:false,msg:'Network error'};});}, wallHTML:wallHTML, ctaHTML:ctaHTML, userLineHTML:userLineHTML, gbtn:gbtn};
+  function authMsg(d,fallback){ var code=(d&&(d.code||d.error_code))||''; var m=(d&&(d.error_description||d.msg||d.message))||'';
+    if(code==='invalid_credentials'||/invalid login/i.test(m)) return {code:'invalid_credentials',msg:'විද්‍යුත් තැපෑල හෝ මුරපදය වැරදියි. නැවත පරීක්ෂා කරන්න.'};
+    if(code==='email_not_confirmed'||/email not confirmed/i.test(m)) return {code:'email_not_confirmed',notConfirmed:true,msg:'තවමත් විද්‍යුත් තැපෑල තහවුරු කර නැත. තහවුරු කිරීමේ සබැඳිය නැවත යවන්නද?'};
+    if(code==='weak_password'||/password should be/i.test(m)) return {code:'weak_password',msg:'මුරපදය අවම වශයෙන් අක්ෂර හයක් විය යුතුය.'};
+    if(code==='over_email_send_rate_limit'||code==='over_request_rate_limit'||/rate limit/i.test(m)) return {code:code||'rate_limit',msg:'විද්‍යුත් තැපෑල යැවීමේ සීමාව ඉක්මවා ඇත. ටික වේලාවකින් නැවත උත්සාහ කරන්න.'};
+    if(code==='otp_expired'||/expired/i.test(m)) return {code:'otp_expired',msg:'කේතය වැරදියි හෝ කාලය ඉකුත් වී ඇත.'};
+    if(/invalid.*email|email.*invalid/i.test(m)) return {code:code,msg:'විද්‍යුත් තැපෑල නිවැරදි දැයි පරීක්ෂා කරන්න.'};
+    if(code==='user_already_exists'||code==='email_exists') return {code:code,exists:true,msg:'මේ විද්‍යුත් තැපෑලට දැනටමත් ගිණුමක් තිබේ. පිවිසෙන්න. මුරපදය අමතක නම් Forgot password? ඔබන්න.'};
+    return {code:code,msg:fallback}; }
+  var NETMSG='අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.';
+  function loginRedirect(){ return location.origin+location.pathname.replace(/[^/]*$/,'login.html'); }
+  function resendConfirmation(email){ return fetch(SB+'/auth/v1/resend?redirect_to='+encodeURIComponent(loginRedirect()),{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({type:'signup',email:email})}).then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ if(r.ok) return {ok:true}; var e=authMsg(d,'තහවුරු කිරීමේ සබැඳිය යැවීමට නොහැකි විය. ටික වේලාවකින් නැවත උත්සාහ කරන්න.'); return {ok:false,code:e.code,msg:e.msg}; }); }).catch(function(){ return {ok:false,msg:NETMSG}; }); }
+  function recoverPassword(email){ return fetch(SB+'/auth/v1/recover?redirect_to='+encodeURIComponent(loginRedirect()+'?reset=1'),{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email})}).then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ if(r.ok) return {ok:true}; var e=authMsg(d,'සබැඳිය යැවීමට නොහැකි විය. ටික වේලාවකින් නැවත උත්සාහ කරන්න.'); return {ok:false,code:e.code,msg:e.msg}; }); }).catch(function(){ return {ok:false,msg:NETMSG}; }); }
+  function updatePassword(token,password){ return fetch(SB+'/auth/v1/user',{method:'PUT',headers:{'apikey':KEY,'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({password:password})}).then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ if(r.ok) return {ok:true}; var e=authMsg(d,'මුරපදය වෙනස් කිරීමට නොහැකි විය. සබැඳියේ කාලය ඉකුත් වී තිබිය හැකිය.'); return {ok:false,code:e.code,msg:e.msg}; }); }).catch(function(){ return {ok:false,msg:NETMSG}; }); }
+  function signInPassword(email,password){return fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password})}).then(function(r){return r.json().catch(function(){return {};}).then(function(d){if(r.ok&&adopt(d))return{ok:true};var e=authMsg(d,'පිවිසීමට නොහැකි විය. නැවත උත්සාහ කරන්න.');return{ok:false,code:e.code,notConfirmed:!!e.notConfirmed,msg:e.msg};});}).catch(function(){return{ok:false,msg:NETMSG};});}
+  function signUpPassword(email,password,name,birthday){return fetch(SB+'/auth/v1/signup?redirect_to='+encodeURIComponent(loginRedirect()),{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password,data:{full_name:name||'',birthday:birthday||''}})}).then(function(r){return r.json().then(function(d){if(r.ok&&d.access_token&&adopt(d))return{ok:true};var u=(d&&d.user)||d;if(r.ok&&u&&Array.isArray(u.identities)&&u.identities.length===0)return{ok:false,exists:true,msg:'මේ විද්‍යුත් තැපෑලට දැනටමත් ගිණුමක් තිබේ. පිවිසෙන්න. මුරපදය අමතක නම් Forgot password? ඔබන්න.'};if(r.ok)return{ok:true,confirm:true};var e=authMsg(d,'ගිණුම ආරම්භ කිරීමට නොහැකි විය.');return{ok:false,code:e.code,exists:!!e.exists,msg:e.msg};});}).catch(function(){return{ok:false,msg:NETMSG};});}
+  window.WKAuth={ready:ready, session:session, signIn:signIn, signOut:signOut, signInPassword:signInPassword, signUpPassword:signUpPassword, resendConfirmation:resendConfirmation, recoverPassword:recoverPassword, updatePassword:updatePassword, verifyOtp:function(email,token){return fetch(SB+'/auth/v1/verify',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({type:'signup',email:email,token:token})}).then(function(r){return r.json().then(function(d){if(r.ok&&adopt(d))return{ok:true};return{ok:false,msg:(d&&(d.error_description||d.msg||d.message))||'කේතය වැරදියි හෝ කාලය ඉකුත් වී ඇත.'};});}).catch(function(){return{ok:false,msg:NETMSG};});}, wallHTML:wallHTML, ctaHTML:ctaHTML, userLineHTML:userLineHTML, gbtn:gbtn};
 })();
 </script>
 <script>
@@ -264,7 +304,12 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
   }
   function renderWall(){
     var w=document.getElementById('login-wall');
-    if(w && window.WKAuth) w.innerHTML=WKAuth.wallHTML(LANG);
+    if(w && window.WKAuth){
+      var f=document.getElementById('wk-form');
+      if(f && f.parentNode) f.parentNode.removeChild(f);
+      w.innerHTML=WKAuth.wallHTML(LANG);
+      if(f){ var c=w.querySelector('.wk-card'); if(c) c.appendChild(f); else w.parentNode.insertBefore(f,w.nextSibling); }
+    }
   }
   function applyLang(){
     document.body.classList.toggle('en', LANG==='en');
@@ -279,14 +324,52 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
   renderWall();
   if(window.WKAuth && WKAuth.ready){
     WKAuth.ready.then(function(){
-      if(WKAuth.session()) location.replace(safeNext());
+      var hasRec=false; try{hasRec=!!sessionStorage.getItem('wk-recovery');}catch(e){}
+      if(WKAuth.session()&&!hasRec) location.replace(safeNext());
       else renderWall();
     });
   }
 })();
 </script>
 <script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<style>.wk-gbtn{display:none!important}</style></body>
+<style>.wk-gbtn{display:none!important}</style>
+<!-- wk-audit-v1: nav/footer language, language persistence, AM/PM labels -->
+<script>
+(function(){
+ var MAP={Home:['මුල් පිටුව','Home'],Chart:['කේන්දරය','Chart'],Services:['සේවා','Services'],Reading:['කියවීම','Reading'],Articles:['ලිපි','Articles'],Contact:['සම්බන්ධ වන්න','Contact'],Privacy:['පෞද්ගලිකත්වය','Privacy']};
+ function lang(){ try{return localStorage.getItem('wk-lang')==='en'?'en':'si';}catch(e){return 'si';} }
+ function apply(l){
+   document.querySelectorAll('.topbar nav a, .foot-nav a').forEach(function(a){
+     if(a.classList.contains('wk-topnav')){ var m=a.querySelector('.wk-tn-main'); if(m&&!/මගේ පිටුව|My page/.test(m.textContent)) m.textContent=(l==='en'?'Sign In':'පිවිසෙන්න'); return; }
+     if(a.querySelector('.tx-si,.tx-en')) return;
+     var t=a.textContent.trim();
+     for(var k in MAP){ if(t===MAP[k][0]||t===MAP[k][1]){ a.textContent=(l==='en'?MAP[k][1]:MAP[k][0]); break; } }
+   });
+   document.querySelectorAll('footer').forEach(function(f){
+     if(/calculated by the traditional Lahiri|ලාහිරි ක්‍රමයට ගණනය/.test(f.textContent))
+       f.textContent=(l==='en'?'Welapathkada — calculated by the traditional Lahiri method.':'වේලාපත්කඩ — සාම්ප්‍රදායික ලාහිරි ක්‍රමයට ගණනය කරනු ලැබේ.');
+   });
+   document.querySelectorAll('select[aria-label="AM PM"]').forEach(function(sel){
+     sel.style.fontWeight='800'; sel.style.borderColor='#b8860b';
+     Array.prototype.forEach.call(sel.options,function(o){ o.textContent=(l==='en'?o.value:(o.value==='AM'?'පෙ.ව. (AM)':'ප.ව. (PM)')); });
+   });
+ }
+ function init(){
+   var l=lang();
+   var b1=document.getElementById('lb-si'), b2=document.getElementById('lb-en');
+   if(b1) b1.addEventListener('click',function(){ try{localStorage.setItem('wk-lang','si');}catch(e){} apply('si'); });
+   if(b2) b2.addEventListener('click',function(){ try{localStorage.setItem('wk-lang','en');}catch(e){} apply('en'); });
+   apply(l);
+   var page=location.pathname.split('/').pop();
+   if(l==='en'&&b2&&['chart.html','tools.html'].indexOf(page)<0){
+     setTimeout(function(){ if(!b2.classList.contains('on')) b2.click(); apply('en'); },60);
+   }
+   setTimeout(function(){apply(lang());},700);
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+</body>
 </html>
 <style>
 #wk-form{max-width:380px;margin:18px auto;background:#fff;border:1px solid #eee;border-radius:18px;padding:22px;box-shadow:0 4px 24px rgba(0,0,0,.08);text-align:left}
@@ -303,36 +386,125 @@ document.addEventListener('DOMContentLoaded',function(){var l=document.querySele
  function build(){
   var w=document.getElementById('login-wall'); if(!w||document.getElementById('wk-form'))return;
   var d=document.createElement('div'); d.id='wk-form';
-  d.innerHTML='<button type="button" onclick="WKAuth.signIn(\'google\')" style="width:100%;padding:13px;border:1px solid #ddd;border-radius:999px;background:#fff;font-weight:700;cursor:pointer"><svg width="20" height="20" style="vertical-align:-4px;margin-right:8px" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Sign up with Google</button><p style="text-align:center;color:#777;margin:12px 0">හෝ</p><h2 id="wk-title" style="text-align:center;margin:0">පිවිසෙන්න</h2>'
-   +'<div id="wk-name-row" style="display:none"><label>නම</label><input id="wk-name" autocomplete="name"></div>'
-   +'<div id="wk-bday-row" style="display:none"><label>උපන් දිනය</label><input id="wk-bday" type="date"></div>'
-   +'<label>විද්‍යුත් තැපෑල</label><input id="wk-email" type="email" autocomplete="email" placeholder="you@example.com">'
-   +'<label>මුරපදය</label><input id="wk-pass" type="password" autocomplete="current-password">'
-   +'<div id="wk-pass2-row" style="display:none"><label>මුරපදය නැවත ඇතුළත් කරන්න</label><input id="wk-pass2" type="password" autocomplete="new-password"></div>'
+  d.innerHTML='<button type="button" id="wk-google-btn" onclick="WKAuth.signIn(\'google\')" style="width:100%;padding:13px;border:1px solid #ddd;border-radius:999px;background:#fff;font-weight:700;cursor:pointer"><svg width="20" height="20" style="vertical-align:-4px;margin-right:8px" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>Sign up with Google</button><p id="wk-or" style="text-align:center;color:#777;margin:12px 0">හෝ</p><h2 id="wk-title" style="text-align:center;margin:0">පිවිසෙන්න</h2>'
+   +'<div id="wk-name-row" style="display:none"><label id="wk-name-lab">නම</label><input id="wk-name" autocomplete="name"></div>'
+   +'<div id="wk-bday-row" style="display:none"><label id="wk-bday-lab">උපන් දිනය (අවශ්‍ය නම් පමණක්)</label><input id="wk-bday" type="date"></div>'
+   +'<label id="wk-email-lab">විද්‍යුත් තැපෑල</label><input id="wk-email" type="email" autocomplete="email" placeholder="you@example.com">'
+   +'<label id="wk-pass-lab">මුරපදය</label><input id="wk-pass" type="password" autocomplete="current-password">'
+   +'<div id="wk-pass2-row" style="display:none"><label id="wk-pass2-lab">මුරපදය නැවත ඇතුළත් කරන්න</label><input id="wk-pass2" type="password" autocomplete="new-password"></div>'
    +'<button id="wk-go">පිවිසෙන්න</button><div id="wk-msg"></div>'
-   +'<p style="text-align:right;margin:-6px 2px 0"><a id="wk-forgot" style="color:#b8860b;font-size:.88rem;font-weight:600;cursor:pointer;text-decoration:none">Forgot password?</a></p><p id="wk-toggle">ගිණුමක් නැද්ද? <a id="wk-switch">ගිණුමක් ආරම්භ කරන්න</a></p>';
+   +'<p id="wk-forgot-row" style="text-align:right;margin:-6px 2px 0"><a id="wk-forgot" style="color:#b8860b;font-size:.88rem;font-weight:600;cursor:pointer;text-decoration:none">Forgot password?</a></p><p id="wk-toggle">ගිණුමක් නැද්ද? <a id="wk-switch">ගිණුමක් ආරම්භ කරන්න</a></p>';
   w.parentNode.insertBefore(d,w.nextSibling);
+  var formLang=(new URLSearchParams(location.search).get('lang')==='en'||(function(){try{return localStorage.getItem('wk-lang')==='en';}catch(e){return false;}})())?'en':'si';
+  function applyFormLang(){
+    var en=formLang==='en';
+    var T={in:en?'Sign in':'පිවිසෙන්න',up:en?'Create account':'ගිණුමක් ආරම්භ කරන්න',reset:en?'New password':'නව මුරපදය'};
+    document.getElementById('wk-title').textContent=T[mode];
+    document.getElementById('wk-go').textContent=mode==='reset'?(en?'Change password':'මුරපදය වෙනස් කරන්න'):T[mode];
+    document.getElementById('wk-name-lab').textContent=en?'Name':'නම';
+    document.getElementById('wk-bday-lab').textContent=en?'Date of birth (optional)':'උපන් දිනය (අවශ්‍ය නම් පමණක්)';
+    document.getElementById('wk-email-lab').textContent=en?'Email':'විද්‍යුත් තැපෑල';
+    document.getElementById('wk-pass-lab').textContent=mode==='reset'?(en?'New password':'නව මුරපදය'):(en?'Password':'මුරපදය');
+    document.getElementById('wk-pass2-lab').textContent=mode==='reset'?(en?'Enter the new password again':'නව මුරපදය නැවත ඇතුළත් කරන්න'):(en?'Enter the password again':'මුරපදය නැවත ඇතුළත් කරන්න');
+    document.getElementById('wk-or').textContent=en?'or':'හෝ';
+    if(mode!=='reset'){
+      document.getElementById('wk-toggle').innerHTML=(mode==='in')
+        ?(en?'No account yet? <a id="wk-switch2">Create account</a>':'ගිණුමක් නැද්ද? <a id="wk-switch2">ගිණුමක් ආරම්භ කරන්න</a>')
+        :(en?'Already have an account? <a id="wk-switch2">Sign in</a>':'දැනටමත් ගිණුමක් තිබේද? <a id="wk-switch2">පිවිසෙන්න</a>');
+      var sw=document.getElementById('wk-switch2'); if(sw) sw.onclick=wkToggle;
+    }
+  }
   function wkToggle(){
     mode=(mode==='in')?'up':'in';
-    document.getElementById('wk-title').textContent=(mode==='in')?'පිවිසෙන්න':'ගිණුමක් ආරම්භ කරන්න';
-    document.getElementById('wk-go').textContent=(mode==='in')?'පිවිසෙන්න':'ගිණුමක් ආරම්භ කරන්න';
     document.getElementById('wk-name-row').style.display=(mode==='up')?'block':'none';document.getElementById('wk-bday-row').style.display=(mode==='up')?'block':'none';document.getElementById('wk-pass2-row').style.display=(mode==='up')?'block':'none';
-    document.getElementById('wk-toggle').innerHTML=(mode==='in')?'ගිණුමක් නැද්ද? <a id="wk-switch2">ගිණුමක් ආරම්භ කරන්න</a>':'දැනටමත් ගිණුමක් තිබේද? <a id="wk-switch2">පිවිසෙන්න</a>';
-    document.getElementById('wk-switch2').onclick=wkToggle;
+    document.getElementById('wk-pass').setAttribute('autocomplete',mode==='up'?'new-password':'current-password');
+    applyFormLang();
   };
   document.getElementById('wk-switch').onclick=wkToggle;
-  document.getElementById('wk-forgot').onclick=function(){var email=document.getElementById('wk-email').value.trim(),msg=document.getElementById('wk-msg');if(!email){msg.style.color='#b00020';msg.textContent='විද්‍යුත් තැපෑල ඇතුළත් කරන්න.';return;}msg.style.color='#555';msg.textContent='කරුණාකර රැඳී සිටින්න...';fetch('https://wnmpwgtxhelhmmjdmtyl.supabase.co/auth/v1/recover',{method:'POST',headers:{'apikey':'sb_publishable_rTQKUOU5Apze560o0uZEaQ_OeNQs2MX','Content-Type':'application/json'},body:JSON.stringify({email:email})}).then(function(r){msg.style.color='#1a7a2e';msg.textContent='මුරපදය වෙනස් කරන ලින්ක් එක විද්‍යුත් තැපෑලට යැව්වා.';});};
-  document.getElementById('wk-go').onclick=function(){
-    var email=document.getElementById('wk-email').value.trim(), pass=document.getElementById('wk-pass').value, name=document.getElementById('wk-name').value.trim(), msg=document.getElementById('wk-msg');
-    if(!email||!pass){msg.textContent='විද්‍යුත් තැපෑල සහ මුරපදය ඇතුළත් කරන්න.';return;} if(mode==='up'&&pass!==document.getElementById('wk-pass2').value){msg.style.color='#b00020';msg.textContent='මුරපද දෙක නොගැලපේ.';return;}
-    msg.style.color='#555'; msg.textContent='කරුණාකර රැඳී සිටින්න...';
-    var p=(mode==='in')?WKAuth.signInPassword(email,pass):WKAuth.signUpPassword(email,pass,name,document.getElementById('wk-bday').value);
-    p.then(function(r){
-      if(r.ok&&r.confirm){msg.style.color='#1a7a2e';msg.innerHTML='විද්‍යුත් තැපෑලට යැවූ සබැඳිය ඔබා තහවුරු කර, නැවත පිවිසෙන්න. කේතයක් ලැබුණොත් එය මෙහි ඇතුළත් කරන්න.<br><input id="wk-otp" inputmode="numeric" maxlength="6" style="width:100%;box-sizing:border-box;padding:12px;margin-top:8px;border:1px solid #ddd;border-radius:10px;font-size:1.2rem;text-align:center;letter-spacing:4px"><button id="wk-otp-go" style="width:100%;padding:12px;margin-top:10px;border:0;border-radius:999px;background:#111;color:#fff;font-weight:800">තහවුරු කරන්න</button>';document.getElementById('wk-otp-go').onclick=function(){WKAuth.verifyOtp(email,document.getElementById('wk-otp').value.trim()).then(function(r){if(r.ok)location.replace('dashboard.html');else msg.textContent=r.msg;});};;}
-      else if(r.ok){location.replace('dashboard.html');}
+  document.getElementById('wk-forgot').onclick=function(){
+    var email=document.getElementById('wk-email').value.trim(),msg=document.getElementById('wk-msg'),link=document.getElementById('wk-forgot');
+    if(link.dataset.busy) return;
+    if(!email){msg.style.color='#b00020';msg.textContent=formLang==='en'?'Enter your email.':'විද්‍යුත් තැපෑල ඇතුළත් කරන්න.';return;}
+    link.dataset.busy='1'; link.style.opacity='.5';
+    msg.style.color='#555'; msg.textContent=formLang==='en'?'Please wait...':'කරුණාකර රැඳී සිටින්න...';
+    WKAuth.recoverPassword(email).then(function(r){
+      delete link.dataset.busy; link.style.opacity='';
+      if(r.ok){msg.style.color='#1a7a2e';msg.textContent=formLang==='en'?'If an account exists for that email, a password reset link will be sent to it.':'එම විද්‍යුත් තැපෑලට ගිණුමක් තිබේ නම්, මුරපදය වෙනස් කරන සබැඳිය එයට යවනු ලැබේ.';}
       else{msg.style.color='#b00020';msg.textContent=r.msg;}
     });
   };
+  function safeNext2(){
+    var n=new URLSearchParams(location.search).get('next')||'';
+    if(n && n.indexOf('://')<0 && /^(reading|dashboard|index)\.html([?#].*)?$/.test(n)) return n;
+    return 'dashboard.html';
+  }
+  function showResend(email,msg){
+    var b=document.createElement('button'); b.type='button'; b.textContent=formLang==='en'?'Resend the confirmation link':'තහවුරු කිරීමේ සබැඳිය නැවත යවන්න';
+    b.style.cssText='width:100%;padding:12px;margin-top:10px;border:1px solid #b8860b;border-radius:999px;background:#fff;color:#111;font-weight:800;cursor:pointer';
+    b.onclick=function(){ b.disabled=true; WKAuth.resendConfirmation(email).then(function(r){
+      if(r.ok){msg.style.color='#1a7a2e';msg.textContent=formLang==='en'?'The confirmation link was sent again. Please check your email.':'තහවුරු කිරීමේ සබැඳිය නැවත යවන ලදී. විද්‍යුත් තැපෑල පරීක්ෂා කරන්න.';}
+      else{msg.style.color='#b00020';msg.textContent=r.msg;b.disabled=false;}
+    });};
+    msg.appendChild(document.createElement('br')); msg.appendChild(b);
+  }
+  document.getElementById('wk-go').onclick=function(){
+    var email=document.getElementById('wk-email').value.trim(), pass=document.getElementById('wk-pass').value, name=document.getElementById('wk-name').value.trim(), msg=document.getElementById('wk-msg'), go=document.getElementById('wk-go');
+    if(go.disabled) return;
+    var en=formLang==='en';
+    if(mode==='reset'){
+      if(!pass||pass.length<6){msg.style.color='#b00020';msg.textContent=en?'The password must be at least six characters.':'මුරපදය අවම වශයෙන් අක්ෂර හයක් විය යුතුය.';return;}
+      if(pass!==document.getElementById('wk-pass2').value){msg.style.color='#b00020';msg.textContent=en?'The two passwords do not match.':'මුරපද දෙක නොගැලපේ.';return;}
+      var rec=null; try{rec=JSON.parse(sessionStorage.getItem('wk-recovery')||'null');}catch(e){}
+      if(!rec||!rec.access_token){msg.style.color='#b00020';msg.textContent=en?'This reset link has expired. Please request a new one with Forgot password?':'මෙම සබැඳියේ කාලය ඉකුත් වී ඇත. Forgot password? ඔබා නව සබැඳියක් ලබාගන්න.';return;}
+      go.disabled=true; msg.style.color='#555'; msg.textContent=en?'Please wait...':'කරුණාකර රැඳී සිටින්න...';
+      WKAuth.updatePassword(rec.access_token,pass).then(function(r){
+        go.disabled=false;
+        if(r.ok){ try{sessionStorage.removeItem('wk-recovery');}catch(e){}
+          mode='in';
+          document.getElementById('wk-google-btn').style.display='';document.getElementById('wk-or').style.display='';
+          document.getElementById('wk-email-lab').style.display='';document.getElementById('wk-email').style.display='';
+          document.getElementById('wk-pass2-row').style.display='none';document.getElementById('wk-forgot-row').style.display='';document.getElementById('wk-toggle').style.display='';
+          document.getElementById('wk-pass').value='';document.getElementById('wk-pass2').value='';
+          applyFormLang();
+          msg.style.color='#1a7a2e';msg.textContent=en?'Your password was changed. Now sign in.':'මුරපදය වෙනස් කරන ලදී. දැන් පිවිසෙන්න.';
+        } else {msg.style.color='#b00020';msg.textContent=r.msg;}
+      });
+      return;
+    }
+    if(!email||!pass){msg.style.color='#b00020';msg.textContent=en?'Enter your email and password.':'විද්‍යුත් තැපෑල සහ මුරපදය ඇතුළත් කරන්න.';return;}
+    if(mode==='up'&&!name){msg.style.color='#b00020';msg.textContent=en?'Enter your name.':'නම ඇතුළත් කරන්න.';return;}
+    if(mode==='up'&&pass!==document.getElementById('wk-pass2').value){msg.style.color='#b00020';msg.textContent=en?'The two passwords do not match.':'මුරපද දෙක නොගැලපේ.';return;}
+    go.disabled=true;
+    msg.style.color='#555'; msg.textContent=en?'Please wait...':'කරුණාකර රැඳී සිටින්න...';
+    var pr=(mode==='in')?WKAuth.signInPassword(email,pass):WKAuth.signUpPassword(email,pass,name,document.getElementById('wk-bday').value);
+    pr.then(function(r){
+      go.disabled=false;
+      if(r.ok&&r.confirm){msg.style.color='#1a7a2e';msg.textContent=en?'Please tap the link sent to your email to confirm, then sign in again.':'විද්‍යුත් තැපෑලට යැවූ සබැඳිය ඔබා තහවුරු කර, නැවත පිවිසෙන්න.';showResend(email,msg);}
+      else if(r.ok){location.replace(safeNext2());}
+      else{msg.style.color='#b00020';msg.textContent=r.msg;if(r.notConfirmed)showResend(email,msg);}
+    });
+  };
+  // reset-mode entry + stored auth message + language sync
+  (function(){
+    var rec=null; try{rec=JSON.parse(sessionStorage.getItem('wk-recovery')||'null');}catch(e){}
+    var msg=document.getElementById('wk-msg');
+    if(rec&&rec.access_token){
+      mode='reset';
+      document.getElementById('wk-google-btn').style.display='none';document.getElementById('wk-or').style.display='none';
+      document.getElementById('wk-email-lab').style.display='none';document.getElementById('wk-email').style.display='none';
+      document.getElementById('wk-pass2-row').style.display='block';document.getElementById('wk-forgot-row').style.display='none';document.getElementById('wk-toggle').style.display='none';
+      document.getElementById('wk-pass').setAttribute('autocomplete','new-password');
+    } else if(new URLSearchParams(location.search).get('reset')==='1'){
+      msg.style.color='#b00020';msg.textContent=formLang==='en'?'This reset link has expired. Please request a new one with Forgot password?':'මෙම සබැඳියේ කාලය ඉකුත් වී ඇත. Forgot password? ඔබා නව සබැඳියක් ලබාගන්න.';
+    }
+    try{ var am=JSON.parse(sessionStorage.getItem('wk-auth-msg')||'null');
+      if(am&&am.t&&mode!=='reset'){ msg.style.color=am.ok?'#1a7a2e':'#b00020'; msg.textContent=am.t; sessionStorage.removeItem('wk-auth-msg'); }
+    }catch(e){}
+    applyFormLang();
+    var b1=document.getElementById('lb-si'),b2=document.getElementById('lb-en');
+    if(b1)b1.addEventListener('click',function(){formLang='si';applyFormLang();});
+    if(b2)b2.addEventListener('click',function(){formLang='en';applyFormLang();});
+  })();
  }
  document.addEventListener('DOMContentLoaded',build); setTimeout(build,300);
 })();
