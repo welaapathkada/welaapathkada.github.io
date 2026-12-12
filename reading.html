@@ -328,7 +328,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <a href="index.html" class="wmlink" aria-label="Welapathkada — Home"><span class="wmshine"><img class="wm" src="logo-horizontal-scorpion3.png" alt="වේලාපත්කඩ — Welapathkada"></span></a>
 <nav>
 <a href="#formcard"><span class="tx-si">කේන්දරය</span><span class="tx-en">Chart</span></a>
-<a href="#offers"><span class="tx-si">සේවා</span><span class="tx-en">Services</span></a>
+<a href="#offers"><span class="tx-si">Services</span><span class="tx-en">Services</span></a>
 <a href="#result"><span class="tx-si">කියවීම</span><span class="tx-en">Reading</span></a>
 </nav>
 <div class="langbar"><button id="lb-si-old" class="on">සිං</button><button id="lb-en-old">En</button></div>
@@ -2826,7 +2826,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
 <!-- wk-audit-v1: nav/footer language, language persistence, AM/PM labels -->
 <script>
 (function(){
- var MAP={Home:['මුල් පිටුව','Home'],Chart:['කේන්දරය','Chart'],Services:['සේවා','Services'],Reading:['කියවීම','Reading'],Articles:['ලිපි','Articles'],Contact:['සම්බන්ධ වන්න','Contact'],Privacy:['පෞද්ගලිකත්වය','Privacy']};
+ var MAP={Home:['Home','Home'],Chart:['කේන්දරය','Chart'],Services:['Services','Services'],Reading:['කියවීම','Reading'],Articles:['Articles','Articles'],Contact:['Contact','Contact'],Privacy:['Privacy','Privacy']}; /* nav-english v1: Home/Services/Articles/Contact/Privacy always English (Dilshan 2026-12-12) */
  function lang(){ try{return localStorage.getItem('wk-lang')==='en'?'en':'si';}catch(e){return 'si';} }
  function apply(l){
    document.querySelectorAll('.topbar nav a, .foot-nav a').forEach(function(a){
@@ -2837,7 +2837,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
    });
    document.querySelectorAll('footer').forEach(function(f){
      if(/calculated by the traditional Lahiri|ලාහිරි ක්‍රමයට ගණනය/.test(f.textContent))
-       f.textContent=(l==='en'?'Welapathkada — calculated by the traditional Lahiri method.':'වේලාපත්කඩ — සාම්ප්‍රදායික ලාහිරි ක්‍රමයට ගණනය කරනු ලැබේ.');
+       f.textContent='Welapathkada — calculated by the traditional Lahiri method.';
    });
    document.querySelectorAll('select[aria-label="AM PM"]').forEach(function(sel){
      sel.style.fontWeight='800'; sel.style.borderColor='#b8860b';
