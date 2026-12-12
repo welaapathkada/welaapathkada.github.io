@@ -171,7 +171,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <a href="articles.html">Articles</a>
 <a href="contact.html">Contact</a>
 <a href="privacy.html">Privacy</a>
-<a class="wk-topnav" href="dashboard.html"><span class="wk-tn-main">පිවිසෙන්න</span><span class="wk-tn-sub">Login</span></a>
+<a class="wk-topnav" href="dashboard.html"><span class="wk-tn-main">Sign In</span><span class="wk-tn-sub">Login</span></a>
 </nav>
 <div class="langbar"><button id="lb-si" class="on">සිං</button><button id="lb-en">En</button></div>
 </div>
@@ -230,11 +230,11 @@ document.getElementById('cform').addEventListener('submit', async (e) => {
 <!-- wk-audit-v1: nav/footer language, language persistence, AM/PM labels -->
 <script>
 (function(){
- var MAP={Home:['Home','Home'],Chart:['කේන්දරය','Chart'],Services:['Services','Services'],Reading:['කියවීම','Reading'],Articles:['Articles','Articles'],Contact:['Contact','Contact'],Privacy:['Privacy','Privacy']}; /* nav-english v1: Home/Services/Articles/Contact/Privacy always English (Dilshan 2026-12-12) */
+ var MAP={Home:['Home','Home'],Chart:['Chart','Chart'],Services:['Services','Services'],Reading:['Reading','Reading'],Articles:['Articles','Articles'],Contact:['Contact','Contact'],Privacy:['Privacy','Privacy']}; /* nav-english v2: ALL nav labels always English (Dilshan 2026-12-12) */
  function lang(){ try{return localStorage.getItem('wk-lang')==='en'?'en':'si';}catch(e){return 'si';} }
  function apply(l){
    document.querySelectorAll('.topbar nav a, .foot-nav a').forEach(function(a){
-     if(a.classList.contains('wk-topnav')){ var m=a.querySelector('.wk-tn-main'); if(m&&!/මගේ පිටුව|My page/.test(m.textContent)) m.textContent=(l==='en'?'Sign In':'පිවිසෙන්න'); return; }
+     if(a.classList.contains('wk-topnav')){ var m=a.querySelector('.wk-tn-main'); if(m&&!/මගේ පිටුව|My page/.test(m.textContent)) m.textContent='Sign In'; return; }
      if(a.querySelector('.tx-si,.tx-en')) return;
      var t=a.textContent.trim();
      for(var k in MAP){ if(t===MAP[k][0]||t===MAP[k][1]){ a.textContent=(l==='en'?MAP[k][1]:MAP[k][0]); break; } }
