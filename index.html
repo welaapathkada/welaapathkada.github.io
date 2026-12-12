@@ -302,7 +302,33 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 .svc-pic svg{width:78px;height:78px;display:block}
 .svc-tile h3{font-size:.92rem!important;color:#111!important;min-height:2.6em;margin:0!important}
 .svc-tile::after{content:"→";margin-top:auto;padding-top:8px;color:#b8860b;font-weight:800;font-size:1.05rem;line-height:1}
-</style><style id="wk-tools-lavender">.svc-tile{background:linear-gradient(160deg,#f7f3ff,#e7defa)!important;border:1px solid #cfc0f0!important;box-shadow:0 8px 22px rgba(107,79,184,.14)!important}.svc-tile:hover{border-color:#a98fe0!important;box-shadow:0 14px 30px rgba(107,79,184,.20)!important}.svc-pic{box-shadow:0 0 0 2px #fff,0 0 0 4px #a98fe0,0 8px 18px rgba(107,79,184,.14)!important}.svc-tile::after{color:#6b4fb8!important}</style></head>
+</style><style id="wk-tools-lavender">.svc-tile{background:linear-gradient(160deg,#f7f3ff,#e7defa)!important;border:1px solid #cfc0f0!important;box-shadow:0 8px 22px rgba(107,79,184,.14)!important}.svc-tile:hover{border-color:#a98fe0!important;box-shadow:0 14px 30px rgba(107,79,184,.20)!important}.svc-pic{box-shadow:0 0 0 2px #fff,0 0 0 4px #a98fe0,0 8px 18px rgba(107,79,184,.14)!important}.svc-tile::after{color:#6b4fb8!important}</style>
+<style id="hm-hero">
+.hero.hm{display:grid;grid-template-columns:.92fr 1.08fr;grid-template-areas:"wheel car" "copy car";column-gap:28px;row-gap:6px;align-items:center;max-width:1180px;padding:46px 20px 44px;text-align:left}
+.hm-wheel{grid-area:wheel;justify-self:start;align-self:center;margin-top:34px}
+.hm .wheel-wrap{width:198px;box-shadow:0 0 44px rgba(201,162,39,.35),0 16px 34px rgba(0,0,0,.28)}
+.hm-copy{grid-area:copy;min-width:0}
+.hm .tag{font-size:2.15rem;margin-top:14px}
+.hm .hero-sub{margin-left:0;text-align:left}
+.hm-car{grid-area:car;overflow:hidden;padding:10px 0 22px;min-width:0}
+.hm-track{display:flex;align-items:flex-end;justify-content:center}
+.hm-card{flex:0 0 42%;max-width:238px;aspect-ratio:4/5;border-radius:20px;margin:0 -5%;position:relative;overflow:hidden;text-decoration:none;display:block;box-shadow:0 16px 34px rgba(20,10,50,.30);transform-origin:bottom center;transition:transform .75s cubic-bezier(.65,0,.35,1),opacity .75s;background:#f4f0ff}
+.hm-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hm-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,16,64,.74),rgba(30,16,64,.36) 26%,transparent 50%)}
+.hm-name{position:absolute;top:13px;left:15px;right:10px;z-index:2;color:#fff;font-weight:700;font-size:16px;line-height:1.35;text-align:left;text-shadow:0 1px 6px rgba(0,0,0,.65);font-family:'Noto Sans Sinhala',sans-serif}
+.hm-pos0{transform:scale(1);z-index:5}.hm-pos1{transform:scale(.92);z-index:4}.hm-pos2{transform:scale(.84);z-index:3}.hm-pos3{transform:scale(.80);z-index:2}
+@media (max-width:720px){
+ .hero.hm{grid-template-columns:116px 1fr;grid-template-areas:"wheel car" "copy copy";column-gap:10px;row-gap:14px;padding:26px 14px 30px;text-align:left}
+ .hm .wheel-wrap{width:112px}
+ .hm-car{padding:4px 0 16px}
+ .hm-card{flex-basis:60%;max-width:168px;margin:0 -11%;border-radius:16px}
+ .hm-name{font-size:13.5px;top:10px;left:11px}
+ .hm-copy{text-align:left}
+ .hm .tag{font-size:1.72rem;line-height:1.42;margin-top:10px}
+ .hm .badges{justify-content:flex-start}
+}
+</style>
+</head>
 <body>
 <div class="topbar">
 <a href="index.html" class="wmlink" aria-label="Welapathkada — Home"><span class="wmshine"><img class="wm" src="logo-horizontal-scorpion3.png" alt="වේලාපත්කඩ — Welapathkada"></span></a>
@@ -320,8 +346,9 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 </div>
 
 <div class="hero-band">
-<section class="hero">
-<div>
+<section class="hero hm">
+<div class="hm-wheel"><span class="wheel-wrap"><img class="wheel-bg" src="wheel-light.jpg" alt=""></span></div>
+<div class="hm-copy">
 <span class="eyebrow"><span class="tx-si">නොමිලේ හදහන • ලාහිරි ක්‍රමය</span><span class="tx-en">Free horoscope • Lahiri method</span></span>
 <h1 class="tag" id="t-tag">ගැඹුරු විමර්ශනයකින් — ඔබේ ජන්ම පත්‍රයේ සැබෑ සත්‍යය</h1>
 <p class="hero-sub tx-si">ඔබේ කේන්දරය, දශා කාල සටහන සහ ගැඹුරු ජීවිත කියවීම නොමිලේ.</p>
@@ -329,7 +356,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <a class="cta" href="#formcard"><span class="tx-si">ඔබේ කේන්දරය බලන්න</span><span class="tx-en">Get your free reading</span></a>
 <div class="badges"><span class="badge"><b>✓</b><span class="tx-si">සම්පූර්ණයෙන්ම නොමිලේ</span><span class="tx-en">Completely free</span></span><span class="badge"><b>✓</b><span class="tx-si">ලාහිරි ක්‍රමයට ගණනය</span><span class="tx-en">Lahiri calculation</span></span></div>
 </div>
-<span class="wheel-wrap"><img class="wheel-bg" src="wheel-light.jpg" alt=""></span>
+<div class="hm-car" id="hm-car"><div class="hm-track" id="hm-track"></div></div>
 </section>
 </div>
 <div class="zodiac"><div class="zstrip"><div class="zs"><div class="zg">♈</div><div class="zn"><span class="tx-si">මේෂ</span><span class="tx-en">Aries</span></div></div><div class="zs"><div class="zg">♉</div><div class="zn"><span class="tx-si">වෘෂභ</span><span class="tx-en">Taurus</span></div></div><div class="zs"><div class="zg">♊</div><div class="zn"><span class="tx-si">මිථුන</span><span class="tx-en">Gemini</span></div></div><div class="zs"><div class="zg">♋</div><div class="zn"><span class="tx-si">කටක</span><span class="tx-en">Cancer</span></div></div><div class="zs"><div class="zg">♌</div><div class="zn"><span class="tx-si">සිංහ</span><span class="tx-en">Leo</span></div></div><div class="zs"><div class="zg">♍</div><div class="zn"><span class="tx-si">කන්‍යා</span><span class="tx-en">Virgo</span></div></div><div class="zs"><div class="zg">♎</div><div class="zn"><span class="tx-si">තුලා</span><span class="tx-en">Libra</span></div></div><div class="zs"><div class="zg">♏</div><div class="zn"><span class="tx-si">වෘශ්චික</span><span class="tx-en">Scorpio</span></div></div><div class="zs"><div class="zg">♐</div><div class="zn"><span class="tx-si">ධනු</span><span class="tx-en">Sagittarius</span></div></div><div class="zs"><div class="zg">♑</div><div class="zn"><span class="tx-si">මකර</span><span class="tx-en">Capricorn</span></div></div><div class="zs"><div class="zg">♒</div><div class="zn"><span class="tx-si">කුම්භ</span><span class="tx-en">Aquarius</span></div></div><div class="zs"><div class="zg">♓</div><div class="zn"><span class="tx-si">මීන</span><span class="tx-en">Pisces</span></div></div></div></div>
@@ -1630,6 +1657,48 @@ plLang();
    setTimeout(function(){apply(lang());},700);
  }
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+
+<script>
+(function(){
+var CARDS=[
+ ["ග්‍රහ පිහිටුම් වගු","eph","tools.html#eph"],
+ ["ග්‍රහ මාරු සෙවුම","ingress","tools.html#ing"],
+ ["සූක්ෂම සටහන","d60","tools.html#d60"],
+ ["ගණන් ක්‍රම තේරීම","method","tools.html#calc"],
+ ["තරු සහ ලොට්","stars","tools.html#stars"],
+ ["උපන් වෙලාව නිවැරදි කිරීම","rectify","tools.html#rect"],
+ ["භාව ක්‍රම සංසන්දනය","houses","tools.html#houses"],
+ ["හදහන","chart","chart.html"],
+ ["තත්කාල","tatkala","tatkala.html"]];
+var track=document.getElementById('hm-track'),centre=0,timer=null;
+CARDS.forEach(function(c,i){
+ var a=document.createElement('a');a.className='hm-card';a.href=c[2];a.dataset.i=i;
+ a.innerHTML='<img src="carousel-assets2/'+c[1]+'.jpg" alt=""><span class="hm-name">'+c[0]+'</span>';
+ a.addEventListener('click',function(e){var d=dist(i);if(d!==0){e.preventDefault();centre=i;render();restart();}});
+ track.appendChild(a);
+});
+function dist(i){var n=CARDS.length,d=(i-centre)%n;if(d>n/2)d-=n;if(d<-n/2)d+=n;return d;}
+function render(){
+ var cards=[].slice.call(track.children);
+ cards.sort(function(a,b){return dist(+a.dataset.i)-dist(+b.dataset.i);});
+ cards.forEach(function(el){track.appendChild(el);var d=Math.abs(dist(+el.dataset.i));
+  el.className='hm-card hm-pos'+Math.min(d,3);el.style.display=d>3?'none':'block';});
+ track.dataset.centre=CARDS[centre][0];
+}
+function next(){centre=(centre+1)%CARDS.length;render();}
+function restart(){clearInterval(timer);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(next,2800);}
+var car=document.getElementById('hm-car'),sx=null;
+car.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;clearInterval(timer);},{passive:true});
+car.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;
+ if(dx<-30)next();else if(dx>30){centre=(centre-1+CARDS.length)%CARDS.length;render();}
+ sx=null;restart();},{passive:true});
+car.addEventListener('mouseenter',function(){clearInterval(timer);});
+car.addEventListener('mouseleave',restart);
+document.addEventListener('visibilitychange',function(){document.hidden?clearInterval(timer):restart();});
+render();restart();
 })();
 </script>
 </body>
