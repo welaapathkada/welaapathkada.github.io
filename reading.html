@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>වේලාපත්කඩ — සම්පූර්ණ දීර්ඝ කියවීම</title>
+<!DOCTYPE html><html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>වේලාපත්කඩ — සම්පූර්ණ දීර්ඝ කියවීම</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="වේලාපත්කඩ — Welapathkada">
 <meta property="og:title" content="වේලාපත්කඩ — සම්පූර්ණ දීර්ඝ කියවීම">
@@ -160,6 +160,19 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
   #print-root .hada{box-shadow:none!important;margin:0}
 }
 </style>
+<!-- reading-pdf v1 (2026-12-12): story reading print button + clean A4 -->
+<style>
+#story .print-bar{text-align:center;margin:16px 0 2px}
+#story .print-bar .print-btn{margin:0;padding:13px 30px;font-size:1rem;min-height:52px}
+@media print{
+  #print-root .wk-wall,#print-root .wk-inline-auth,#print-root .print-bar{display:none!important}
+  #print-root .card{background:#fff!important;color:#111!important;border:1px solid #e5d9b8!important;padding:16px 18px!important;margin:0 0 14px!important;border-radius:10px}
+  #print-root h2{color:#7a5806!important;border-bottom:2px solid rgba(201,162,39,.5);padding-bottom:6px;font-size:1.25rem}
+  #print-root .txt,#print-root p{color:#111!important;font-size:1.02rem;line-height:1.95}
+  #print-root a{color:#7a5806!important;text-decoration:none}
+  #print-root .seal{margin:22px auto 4px}
+}
+</style>
 <style>/* compact topbar v1 */
 .topbar{padding:6px 14px!important;gap:8px 12px!important;justify-content:flex-start!important}
 .topbar .wm{height:30px!important}
@@ -180,14 +193,14 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
 .topbar .langbar{margin-left:auto}
 @media(min-width:900px){#wk-burger{display:none}.topbar nav{display:flex!important;width:auto;order:0;flex-direction:row}}
 </style><script>
-document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t)return;var b=document.createElement('button');b.id='wk-burger';b.textContent='☰';b.onclick=function(){t.classList.toggle('open');b.textContent=t.classList.contains('open')?'✕':'☰'};t.insertBefore(b,t.firstChild);document.addEventListener('click',function(e){if(t.classList.contains('open')&&!t.contains(e.target)){t.classList.remove('open');b.textContent='☰'}})});
+document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t)return;var b=document.createElement('button');b.id='wk-burger';b.textContent='☰';b.setAttribute('aria-label','Menu');b.setAttribute('aria-expanded','false');b.onclick=function(){t.classList.toggle('open');var o=t.classList.contains('open');b.textContent=o?'✕':'☰';b.setAttribute('aria-expanded',o?'true':'false')};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&t.classList.contains('open')){t.classList.remove('open');b.textContent='☰';b.setAttribute('aria-expanded','false')}});t.insertBefore(b,t.firstChild);document.addEventListener('click',function(e){if(t.classList.contains('open')&&!t.contains(e.target)){t.classList.remove('open');b.textContent='☰';b.setAttribute('aria-expanded','false')}})});
 </script><style id="wk-nav-v2">
 .topbar .login-pill,.topbar a[href*="login"]{order:4}
 .topbar nav a[href*="login"]{display:none}
 #wk-signin{margin-left:auto;color:#b08d57;font-weight:600;text-decoration:none;font-size:.95rem}
 .topbar .langbar{margin-left:8px}
 </style><script>
-document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t||document.getElementById('wk-signin'))return;var a=document.createElement('a');a.id='wk-signin';a.href='login.html';a.textContent='Sign In';var l=t.querySelector('.langbar');if(l)t.insertBefore(a,l);else t.appendChild(a)});
+document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t||document.getElementById('wk-signin'))return;var a=document.createElement('a');a.id='wk-signin';var _s=null;try{_s=JSON.parse(localStorage.getItem('wk-auth')||'null')}catch(e){} if(_s&&_s.access_token&&_s.expires_at&&Date.now()<_s.expires_at*1000-30000){a.href='dashboard.html';a.textContent='My Page';}else{a.href='login.html';a.textContent='Sign In';}var l=t.querySelector('.langbar');if(l)t.insertBefore(a,l);else t.appendChild(a)});
 </script><style id="wk-lang-v1">
 .topbar .langbar{display:flex;align-items:center;gap:2px}
 .topbar .langbar button{background:none!important;border:0!important;color:#555!important;font-size:.85rem;padding:4px 6px;cursor:pointer}
@@ -256,7 +269,7 @@ h2{color:#7a5806}
 input,select,textarea{box-sizing:border-box;max-width:100%}
 .trow input,.trow select{width:100%}
 .et-wrap{max-width:100%}.et-wrap select{flex:1 1 0!important;min-width:0!important;width:auto!important}
-</style><style id="wk-az-wall">.wk-gbtn{width:100%!important;max-width:340px;justify-content:center;text-align:center;padding:14px 20px!important;font-size:1.05rem!important}.wk-deep{color:#7a5806!important;font-weight:700}.wk-cta{display:inline-block;background:linear-gradient(180deg,#f0d47a,#c9a227);color:#171106!important;padding:12px 26px;border-radius:999px;font-weight:800;text-decoration:none}</style><style id="wk-az-reading">h1,h2{color:#7a5806!important}.hl,.key,.gold{color:#7a5806!important;font-weight:800}</style></head><body>
+</style><style id="wk-az-wall">.wk-gbtn{width:100%!important;max-width:340px;justify-content:center;text-align:center;padding:14px 20px!important;font-size:1.05rem!important}.wk-deep{color:#7a5806!important;font-weight:700}.wk-cta{display:inline-block;background:linear-gradient(180deg,#f0d47a,#c9a227);color:#171106!important;padding:12px 26px;border-radius:999px;font-weight:800;text-decoration:none}</style><style id="wk-az-reading">h1,h2{color:#7a5806!important}.hl,.key,.gold{color:#7a5806!important;font-weight:800}</style><meta name="theme-color" content="#ffffff"><style id="wk-os-audit-v1">html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{-webkit-tap-highlight-color:rgba(176,141,87,.25)}#wk-burger{min-width:44px;min-height:44px}.topbar .langbar button{min-height:36px;padding:8px 10px}#wk-signin{padding:8px 2px;margin-top:-8px}@media(min-width:900px){#wk-signin{display:none!important}}:focus-visible{outline:2px solid #b08d57;outline-offset:2px}</style></head><body>
 <div class="topbar">
 <a href="index.html" class="wmlink" aria-label="Welapathkada — Home"><span class="wmshine"><img class="wm" src="logo-horizontal-scorpion3.png" alt="වේලාපත්කඩ — Welapathkada"></span></a>
 <nav>
@@ -354,7 +367,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <div class="card" id="formcard">
 <h2 id="t-form">ඔබේ විස්තර ඇතුළත් කරන්න</h2>
 <label id="t-name">නම</label>
-<input id="f-name" type="text">
+<input id="f-name" type="text" maxlength="80">
 <label id="t-dob">උපන් දිනය</label>
 <input id="f-date" type="date">
 <label id="t-tob">උපන් වෙලාව</label>
@@ -1320,7 +1333,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     var redir=location.href.split('#')[0];
     location.href=SB+'/auth/v1/authorize?provider='+encodeURIComponent(provider||'google')+'&redirect_to='+encodeURIComponent(redir);
   }
-  function signOut(){ save(null); location.replace('login.html'); }
+  function signOut(){ var s=load(); if(s&&s.access_token){ try{ fetch(SB+'/auth/v1/logout',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token},keepalive:true}).catch(function(){}); }catch(e){} } save(null); location.replace('login.html'); }
   var G='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
   function gbtn(lang){
     var si=false;
@@ -1381,18 +1394,19 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
 (function(){
   const q = new URLSearchParams(location.search);
   if (q.get('lang') === 'en') LANG = 'en';
-  let dv = q.get('d') || '', tv = q.get('t') || '', pi = q.get('p') || '8'; const nm = q.get('n') || '';
+  let dv = q.get('d') || '', tv = q.get('t') || '', pi = q.get('p') || '8'; const nm = (q.get('n') || '').slice(0,80);
   var _bd = /^\d{4}-\d{2}-\d{2}$/.test(dv) ? new Date(+dv.slice(0,4),+dv.slice(5,7)-1,+dv.slice(8,10)) : null;
-  var _paramsOk = !!(_bd && !isNaN(_bd) && +dv.slice(0,4)>=1900 && _bd<=new Date() && /^\d{1,2}:\d{2}/.test(tv));
+  var _paramsOk = !!(_bd && !isNaN(_bd) && +dv.slice(0,4)>=1900 && _bd<=new Date() && _bd.getFullYear()===+dv.slice(0,4) && _bd.getMonth()===+dv.slice(5,7)-1 && _bd.getDate()===+dv.slice(8,10) && /^([01]\d|2[0-3]):[0-5]\d$/.test(tv));
   window.__wkParamsOk = _paramsOk;
   if (!_paramsOk){
     var _loader=document.getElementById('loader'); if(_loader) _loader.style.display='none';
     var _story=document.getElementById('story');
     if(_story){ _story.style.display='block'; _story.style.opacity='1';
+      var _en=false; try{ _en=(LANG==='en'||q.get('lang')==='en'||localStorage.getItem('wk-lang')==='en'); }catch(e){}
       _story.innerHTML='<div class="card" style="max-width:640px;margin:38px auto;text-align:center;padding:34px 26px">'
-        +'<h2 style="margin:0 0 12px">ඔබේ උපන් විස්තර ඇතුළත් කරන්න</h2>'
-        +'<p class="txt">කියවීම සකස් කිරීමට ඔබේ උපන් දිනය, වෙලාව සහ උපන් ස්ථානය අවශ්‍ය වේ.</p>'
-        +'<p style="margin-top:18px"><a href="index.html#formcard" style="display:inline-block;background:#d4af37;color:#0a1128;font-weight:700;padding:13px 24px;border-radius:10px;text-decoration:none">උපන් විස්තර ඇතුළත් කරන්න →</a></p></div>';
+        +'<h2 style="margin:0 0 12px">'+(_en?'Enter your birth details':'ඔබේ උපන් විස්තර ඇතුළත් කරන්න')+'</h2>'
+        +'<p class="txt">'+(_en?'Your birth date, time and place of birth are needed to prepare the reading.':'කියවීම සකස් කිරීමට ඔබේ උපන් දිනය, වෙලාව සහ උපන් ස්ථානය අවශ්‍ය වේ.')+'</p>'
+        +'<p style="margin-top:18px"><a href="index.html#formcard" style="display:inline-block;background:#d4af37;color:#0a1128;font-weight:700;padding:13px 24px;border-radius:10px;text-decoration:none">'+(_en?'Enter birth details':'උපන් විස්තර ඇතුළත් කරන්න')+' →</a></p></div>';
     }
     var _rv=document.getElementById('reviews'); if(_rv) _rv.style.display='none';
   }
@@ -2036,8 +2050,8 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     const pn = PN(), u = UI[LANG], signs = SG();
     const [Y, M, D] = dv.split('-').map(Number); const [hh, mm] = tv.split(':').map(Number);
     const laN = Number(q.get('la')), loN = Number(q.get('lo'));
-    const hasLL = q.get('la') !== null && q.get('lo') !== null && isFinite(laN) && isFinite(loN) && Math.abs(laN) <= 90 && Math.abs(loN) <= 180;
-    const place = hasLL ? [(q.get('pl') || ''), (q.get('pl') || ''), laN, loN] : PLACES[Number(pi)];
+    const hasLL = !!q.get('la') && !!q.get('lo') && isFinite(laN) && isFinite(loN) && Math.abs(laN) <= 90 && Math.abs(loN) <= 180;
+    const place = hasLL ? [(q.get('pl') || '').slice(0,120), (q.get('pl') || '').slice(0,120), laN, loN] : PLACES[Number(pi)];
   window.__placeOverride = hasLL ? place : null;
     const c = computeChart(Y, M, D, hh + mm/60, slTZ(dv), place[2], place[3]);
     const lagSign = Math.floor(c.lagna/30), moonS = Math.floor(c.sid.Moon/30);
@@ -2265,8 +2279,9 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       const cs = ea.keys.map(k => PC[LANG][k]).join(LANG==='si' ? ' සහ ' : ' and ');
       const close = LANG==='si' ? (ea.grade >= 2 ? 'ඒ නිසා මේ කාලයේ ඉගෙනීම බාධා වෙලා කඩා වැටෙන්න ඉඩ වැඩි වුණා.' : 'ඒ නිසා මේ කාලයේ ඉගෙනීමට බාධා ඇති වෙන්න ඉඩ තිබුණා.') : (ea.grade >= 2 ? 'Because of that, in this time your learning was very likely to be disturbed and to break down.' : 'Because of that, in this time your learning could well have been disturbed.');
       return (LANG==='si' ? 'විශේෂයෙන් ඉගෙනීම ගැන කියනවා නම් — ' : 'About learning in particular — ') + cs + '. ' + close; };
+    const escH = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     let h = '';
-    h += '<div class="card"><h2>' + (LANG==='si' ? 'ඔබේ ජීවිත කතාව' : 'Your Life Story') + '</h2>' + (nm ? '<p class="txt"><b>' + nm + '</b></p>' : '') + '<p class="txt">' + (LANG==='si' ? 'උපත: ' : 'Born: ') + dv + ' · ' + tv + ' · ' + place[LANG==='si'?0:1] + '</p>' + (frameTxt ? '<p class="txt">' + frameTxt + '</p>' : '') + '</div>';
+    h += '<div class="card"><h2>' + (LANG==='si' ? 'ඔබේ ජීවිත කතාව' : 'Your Life Story') + '</h2>' + (nm ? '<p class="txt"><b>' + escH(nm) + '</b></p>' : '') + '<p class="txt">' + (LANG==='si' ? 'උපත: ' : 'Born: ') + escH(dv) + ' · ' + escH(tv) + ' · ' + escH(place[LANG==='si'?0:1]) + '</p>' + (frameTxt ? '<p class="txt">' + frameTxt + '</p>' : '') + '</div>';
     if (window.WKAuth && WKAuth.session()) h += WKAuth.userLineHTML(LANG);
     /* Part 1 — The Present */
     const curMD = dt.periods.find(p => now >= p.start && now < p.end);
@@ -2277,14 +2292,14 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     const adBand = J.bandOf(curAD.lord);
     const opener = MODE==='child' ? ((adBand < 0 || sade || J.moonWeak()) ? T.t1c : (adBand > 0 && J.bandOf(curMD.lord) >= 0) ? T.t2c : T.t3c) : (adBand < 0 || sade || J.moonWeak()) ? T.t1 : (adBand > 0 && J.bandOf(curMD.lord) >= 0) ? T.t2 : T.t3;
     if (MODE === 'child') {
-      h += para(fill(opener, {name: nm || '', adStartYM: fmtM(curAD.start)}).replace('ඉතිං , ', 'ඉතිං, ').replace('So , ', 'So, '));
+      h += para(fill(opener, {name: escH(nm || ''), adStartYM: fmtM(curAD.start)}).replace('ඉතිං , ', 'ඉතිං, ').replace('So , ', 'So, '));
       h += para(fill(T.t4c, {lord: pn[curMD.lord], adLord: pn[curAD.lord]}));
     } else {
       // Combination-method Part 1 (2026-12-09): factual opener, then the AD
       // lord's own combination block, then the MD lord's. No band verdicts,
       // no theme lists — every sentence is computed from this chart.
       const CB = COMBO[LANG];
-      h += para(fill(CB.opener, {name: nm || '', md: pn[curMD.lord], ad: pn[curAD.lord], adStart: fmtM(curAD.start), adEnd: fmtM(curAD.end)}).replace('ඉතිං , ', 'ඉතිං, ').replace('So , ', 'So, '));
+      h += para(fill(CB.opener, {name: escH(nm || ''), md: pn[curMD.lord], ad: pn[curAD.lord], adStart: fmtM(curAD.start), adEnd: fmtM(curAD.end)}).replace('ඉතිං , ', 'ඉතිං, ').replace('So , ', 'So, '));
       const adBlock = comboBlock(curAD.lord, curMD.lord, 7); if (adBlock) h += para(adBlock);
       if (curMD.lord !== curAD.lord) { const mdBlock = comboBlock(curMD.lord, null, 8); if (mdBlock) h += para(fill(CB.mdIntro, {md: pn[curMD.lord], mdEnd: fmtM(curMD.end)}) + ' ' + mdBlock); }
       else h += para(fill(CB.mdIntro, {md: pn[curMD.lord], mdEnd: fmtM(curMD.end)}));
@@ -2412,8 +2427,8 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         // never carry a glowing phala sentence ("be careful at work" +
         // "honour and an advisory post may come"), and a good month must
         // never carry a dark phala or a dusthana theme.
-        const POSW = /ගෞරව|උසස්|දියුණු|සාර්ථක|වාසනා|සැප|හොඳ|ශක්ති|ලැබෙන්න ඉඩ|ඉහළට|ජය/;
-        const NEGW = /අමාරු|බාධා|දුක්|අහිමි|ප්‍රමාද|රණ්ඩු|බර|පීඩන|කනස්සල|රත් වෙන|ගැටුම්|අඩු වෙන්න|නොසන්සුන්/;
+        const POSW = /ගෞරව|උසස්|දියුණු|සාර්ථක|වාසනා|සැප|හොඳ|ශක්ති|ලැබෙන්න ඉඩ|ඉහළට|ජය|honour|honor|higher|progress|success|fortune|comfort|good|strength|may come|rise|victory/i; /* night-audit p4: EN month sentences need EN keywords or the guard never fires */
+        const NEGW = /අමාරු|බාධා|දුක්|අහිමි|ප්‍රමාද|රණ්ඩු|බර|පීඩන|කනස්සල|රත් වෙන|ගැටුම්|අඩු වෙන්න|නොසන්සුන්|hard|obstacle|sorrow|loss|delay|quarrel|burden|pressure|anxiety|conflict|decrease|restless|friction/i;
         const polOk = cd => {
           if (score >= 1 && [6,8,12].includes(cd.house)) return false;
           if (!cd.phala) return true;
@@ -2669,7 +2684,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
   var SB='https://wnmpwgtxhelhmmjdmtyl.supabase.co', KEY='sb_publishable_rTQKUOU5Apze560o0uZEaQ_OeNQs2MX';
   WKAuth.ready.then(function(){
     var s=WKAuth.session(); if(!s) return;
-    var qs=location.search||''; if(qs.length<3) return;
+    var qs=location.search||''; if(qs.length<3||qs.length>500) return;
     var dedupe='wk-saved:'+qs;
     try{ if(sessionStorage.getItem(dedupe)) return; }catch(e){}
     fetch(SB+'/auth/v1/user',{headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token}})
@@ -2687,8 +2702,9 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
   });
 })();
 </script>
-<script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
+<script src="wk-pdf.js"></script>
 <script>
 (function(){
   function printArea(el,land){
@@ -2707,8 +2723,17 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
   }
   function mkBtn(target,land){
     var b=document.createElement('button'); b.type='button'; b.className='print-btn no-print';
-    b.innerHTML='🖨 <span class="tx-si">මුද්‍රණය / PDF ලෙස බාගන්න</span><span class="tx-en">Print / Download PDF</span>';
-    b.addEventListener('click',function(){ printArea(target,land); });
+    b.innerHTML='⬇ <span class="tx-si">PDF ලෙස බාගන්න</span><span class="tx-en">Download PDF</span>';
+    b.addEventListener('click',function(){
+      var orig=b.innerHTML; b.disabled=true; b.innerHTML='PDF එක සකස් වෙමින් පවතී…';
+      var tid=(target.id||''), tool=target.closest?target.closest('.tool'):null;
+      var name= tid==='story' ? 'welapathkada-reading.pdf' : tid==='tk-result' ? 'welapathkada-tatkala.pdf' : tool&&tool.id ? 'welapathkada-'+tool.id+'.pdf' : 'welapathkada.pdf';
+      var titleEl=tool?(tool.querySelector('h2 .tx-si')||tool.querySelector('h2')):null;
+      var opts={landscape:!!land, title:titleEl?titleEl.textContent.trim():'', photo:tid==='story'?'sage.jpg':'wheel-light.jpg'};
+      function done(){ b.disabled=false; b.innerHTML=orig; }
+      if(window.WKPDF){ WKPDF.download(target,name,opts).then(done).catch(function(){ done(); printArea(target,land); }); }
+      else { done(); printArea(target,land); }
+    });
     return b;
   }
   window.__mkPrintBtn=mkBtn;
@@ -2716,7 +2741,21 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
 </script>
 
 <script>
-(function(){ var r=document.getElementById('result'); if(r) r.insertBefore(window.__mkPrintBtn(r), r.firstChild); })();
+(function(){
+  var story=document.getElementById('story'); if(!story) return;
+  function tryAdd(){
+    if(document.getElementById('reading-print-bar')) return;
+    var h2s=story.querySelectorAll('.card h2'), real=false;
+    h2s.forEach(function(h){ if(/ඔබේ ජීවිත කතාව|Your Life Story/.test(h.textContent)) real=true; });
+    if(!real) return;
+    var bar=document.createElement('div'); bar.id='reading-print-bar'; bar.className='print-bar no-print';
+    bar.appendChild(window.__mkPrintBtn(story));
+    var first=story.querySelector('.card');
+    if(first&&first.nextSibling) story.insertBefore(bar,first.nextSibling); else story.appendChild(bar);
+  }
+  new MutationObserver(tryAdd).observe(story,{childList:true,subtree:true});
+  tryAdd();
+})();
 </script>
 <!-- easy-time v1 -->
 <style>

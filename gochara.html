@@ -81,14 +81,14 @@ th{color:var(--gold2);background:rgba(201,162,39,.04)}
 .topbar .langbar{margin-left:auto}
 @media(min-width:900px){#wk-burger{display:none}.topbar nav{display:flex!important;width:auto;order:0;flex-direction:row}}
 </style><script>
-document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t)return;var b=document.createElement('button');b.id='wk-burger';b.textContent='☰';b.onclick=function(){t.classList.toggle('open');b.textContent=t.classList.contains('open')?'✕':'☰'};t.insertBefore(b,t.firstChild);document.addEventListener('click',function(e){if(t.classList.contains('open')&&!t.contains(e.target)){t.classList.remove('open');b.textContent='☰'}})});
+document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t)return;var b=document.createElement('button');b.id='wk-burger';b.textContent='☰';b.setAttribute('aria-label','Menu');b.setAttribute('aria-expanded','false');b.onclick=function(){t.classList.toggle('open');var o=t.classList.contains('open');b.textContent=o?'✕':'☰';b.setAttribute('aria-expanded',o?'true':'false')};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&t.classList.contains('open')){t.classList.remove('open');b.textContent='☰';b.setAttribute('aria-expanded','false')}});t.insertBefore(b,t.firstChild);document.addEventListener('click',function(e){if(t.classList.contains('open')&&!t.contains(e.target)){t.classList.remove('open');b.textContent='☰';b.setAttribute('aria-expanded','false')}})});
 </script><style id="wk-nav-v2">
 .topbar .login-pill,.topbar a[href*="login"]{order:4}
 .topbar nav a[href*="login"]{display:none}
 #wk-signin{margin-left:auto;color:#b08d57;font-weight:600;text-decoration:none;font-size:.95rem}
 .topbar .langbar{margin-left:8px}
 </style><script>
-document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t||document.getElementById('wk-signin'))return;var a=document.createElement('a');a.id='wk-signin';a.href='login.html';a.textContent='Sign In';var l=t.querySelector('.langbar');if(l)t.insertBefore(a,l);else t.appendChild(a)});
+document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t||document.getElementById('wk-signin'))return;var a=document.createElement('a');a.id='wk-signin';var _s=null;try{_s=JSON.parse(localStorage.getItem('wk-auth')||'null')}catch(e){} if(_s&&_s.access_token&&_s.expires_at&&Date.now()<_s.expires_at*1000-30000){a.href='dashboard.html';a.textContent='My Page';}else{a.href='login.html';a.textContent='Sign In';}var l=t.querySelector('.langbar');if(l)t.insertBefore(a,l);else t.appendChild(a)});
 </script><style id="wk-lang-v1">
 .topbar .langbar{display:flex;align-items:center;gap:2px}
 .topbar .langbar button{background:none!important;border:0!important;color:#555!important;font-size:.85rem;padding:4px 6px;cursor:pointer}
@@ -221,7 +221,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <footer>Welapathkada — calculated by the traditional Lahiri method.</footer></div>
 </div>
 
-<script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 var BLOCK_TAGS={P:1,DIV:1,TABLE:1,H1:1,H2:1,H3:1,UL:1,OL:1,LI:1,SECTION:1,ARTICLE:1};
 function txLang(en){document.querySelectorAll('.tx-si').forEach(function(e){e.style.display=en?'none':(BLOCK_TAGS[e.tagName]?'block':'inline')});document.querySelectorAll('.tx-en').forEach(function(e){e.style.display=en?(BLOCK_TAGS[e.tagName]?'block':'inline'):'none'});document.getElementById('lb-si').classList.toggle('on',!en);document.getElementById('lb-en').classList.toggle('on',en);}

@@ -135,14 +135,14 @@ th{color:var(--gold2);background:rgba(201,162,39,.04)}
 .topbar .langbar{margin-left:auto}
 @media(min-width:900px){#wk-burger{display:none}.topbar nav{display:flex!important;width:auto;order:0;flex-direction:row}}
 </style><script>
-document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t)return;var b=document.createElement('button');b.id='wk-burger';b.textContent='☰';b.onclick=function(){t.classList.toggle('open');b.textContent=t.classList.contains('open')?'✕':'☰'};t.insertBefore(b,t.firstChild);document.addEventListener('click',function(e){if(t.classList.contains('open')&&!t.contains(e.target)){t.classList.remove('open');b.textContent='☰'}})});
+document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t)return;var b=document.createElement('button');b.id='wk-burger';b.textContent='☰';b.setAttribute('aria-label','Menu');b.setAttribute('aria-expanded','false');b.onclick=function(){t.classList.toggle('open');var o=t.classList.contains('open');b.textContent=o?'✕':'☰';b.setAttribute('aria-expanded',o?'true':'false')};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&t.classList.contains('open')){t.classList.remove('open');b.textContent='☰';b.setAttribute('aria-expanded','false')}});t.insertBefore(b,t.firstChild);document.addEventListener('click',function(e){if(t.classList.contains('open')&&!t.contains(e.target)){t.classList.remove('open');b.textContent='☰';b.setAttribute('aria-expanded','false')}})});
 </script><style id="wk-nav-v2">
 .topbar .login-pill,.topbar a[href*="login"]{order:4}
 .topbar nav a[href*="login"]{display:none}
 #wk-signin{margin-left:auto;color:#b08d57;font-weight:600;text-decoration:none;font-size:.95rem}
 .topbar .langbar{margin-left:8px}
 </style><script>
-document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t||document.getElementById('wk-signin'))return;var a=document.createElement('a');a.id='wk-signin';a.href='login.html';a.textContent='Sign In';var l=t.querySelector('.langbar');if(l)t.insertBefore(a,l);else t.appendChild(a)});
+document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t||document.getElementById('wk-signin'))return;var a=document.createElement('a');a.id='wk-signin';var _s=null;try{_s=JSON.parse(localStorage.getItem('wk-auth')||'null')}catch(e){} if(_s&&_s.access_token&&_s.expires_at&&Date.now()<_s.expires_at*1000-30000){a.href='dashboard.html';a.textContent='My Page';}else{a.href='login.html';a.textContent='Sign In';}var l=t.querySelector('.langbar');if(l)t.insertBefore(a,l);else t.appendChild(a)});
 </script><style id="wk-lang-v1">
 .topbar .langbar{display:flex;align-items:center;gap:2px}
 .topbar .langbar button{background:none!important;border:0!important;color:#555!important;font-size:.85rem;padding:4px 6px;cursor:pointer}
@@ -219,7 +219,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 .tkbtn{min-height:56px;border-radius:999px!important;box-shadow:0 10px 22px rgba(184,134,11,.30);font-size:1.08rem!important}
 .tkbtn:active{transform:scale(.98)}
 .tkchip{border:1px solid #eadfbe!important;background:#fffdf4!important;border-radius:999px!important;padding:8px 14px!important;color:#222!important}
-</style><style id="wk-tools-lavender">.card{background:linear-gradient(160deg,#f7f3ff,#e7defa)!important;border:1px solid #cfc0f0!important;box-shadow:0 14px 34px rgba(107,79,184,.14)!important}.tksel{border-color:#cfc0f0!important}.tksel:focus{outline-color:#a98fe0}.tkbtn{background:linear-gradient(180deg,#8a6fd6,#6b4fb8)!important;color:#fff!important;box-shadow:0 10px 22px rgba(107,79,184,.30)!important}.tkchip{border-color:#cfc0f0!important;background:#f7f3ff!important}</style></head>
+</style><style id="wk-tools-lavender">.card{background:linear-gradient(160deg,#f7f3ff,#e7defa)!important;border:1px solid #cfc0f0!important;box-shadow:0 14px 34px rgba(107,79,184,.14)!important}.tksel{border-color:#cfc0f0!important}.tksel:focus{outline-color:#a98fe0}.tkbtn{background:linear-gradient(180deg,#8a6fd6,#6b4fb8)!important;color:#fff!important;box-shadow:0 10px 22px rgba(107,79,184,.30)!important}.tkchip{border-color:#cfc0f0!important;background:#f7f3ff!important}</style><meta name="theme-color" content="#ffffff"><style id="wk-os-audit-v1">html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{-webkit-tap-highlight-color:rgba(176,141,87,.25)}#wk-burger{min-width:44px;min-height:44px}.topbar .langbar button{min-height:36px;padding:8px 10px}#wk-signin{padding:8px 2px;margin-top:-8px}@media(min-width:900px){#wk-signin{display:none!important}}:focus-visible{outline:2px solid #b08d57;outline-offset:2px}</style></head>
 <body>
 <div class="topbar">
 <a href="index.html" class="wmlink" aria-label="Welapathkada — Home"><img class="wm" src="logo-horizontal-scorpion3.png" alt="Welapathkada"></a>
@@ -519,6 +519,9 @@ function currentPlace(){
     if (TK_GEO) return TK_GEO;
     var msg = tkEl('tk-geo-msg');
     if (msg) msg.textContent = TK_LANG==='si' ? 'ස්ථානය තවමත් ලැබී නැත. කරුණාකර රැඳී සිටින්න, නැතහොත් ළඟම නගරය තෝරන්න.' : 'Your location has not arrived yet. Please wait, or choose the nearest town.';
+    /* audit fix: geo was never requested (load-time change fired before
+       fillPlaces built the options) — request it now, on the cast tap */
+    if (!window.__tkGeoAsked){ window.__tkGeoAsked = true; tkEl('tk-place').dispatchEvent(new Event('change')); }
     return null;
   }
   var h = HOSPITALS[parseInt(v.slice(1),10)];
@@ -586,11 +589,11 @@ function castTatkala(){
 function renderTatkala(){
   if (!TK_LAST) return;
   var si = TK_LANG==='si';
-  var L = TK_LAST, c = L.c, lagS = L.lagS, sid = c.sid, subj = SUBJECTS[L.subjKey];
+  var L = TK_LAST, c = L.c, lagS = L.lagS, sid = c.sid, subj = SUBJECTS[L.subjKey] || {si:'',en:''};
   var pn = function(k){ return si ? PNAME_SI[k] : PN_EN[k]; };
   var sgn = function(s){ return si ? SIGNS_SI[s] : SGN_EN[s]; };
   tkEl('tk-result').style.display = 'block';
-  tkEl('tk-stamp').innerHTML = '<b>'+(si?'මොහොත':'Moment')+':</b> '+L.stamp+' · <b>'+(si?'ස්ථානය':'Place')+':</b> '+L.place.label+' · <b>'+(si?'විෂයය':'Subject')+':</b> '+(si?subj.si:subj.en)+' · <b>'+(si?'අයනාංශය':'Ayanamsa')+':</b> '+c.ayanamsa.toFixed(2)+'°';
+  tkEl('tk-stamp').innerHTML = '<b>'+(si?'මොහොත':'Moment')+':</b> '+L.stamp+' · <b>'+(si?'ස්ථානය':'Place')+':</b> '+String(L.place.label==null?'':L.place.label).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+' · <b>'+(si?'විෂයය':'Subject')+':</b> '+(si?subj.si:subj.en)+' · <b>'+(si?'අයනාංශය':'Ayanamsa')+':</b> '+c.ayanamsa.toFixed(2)+'°';
   var map = {};
   Object.keys(sid).forEach(function(k){ var s = signOfT(sid[k]); (map[s]=map[s]||[]).push(k); });
   tkEl('tk-chart').innerHTML = chartSVG_TK(map, lagS);
@@ -761,7 +764,7 @@ fillPlaces();
 TK_LAST_PLACE = tkEl('tk-place').value;
 
 </script>
-<script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 var BLOCK_TAGS={P:1,DIV:1,TABLE:1,H1:1,H2:1,H3:1,UL:1,OL:1,LI:1,SECTION:1,ARTICLE:1};
 function txLang(en){document.querySelectorAll('.tx-si').forEach(function(e){e.style.display=en?'none':(BLOCK_TAGS[e.tagName]?'block':'inline')});document.querySelectorAll('.tx-en').forEach(function(e){e.style.display=en?(BLOCK_TAGS[e.tagName]?'block':'inline'):'none'});document.getElementById('lb-si').classList.toggle('on',!en);document.getElementById('lb-en').classList.toggle('on',en);}
@@ -769,6 +772,7 @@ document.getElementById('lb-en').addEventListener('click',function(){txLang(true
 document.getElementById('lb-si').addEventListener('click',function(){txLang(false)});
 </script>
 
+<script src="wk-pdf.js"></script>
 <script>
 (function(){
   function printArea(el,land){
@@ -787,8 +791,17 @@ document.getElementById('lb-si').addEventListener('click',function(){txLang(fals
   }
   function mkBtn(target,land){
     var b=document.createElement('button'); b.type='button'; b.className='print-btn no-print';
-    b.innerHTML='🖨 <span class="tx-si">මුද්‍රණය / PDF ලෙස බාගන්න</span><span class="tx-en">Print / Download PDF</span>';
-    b.addEventListener('click',function(){ printArea(target,land); });
+    b.innerHTML='⬇ <span class="tx-si">PDF ලෙස බාගන්න</span><span class="tx-en">Download PDF</span>';
+    b.addEventListener('click',function(){
+      var orig=b.innerHTML; b.disabled=true; b.innerHTML='PDF එක සකස් වෙමින් පවතී…';
+      var tid=(target.id||''), tool=target.closest?target.closest('.tool'):null;
+      var name= tid==='story' ? 'welapathkada-reading.pdf' : tid==='tk-result' ? 'welapathkada-tatkala.pdf' : tool&&tool.id ? 'welapathkada-'+tool.id+'.pdf' : 'welapathkada.pdf';
+      var titleEl=tool?(tool.querySelector('h2 .tx-si')||tool.querySelector('h2')):null;
+      var opts={landscape:!!land, title:titleEl?titleEl.textContent.trim():'', photo:tid==='story'?'sage.jpg':'wheel-light.jpg'};
+      function done(){ b.disabled=false; b.innerHTML=orig; }
+      if(window.WKPDF){ WKPDF.download(target,name,opts).then(done).catch(function(){ done(); printArea(target,land); }); }
+      else { done(); printArea(target,land); }
+    });
     return b;
   }
   window.__mkPrintBtn=mkBtn;
