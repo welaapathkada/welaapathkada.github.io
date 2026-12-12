@@ -213,7 +213,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem}
 .topbar .langbar{margin-left:auto}
 @media(min-width:900px){#wk-burger{display:none}.topbar nav{display:flex!important;width:auto;order:0;flex-direction:row}}
 </style><script>
-document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t)return;var b=document.createElement('button');b.id='wk-burger';b.textContent='☰';b.onclick=function(){t.classList.toggle('open');b.textContent=t.classList.contains('open')?'✕':'☰'};t.insertBefore(b,t.firstChild);document.addEventListener('click',function(e){if(t.classList.contains('open')&&!t.contains(e.target)){t.classList.remove('open');b.textContent='☰'}})});
+document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t)return;var b=document.createElement('button');b.id='wk-burger';b.textContent='☰';b.setAttribute('aria-label','Menu');b.setAttribute('aria-expanded','false');b.onclick=function(){t.classList.toggle('open');var o=t.classList.contains('open');b.textContent=o?'✕':'☰';b.setAttribute('aria-expanded',o?'true':'false')};document.addEventListener('keydown',function(e){if(e.key==='Escape'&&t.classList.contains('open')){t.classList.remove('open');b.textContent='☰';b.setAttribute('aria-expanded','false')}});t.insertBefore(b,t.firstChild);document.addEventListener('click',function(e){if(t.classList.contains('open')&&!t.contains(e.target)){t.classList.remove('open');b.textContent='☰';b.setAttribute('aria-expanded','false')}})});
 </script><style id="wk-nav-v2">
 .topbar .login-pill,.topbar a[href*="login"]{order:4}
 .topbar nav a[href*="login"]{display:none}
@@ -317,7 +317,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 .hm-card{position:absolute;left:50%;bottom:0;width:42%;max-width:238px;aspect-ratio:4/5;border-radius:20px;margin:0;overflow:hidden;text-decoration:none;display:block;border:none;box-shadow:0 12px 26px rgba(0,0,0,.20),0 2px 8px rgba(0,0,0,.12);box-sizing:border-box;-webkit-tap-highlight-color:transparent;outline:none;transform-origin:bottom center;transition:transform .75s cubic-bezier(.65,0,.35,1),opacity .75s cubic-bezier(.65,0,.35,1);background:#ffffff;-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform}
 .hm-card img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:1;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .hm-card::after{content:'';position:absolute;top:0;left:0;right:0;height:56px;background:linear-gradient(180deg,rgba(20,14,4,.50),rgba(20,14,4,0));pointer-events:none;z-index:1}
-.hm-title{text-align:center;color:#111111;font-weight:800;font-size:17px;line-height:1.35;min-height:23px;margin:0 0 8px;font-family:'Noto Sans Sinhala',sans-serif;transition:opacity .25s ease}
+.hm-title{position:relative;z-index:5;text-align:center;color:#111111;font-weight:800;font-size:17px;line-height:1.35;min-height:23px;margin:0 0 24px;font-family:'Noto Sans Sinhala',sans-serif;transition:opacity .25s ease}
 .hm-title.fade{opacity:0}
 .hm-name{display:none;position:absolute;top:13px;left:15px;right:10px;z-index:2;color:#2a1c05;font-weight:800;font-size:16px;line-height:1.35;text-align:left;text-shadow:0 0 6px rgba(255,255,255,.95),0 0 3px rgba(255,255,255,.95),0 1px 2px rgba(255,255,255,.9);font-family:'Noto Sans Sinhala',sans-serif}
 
@@ -326,7 +326,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
  .hm-wheel{margin-top:0;align-self:center}
  .hm .wheel-wrap{width:112px}
  .hm-car{padding:4px 0 30px}
- .hm-title{font-size:15.5px;min-height:21px;margin-bottom:6px}
+ .hm-title{font-size:15.5px;min-height:21px;margin-bottom:22px}
  .hm-track{height:182px}
  .hm-card{width:60%;max-width:168px;margin:0;border-radius:16px}
  .hm-name{font-size:13.5px;top:10px;left:11px}
@@ -362,6 +362,13 @@ html,body{overflow-x:hidden!important}
 .hm-card::after{content:none!important;display:none!important;background:none!important}
 .hm-card img{opacity:1!important;filter:none!important}
 </style>
+<style id="wk-coming-soon">
+.wk-cs{position:relative;background:#f4f4f5;color:#111111;border-bottom:1px solid #e3e3e6;padding:12px 44px 12px 16px;text-align:center;font-family:'Noto Sans Sinhala',sans-serif}
+.wk-cs b{display:block;font-size:15.5px;line-height:1.45}
+.wk-cs .wk-cs-pill{display:inline-block;background:#111111;color:#ffffff;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:800;letter-spacing:.08em;vertical-align:2px;margin-right:6px}
+.wk-cs p{margin:2px 0 0;font-size:13px;line-height:1.55;color:#3d3d42}
+.wk-cs-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:none;background:transparent;color:#55555c;font-size:20px;line-height:1;cursor:pointer;border-radius:50%}
+</style>
 </head>
 <body>
 <div class="topbar">
@@ -379,6 +386,11 @@ html,body{overflow-x:hidden!important}
 <div class="langbar"><button id="lb-si" class="on">සිං</button><button id="lb-en">En</button></div>
 </div>
 
+<div class="wk-cs" id="wk-cs" role="status">
+<b><span class="wk-cs-pill">PRO</span><span class="tx-si">ඉක්මනින්ම පැමිණේ — වේලාපත්කඩ Pro සංස්කරණය</span><span class="tx-en">Coming soon — Welapathkada Pro</span></b>
+<p><span class="tx-si">තව දින කිහිපයකින් සම්පූර්ණ අත්දැකීම ඔබ වෙත ගෙන එන්නෙමු. එතෙක් වත්මන් සේවාවන් සියල්ල භාවිත කළ හැකිය.</span><span class="tx-en">The full experience arrives in a few days. You can keep using everything here until then.</span></p>
+<button class="wk-cs-x" id="wk-cs-x" aria-label="Close">&times;</button>
+</div>
 <div class="hero-band">
 <section class="hero hm">
 <div class="hm-wheel"><span class="wheel-wrap"><img class="wheel-bg" src="wheel-light.jpg" alt=""></span></div>
@@ -1743,5 +1755,6 @@ document.addEventListener('visibilitychange',function(){document.hidden?clearInt
 render();restart();
 })();
 </script>
+<script>(function(){try{if(sessionStorage.getItem('wk-cs-hide'))document.getElementById('wk-cs').style.display='none';}catch(e){}document.getElementById('wk-cs-x').addEventListener('click',function(){document.getElementById('wk-cs').style.display='none';try{sessionStorage.setItem('wk-cs-hide','1');}catch(e){}});})();</script>
 </body>
 </html>
