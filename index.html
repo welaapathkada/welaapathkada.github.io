@@ -212,7 +212,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem}
 .topbar .langbar{margin-left:auto}
 @media(min-width:900px){#wk-burger{display:none}.topbar nav{display:flex!important;width:auto;order:0;flex-direction:row}}
 </style><script>
-document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t)return;var b=document.createElement('button');b.id='wk-burger';b.textContent='☰';b.onclick=function(){t.classList.toggle('open');b.textContent=t.classList.contains('open')?'✕':'☰'};t.insertBefore(b,t.firstChild)});
+document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('.topbar');if(!t)return;var b=document.createElement('button');b.id='wk-burger';b.textContent='☰';b.onclick=function(){t.classList.toggle('open');b.textContent=t.classList.contains('open')?'✕':'☰'};t.insertBefore(b,t.firstChild);document.addEventListener('click',function(e){if(t.classList.contains('open')&&!t.contains(e.target)){t.classList.remove('open');b.textContent='☰'}})});
 </script><style id="wk-nav-v2">
 .topbar .login-pill,.topbar a[href*="login"]{order:4}
 .topbar nav a[href*="login"]{display:none}
