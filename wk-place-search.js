@@ -20,20 +20,19 @@ function translit(s){
 function norm(s){return translit(String(s||'').toLowerCase()).replace(/w/g,'v').replace(/[^a-z0-9]/g,'').replace(/(.)\1+/g,'$1');}
 function skeleton(s){return norm(s).replace(/[aeiou]/g,'').replace(/(.)\1+/g,'$1');}
 var css=document.createElement('style');
-css.textContent='.wk-ps{position:relative;margin:0 0 8px}.wk-ps-row{display:flex;gap:6px}.wk-ps input{flex:1;min-width:0;min-height:48px;font-size:16px;padding:10px 12px;border:1.5px solid #cfc0f0;border-radius:12px;background:#fff;color:#111;box-sizing:border-box}.wk-ps-clear{min-width:48px;min-height:48px;border:1.5px solid #cfc0f0;border-radius:12px;background:#f7f3ff;color:#333;font-size:18px;cursor:pointer}.wk-ps-list{margin-top:6px;border:1.5px solid #cfc0f0;border-radius:12px;background:#fff;max-height:264px;overflow:auto;display:none}.wk-ps-list button{display:block;width:100%;text-align:left;min-height:48px;padding:10px 12px;border:0;border-bottom:1px solid #eee;background:#fff;color:#111;font-size:15px;cursor:pointer}.wk-ps-list button:last-child{border-bottom:0}.wk-ps-none{padding:12px;color:#555;font-size:14px}.wk-ps-lab{display:block;font-size:13px;color:#444;margin:0 0 4px}';
+css.textContent='.wk-ps{position:relative;margin:0 0 8px}.wk-ps-row{display:flex;gap:6px}.wk-ps input{flex:1;min-width:0;min-height:48px;font-size:16px;padding:10px 12px;border:1.5px solid #cfc0f0;border-radius:12px;background:#fff;color:#111;box-sizing:border-box}.wk-ps-clear{min-width:48px;min-height:48px;border:1.5px solid #cfc0f0;border-radius:12px;background:#f7f3ff;color:#333;font-size:18px;cursor:pointer}.wk-ps-list{margin-top:6px;border:1.5px solid #cfc0f0;border-radius:12px;background:#fff;max-height:264px;overflow:auto;display:none}.wk-ps-list button{display:block;width:100%;text-align:left;min-height:48px;padding:10px 12px;border:0;border-bottom:1px solid #eee;background:#fff;color:#111;font-size:15px;cursor:pointer}.wk-ps-list button:last-child{border-bottom:0}.wk-ps-none{padding:12px;color:#555;font-size:14px}';
 document.head.appendChild(css);
 function enhance(sel){
   if(!sel||sel.dataset.wkPs||sel.style.display==='none')return;
   sel.dataset.wkPs='1';
   var wrap=document.createElement('div');wrap.className='wk-ps';
-  var lab=document.createElement('label');lab.className='wk-ps-lab';lab.textContent='නම ලියා සොයන්න / Search by name';
   var row=document.createElement('div');row.className='wk-ps-row';
   var inp=document.createElement('input');inp.type='text';inp.inputMode='search';inp.autocomplete='off';
   inp.placeholder='රෝහලේ නම ලියන්න… / Type hospital name…';
   inp.setAttribute('aria-label','රෝහලේ නම ලියා සොයන්න');
   var clr=document.createElement('button');clr.type='button';clr.className='wk-ps-clear';clr.textContent='✕';clr.setAttribute('aria-label','Clear');
   var list=document.createElement('div');list.className='wk-ps-list';
-  row.appendChild(inp);row.appendChild(clr);wrap.appendChild(lab);wrap.appendChild(row);wrap.appendChild(list);
+  row.appendChild(inp);row.appendChild(clr);wrap.appendChild(row);wrap.appendChild(list);
   sel.parentNode.insertBefore(wrap,sel);
   function options(){return Array.prototype.slice.call(sel.options).filter(function(o){return o.value!=='';});}
   function render(){
