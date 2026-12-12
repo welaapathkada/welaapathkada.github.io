@@ -406,6 +406,10 @@ var HOUSE_SI = ['තමන් සහ ශරීරය','ධනය සහ පව�
 var TITHI_SI = ['ප්‍රතිපත්','ද්විතීය','තෘතීය','චතුර්ථී','පංචමී','ෂෂ්ඨී','සප්තමී','අෂ්ටමී','නවමී','දශමී','ඒකාදශී','ද්වාදශී','ත්‍රයෝදශී','චතුර්දශී'];
 var YOGA_SI = ['විෂ්කම්භ','ප්‍රීති','ආයුෂ්මාන්','සෞභාග්‍ය','ශෝභන','අතිගණ්ඩ','සුකර්ම','ධෘති','ශූල','ගණ්ඩ','වෘද්ධි','ධ්‍රැව','ව්‍යාඝාත','හර්ෂණ','වජ්‍ර','සිද්ධි','ව්‍යතීපාත','වරියාන්','පරිඝ','ශිව','සිද්ධ','සාධ්‍ය','ශුභ','ශුක්ල','බ්‍රහ්ම','ඉන්ද්‍ර','වෛධෘති'];
 var KARANA_MOV = ['බව','බාලව','කෞලව','තෛතිල','ගර','වණිජ','විෂ්ටි'];
+var TITHI_EN = ['Pratipada','Dvitiya','Tritiya','Chaturthi','Panchami','Shashthi','Saptami','Ashtami','Navami','Dashami','Ekadashi','Dvadashi','Trayodashi','Chaturdashi'];
+var YOGA_EN = ['Vishkambha','Priti','Ayushman','Saubhagya','Shobhana','Atiganda','Sukarma','Dhriti','Shula','Ganda','Vriddhi','Dhruva','Vyaghata','Harshana','Vajra','Siddhi','Vyatipata','Variyana','Parigha','Shiva','Siddha','Sadhya','Shubha','Shukla','Brahma','Indra','Vaidhriti'];
+var NAK_EN = ['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishtha','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
+var KARANA_MOV_EN = ['Bava','Balava','Kaulava','Taitila','Gara','Vanija','Vishti'];
 var BENEFIC = ['Jupiter','Venus','Mercury'];
 var MALEFIC = ['Mars','Saturn','Sun','Rahu','Ketu'];
 var HORA_SEQ = ['Sun','Venus','Mercury','Moon','Saturn','Jupiter','Mars'];
@@ -441,13 +445,13 @@ function sunTimes(y, mo, da, lat, lon, tz){
   return {rise: calc(true), set: calc(false)};
 }
 
-function karanaName(elong){
+function karanaName(elong, en){
   var half = Math.floor(elong/6); // 0..59
-  if (half===0) return 'කිංස්තුඝ්න';
-  if (half===57) return 'ශකුණි';
-  if (half===58) return 'චතුෂ්පාද';
-  if (half===59) return 'නාග';
-  return KARANA_MOV[(half-1)%7];
+  if (half===0) return en ? 'Kimstughna' : 'කිංස්තුඝ්න';
+  if (half===57) return en ? 'Shakuni' : 'ශකුණි';
+  if (half===58) return en ? 'Chatushpada' : 'චතුෂ්පාද';
+  if (half===59) return en ? 'Naga' : 'නාග';
+  return en ? KARANA_MOV_EN[(half-1)%7] : KARANA_MOV[(half-1)%7];
 }
 
 var TK_GEO = null;
@@ -557,26 +561,39 @@ function renderTatkala(){
   var elong = ((sid.Moon - sid.Sun) % 360 + 360) % 360;
   var tithiNum = Math.floor(elong/12)+1;
   var paksha = tithiNum<=15 ? (si?'ශුක්ල පක්ෂ':'Shukla paksha') : (si?'කෘෂ්ණ පක්ෂ':'Krishna paksha');
-  var tithiName = tithiNum===15 ? (si?'පුර පසළොස්වක':'Pura Pasalosvaka') : tithiNum===30 ? (si?'අමාවක':'Amavaka') : TITHI_SI[(tithiNum-1)%15];
+  var tithiName = tithiNum===15 ? (si?'පුර පසළොස්වක':'Pura Pasalosvaka') : tithiNum===30 ? (si?'අමාවක':'Amavaka') : (si ? TITHI_SI[(tithiNum-1)%15] : TITHI_EN[(tithiNum-1)%15]);
   var yogaNum = Math.floor((((sid.Sun + sid.Moon) % 360) / (360/27))) + 1;
   var nakIdx = Math.floor(sid.Moon / (360/27));
   var st = sunTimes(L.Y, L.M, L.D, L.place.lat, L.place.lon, L.place.tz);
   var chips = [];
   chips.push((si?'තිථිය':'Tithi')+': '+tithiName+' ('+paksha+')');
-  chips.push((si?'නැකත':'Nakshatra')+': '+(si?NAK[nakIdx]:nakIdx+1)+'');
-  if (si) chips[chips.length-1] = 'නැකත: '+NAK[nakIdx];
-  chips.push((si?'යෝගය':'Yoga')+': '+(si?YOGA_SI[yogaNum-1]:yogaNum));
-  chips.push((si?'කරණය':'Karana')+': '+karanaName(elong));
+  chips.push((si?'නැකත':'Nakshatra')+': '+(si?NAK[nakIdx]:NAK_EN[nakIdx]));
+  chips.push((si?'යෝගය':'Yoga')+': '+(si?YOGA_SI[yogaNum-1]:YOGA_EN[yogaNum-1]));
+  chips.push((si?'කරණය':'Karana')+': '+karanaName(elong, !si));
   var rahuTxt = '', horaTxt = '';
   if (st.rise!==null && st.set!==null){
     chips.push((si?'උදා':'Sunrise')+': '+fmtH(st.rise)+' · '+(si?'අස්ත':'Sunset')+': '+fmtH(st.set));
-    // hora
-    var dayLen = st.set - st.rise, nightLen = 24 - dayLen;
+    // hora — the planetary day begins at sunrise (RULE #41): before sunrise the
+    // running night still belongs to the PREVIOUS weekday's lord and sunset.
+    var dayLen = st.set - st.rise;
     var dl = DAY_LORD[L.weekday];
     var startIdx = HORA_SEQ.indexOf(dl);
     var horaLord = null, isDay = (L.hourDec >= st.rise && L.hourDec < st.set);
     if (isDay){ var hi = Math.floor((L.hourDec - st.rise) / (dayLen/12)); horaLord = HORA_SEQ[(startIdx + hi) % 7]; }
-    else { var hh2 = L.hourDec < st.rise ? L.hourDec + 24 - st.set : L.hourDec - st.set; var hi2 = Math.floor(hh2 / (nightLen/12)); horaLord = HORA_SEQ[(startIdx + 12 + hi2) % 7]; }
+    else if (L.hourDec >= st.set){
+      var nd = new Date(Date.UTC(L.Y, L.M-1, L.D+1));
+      var stNext = sunTimes(nd.getUTCFullYear(), nd.getUTCMonth()+1, nd.getUTCDate(), L.place.lat, L.place.lon, L.place.tz);
+      var nightLenA = (24 - st.set) + (stNext.rise !== null ? stNext.rise : st.rise);
+      var hiA = Math.min(11, Math.floor((L.hourDec - st.set) / (nightLenA/12)));
+      horaLord = HORA_SEQ[(startIdx + 12 + hiA) % 7];
+    } else {
+      var pd = new Date(Date.UTC(L.Y, L.M-1, L.D-1));
+      var stPrev = sunTimes(pd.getUTCFullYear(), pd.getUTCMonth()+1, pd.getUTCDate(), L.place.lat, L.place.lon, L.place.tz);
+      var prevStart = HORA_SEQ.indexOf(DAY_LORD[(L.weekday + 6) % 7]);
+      var nightLenB = (24 - stPrev.set) + st.rise;
+      var hiB = Math.min(11, Math.floor((L.hourDec + 24 - stPrev.set) / (nightLenB/12)));
+      horaLord = HORA_SEQ[(prevStart + 12 + hiB) % 7];
+    }
     horaTxt = (si?'හෝරාව':'Hora')+': '+pn(horaLord);
     chips.push(horaTxt);
     // rahu kalaya
@@ -603,19 +620,26 @@ function renderTatkala(){
   var kb = subj.bhava;
   var kSign = (lagS + kb - 1) % 12;
   var karyesha = SIGN_LORD_TK[kSign];
-  var keHouse = houseFrom(lagS, sid[karyesha]);
-  var b2 = band(keHouse);
-  add(b2==='good'?1:(b2==='bad'?-1:0),
-    'විෂය භාවයේ ('+kb+' වැනි — '+HOUSE_SI[kb-1]+') අධිපති '+pn(karyesha)+' '+keHouse+' වැනි භාවයේ සිටියි.',
-    'The lord of the subject house ('+kb+'), '+pn(karyesha)+', is in house '+keHouse+'.');
-  // connection lagna lord <-> karyesha
-  var connected = false;
-  if (signOfT(sid[lagLord])===signOfT(sid[karyesha])) connected = true;
-  if (houseFrom(lagS, sid[karyesha])===1) connected = true;
-  if (houseFrom(lagS, sid[lagLord])===kb) connected = true;
-  if (SIGN_LORD_TK[signOfT(sid[lagLord])]===karyesha && SIGN_LORD_TK[signOfT(sid[karyesha])]===lagLord) connected = true;
-  if (connected) add(2, 'ලග්නාධිපති සහ විෂය අධිපති අතර සම්බන්ධයක් ඇත — කාරණය ඉදිරියට යාමට සහයකි.', 'The lagna lord and the subject lord are connected — this supports the matter moving forward.');
-  else lines.push({pts:0, txt: si?'ලග්නාධිපති සහ විෂය අධිපති අතර ඍජු සම්බන්ධයක් නැත.':'There is no direct connection between the lagna lord and the subject lord.'});
+  if (kb === 1){
+    // General question: the subject house IS the lagna, so the karyesha is the
+    // lagna lord himself — counting him again (and a "connection" with himself)
+    // would double-count one planet (RULE #41).
+    lines.push({pts:0, txt: si?'සාමාන්‍ය ප්‍රශ්නයක් බැවින් විනිශ්චය ලග්නය සහ ලග්නාධිපති මතම පදනම් වේ.':'A general question is judged from the lagna and its lord themselves.'});
+  } else {
+    var keHouse = houseFrom(lagS, sid[karyesha]);
+    var b2 = band(keHouse);
+    add(b2==='good'?1:(b2==='bad'?-1:0),
+      'විෂය භාවයේ ('+kb+' වැනි — '+HOUSE_SI[kb-1]+') අධිපති '+pn(karyesha)+' '+keHouse+' වැනි භාවයේ සිටියි.',
+      'The lord of the subject house ('+kb+'), '+pn(karyesha)+', is in house '+keHouse+'.');
+    // connection lagna lord <-> karyesha
+    var connected = false;
+    if (signOfT(sid[lagLord])===signOfT(sid[karyesha])) connected = true;
+    if (houseFrom(lagS, sid[karyesha])===1) connected = true;
+    if (houseFrom(lagS, sid[lagLord])===kb) connected = true;
+    if (SIGN_LORD_TK[signOfT(sid[lagLord])]===karyesha && SIGN_LORD_TK[signOfT(sid[karyesha])]===lagLord) connected = true;
+    if (connected) add(2, 'ලග්නාධිපති සහ විෂය අධිපති අතර සම්බන්ධයක් ඇත — කාරණය ඉදිරියට යාමට සහයකි.', 'The lagna lord and the subject lord are connected — this supports the matter moving forward.');
+    else lines.push({pts:0, txt: si?'ලග්නාධිපති සහ විෂය අධිපති අතර ඍජු සම්බන්ධයක් නැත.':'There is no direct connection between the lagna lord and the subject lord.'});
+  }
   // karaka
   var kar = subj.karaka;
   if (kar && sid[kar]!==undefined && kar!==lagLord && kar!==karyesha){
