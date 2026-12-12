@@ -320,9 +320,9 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
     if(code==='user_already_exists'||code==='email_exists') return {code:code,exists:true,msg:'An account already exists for this email. Please sign in. Forgot your password? Tap Forgot password?'};
     return {code:code,msg:fallback}; }
   var NETMSG='Please check your internet connection and try again.';
-  function loginRedirect(){ return location.origin+location.pathname.replace(/[^/]*$/,'login.html'); }
+  function loginRedirect(){ var base=location.origin+location.pathname.replace(/[^/]*$/,'login.html'); var n=new URLSearchParams(location.search).get('next')||''; return n?base+'?next='+encodeURIComponent(n):base; }
   function resendConfirmation(email){ return fetch(SB+'/auth/v1/resend?redirect_to='+encodeURIComponent(loginRedirect()),{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({type:'signup',email:email})}).then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ if(r.ok) return {ok:true}; var e=authMsg(d,'Could not send the confirmation link. Please try again later.'); return {ok:false,code:e.code,msg:e.msg}; }); }).catch(function(){ return {ok:false,msg:NETMSG}; }); }
-  function recoverPassword(email){ return fetch(SB+'/auth/v1/recover?redirect_to='+encodeURIComponent(loginRedirect()+'?reset=1'),{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email})}).then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ if(r.ok) return {ok:true}; var e=authMsg(d,'Could not send the link. Please try again later.'); return {ok:false,code:e.code,msg:e.msg}; }); }).catch(function(){ return {ok:false,msg:NETMSG}; }); }
+  function recoverPassword(email){ return fetch(SB+'/auth/v1/recover?redirect_to='+encodeURIComponent(loginRedirect()+(loginRedirect().indexOf('?')>=0?'&':'?')+'reset=1'),{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email})}).then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ if(r.ok) return {ok:true}; var e=authMsg(d,'Could not send the link. Please try again later.'); return {ok:false,code:e.code,msg:e.msg}; }); }).catch(function(){ return {ok:false,msg:NETMSG}; }); }
   function updatePassword(token,password){ return fetch(SB+'/auth/v1/user',{method:'PUT',headers:{'apikey':KEY,'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({password:password})}).then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ if(r.ok) return {ok:true}; var e=authMsg(d,'Could not change the password. The link may have expired.'); return {ok:false,code:e.code,msg:e.msg}; }); }).catch(function(){ return {ok:false,msg:NETMSG}; }); }
   function signInPassword(email,password){return fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password})}).then(function(r){return r.json().catch(function(){return {};}).then(function(d){if(r.ok&&adopt(d))return{ok:true};var e=authMsg(d,'පිවිසීමට නොහැකි විය. නැවත උත්සාහ කරන්න.');return{ok:false,code:e.code,notConfirmed:!!e.notConfirmed,msg:e.msg};});}).catch(function(){return{ok:false,msg:NETMSG};});}
   function signUpPassword(email,password,name,birthday){return fetch(SB+'/auth/v1/signup?redirect_to='+encodeURIComponent(loginRedirect()),{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password,data:{full_name:name||'',birthday:birthday||''}})}).then(function(r){return r.json().then(function(d){if(r.ok&&d.access_token&&adopt(d))return{ok:true};var u=(d&&d.user)||d;if(r.ok&&u&&Array.isArray(u.identities)&&u.identities.length===0)return{ok:false,exists:true,msg:'An account already exists for this email. Please sign in. Forgot your password? Tap Forgot password?'};if(r.ok)return{ok:true,confirm:true};var e=authMsg(d,'ගිණුම ආරම්භ කිරීමට නොහැකි විය.');return{ok:false,code:e.code,exists:!!e.exists,msg:e.msg};});}).catch(function(){return{ok:false,msg:NETMSG};});}
@@ -444,7 +444,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
     document.getElementById('wk-or').textContent=en?'or':'හෝ';
     if(mode==='forgot'){
       document.getElementById('wk-toggle').innerHTML='<a id="wk-switch2">Back to sign in</a>';
-      var swf=document.getElementById('wk-switch2'); if(swf) swf.onclick=function(){location.href='login.html';};
+      var swf=document.getElementById('wk-switch2'); if(swf) swf.onclick=function(){location.href='login.html'+(function(){var n=new URLSearchParams(location.search).get('next');return n?'?next='+encodeURIComponent(n):'';})();};
     } else if(mode!=='reset'){
       document.getElementById('wk-toggle').innerHTML=(mode==='in')
         ?(en?'No account yet? <a id="wk-switch2">Create account</a>':'ගිණුමක් නැද්ද? <a id="wk-switch2">ගිණුමක් ආරම්භ කරන්න</a>')
@@ -459,7 +459,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
     applyFormLang();
   };
   document.getElementById('wk-switch').onclick=wkToggle;
-  document.getElementById('wk-forgot').onclick=function(){location.href='login.html?forgot=1';};
+  document.getElementById('wk-forgot').onclick=function(){location.href='login.html?forgot=1'+(function(){var n=new URLSearchParams(location.search).get('next');return n?'&next='+encodeURIComponent(n):'';})();};
   function safeNext2(){
     var n=new URLSearchParams(location.search).get('next')||'';
     if(n && n.indexOf('://')<0 && /^(reading|dashboard|index|chart|tools|tatkala|articles|contact|privacy|method|dasha|houses|lagnas|nakath|navamsa|porondam|rahu-ketu|sade-sati|gochara)\.html([?#].*)?$/.test(n)) return n;
@@ -490,8 +490,8 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
           msg.style.color='#1a7a2e';msg.innerHTML='✓ Reset link sent to <b></b>.<br>Open the link in that email to set a new password. Check spam if you do not see it.';
           msg.querySelector('b').textContent=email;
           document.getElementById('wk-toggle').innerHTML='<a id="wk-change-email">Use a different email</a> · <a id="wk-switch2">Back to sign in</a>';
-          document.getElementById('wk-change-email').onclick=function(){location.href='login.html?forgot=1';};
-          document.getElementById('wk-switch2').onclick=function(){location.href='login.html';};
+          document.getElementById('wk-change-email').onclick=function(){location.href='login.html?forgot=1'+(function(){var n=new URLSearchParams(location.search).get('next');return n?'&next='+encodeURIComponent(n):'';})();};
+          document.getElementById('wk-switch2').onclick=function(){location.href='login.html'+(function(){var n=new URLSearchParams(location.search).get('next');return n?'?next='+encodeURIComponent(n):'';})();};
         }
         else{msg.style.color='#b00020';msg.textContent=r.msg;}
       });

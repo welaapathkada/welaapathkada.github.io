@@ -764,8 +764,26 @@ if (typeof module !== 'undefined') module.exports = { computeChart, dashaTimelin
     }
     return Promise.resolve();
   })();
+  /* Return target after sign-in from the wall. On index the birth details live
+     only in the form (not the URL), so build the deep-reading URL from the
+     form; otherwise sign-in would land back on a bare home page with the
+     reading lost (Dilshan 2026-12-13). */
+  function returnTarget(){
+    try{
+      if(/(^|\/)index\.html$/.test(location.pathname)||location.pathname.endsWith('/')){
+        var dv=document.getElementById('f-date').value, tv=document.getElementById('f-time').value;
+        var place=(typeof currentPlace==='function')?currentPlace():null;
+        if(dv&&tv&&place){
+          var nm=document.getElementById('f-name').value;
+          var lg='si'; try{ lg=(typeof LANG!=='undefined'&&LANG==='en')?'en':'si'; }catch(e){}
+          return 'reading.html?v=2&d='+dv+'&t='+tv+'&la='+place[2]+'&lo='+place[3]+'&pl='+encodeURIComponent(place[1])+(nm?'&n='+encodeURIComponent(nm):'')+'&lang='+lg;
+        }
+      }
+    }catch(e){}
+    return (location.pathname.split('/').pop()||'index.html')+location.search;
+  }
   function signIn(provider){
-    var redir=location.href.split('#')[0];
+    var redir=location.origin+location.pathname.replace(/[^/]*$/,'')+returnTarget();
     location.href=SB+'/auth/v1/authorize?provider='+encodeURIComponent(provider||'google')+'&redirect_to='+encodeURIComponent(redir);
   }
   function signOut(){ var s=load(); if(s&&s.access_token){ try{ fetch(SB+'/auth/v1/logout',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token},keepalive:true}).catch(function(){}); }catch(e){} } save(null); location.replace('login.html'); }
@@ -778,7 +796,7 @@ if (typeof module !== 'undefined') module.exports = { computeChart, dashaTimelin
   var WKDIA='<svg class="wk-dia" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z" fill="#e6c65c"/></svg>';
   function wallHTML(lang){
     var si=false; /* login/privacy always English (Dilshan 2026-12-12) */
-    var emailHref=(/login\.html$/.test(location.pathname)?'#wk-form':'login.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search));
+    var emailHref=(/login\.html$/.test(location.pathname)?'#wk-form':'login.html?next='+encodeURIComponent(returnTarget()));
     return '<div class="wk-wall"><img class="wk-ring" src="wheel-light.jpg" alt=""><div class="wk-wall-bg"></div><div class="wk-card">'
       +'<p style="text-align:center;margin:0"><span class="wk-locktag">\uD83D\uDD12 Locked</span></p>'
       +'<h2>Your deep reading is locked</h2>'
