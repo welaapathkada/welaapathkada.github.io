@@ -482,7 +482,15 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
       go.disabled=true; msg.style.color='#555'; msg.textContent='Please wait...';
       WKAuth.recoverPassword(email).then(function(r){
         go.disabled=false;
-        if(r.ok){msg.style.color='#1a7a2e';msg.textContent='If an account exists for that email, a password reset link will be sent to it. Open the link in the email to set a new password.';}
+        if(r.ok){
+          document.getElementById('wk-email-lab').style.display='none';document.getElementById('wk-email').style.display='none';
+          document.getElementById('wk-go').style.display='none';
+          msg.style.color='#1a7a2e';msg.innerHTML='✓ Reset link sent to <b></b>.<br>Open the link in that email to set a new password. Check spam if you do not see it.';
+          msg.querySelector('b').textContent=email;
+          document.getElementById('wk-toggle').innerHTML='<a id="wk-change-email">Use a different email</a> · <a id="wk-switch2">Back to sign in</a>';
+          document.getElementById('wk-change-email').onclick=function(){location.href='login.html?forgot=1';};
+          document.getElementById('wk-switch2').onclick=function(){location.href='login.html';};
+        }
         else{msg.style.color='#b00020';msg.textContent=r.msg;}
       });
       return;
