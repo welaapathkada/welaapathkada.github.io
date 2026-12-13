@@ -236,7 +236,7 @@ h2{color:#7a5806}
 input,select,textarea{box-sizing:border-box;max-width:100%}
 .trow input,.trow select{width:100%}
 .et-wrap{max-width:100%}.et-wrap select{flex:1 1 0!important;min-width:0!important;width:auto!important}
-</style><meta name="theme-color" content="#ffffff"><style id="wk-os-audit-v1">html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{-webkit-tap-highlight-color:rgba(176,141,87,.25)}#wk-burger{min-width:44px;min-height:44px}.topbar .langbar button{min-height:36px;padding:8px 10px}#wk-signin{padding:8px 2px;margin-top:-8px}@media(min-width:900px){#wk-signin{display:none!important}}:focus-visible{outline:2px solid #b08d57;outline-offset:2px}</style></head>
+</style><meta name="theme-color" content="#ffffff"><style id="wk-os-audit-v1">html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{-webkit-tap-highlight-color:rgba(176,141,87,.25)}#wk-burger{min-width:44px;min-height:44px}.topbar .langbar button{min-height:36px;padding:8px 10px}#wk-signin{padding:8px 2px;margin-top:-8px}@media(min-width:900px){#wk-signin{display:none!important}}:focus-visible{outline:2px solid #b08d57;outline-offset:2px}</style><style id="wk-clip-v1">html{scroll-padding-top:128px}figure,h2,h3{scroll-margin-top:128px}</style></head>
 <body>
 <div class="topbar">
 <a href="index.html" class="wmlink" aria-label="Welapathkada — Home"><img class="wm" src="logo-horizontal-scorpion3.png" alt="Welapathkada"></a>
@@ -440,10 +440,10 @@ function nakOf(lon){var span=360/27;var i=Math.floor(lon/span)%27;var pada=Math.
 function nakName(i){return LANG==='en'?NAK_EN[i]:NAK[i];}
 function d9sign(lon){var s=Math.floor(lon/30),part=Math.floor((lon%30)/(30/9));var start=[0,9,6,3][s%4];return (start+part)%12;}
 function fmtDate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-var SLOTS=[{s:10,x:54,y:22,dx:10,dy:14},{s:11,x:24,y:66,dx:-4,dy:14},{s:9,x:150,y:24,dx:0,dy:14},{s:8,x:246,y:22,dx:-10,dy:14},{s:7,x:268,y:58,dx:4,dy:14},{s:0,x:50,y:140,dx:0,dy:14},{s:6,x:250,y:140,dx:0,dy:14},{s:1,x:24,y:232,dx:-4,dy:14},{s:2,x:70,y:294,dx:-10,dy:-14},{s:3,x:150,y:294,dx:0,dy:-14},{s:5,x:270,y:232,dx:-9,dy:13},{s:4,x:232,y:294,dx:10,dy:-14}];
+var SLOTS=[{s:10,x:54,y:26,dx:10,dy:14},{s:11,x:31,y:66,dx:-4,dy:14},{s:9,x:150,y:27,dx:0,dy:14},{s:8,x:246,y:26,dx:-10,dy:14},{s:7,x:261,y:58,dx:4,dy:14},{s:0,x:50,y:140,dx:0,dy:14},{s:6,x:250,y:140,dx:0,dy:14},{s:1,x:31,y:232,dx:-4,dy:14},{s:2,x:70,y:289,dx:-10,dy:-14},{s:3,x:150,y:289,dx:0,dy:-14},{s:5,x:263,y:232,dx:-9,dy:13},{s:4,x:232,y:289,dx:10,dy:-14}];
 var NUMPOS={10:[86,21],11:[13,40],9:[114,23],8:[208,21],7:[288,40],0:[15,118],6:[208,118],1:[17,217],2:[86,281],3:[114,223],5:[281,217],4:[208,281]};
 function chartSVG(map,lagS,centerTop,centerBot){
-  var g='<svg viewBox="0 0 300 300" style="width:100%;max-width:350px;display:block;margin:10px auto 4px" font-family="inherit">';
+  var g='<svg viewBox="-8 -8 316 316" style="width:100%;max-width:350px;display:block;margin:10px auto 4px" font-family="inherit">';
   g+='<g stroke="#b8860b" stroke-width="1.4"><line x1="0" y1="0" x2="100" y2="100"/><line x1="300" y1="0" x2="200" y2="100"/><line x1="300" y1="300" x2="200" y2="200"/><line x1="0" y1="300" x2="100" y2="200"/><line x1="100" y1="0" x2="100" y2="300"/><line x1="200" y1="0" x2="200" y2="300"/><line x1="0" y1="100" x2="300" y2="100"/><line x1="0" y1="200" x2="300" y2="200"/><rect x="0.7" y="0.7" width="298.6" height="298.6" fill="none"/></g>';
   g+='<rect x="100" y="100" width="100" height="100" fill="#ffffff"/>';
   SLOTS.forEach(function(sl){
@@ -454,8 +454,14 @@ function chartSVG(map,lagS,centerTop,centerBot){
       g+='<text x="'+(sl.x+sl.dx*i)+'" y="'+(sl.y+sl.dy*i)+'" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d2536">'+it+'</text>';
     });
   });
-  g+='<text x="150" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#7c5c05">'+centerTop+'</text>';
-  g+='<text x="150" y="166" text-anchor="middle" font-size="11.5" fill="#7c5c05">'+centerBot+'</text></svg>';
+  var _w=centerTop.split(' '),_l1=centerTop,_l2='';
+  if(centerTop.length>11&&_w.length>1){var _h=Math.ceil(_w.length/2);_l1=_w.slice(0,_h).join(' ');_l2=_w.slice(_h).join(' ');}
+  if(_l2){g+='<text x="150" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#7c5c05">'+_l1+'</text>';
+  g+='<text x="150" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#7c5c05">'+_l2+'</text>';
+  if(centerBot)g+='<text x="150" y="174" text-anchor="middle" font-size="11.5" fill="#7c5c05">'+centerBot+'</text>';}
+  else{g+='<text x="150" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#7c5c05">'+_l1+'</text>';
+  g+='<text x="150" y="166" text-anchor="middle" font-size="11.5" fill="#7c5c05">'+centerBot+'</text>';}
+  g+='</svg>';
   return g;
 }
 (function(){var sel=document.getElementById('bc-place');var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න';sel.appendChild(ph);HOSPITALS.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent=h[0]+' — '+h[2];sel.appendChild(o);});sel.value='';})();
