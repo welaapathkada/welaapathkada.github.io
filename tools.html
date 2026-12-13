@@ -554,7 +554,7 @@ var D60_SHORT={Sun:'රවි',Moon:'සඳු',Mars:'කුජ',Mercury:'බු
 var SLOTS60=[{s:10,x:54,y:22,dx:10,dy:14},{s:11,x:24,y:66,dx:-4,dy:14},{s:9,x:150,y:24,dx:0,dy:14},{s:8,x:246,y:22,dx:-10,dy:14},{s:7,x:274,y:58,dx:5,dy:14},{s:0,x:50,y:140,dx:0,dy:14},{s:6,x:250,y:140,dx:0,dy:14},{s:1,x:24,y:232,dx:-4,dy:14},{s:2,x:70,y:294,dx:-10,dy:-14},{s:3,x:150,y:294,dx:0,dy:-14},{s:5,x:282,y:232,dx:-9,dy:13},{s:4,x:232,y:294,dx:10,dy:-14}];
 var NUMPOS60={10:[86,21],11:[13,40],9:[114,23],8:[208,21],7:[288,40],0:[15,118],6:[208,118],1:[17,217],2:[86,281],3:[114,223],5:[281,217],4:[208,281]};
 function chart60(map,lagS){var g='<svg viewBox="0 0 300 300" style="width:100%;max-width:340px;display:block;margin:14px auto" font-family="inherit">';g+='<g stroke="#b8860b" stroke-width="1.4"><line x1="0" y1="0" x2="100" y2="100"/><line x1="300" y1="0" x2="200" y2="100"/><line x1="300" y1="300" x2="200" y2="200"/><line x1="0" y1="300" x2="100" y2="200"/><line x1="100" y1="0" x2="100" y2="300"/><line x1="200" y1="0" x2="200" y2="300"/><line x1="0" y1="100" x2="300" y2="100"/><line x1="0" y1="200" x2="300" y2="200"/><rect x="0.7" y="0.7" width="298.6" height="298.6" fill="none"/></g>';g+='<rect x="100" y="100" width="100" height="100" fill="#ffffff"/>';
-SLOTS60.forEach(function(sl){var pls=(map[sl.s]||[]);var np=NUMPOS60[sl.s];g+='<text x="'+np[0]+'" y="'+np[1]+'" text-anchor="middle" font-size="9" fill="#9a7206">'+(sl.s+1)+'</text>';if(sl.s===lagS)g+='<text x="'+np[0]+'" y="'+(np[1]+11)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#b03a37">'+(LANG==='en'?'Asc':'ලග්')+'</text>';pls.forEach(function(k,i){g+='<text x="'+(sl.x+sl.dx*i)+'" y="'+(sl.y+sl.dy*i)+'" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d2536">'+(LANG==='en'?k.slice(0,2):D60_SHORT[k])+'</text>';});});
+SLOTS60.forEach(function(sl){var ds=(lagS+((sl.s-9+12)%12))%12;var pls=(map[ds]||[]);var np=NUMPOS60[sl.s];g+='<text x="'+np[0]+'" y="'+np[1]+'" text-anchor="middle" font-size="9" fill="#9a7206">'+(ds+1)+'</text>';if(ds===lagS)g+='<text x="'+np[0]+'" y="'+(np[1]+11)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#b03a37">'+(LANG==='en'?'Asc':'ලග්')+'</text>';pls.forEach(function(k,i){g+='<text x="'+(sl.x+sl.dx*i)+'" y="'+(sl.y+sl.dy*i)+'" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d2536">'+(LANG==='en'?k.slice(0,2):D60_SHORT[k])+'</text>';});});
 g+='<text x="150" y="146" text-anchor="middle" font-size="13" fill="#7c5c05">'+(lagS+1)+'</text>';g+='<text x="150" y="168" text-anchor="middle" font-size="11.5" fill="#7c5c05">'+(LANG==='en'?SIGN_EN[lagS]+' Lagna':SIGN_SI[lagS]+' ලග්නය')+'</text></svg>';return g;}
 (function(){var sel=document.getElementById('d60-place');var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න / Choose birth place';sel.appendChild(ph);HOSPITALS.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent=h[0]+' — '+h[2];sel.appendChild(o);});sel.value='';})();
 document.getElementById('d60-go').addEventListener('click',function(){
@@ -849,7 +849,7 @@ document.getElementById('houses-go').addEventListener('click',function(){
 </script>
 
 
-<script src="wk-pdf.js?v=18"></script>
+<script src="wk-pdf.js?v=19"></script>
 <script>
 (function(){
   function printArea(el,land){

@@ -144,7 +144,7 @@ p.txt{margin:8px 0}
 footer{text-align:center;color:var(--muted);font-size:.85rem}
 /* ---------- Charts (unchanged presentation) ---------- */
 .charts{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
-.charts figure{flex:1 1 290px;max-width:350px;text-align:center;background:#ffffff;border-radius:12px;padding:12px}
+.charts figure{flex:1 1 330px;max-width:430px;text-align:center;background:#ffffff;border-radius:12px;padding:12px}
 .charts figcaption{font-weight:800;color:#8a6508;margin-bottom:8px;font-size:1.12rem;border-bottom:1.5px solid rgba(201,162,39,.55);padding-bottom:6px}
 .charts figure{scroll-margin-top:185px}
 .card{scroll-margin-top:170px}
@@ -197,6 +197,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem}
 .magic-line{font-family:'Noto Serif Sinhala',Georgia,serif;color:var(--gold3);font-size:1.5rem;margin:20px auto 6px;max-width:580px;line-height:1.55}
 .magic-sub{color:var(--muted);font-size:.98rem;max-width:560px;margin:0 auto}
 .magic-cta{display:inline-block;margin-top:16px;padding:13px 28px;border-radius:999px;background:linear-gradient(180deg,#e6c65c,#b8860b);color:#0a1120;font-weight:800;text-decoration:none;font-size:1.02rem}
+/* wk-chart-big-v1 */
+@media (max-width:640px){.charts{flex-direction:column;align-items:center}.charts figure{width:100%;max-width:min(96vw,430px);padding:8px}}
 </style>
   <meta name="google-site-verification" content="hgvU8BIcbA2C1R5y5HWHZfHqHdLXvNVO9Di2_BKrm4Q" />
 <meta name="google-site-verification" content="CygjCvZTBfgzIUxdC9Y1VfqLW1Newbdjwlk5cG9dvHU" />
@@ -1236,7 +1238,7 @@ function render(L){
   for (const k in c.sid){ const s=navSign(c.sid[k]); (byNav[s]=byNav[s]||[]).push(k); }
   const navLag = navSign(c.lagna);
   const SGN_S = LANG==='si' ? ['මේෂ','වෘෂ','මිථු','කටක','සිංහ','කන්‍යා','තුලා','වෘෂ්','ධනු','මකර','කුම්භ','මීන'] : ['Ari','Tau','Gem','Can','Leo','Vir','Lib','Sco','Sag','Cap','Aqu','Pis'];
-  const PL_S = LANG==='si' ? {Sun:'රවි',Moon:'සඳු',Mars:'කුජ',Mercury:'බුධ',Jupiter:'ගුරු',Venus:'සිකු',Saturn:'සෙන',Rahu:'රාහු',Ketu:'කේතු'} : {Sun:'Su',Moon:'Mo',Mars:'Ma',Mercury:'Me',Jupiter:'Ju',Venus:'Ve',Saturn:'Sa',Rahu:'Ra',Ketu:'Ke'};
+  const PL_S = LANG==='si' ? {Sun:'ර',Moon:'ච',Mars:'කු',Mercury:'බු',Jupiter:'ගු',Venus:'ශු',Saturn:'ශ',Rahu:'රා',Ketu:'කේ'} : {Sun:'Su',Moon:'Mo',Mars:'Ma',Mercury:'Me',Jupiter:'Ju',Venus:'Ve',Saturn:'Sa',Rahu:'Ra',Ketu:'Ke'};
   const SLOTS = [
     {s:10,x:54,y:22,dx:10,dy:14},{s:11,x:24,y:66,dx:-4,dy:14},
     {s:9,x:150,y:24,dx:0,dy:14},{s:8,x:246,y:22,dx:-10,dy:14},{s:7,x:274,y:58,dx:5,dy:14},
@@ -1245,26 +1247,53 @@ function render(L){
     {s:3,x:150,y:294,dx:0,dy:-14},{s:5,x:282,y:232,dx:-9,dy:13},{s:4,x:232,y:294,dx:10,dy:-14}
   ];
   const NUMPOS = {10:[86,21],11:[13,40],9:[114,23],8:[208,21],7:[288,40],0:[15,118],6:[208,118],1:[17,217],2:[86,281],3:[114,223],5:[281,217],4:[208,281]};
-  function chartSVG(map, lagS, centerTxt, ctrLabel){
-    let g='<svg viewBox="0 0 300 300">';
+  const PCOL={Sun:'#d35400',Moon:'#2456a6',Mars:'#c0392b',Mercury:'#1e7d32',Jupiter:'#b8860b',Venus:'#a8327a',Saturn:'#1d3557',Rahu:'#6d4c41',Ketu:'#616161'};
+  const ARPOS={10:[14,15,'start'],11:[6,92,'start'],9:[102,15,'start'],8:[294,15,'end'],7:[294,92,'end'],0:[6,192,'start'],6:[294,192,'end'],1:[6,296,'start',-13],2:[14,296,'start',-13],3:[102,296,'start',-13],5:[294,296,'end',-13],4:[294,296,'end',-13]};
+  const LORDS2=['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
+  function arudhaOverlay(lagSign,signOfMap){
+    const m={};
+    for(let hh=1;hh<=12;hh++){
+      const hs=(lagSign+hh-1)%12,lordSign=signOfMap[LORDS2[hs]];
+      let pada=(lordSign+((lordSign-hs)%12+12)%12)%12;
+      if(pada===hs||pada===(hs+6)%12)pada=(pada+9)%12;
+      const label=hh===1?'AL':hh===12?'UL':'A'+hh;
+      (m[pada]=m[pada]||[]).push(label);
+    }
+    return m;
+  }
+  function dmsColon(x){const d=Math.floor(x),m=Math.floor((x-d)*60),sec=Math.floor(((x-d)*60-m)*60);return (d<10?'0':'')+d+':'+(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;}
+  function chartSVG(map, lagS, degTxt, signTxt, arMap){
+    let g='<svg viewBox="-8 -8 316 316">';
     g+='<line x1="0" y1="0" x2="100" y2="100"/><line x1="300" y1="0" x2="200" y2="100"/><line x1="300" y1="300" x2="200" y2="200"/><line x1="0" y1="300" x2="100" y2="200"/>';
     g+='<line x1="100" y1="0" x2="100" y2="300"/><line x1="200" y1="0" x2="200" y2="300"/><line x1="0" y1="100" x2="300" y2="100"/><line x1="0" y1="200" x2="300" y2="200"/>';
     g+='<rect x="100" y="100" width="100" height="100" fill="#ffffff"/>';
+    const EXC={Sun:0,Moon:1,Mars:9,Mercury:5,Jupiter:3,Venus:11,Saturn:6};
     for (const sl of SLOTS){
-      const pls=(map[sl.s]||[]).map(k=>PL_S[k]);
-      let t='';
+      const ds=(lagS+((sl.s-9+12)%12))%12; /* Jyotish style: lagna sign at top, signs increase counterclockwise */
       const np=NUMPOS[sl.s];
-      t+='<text class="num" x="'+np[0]+'" y="'+np[1]+'" text-anchor="middle">'+(sl.s+1)+'</text>';
-      pls.forEach((p,i)=>{ t+='<text class="plt" x="'+(sl.x+sl.dx*i)+'" y="'+(sl.y+sl.dy*i)+'" text-anchor="middle">'+p+'</text>'; });
-      g+=t;
+      g+='<text x="'+np[0]+'" y="'+np[1]+'" text-anchor="middle" font-size="11.5" style="fill:'+(ds===lagS?'#c0392b':'#9a9a9a')+'"'+(ds===lagS?' font-weight="700"':'')+'>'+(ds+1)+'</text>';
+      const ars=(arMap&&arMap[ds])||[];
+      if(ars.length){const ap=ARPOS[sl.s];
+        ars.forEach(function(a,i){g+='<text x="'+ap[0]+'" y="'+(ap[1]+i*(ap[3]||13))+'" text-anchor="'+ap[2]+'" font-size="11" style="fill:#8a8a8a">'+a+'</text>';});}
+      (map[ds]||[]).forEach(function(k,i){
+        let mark='',mc='#c0392b';
+        if(EXC[k]!==undefined&&(EXC[k]+6)%12===ds)mark='*';
+        else if(EXC[k]!==undefined&&EXC[k]===ds){mark='+';mc='#1e7d32';}
+        if(k==='Rahu'||k==='Ketu')mark+=(LANG==='si'?'ව':'R');
+        g+='<text x="'+(sl.x+sl.dx*i*1.6)+'" y="'+(sl.y+sl.dy*i*1.25)+'" text-anchor="middle" font-size="19" font-weight="700" style="fill:'+PCOL[k]+'">'+PL_S[k]
+          +(mark?'<tspan font-size="12" style="fill:'+mc+'" dy="-6">'+mark+'</tspan>':'')+'</text>';
+      });
     }
-    var _w=ctrLabel.split(' '),_h=Math.ceil(_w.length/2),_l1=_w.slice(0,_h).join(' '),_l2=_w.slice(_h).join(' ');
-    g+='<text class="ctr" x="150" y="142" text-anchor="middle">'+centerTxt+'</text><text class="lgm" x="150" y="166" text-anchor="middle">'+_l1+'</text>'+(_l2?'<text class="lgm" x="150" y="184" text-anchor="middle">'+_l2+'</text>':'')+'</svg>';
+    g+='<text x="150" y="138" text-anchor="middle" font-size="20" font-weight="700" style="fill:#1d2536">'+degTxt+'</text>';
+    g+='<rect x="106" y="148" width="88" height="32" rx="7" style="fill:#0b7ea4;stroke:none"/>';
+    g+='<text x="150" y="170" text-anchor="middle" font-size="17" font-weight="700" style="fill:#ffffff">'+signTxt+'</text></svg>';
     return g;
   }
+  const _signOf1={},_signOf9={};
+  for(const k in c.sid){_signOf1[k]=Math.floor(c.sid[k]/30);_signOf9[k]=navSign(c.sid[k]);}
   document.getElementById('chart').innerHTML = '<div class="charts">'
-    + '<figure><figcaption>'+u.lc+'</figcaption>'+chartSVG(bySign, lagSign, lagSign+1, LANG==='si' ? SGN_S[lagSign]+' ලග්නය' : signs[lagSign]+' Lagna')+'</figure>'
-    + '<figure><figcaption>'+u.nc+'</figcaption>'+chartSVG(byNav, navLag, navLag+1, LANG==='si' ? SGN_S[navLag]+' නවාංශකය' : signs[navLag]+' Navamsa')+'</figure></div>';
+    + '<figure><figcaption>'+u.lc+'</figcaption>'+chartSVG(bySign, lagSign, dmsColon(c.lagna%30), signs[lagSign], arudhaOverlay(lagSign,_signOf1))+'</figure>'
+    + '<figure><figcaption>'+u.nc+'</figcaption>'+chartSVG(byNav, navLag, dmsColon((c.lagna%30)%(30/9)), signs[navLag], arudhaOverlay(navLag,_signOf9))+'</figure></div>';
   document.getElementById('summary').innerHTML =
     '<div>'+u.lagna+'<br><b>'+signs[lagSign]+'</b></div><div>'+u.rashi+'<br><b>'+signs[moonS]+'</b></div>'+
     '<div>'+u.nak+'<br><b>'+NK()[dt.nakIdx]+'</b> — '+u.pada+' '+nakPada+'</div><div>'+u.bdasha+'<br><b>'+pn[dt.lord]+'</b></div>';

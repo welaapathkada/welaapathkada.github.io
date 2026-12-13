@@ -110,7 +110,7 @@ table.eph td:first-child{font-weight:700;text-align:center}
 .kv div{display:flex;justify-content:space-between;gap:12px;padding:7px 2px;border-bottom:1px dotted rgba(184,134,11,.45);font-size:.97rem}
 .kv span{color:var(--muted)}
 .kv b{color:var(--text);text-align:right}
-.charts2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.charts2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.charts2 svg{max-width:430px!important;width:100%}.charts2 figcaption{font-size:1.15rem}
 .charts2 figure{margin:0;text-align:center}
 .charts2 figcaption{font-family:'Noto Serif Sinhala',serif;color:var(--gold3);font-weight:700;margin-top:2px}
 .hada .foot-note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:20px;line-height:1.8}
@@ -118,8 +118,8 @@ table.eph td:first-child{font-weight:700;text-align:center}
 .sheetbtns a,.sheetbtns button{padding:11px 24px;border-radius:999px;font-weight:800;font-family:inherit;font-size:.98rem;cursor:pointer;text-decoration:none}
 .btn-gold{border:none;background:linear-gradient(180deg,#e6c65c,#b8860b);color:#0a1120}
 .btn-line{border:1.5px solid var(--gold);background:transparent;color:var(--gold2)}
-@media (max-width:640px){.hada table{font-size:.86rem}.hada th,.hada td{padding:7px 5px}}
-@media (max-width:480px){.hada table{font-size:.78rem}.hada th,.hada td{padding:5px 2px}.kv{grid-template-columns:1fr}.charts2{grid-template-columns:1fr}.hada{padding:24px 14px 20px}}
+@media (max-width:640px){.hada table{font-size:.86rem}.hada th,.hada td{padding:7px 5px}.charts2{grid-template-columns:1fr;gap:18px}.charts2 figure{width:100%}.charts2 svg{max-width:min(96vw,430px)!important}.wrap{padding-left:8px;padding-right:8px}.hada{padding-left:6px;padding-right:6px}}
+@media (max-width:480px){.hada table{font-size:.78rem}.hada th,.hada td{padding:5px 2px}.kv{grid-template-columns:1fr}.charts2{grid-template-columns:1fr;gap:18px}.hada{padding:24px 10px 20px}}
 @media print{.topbar,.band,.no-print,.foot-wrap{display:none!important}body{background:#fff}.wrap{max-width:none;padding:0}.hada{box-shadow:none;margin:0}}
 </style>
 <!-- home-birth v1 -->
@@ -459,9 +459,10 @@ function chartSVG(map,lagS,centerTop,centerBot){
   g+='<g stroke="#b8860b" stroke-width="1.4"><line x1="0" y1="0" x2="100" y2="100"/><line x1="300" y1="0" x2="200" y2="100"/><line x1="300" y1="300" x2="200" y2="200"/><line x1="0" y1="300" x2="100" y2="200"/><line x1="100" y1="0" x2="100" y2="300"/><line x1="200" y1="0" x2="200" y2="300"/><line x1="0" y1="100" x2="300" y2="100"/><line x1="0" y1="200" x2="300" y2="200"/><rect x="0.7" y="0.7" width="298.6" height="298.6" fill="none"/></g>';
   g+='<rect x="100" y="100" width="100" height="100" fill="#ffffff"/>';
   SLOTS.forEach(function(sl){
-    var pls=(map[sl.s]||[]),np=NUMPOS[sl.s];
-    g+='<text x="'+np[0]+'" y="'+np[1]+'" text-anchor="middle" font-size="9" fill="#9a7206">'+(sl.s+1)+'</text>';
-    if(sl.s===lagS)g+='<text x="'+np[0]+'" y="'+(np[1]+11)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#b03a37">'+L('ලග්','Asc')+'</text>';
+    var ds=(lagS+((sl.s-9+12)%12))%12; /* Jyotish style: lagna sign at top, signs increase counterclockwise */
+    var pls=(map[ds]||[]),np=NUMPOS[sl.s];
+    g+='<text x="'+np[0]+'" y="'+np[1]+'" text-anchor="middle" font-size="9" fill="#9a7206">'+(ds+1)+'</text>';
+    if(ds===lagS)g+='<text x="'+np[0]+'" y="'+(np[1]+11)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#b03a37">'+L('ලග්','Asc')+'</text>';
     pls.forEach(function(it,i){
       g+='<text x="'+(sl.x+sl.dx*i)+'" y="'+(sl.y+sl.dy*i)+'" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d2536">'+it+'</text>';
     });
@@ -473,6 +474,48 @@ function chartSVG(map,lagS,centerTop,centerBot){
   if(centerBot)g+='<text x="150" y="174" text-anchor="middle" font-size="11.5" fill="#7c5c05">'+centerBot+'</text>';}
   else{g+='<text x="150" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#7c5c05">'+_l1+'</text>';
   g+='<text x="150" y="166" text-anchor="middle" font-size="11.5" fill="#7c5c05">'+centerBot+'</text>';}
+  g+='</svg>';
+  return g;
+}
+
+/* Jyotish-App style main charts (Dilshan 2026-12-13): centre degree + sign pill, arudha labels, coloured abbreviations */
+var ABBR={Sun:'ර',Moon:'ච',Mars:'කු',Mercury:'බු',Jupiter:'ගු',Venus:'ශු',Saturn:'ශ',Rahu:'රා',Ketu:'කේ'};
+var PCOL={Sun:'#d35400',Moon:'#2456a6',Mars:'#c0392b',Mercury:'#1e7d32',Jupiter:'#b8860b',Venus:'#a8327a',Saturn:'#1d3557',Rahu:'#6d4c41',Ketu:'#616161'};
+var ARPOS={10:[14,15,'start'],11:[6,92,'start'],9:[102,15,'start'],8:[294,15,'end'],7:[294,92,'end'],0:[6,192,'start'],6:[294,192,'end'],1:[6,296,'start',-13],2:[14,296,'start',-13],3:[102,296,'start',-13],5:[294,296,'end',-13],4:[294,296,'end',-13]};
+
+var LORDS2=['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
+function arudha2(houseSign,signOf){var lord=LORDS2[houseSign],lordSign=signOf[lord];var dist=((lordSign-houseSign)%12+12)%12;var pada=(lordSign+dist)%12;if(pada===houseSign||pada===(houseSign+6)%12)pada=(pada+9)%12;return pada;}
+function sunRise2(y,mo,da,lat,lonE,tz){function rad(x){return x*Math.PI/180;}function deg(x){return x*180/Math.PI;}
+  var N=Math.floor((Date.UTC(y,mo-1,da)-Date.UTC(y,0,0))/86400000);var lngHour=lonE/15;
+  var t=N+((6-lngHour)/24);var M=(0.9856*t)-3.289;
+  var L=M+(1.916*Math.sin(rad(M)))+(0.020*Math.sin(rad(2*M)))+282.634;L=((L%360)+360)%360;
+  var RA=deg(Math.atan(0.91764*Math.tan(rad(L))));RA=((RA%360)+360)%360;RA+=(Math.floor(L/90)*90-Math.floor(RA/90)*90);RA/=15;
+  var sinDec=0.39782*Math.sin(rad(L)),cosDec=Math.cos(Math.asin(sinDec));
+  var cosH=(Math.cos(rad(90.833))-(sinDec*Math.sin(rad(lat))))/(cosDec*Math.cos(rad(lat)));
+  if(cosH>1||cosH<-1)return null;
+  var H=360-deg(Math.acos(cosH));H/=15;var T=H+RA-(0.06571*t)-6.622;var UT=((T-lngHour)%24+24)%24;return (UT+tz)%24;}
+function dmsColon(x){var d=Math.floor(x),m=Math.floor((x-d)*60),sec=Math.floor(((x-d)*60-m)*60);return (d<10?'0':'')+d+':'+(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;}
+function mainChartSVG(items,lagS,degTxt,signTxt,arMap){
+  var g='<svg viewBox="-8 -8 316 316" style="width:100%;max-width:350px;display:block;margin:10px auto 4px" font-family="inherit">';
+  g+='<g stroke="#8a8a8a" stroke-width="1.2"><line x1="0" y1="0" x2="100" y2="100"/><line x1="300" y1="0" x2="200" y2="100"/><line x1="300" y1="300" x2="200" y2="200"/><line x1="0" y1="300" x2="100" y2="200"/><line x1="100" y1="0" x2="100" y2="300"/><line x1="200" y1="0" x2="200" y2="300"/><line x1="0" y1="100" x2="300" y2="100"/><line x1="0" y1="200" x2="300" y2="200"/><rect x="0.7" y="0.7" width="298.6" height="298.6" fill="none"/></g>';
+  g+='<rect x="100" y="100" width="100" height="100" fill="#ffffff"/>';
+  SLOTS.forEach(function(sl){
+    var ds=(lagS+((sl.s-9+12)%12))%12; /* Jyotish style: lagna sign at top, signs increase counterclockwise */
+    var np=NUMPOS[sl.s];
+    g+='<text x="'+np[0]+'" y="'+np[1]+'" text-anchor="middle" font-size="11.5" fill="'+(ds===lagS?'#c0392b':'#9a9a9a')+'"'+(ds===lagS?' font-weight="700"':'')+'>'+(ds+1)+'</text>';
+    var ars=(arMap&&arMap[ds])||[];
+    if(ars.length){var ap=ARPOS[sl.s];
+      ars.forEach(function(a,i){g+='<text x="'+ap[0]+'" y="'+(ap[1]+i*(ap[3]||13))+'" text-anchor="'+ap[2]+'" font-size="11" fill="#8a8a8a">'+a+'</text>';});}
+    var pls=items[ds]||[];
+    pls.forEach(function(it,i){
+      var x=sl.x+sl.dx*i*1.6,y=sl.y+sl.dy*i*1.25;
+      g+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="19" font-weight="700" fill="'+it.c+'">'+it.t
+        +(it.m?'<tspan font-size="12" fill="'+it.mc+'" dy="-6">'+it.m+'</tspan>':'')+'</text>';
+    });
+  });
+  g+='<text x="150" y="138" text-anchor="middle" font-size="20" font-weight="700" fill="#1d2536">'+degTxt+'</text>';
+  g+='<rect x="106" y="148" width="88" height="32" rx="7" fill="#0b7ea4"/>';
+  g+='<text x="150" y="170" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">'+signTxt+'</text>';
   g+='</svg>';
   return g;
 }
@@ -504,13 +547,57 @@ document.getElementById('bc-go').addEventListener('click',function(){
   function isRetro(k){if(['Sun','Moon','Rahu','Ketu'].indexOf(k)>=0)return false;var d=((c2.sid[k]-c.sid[k])%360+540)%360-180;return d<0;}
   // maps for charts
   var map1={},map9={};
+  var _EXC={Sun:0,Moon:1,Mars:9,Mercury:5,Jupiter:3,Venus:11,Saturn:6};
+  function chartItem(k,sg){
+    var mark='',mc='#c0392b';
+    if(_EXC[k]!==undefined&&(_EXC[k]+6)%12===sg){mark='*';}
+    else if(_EXC[k]!==undefined&&_EXC[k]===sg){mark='+';mc='#1e7d32';}
+    if(isRetro(k)||k==='Rahu'||k==='Ketu')mark+=(LANG==='en'?'R':'ව');
+    return {t:(LANG==='en'?k.slice(0,2):ABBR[k]),c:PCOL[k],m:mark,mc:mc};
+  }
   PLS.forEach(function(p){
     var lon=c.sid[p[0]],s=Math.floor(lon/30);
-    (map1[s]=map1[s]||[]).push((LANG==='en'?p[0].slice(0,2):SHORT[p[0]])+' '+Math.floor(lon%30)+'°'+(isRetro(p[0])?' ව':''));
+    (map1[s]=map1[s]||[]).push(chartItem(p[0],s));
     var s9=d9sign(lon);
-    (map9[s9]=map9[s9]||[]).push(LANG==='en'?p[0].slice(0,2):SHORT[p[0]]);
+    (map9[s9]=map9[s9]||[]).push(chartItem(p[0],s9));
   });
   var lag9=d9sign(c.lagna);
+  /* arudha overlays: A2-A12, AL, UL from existing arudha(); GL/HL sunrise-based; VL Jaimini */
+  function arudhaOverlay(lagSign,signOfMap){
+    var m={};
+    for(var hh=1;hh<=12;hh++){
+      var hs=(lagSign+hh-1)%12,pada=arudha2(hs,signOfMap);
+      var label=hh===1?'AL':hh===12?'UL':'A'+hh;
+      (m[pada]=m[pada]||[]).push(label);
+    }
+    return m;
+  }
+  var signOf1={Lagna:lagS},signOf9={Lagna:lag9};
+  PLS.forEach(function(p){signOf1[p[0]]=Math.floor(c.sid[p[0]]/30);signOf9[p[0]]=d9sign(c.sid[p[0]]);});
+  var ar1=arudhaOverlay(lagS,signOf1),ar9=arudhaOverlay(lag9,signOf9);
+  try{
+    var _rise=sunRise2(dp[0],dp[1],dp[2],h[3],h[4],tz);
+    if(_rise!=null){
+      var _elapsed=hour-_rise; if(_elapsed<0)_elapsed+=24;
+      var _sunRise=c.sid.Sun-(_elapsed*0.0411);
+      var _hl=((_sunRise+_elapsed*30)%360+360)%360;
+      var _gl=((_sunRise+_elapsed*2.5*30)%360+360)%360;
+      function _vl(lagSign,hlSign){
+        function cnt(sg){return (sg%2===0)?sg+1:12-sg;}
+        var a=cnt(lagSign),b=cnt(hlSign),r;
+        if((lagSign%2)===(hlSign%2))r=a+b;else r=Math.abs(a-b);
+        if(r>12)r-=12; if(r===0)r=12;
+        return (r%2===1)?r-1:12-r;
+      }
+      var _vlS=_vl(lagS,Math.floor(_hl/30));
+      (ar1[Math.floor(_gl/30)]=ar1[Math.floor(_gl/30)]||[]).push('GL');
+      (ar1[Math.floor(_hl/30)]=ar1[Math.floor(_hl/30)]||[]).push('HL');
+      (ar1[_vlS]=ar1[_vlS]||[]).push('VL');
+      (ar9[d9sign(_gl)]=ar9[d9sign(_gl)]||[]).push('GL');
+      (ar9[d9sign(_hl)]=ar9[d9sign(_hl)]||[]).push('HL');
+      (ar9[d9sign(_vlS*30+15)]=ar9[d9sign(_vlS*30+15)]||[]).push('VL');
+    }
+  }catch(e){}
   // dasha
   var tl=dashaTimeline(c.sid.Moon,birth),now=new Date();
   var bal=tl.periods[0];
@@ -550,8 +637,8 @@ document.getElementById('bc-go').addEventListener('click',function(){
     +'<div><span>'+L('කරණය','Karana')+'</span><b>'+karName+'</b></div>'
     +'<div><span>'+L('දශා ශේෂය','Dasha balance')+'</span><b>'+pn(bal.lord)+' — '+balY+L(' අවු. ','y ')+balM+L(' මාස ','m ')+balD+L(' දින','d')+'</b></div>'
     +'</div>'
-    +'<div class="charts2"><figure>'+chartSVG(map1,lagS,signName(lagS)+' '+L('ලග්නය','Lagna'),degMin(c.lagna))+'<figcaption>'+L('රාශි චක්‍රය','Rasi chart')+'</figcaption></figure>'
-    +'<figure>'+chartSVG(map9,lag9,signName(lag9)+' '+L('නවාංශක ලග්නය','Navamsa lagna'),'')+'<figcaption>'+L('නවාංශකය (D9)','Navamsa (D9)')+'</figcaption></figure></div>'
+    +'<div class="charts2"><figure>'+mainChartSVG(map1,lagS,dmsColon(c.lagna%30),signName(lagS),ar1)+'<figcaption>'+L('ලග්නය','Lagna')+'</figcaption></figure>'
+    +'<figure>'+mainChartSVG(map9,lag9,dmsColon((c.lagna%30)%(30/9)),signName(lag9),ar9)+'<figcaption>'+L('නවාංශකය','Navamsa')+'</figcaption></figure></div>'
     +'<h3>'+L('ග්‍රහ පිහිටුම්','Planetary positions')+'</h3>'
     +'<div class="tscroll"><table><tr><th>'+L('ග්‍රහයා','Planet')+'</th><th>'+L('රාශිය','Sign')+'</th><th>'+L('අංශක','Degree')+'</th><th>'+L('නැකත','Nakshatra')+'</th><th>'+L('පාදය','Pada')+'</th><th>'+L('භාවය','House')+'</th></tr>'
     +'<tr><td><b>'+L('ලග්නය','Lagna')+'</b></td><td>'+signName(lagS)+'</td><td class="num">'+degMin(c.lagna)+'</td><td>'+nakName(lagNak.i)+'</td><td class="num">'+lagNak.pada+'</td><td class="num">1</td></tr>'
@@ -678,7 +765,7 @@ if(LANG==='en')txLang(true);
 })();
 </script>
 
-<script src="wk-pdf.js?v=18"></script>
+<script src="wk-pdf.js?v=19"></script>
 <script>
 window.__printChart=function(btn,size){ if(typeof btn==='string'){size=btn;btn=null;}
   var pg=document.getElementById('page-size-style'); if(pg)pg.remove();
