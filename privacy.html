@@ -2,6 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- wk-ga4-v1: Google Analytics 4. The page address is sent WITHOUT its query string or hash, so birth details in a link (name/date/time/place, next=, auth hash) never reach analytics. Same clean path/referrer for GoatCounter. -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var clean=location.origin+location.pathname;var ref='';
+try{if(document.referrer){var r=new URL(document.referrer);ref=r.origin+r.pathname;}}catch(e){}
+window.goatcounter={path:location.pathname||'/',referrer:ref};
+gtag('set',{page_location:clean,page_path:location.pathname,page_referrer:ref});
+gtag('js',new Date());
+gtag('config','G-BCXVH0TD60',{page_location:clean,page_path:location.pathname,page_referrer:ref,allow_google_signals:false,allow_ad_personalization_signals:false});
+})();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BCXVH0TD60" referrerpolicy="strict-origin-when-cross-origin"></script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy · Welapathkada</title>
 <meta property="og:type" content="website">
@@ -186,6 +200,9 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <p class="txt tx-en">If you send a message from the contact page, that message arrives in our email inbox.</p>
 <h2><span class="tx-si">Reviews</span><span class="tx-en">Reviews</span></h2>
 <p class="txt tx-en">If you publish a review, your rating, review text and display name (or Anonymous, if you choose it) are shown publicly on the site. Your email address is never shown with a review. You can delete your own review from your page.</p>
+
+<h2><span class="tx-si">Visitor statistics</span><span class="tx-en">Visitor statistics</span></h2>
+<p class="txt tx-en">We count visits and page views with Google Analytics and GoatCounter so we can see which pages people use. Google Analytics uses cookies. Before anything is sent to analytics, we remove the part of the page address after the "?" — so birth details carried in a link are not sent to Google Analytics or GoatCounter.</p>
 
 <h2><span class="tx-si">ප්‍රශ්න තිබේ නම්</span><span class="tx-en">Questions</span></h2>
 <p class="txt tx-si">මේ ගැන ප්‍රශ්නයක් තිබේ නම් <a href="contact.html">සම්බන්ධ වීමේ පිටුවෙන්</a> ලියන්න.</p>
