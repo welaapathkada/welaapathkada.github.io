@@ -203,7 +203,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 </head>
 <body>
 <div class="topbar">
-<a href="index.html" class="wmlink" aria-label="Welapathkada — Home"><img class="wm" src="logo-horizontal-scorpion3.png" alt="Welapathkada"></a>
+<a href="index.html" class="wmlink" aria-label="Welapathkada — Home"><img class="wm" src="logo-horizontal-scorpion3.png" alt="Welapathkada" decoding="async" width="860" height="240"></a>
 <nav>
 <a href="index.html">Home</a>
 <a href="index.html">Chart</a>
@@ -223,7 +223,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 
 <div id="login-wall"></div>
 
-<div class="foot-wrap"><nav class="foot-nav"><a href="index.html">Chart</a><a href="index.html#offers">Services</a><a href="articles.html">Articles</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="about.html" title="About Welapathkada — free astrology Sri Lanka">About</a></nav>
+<div class="foot-wrap"><nav class="foot-nav"><a href="index.html">Chart</a><a href="index.html#offers">Services</a><a href="articles.html">Articles</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="about.html" title="About Welapathkada — free astrology Sri Lanka">About</a><a href="terms.html" title="Welapathkada terms and astrology disclaimer">Terms</a><a href="editorial.html" title="Welapathkada editorial policy">Editorial</a></nav>
 <footer>Welapathkada — calculated by the traditional Lahiri method.</footer></div>
 </div>
 
@@ -297,7 +297,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
   var WKDIA='<svg class="wk-dia" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 10 5 5 10 0 5Z" fill="#e6c65c"/></svg>';
   function wallHTML(lang){
     var si=false; /* login/privacy always English (Dilshan 2026-12-12) */
-    return '<div class="wk-wall"><img class="wk-ring" src="wheel-light.jpg" alt=""><div class="wk-wall-bg"></div><div class="wk-card">'
+    return '<div class="wk-wall"><img class="wk-ring" src="wheel-light.jpg" alt="" decoding="async" width="1920" height="1280" loading="lazy"><div class="wk-wall-bg"></div><div class="wk-card">'
       +'<h2>'+(si?'ආයුබෝවන්!':'Welcome!')+'</h2>'
       +'<p class="wk-sub">'+(si?'ගැබුරු විමර්ශනය සහ අනෙකුත් පහසුකම් සඳහා පිවිසෙන්න':'Sign in for the deep analysis and other features')+'</p>'
       +'<p class="wk-btnrow">'+gbtn(lang)+'</p>'
@@ -309,7 +309,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
   function ctaHTML(lang){
     var si=(lang!=='en');
     var next='login.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search);
-    return '<div class="wk-wall"><img class="wk-ring" src="wheel-light.jpg" alt=""><div class="wk-wall-bg"></div><div class="wk-card">'
+    return '<div class="wk-wall"><img class="wk-ring" src="wheel-light.jpg" alt="" decoding="async" width="1920" height="1280" loading="lazy"><div class="wk-wall-bg"></div><div class="wk-card">'
       +'<h2>'+(si?'ගැබුරු විමර්ශනය':'Deep Analysis')+'</h2>'
       +'<p class="wk-btnrow"><a class="wk-ctabtn" href="'+next+'">'+(si?'ගැබුරු විමර්ශනය ලබාගන්න':'Get the deep analysis')+'</a></p>'
       +'</div></div>';

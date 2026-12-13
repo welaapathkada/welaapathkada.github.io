@@ -269,7 +269,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 </head>
 <body>
 <div class="topbar">
-<a href="index.html" title="Welapathkada — free horoscope Sri Lanka" class="wmlink" aria-label="Welapathkada — Home"><img class="wm" src="logo-horizontal-scorpion3.png" alt="Welapathkada"></a>
+<a href="index.html" title="Welapathkada — free horoscope Sri Lanka" class="wmlink" aria-label="Welapathkada — Home"><img class="wm" src="logo-horizontal-scorpion3.png" alt="Welapathkada" decoding="async" width="860" height="240"></a>
 <nav>
 <a href="index.html" title="Welapathkada — free horoscope Sri Lanka">Home</a>
 <a href="index.html" title="Welapathkada — free horoscope Sri Lanka">Chart</a>
@@ -540,7 +540,7 @@ document.getElementById('asp-go').addEventListener('click',function(){
   },30);
 });
 </script>
-<nav class="foot-nav"><a href="about.html" title="About Welapathkada — free astrology Sri Lanka">About</a></nav><footer>Welapathkada — calculated by the traditional Lahiri method.</footer></div>
+<nav class="foot-nav"><a href="about.html" title="About Welapathkada — free astrology Sri Lanka">About</a><a href="terms.html" title="Welapathkada terms and astrology disclaimer">Terms</a><a href="editorial.html" title="Welapathkada editorial policy">Editorial</a></nav><footer>Welapathkada — calculated by the traditional Lahiri method.</footer></div>
 </div>
 
 <script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -899,7 +899,7 @@ document.getElementById('houses-go').addEventListener('click',function(){
     var root=document.createElement('div'); root.id='print-root'; if(land) root.className='land';
     var head=document.createElement('div');head.className='print-head';head.innerHTML='<div class="wm">වේලාපත්කඩ</div><div class="sub">Welapathkada</div>';root.appendChild(head);root.appendChild(el.cloneNode(true));
     var foot=document.createElement('div'); foot.className='print-foot';
-    foot.innerHTML='<img src="logo-horizontal-scorpion3.png" alt="Welapathkada" style="display:block;height:28px;width:auto;margin:0 auto 4px">welaapathkada.github.io';
+    foot.innerHTML='<img src="logo-horizontal-scorpion3.png" alt="Welapathkada" style="display:block;height:28px;width:auto;margin:0 auto 4px" decoding="async" width="860" height="240">welaapathkada.github.io';
     root.appendChild(foot);
     document.body.appendChild(root);
     document.body.classList.add('printing');

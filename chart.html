@@ -256,7 +256,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 </head>
 <body>
 <div class="topbar">
-<a href="index.html" title="Welapathkada — free horoscope Sri Lanka" class="wmlink" aria-label="Welapathkada — Home"><img class="wm" src="logo-horizontal-scorpion3.png" alt="Welapathkada"></a>
+<a href="index.html" title="Welapathkada — free horoscope Sri Lanka" class="wmlink" aria-label="Welapathkada — Home"><img class="wm" src="logo-horizontal-scorpion3.png" alt="Welapathkada" decoding="async" width="860" height="240"></a>
 <nav>
 <a href="index.html" title="Welapathkada — free horoscope Sri Lanka">Home</a>
 <a href="index.html" title="Welapathkada — free horoscope Sri Lanka">Chart</a>
@@ -286,7 +286,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <p class="tnote"><span class="tx-si">සටහන: උපන් වේලාවේ මිනිත්තු කිහිපයක වෙනසකින් වුවද සියලු ප්‍රතිඵලයන් වෙනස් විය හැක — නිවැරදි වේලාවම යොදන්න.</span><span class="tx-en">Note: a difference of even a few minutes in birth time can change all the results — use the exact time.</span></p>
 </div>
 <div id="bc-out"></div>
-<div class="foot-wrap"><nav class="foot-nav"><a href="index.html" title="Welapathkada — free horoscope Sri Lanka">Home</a><a href="index.html#offers" title="Welapathkada — free horoscope Sri Lanka">Services</a><a href="articles.html" title="Vedic astrology articles in Sinhala and English">Articles</a><a href="contact.html" title="Contact Welapathkada">Contact</a><a href="privacy.html">Privacy</a><a href="about.html" title="About Welapathkada — free astrology Sri Lanka">About</a></nav>
+<div class="foot-wrap"><nav class="foot-nav"><a href="index.html" title="Welapathkada — free horoscope Sri Lanka">Home</a><a href="index.html#offers" title="Welapathkada — free horoscope Sri Lanka">Services</a><a href="articles.html" title="Vedic astrology articles in Sinhala and English">Articles</a><a href="contact.html" title="Contact Welapathkada">Contact</a><a href="privacy.html">Privacy</a><a href="about.html" title="About Welapathkada — free astrology Sri Lanka">About</a><a href="terms.html" title="Welapathkada terms and astrology disclaimer">Terms</a><a href="editorial.html" title="Welapathkada editorial policy">Editorial</a></nav>
 <footer>Welapathkada — calculated by the traditional Lahiri method.</footer></div>
 </div>
 <script>
@@ -816,7 +816,7 @@ window.__printChart=function(btn,size){ if(typeof btn==='string'){size=btn;btn=n
   var _trad=clone.querySelector('.trad-open'); if(_trad)clone.insertBefore(_trad,clone.firstChild);
   if(size==='chartonly'){clone.querySelectorAll('.hf-sec').forEach(function(n){n.remove();});} root.appendChild(clone);
   var foot=document.createElement('div'); foot.className='print-foot';
-  foot.innerHTML='<img src="logo-horizontal-scorpion3.png" alt="Welapathkada" style="display:block;height:28px;width:auto;margin:0 auto 4px">welaapathkada.github.io';
+  foot.innerHTML='<img src="logo-horizontal-scorpion3.png" alt="Welapathkada" style="display:block;height:28px;width:auto;margin:0 auto 4px" decoding="async" width="860" height="240">welaapathkada.github.io';
   root.appendChild(foot);
   if(window.WKPDF){
     var fname=size==='a5'?'welapathkada-chart-a5.pdf':size==='chartonly'?'welapathkada-chart-only.pdf':'welapathkada-chart.pdf';
@@ -1331,7 +1331,7 @@ document.getElementById('bc-go').addEventListener('click',function(){setTimeout(
 #wk-chart-loader.on{display:flex;opacity:1}
 #wk-chart-loader .wk-loadwrap{width:min(720px,100%)}
 </style>
-<div id="wk-chart-loader" aria-hidden="true"><div class="wk-loadwrap"><img src="loading-sun.jpg" alt=""><div class="wk-loadtrack"><div id="wk-chart-fill" class="wk-loadfill"></div></div><div id="wk-chart-pct" class="wk-loadpct">0%</div></div></div>
+<div id="wk-chart-loader" aria-hidden="true"><div class="wk-loadwrap"><img src="loading-sun.jpg" alt="" decoding="async" width="828" height="552" loading="lazy"><div class="wk-loadtrack"><div id="wk-chart-fill" class="wk-loadfill"></div></div><div id="wk-chart-pct" class="wk-loadpct">0%</div></div></div>
 <script>
 (function(){var b=document.getElementById('bc-go'),ov=document.getElementById('wk-chart-loader');if(!b||!ov)return;var busy=false;
 b.addEventListener('click',function(){if(busy)return;
