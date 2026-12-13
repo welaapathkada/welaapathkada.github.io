@@ -553,9 +553,46 @@ function slTZ(ds){var d=ds.replace(/-/g,'');if(d>='19420105'&&d<'19420901')retur
 var D60_SHORT={Sun:'රවි',Moon:'සඳු',Mars:'කුජ',Mercury:'බුධ',Jupiter:'ගුරු',Venus:'සිකු',Saturn:'සෙන',Rahu:'රාහු',Ketu:'කේතු'};
 var SLOTS60=[{s:10,x:54,y:22,dx:10,dy:14},{s:11,x:24,y:66,dx:-4,dy:14},{s:9,x:150,y:24,dx:0,dy:14},{s:8,x:246,y:22,dx:-10,dy:14},{s:7,x:274,y:58,dx:5,dy:14},{s:0,x:50,y:140,dx:0,dy:14},{s:6,x:250,y:140,dx:0,dy:14},{s:1,x:24,y:232,dx:-4,dy:14},{s:2,x:70,y:294,dx:-10,dy:-14},{s:3,x:150,y:294,dx:0,dy:-14},{s:5,x:282,y:232,dx:-9,dy:13},{s:4,x:232,y:294,dx:10,dy:-14}];
 var NUMPOS60={10:[86,21],11:[13,40],9:[114,23],8:[208,21],7:[288,40],0:[15,118],6:[208,118],1:[17,217],2:[86,281],3:[114,223],5:[281,217],4:[208,281]};
-function chart60(map,lagS){var g='<svg viewBox="0 0 300 300" style="width:100%;max-width:340px;display:block;margin:14px auto" font-family="inherit">';g+='<g stroke="#b8860b" stroke-width="1.4"><line x1="0" y1="0" x2="100" y2="100"/><line x1="300" y1="0" x2="200" y2="100"/><line x1="300" y1="300" x2="200" y2="200"/><line x1="0" y1="300" x2="100" y2="200"/><line x1="100" y1="0" x2="100" y2="300"/><line x1="200" y1="0" x2="200" y2="300"/><line x1="0" y1="100" x2="300" y2="100"/><line x1="0" y1="200" x2="300" y2="200"/><rect x="0.7" y="0.7" width="298.6" height="298.6" fill="none"/></g>';g+='<rect x="100" y="100" width="100" height="100" fill="#ffffff"/>';
-SLOTS60.forEach(function(sl){var ds=(lagS+((sl.s-9+12)%12))%12;var pls=(map[ds]||[]);var np=NUMPOS60[sl.s];g+='<text x="'+np[0]+'" y="'+np[1]+'" text-anchor="middle" font-size="9" fill="#9a7206">'+(ds+1)+'</text>';if(ds===lagS)g+='<text x="'+np[0]+'" y="'+(np[1]+11)+'" text-anchor="middle" font-size="9" font-weight="700" fill="#b03a37">'+(LANG==='en'?'Asc':'ලග්')+'</text>';pls.forEach(function(k,i){g+='<text x="'+(sl.x+sl.dx*i)+'" y="'+(sl.y+sl.dy*i)+'" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d2536">'+(LANG==='en'?k.slice(0,2):D60_SHORT[k])+'</text>';});});
-g+='<text x="150" y="146" text-anchor="middle" font-size="13" fill="#7c5c05">'+(lagS+1)+'</text>';g+='<text x="150" y="168" text-anchor="middle" font-size="11.5" fill="#7c5c05">'+(LANG==='en'?SIGN_EN[lagS]+' Lagna':SIGN_SI[lagS]+' ලග්නය')+'</text></svg>';return g;}
+
+/* wk chart polish: neat in-box layout, shrink/wrap crowded cells (2026-12-13) */
+function wkCell(s,n,base,lw,arN){
+  var C={9:[150,60,0],3:[150,240,0],0:[50,152,0],6:[250,152,0],10:[63,32,1],11:[31,63,1],8:[237,32,1],7:[269,63,1],1:[31,237,1],2:[63,268,1],5:[269,237,1],4:[237,268,1]};
+  var NUM={9:[112,17],3:[112,292],0:[14,116],6:[286,116],10:[87,66],11:[88,88],8:[213,66],7:[212,88],1:[88,212],2:[87,234],5:[212,212],4:[213,234]};
+  var AR={9:[192,17,'end',1],3:[192,292,'end',-1],0:[8,192,'start',-1],6:[292,192,'end',-1],10:[10,16,'start',1],11:[10,94,'start',-1],8:[290,16,'end',1],7:[290,94,'end',-1],1:[10,206,'start',1],2:[10,293,'start',-1],5:[290,206,'end',1],4:[290,293,'end',-1]};
+  var c=C[s],tri=c[2],cx=c[0],cy=c[1];
+  var arLines=arN?Math.max(1,Math.ceil(arN/(tri?2:3))):0;
+  if(tri&&arN>=3){ cx+=(cx<150?6:-6); cy+=(AR[s][3]>0?6:-6); }
+  if(arLines>1){ if(AR[s][3]>0)cy+=(arLines-1)*9; else cy-=(arLines-1)*9; }
+  var cols=n<=1?1:n===2?2:n===3?(tri?2:3):n===4?2:n<=6?(tri?2:3):3;
+  var rows=Math.max(1,Math.ceil(n/cols));
+  var f=base*(n<=1?1:n===2?0.96:n===3?0.9:n===4?0.84:n===5?0.74:n===6?0.70:0.64);
+  if(tri&&cols>=3)f*=0.86;
+  if(arN>=4)f*=0.9; else if(arN>=3)f*=0.95;
+  var maxW=tri?80:94;
+  while(cols*(f*(lw+0.35)+6)>maxW&&f>8)f*=0.94;
+  var dx=f*(lw+0.35)+7,dy=f*1.45,pts=[];
+  for(var i=0;i<n;i++){
+    var row=Math.floor(i/cols),inRow=Math.min(cols,n-row*cols),col=i%cols;
+    pts.push([Math.round((cx+(col-(inRow-1)/2)*dx)*10)/10,Math.round((cy+(row-(rows-1)/2)*dy+f*0.36)*10)/10]);
+  }
+  return {f:Math.round(f*10)/10,pts:pts,num:NUM[s],ar:AR[s]};
+}
+function wkArLines(ars,s){
+  var max=(s===9||s===3||s===0||s===6)?13:9;
+  var lines=[],cur='';
+  (ars||[]).forEach(function(a){ if(cur&&(cur+' '+a).length>max){lines.push(cur);cur=a;}else cur=cur?cur+' '+a:a; });
+  if(cur)lines.push(cur);
+  return lines;
+}
+
+function chart60(map,lagS){var g='<svg viewBox="-8 -8 316 316" style="width:100%;max-width:340px;display:block;margin:14px auto" font-family="inherit">';
+g+='<rect x="0" y="0" width="300" height="300" fill="#ffffff"/>';
+g+='<g stroke="#9aa0a6" stroke-width="1.1"><line x1="0" y1="0" x2="100" y2="100"/><line x1="300" y1="0" x2="200" y2="100"/><line x1="300" y1="300" x2="200" y2="200"/><line x1="0" y1="300" x2="100" y2="200"/><line x1="100" y1="0" x2="100" y2="300"/><line x1="200" y1="0" x2="200" y2="300"/><line x1="0" y1="100" x2="300" y2="100"/><line x1="0" y1="200" x2="300" y2="200"/><rect x="0.7" y="0.7" width="298.6" height="298.6" fill="none"/></g>';
+SLOTS60.forEach(function(sl){var ds=(lagS+((sl.s-9+12)%12))%12;var pls=(map[ds]||[]);
+var lay=wkCell(sl.s,pls.length,13.5,LANG==='en'?1.1:1.7,0);
+g+='<text x="'+lay.num[0]+'" y="'+lay.num[1]+'" text-anchor="middle" font-size="10" fill="'+(ds===lagS?'#b03a37':'#9a9a9a')+'"'+(ds===lagS?' font-weight="700"':'')+'>'+(ds+1)+'</text>';
+pls.forEach(function(k,i){var pt=lay.pts[i];g+='<text x="'+pt[0]+'" y="'+pt[1]+'" text-anchor="middle" font-size="'+lay.f+'" font-weight="600" fill="#1d2536">'+(LANG==='en'?k.slice(0,2):D60_SHORT[k])+'</text>';});});
+g+='<text x="150" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2536">'+(lagS+1)+'</text>';g+='<text x="150" y="168" text-anchor="middle" font-size="11.5" fill="#666666">'+(LANG==='en'?SIGN_EN[lagS]+' Lagna':SIGN_SI[lagS]+' ලග්නය')+'</text></svg>';return g;}
 (function(){var sel=document.getElementById('d60-place');var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න / Choose birth place';sel.appendChild(ph);HOSPITALS.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent=h[0]+' — '+h[2];sel.appendChild(o);});sel.value='';})();
 document.getElementById('d60-go').addEventListener('click',function(){
   var dv=document.getElementById('d60-date').value, tv=document.getElementById('d60-time').value, out=document.getElementById('d60-out');

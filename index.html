@@ -148,8 +148,8 @@ footer{text-align:center;color:var(--muted);font-size:.85rem}
 .charts figcaption{font-weight:800;color:#8a6508;margin-bottom:8px;font-size:1.12rem;border-bottom:1.5px solid rgba(201,162,39,.55);padding-bottom:6px}
 .charts figure{scroll-margin-top:185px}
 .card{scroll-margin-top:170px}
-.charts svg{width:100%;height:auto;background:#ffffff;border:1.5px solid var(--gold);border-radius:4px}
-.charts svg line,.charts svg rect{stroke:#c9a227;stroke-width:1}
+.charts svg{width:100%;height:auto;background:#ffffff;border:1px solid #d8d8d8;border-radius:4px}
+.charts svg line,.charts svg rect{stroke:#9aa0a6;stroke-width:1.1}
 .charts svg .sgn{font-size:11px;fill:#8a6508;font-weight:700}
 .charts svg .plt{font-size:10px;fill:#26221c}
 .charts svg .num{font-size:9px;fill:#a07d14;font-weight:700}
@@ -1262,30 +1262,62 @@ function render(L){
     return m;
   }
   function dmsColon(x){const d=Math.floor(x),m=Math.floor((x-d)*60),sec=Math.floor(((x-d)*60-m)*60);return (d<10?'0':'')+d+':'+(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;}
-  function chartSVG(map, lagS, degTxt, signTxt, arMap){
+
+/* wk chart polish: neat in-box layout, shrink/wrap crowded cells (2026-12-13) */
+function wkCell(s,n,base,lw,arN){
+  var C={9:[150,60,0],3:[150,240,0],0:[50,152,0],6:[250,152,0],10:[63,32,1],11:[31,63,1],8:[237,32,1],7:[269,63,1],1:[31,237,1],2:[63,268,1],5:[269,237,1],4:[237,268,1]};
+  var NUM={9:[112,17],3:[112,292],0:[14,116],6:[286,116],10:[87,66],11:[88,88],8:[213,66],7:[212,88],1:[88,212],2:[87,234],5:[212,212],4:[213,234]};
+  var AR={9:[192,17,'end',1],3:[192,292,'end',-1],0:[8,192,'start',-1],6:[292,192,'end',-1],10:[10,16,'start',1],11:[10,94,'start',-1],8:[290,16,'end',1],7:[290,94,'end',-1],1:[10,206,'start',1],2:[10,293,'start',-1],5:[290,206,'end',1],4:[290,293,'end',-1]};
+  var c=C[s],tri=c[2],cx=c[0],cy=c[1];
+  var arLines=arN?Math.max(1,Math.ceil(arN/(tri?2:3))):0;
+  if(tri&&arN>=3){ cx+=(cx<150?6:-6); cy+=(AR[s][3]>0?6:-6); }
+  if(arLines>1){ if(AR[s][3]>0)cy+=(arLines-1)*9; else cy-=(arLines-1)*9; }
+  var cols=n<=1?1:n===2?2:n===3?(tri?2:3):n===4?2:n<=6?(tri?2:3):3;
+  var rows=Math.max(1,Math.ceil(n/cols));
+  var f=base*(n<=1?1:n===2?0.96:n===3?0.9:n===4?0.84:n===5?0.74:n===6?0.70:0.64);
+  if(tri&&cols>=3)f*=0.86;
+  if(arN>=4)f*=0.9; else if(arN>=3)f*=0.95;
+  var maxW=tri?80:94;
+  while(cols*(f*(lw+0.35)+6)>maxW&&f>8)f*=0.94;
+  var dx=f*(lw+0.35)+7,dy=f*1.45,pts=[];
+  for(var i=0;i<n;i++){
+    var row=Math.floor(i/cols),inRow=Math.min(cols,n-row*cols),col=i%cols;
+    pts.push([Math.round((cx+(col-(inRow-1)/2)*dx)*10)/10,Math.round((cy+(row-(rows-1)/2)*dy+f*0.36)*10)/10]);
+  }
+  return {f:Math.round(f*10)/10,pts:pts,num:NUM[s],ar:AR[s]};
+}
+function wkArLines(ars,s){
+  var max=(s===9||s===3||s===0||s===6)?13:9;
+  var lines=[],cur='';
+  (ars||[]).forEach(function(a){ if(cur&&(cur+' '+a).length>max){lines.push(cur);cur=a;}else cur=cur?cur+' '+a:a; });
+  if(cur)lines.push(cur);
+  return lines;
+}
+
+function chartSVG(map, lagS, degTxt, signTxt, arMap){
     let g='<svg viewBox="-8 -8 316 316">';
+    g+='<rect x="0" y="0" width="300" height="300" style="fill:#ffffff;stroke:none"/>';
     g+='<line x1="0" y1="0" x2="100" y2="100"/><line x1="300" y1="0" x2="200" y2="100"/><line x1="300" y1="300" x2="200" y2="200"/><line x1="0" y1="300" x2="100" y2="200"/>';
     g+='<line x1="100" y1="0" x2="100" y2="300"/><line x1="200" y1="0" x2="200" y2="300"/><line x1="0" y1="100" x2="300" y2="100"/><line x1="0" y1="200" x2="300" y2="200"/>';
-    g+='<rect x="100" y="100" width="100" height="100" fill="#ffffff"/>';
     const EXC={Sun:0,Moon:1,Mars:9,Mercury:5,Jupiter:3,Venus:11,Saturn:6};
     for (const sl of SLOTS){
-      const ds=(lagS+((sl.s-9+12)%12))%12; /* Jyotish style: lagna sign at top, signs increase counterclockwise */
-      const np=NUMPOS[sl.s];
-      g+='<text x="'+np[0]+'" y="'+np[1]+'" text-anchor="middle" font-size="11.5" style="fill:'+(ds===lagS?'#c0392b':'#9a9a9a')+'"'+(ds===lagS?' font-weight="700"':'')+'>'+(ds+1)+'</text>';
-      const ars=(arMap&&arMap[ds])||[];
-      if(ars.length){const ap=ARPOS[sl.s];
-        ars.forEach(function(a,i){g+='<text x="'+ap[0]+'" y="'+(ap[1]+i*(ap[3]||13))+'" text-anchor="'+ap[2]+'" font-size="11" style="fill:#8a8a8a">'+a+'</text>';});}
-      (map[ds]||[]).forEach(function(k,i){
-        let mark='',mc='#c0392b';
+      const ds=(lagS+((sl.s-9+12)%12))%12;
+      const ars=(arMap&&arMap[ds])||[], pls=map[ds]||[];
+      const lay=wkCell(sl.s,pls.length,19,1.05,ars.length);
+      if(pls.length<5)g+='<text x="'+lay.num[0]+'" y="'+lay.num[1]+'" text-anchor="middle" font-size="11" style="fill:'+(ds===lagS?'#b03a37':'#9a9a9a')+'"'+(ds===lagS?' font-weight="700"':'')+'>'+(ds+1)+'</text>';
+      wkArLines(ars,sl.s).forEach(function(a,i){g+='<text x="'+lay.ar[0]+'" y="'+(lay.ar[1]+i*12*lay.ar[3])+'" text-anchor="'+lay.ar[2]+'" font-size="9.5" style="fill:#8a8a8a">'+a+'</text>';});
+      pls.forEach(function(k,i){
+        let mark='',mc='#b03a37';
         if(EXC[k]!==undefined&&(EXC[k]+6)%12===ds)mark='*';
         else if(EXC[k]!==undefined&&EXC[k]===ds){mark='+';mc='#1e7d32';}
         if(k==='Rahu'||k==='Ketu')mark+=(LANG==='si'?'ව':'R');
-        g+='<text x="'+(sl.x+sl.dx*i*1.6)+'" y="'+(sl.y+sl.dy*i*1.25)+'" text-anchor="middle" font-size="19" font-weight="700" style="fill:'+PCOL[k]+'">'+PL_S[k]
-          +(mark?'<tspan font-size="12" style="fill:'+mc+'" dy="-6">'+mark+'</tspan>':'')+'</text>';
+        const pt=lay.pts[i];
+        g+='<text x="'+pt[0]+'" y="'+pt[1]+'" text-anchor="middle" font-size="'+lay.f+'" font-weight="700" style="fill:#1d2536">'+PL_S[k]
+          +(mark?'<tspan font-size="'+Math.round(lay.f*0.62)+'" style="fill:'+mc+'" dy="-6">'+mark+'</tspan>':'')+'</text>';
       });
     }
     g+='<text x="150" y="138" text-anchor="middle" font-size="20" font-weight="700" style="fill:#1d2536">'+degTxt+'</text>';
-    g+='<rect x="106" y="148" width="88" height="32" rx="7" style="fill:#0b7ea4;stroke:none"/>';
+    g+='<rect x="106" y="148" width="88" height="32" rx="7" style="fill:#33566b;stroke:none"/>';
     g+='<text x="150" y="170" text-anchor="middle" font-size="17" font-weight="700" style="fill:#ffffff">'+signTxt+'</text></svg>';
     return g;
   }
