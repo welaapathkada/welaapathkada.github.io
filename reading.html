@@ -751,6 +751,7 @@ function slTZ(ds){ if (ds>='1942-01-05'&&ds<'1942-09-01') return 6.0; if (ds>='1
 const SG = () => LANG==='si'?SIGNS_SI:SIGNS_EN, NK = () => LANG==='si'?NAK:NAK_EN, PN = () => LANG==='si'?PNAME_SI:PNAME_EN;
 let LAST = null;
 function setLang(l){ LANG=l; const u=UI[l];
+  try{ var _u=new URL(location.href); _u.searchParams.set('lang',l); history.replaceState(null,'',_u.pathname+_u.search+_u.hash); }catch(_){}
   document.getElementById('lb-si').classList.toggle('on', l==='si');
   document.getElementById('lb-en').classList.toggle('on', l==='en');
   const set=(id,v)=>document.getElementById(id).textContent=v;
@@ -931,7 +932,7 @@ function makeJudge(c, lagSign, moonS, dt){
   function planetPara(k, u){
     const lon=c.sid[k], s=signOf(k), h=houseOf(lon), own=ownsHouses[k]||[];
     const T=PJ[LANG];
-    let para='<b>'+pn[k]+'</b> '+h+' '+u.inHouse+' ('+HOUSE_TXT[LANG][h-1]+') — '+signs[s]+'.';
+    let para=(LANG==='en'?'<b>'+pn[k]+'</b> in house '+h:'<b>'+pn[k]+'</b> '+h+' '+u.inHouse)+' ('+HOUSE_TXT[LANG][h-1]+') — '+signs[s]+'.';
     if (k==='Rahu'||k==='Ketu'){
       const disp=SIGN_LORD[s], dh=houseOf(c.sid[disp]);
       para+=' '+T.disp(pn[k], pn[disp], dh, HOUSE_TXT[LANG][dh-1]);
@@ -1001,11 +1002,11 @@ function render(L){
     + '<figure><figcaption>'+u.nc+'</figcaption>'+chartSVG(byNav, navLag, navLag+1, LANG==='si' ? SGN_S[navLag]+' නවාංශකය' : signs[navLag]+' Navamsa')+'</figure></div>';
   document.getElementById('summary').innerHTML =
     '<div>'+u.lagna+'<br><b>'+signs[lagSign]+'</b></div><div>'+u.rashi+'<br><b>'+signs[moonS]+'</b></div>'+
-    '<div>'+u.nak+'<br><b>'+NK()[dt.nakIdx]+'</b> ('+nakPada+' '+u.pada+')</div><div>'+u.bdasha+'<br><b>'+pn[dt.lord]+'</b></div>';
+    '<div>'+u.nak+'<br><b>'+NK()[dt.nakIdx]+'</b> — '+u.pada+' '+nakPada+'</div><div>'+u.bdasha+'<br><b>'+pn[dt.lord]+'</b></div>';
   const tb=document.querySelector('#ptable tbody'); tb.innerHTML='';
   for (const k of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']){
     const v=c.sid[k]; const tr=document.createElement('tr');
-    tr.innerHTML='<td>'+pn[k]+'</td><td>'+signs[Math.floor(v/30)]+'</td><td>'+(v%30).toFixed(1)+'°</td><td>'+houseOf(v)+'</td>';
+    tr.innerHTML='<td>'+pn[k]+'</td><td>'+signs[Math.floor(v/30)]+'</td><td>'+(Math.floor((v%30)*10)/10).toFixed(1)+'°</td><td>'+houseOf(v)+'</td>';
     tb.appendChild(tr);
   }
   let rd='';
@@ -2652,6 +2653,15 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
   WKAuth.ready.then(function(){
     var s=WKAuth.session(); if(!s) return;
     var qs=location.search||''; if(qs.length<3||qs.length>500) return;
+    /* never save impossible/future readings */
+    var _q0=new URLSearchParams(qs), _d0=_q0.get('d')||'', _t0=_q0.get('t')||'';
+    var _dp=_d0.split('-').map(Number), _tp=_t0.split(':').map(Number);
+    var _bd=new Date(_dp[0],_dp[1]-1,_dp[2]);
+    if(_dp.length!==3||!(_dp[0]>=1900)||_bd>new Date()||_bd.getFullYear()!==_dp[0]||_bd.getMonth()!==_dp[1]-1||_bd.getDate()!==_dp[2]) return;
+    if(_tp.length!==2||!(_tp[0]>=0&&_tp[0]<=23)||!(_tp[1]>=0&&_tp[1]<=59)) return;
+    var _la=parseFloat(_q0.get('la')), _lo=parseFloat(_q0.get('lo'));
+    if(_q0.get('la')!==null&&(!isFinite(_la)||_la<-90||_la>90)) return;
+    if(_q0.get('lo')!==null&&(!isFinite(_lo)||_lo<-180||_lo>180)) return;
     var dedupe='wk-saved:'+qs;
     try{ if(sessionStorage.getItem(dedupe)) return; }catch(e){}
     fetch(SB+'/auth/v1/user',{headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token}})
@@ -2727,7 +2737,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
 <!-- easy-time v1 -->
 <style>
 .et-wrap{display:flex;gap:8px;align-items:center}
-.et-wrap select{flex:1;padding:12px 10px;font-size:1.05rem;border:1px solid #d8cfb8;border-radius:10px;background:#fff;color:#1d2536}
+.et-wrap select{flex:1;min-width:0;padding:12px 6px;font-size:1rem;border:1px solid #d8cfb8;border-radius:10px;background:#fff;color:#1d2536}
 .et-wrap span{font-weight:700;color:#7c5c05}
 </style>
 <script>
@@ -2738,7 +2748,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
    var wrap=document.createElement('div'); wrap.className='et-wrap';
    var hs=document.createElement('select'); hs.setAttribute('aria-label','Hour');
    var ms=document.createElement('select'); ms.setAttribute('aria-label','Minute');
-   var ph=document.createElement('option');ph.value='';ph.textContent='පැය';hs.appendChild(ph);var pm=document.createElement('option');pm.value='';pm.textContent='විනාඩි';ms.appendChild(pm);for(var h=1;h<=12;h++){var o=document.createElement('option');o.value=pad(h);o.textContent=pad(h);hs.appendChild(o);}var ap=document.createElement('select');ap.setAttribute('aria-label','AM PM');['AM','PM'].forEach(function(x){var oo=document.createElement('option');oo.value=x;oo.textContent=x;ap.appendChild(oo);});
+   var ph=document.createElement('option');ph.value='';ph.textContent='පැය/Hour';hs.appendChild(ph);var pm=document.createElement('option');pm.value='';pm.textContent='විනාඩි/Min';ms.appendChild(pm);for(var h=1;h<=12;h++){var o=document.createElement('option');o.value=pad(h);o.textContent=pad(h);hs.appendChild(o);}var ap=document.createElement('select');ap.setAttribute('aria-label','AM PM');['AM','PM'].forEach(function(x){var oo=document.createElement('option');oo.value=x;oo.textContent=x;ap.appendChild(oo);});
    for(var m=0;m<60;m++){var o2=document.createElement('option');o2.value=pad(m);o2.textContent=pad(m);ms.appendChild(o2);}
    var colon=document.createElement('span'); colon.textContent=':';
    inp.parentNode.insertBefore(wrap,inp);
@@ -2760,7 +2770,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
    var idx=(sign%2===0)?part-1:60-part;
    return {sign:(sign+part-1)%12,part:part,deity:DEITY[idx]};}
  var _tries=0;
- (function poll(){
+ function poll(){
   _tries++;
    try{
     var story=document.getElementById('story');
@@ -2781,7 +2791,10 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         :'Note: a difference of two or three minutes in birth time can change this chart, so it is a supporting view only.')+'</p></div>';
     story.insertAdjacentHTML('beforeend',html);
    }catch(e){ if(_tries<80) setTimeout(poll,500); }
- })();
+ }
+ poll();
+ ['lb-si','lb-en'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){
+   var old=document.getElementById('d60-sec'); if(old)old.remove(); _tries=0; setTimeout(poll,350); });});
 })();
 </script>
 <!-- present-hook v1 -->
@@ -2790,7 +2803,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
  var THEME={1:'ඔබ ගැනම සහ ශරීරය ගැන',2:'මුදල් සහ පවුල ගැන',3:'උත්සාහය සහ සහෝදරයන් ගැන',4:'නිවස සහ මව ගැන',5:'දරුවන් සහ අධ්‍යාපනය ගැන',6:'රැකියාවේ බාධා, ණය සහ සෞඛ්‍යය ගැන',7:'විවාහය සහ සහකරු ගැන',8:'හදිසි වෙනස්කම් සහ සැඟවුණු කරුණු ගැන',9:'වාසනාව සහ දුර ගමන් ගැන',10:'රැකියාව සහ ගෞරවය ගැන',11:'ආදායම සහ ලාභ ගැන',12:'වියදම් සහ පිටරට කරුණු ගැන'};
  var THEME_EN={1:'yourself and your body',2:'money and family',3:'effort and siblings',4:'home and mother',5:'children and education',6:'work obstacles, debts and health',7:'marriage and partner',8:'sudden changes and hidden matters',9:'fortune and long journeys',10:'career and respect',11:'income and gains',12:'expenses and foreign matters'};
  var _tries2=0;
- (function poll2(){
+ function poll2(){
   _tries2++;
    try{
     if(document.getElementById('present-hook')) return;
@@ -2829,7 +2842,10 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     var _top=story.querySelector('.wk-topcard');
     if(_top) _top.insertAdjacentHTML('afterend',_hookHtml); else story.insertAdjacentHTML('afterbegin',_hookHtml);
    }catch(e){ if(_tries2<80) setTimeout(poll2,500); }
- })();
+ }
+ poll2();
+ ['lb-si','lb-en'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){
+   var old=document.getElementById('present-hook'); if(old)old.remove(); _tries2=0; setTimeout(poll2,350); });});
 })();
 </script>
 
@@ -2869,6 +2885,6 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
-<script src="wk-place-search.js?v=3"></script>
-<script src="wk-reviews.js?v=1"></script>
+<script src="wk-place-search.js?v=4"></script>
+<script src="wk-reviews.js?v=2"></script>
 </body></html>

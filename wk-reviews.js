@@ -218,7 +218,7 @@ function mountManage(el){
       var q=isAdmin?'wk_reviews?select=id,display_name,anonymous,rating,body,verified,hidden,helpful_count,created_at&order=created_at.desc&limit=100'
                    :'wk_reviews?select=id,display_name,anonymous,rating,body,verified,hidden,helpful_count,created_at&user_id=eq.'+u.id+'&order=created_at.desc';
       api(q).then(function(rows){
-        var h='<div class="wkr-card"><h2>'+(isAdmin?'අදහස් කළමනාකරණය':'මගේ අදහස්')+'</h2><div class="wkr-rule"></div>';
+        var h='<div class="wkr-card"><h2>'+(isAdmin?'අදහස් කළමනාකරණය / Manage reviews':'මගේ අදහස් / My reviews')+'</h2><div class="wkr-rule"></div>';
         if(!rows.length)h+='<p class="wkr-empty">තවමත් අදහස් නැත.</p>';
         el.innerHTML=h+'</div><div class="wkr-list"></div>';
         var list=el.querySelector('.wkr-list');

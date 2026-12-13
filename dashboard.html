@@ -380,13 +380,14 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 (function(){
   var SB='https://wnmpwgtxhelhmmjdmtyl.supabase.co', KEY='sb_publishable_rTQKUOU5Apze560o0uZEaQ_OeNQs2MX';
   var LANG=(new URLSearchParams(location.search).get('lang')==='en')?'en':'si';
-  var readings=[], started=false, readingsErr=false;
+  var readings=[], started=false, readingsErr=false, readingsLoaded=false;
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function L(si,en){return LANG==='en'?en:si;}
   function fmtDate(iso){ try{ return new Date(iso).toLocaleDateString(LANG==='en'?'en-GB':'si-LK',{year:'numeric',month:'long',day:'numeric'}); }catch(e){ return ''; } }
   function renderReadings(){
     var el=document.getElementById('d-readings'); if(!el) return;
     if(readingsErr){ el.innerHTML='<p class="d-empty">'+L('පූරණය කිරීමට නොහැකි විය.','Could not be loaded.')+' <button type="button" onclick="location.reload()" style="background:none;border:1px solid #b8860b;border-radius:999px;padding:4px 14px;cursor:pointer;font-weight:700">'+L('නැවත උත්සාහ කරන්න','Try again')+'</button></p>'; return; }
+    if(!readingsLoaded){ el.innerHTML='<p class="d-empty">'+L('පූරණය වෙමින් පවතී...','Loading...')+'</p>'; return; }
     if(!readings.length){ el.innerHTML='<p class="d-empty">'+L('තවමත් සුරකින ලද කියවීම් නැත. පිවිසී සිටින අතරතුර කියවීමක් බැලූ විට එය මෙහි දැක්වේ.','No saved readings yet. Open a reading while signed in and it will appear here.')+'</p>'; return; }
     el.innerHTML=readings.map(function(r){
       var bits=[];
@@ -398,9 +399,20 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
       return '<div class="d-item"><div class="d-place">'+head+'</div>'
         +(meta?'<div class="d-meta">'+meta+'</div>':'')
         +(viewed?'<div class="d-meta">'+L('බැලුවේ: ','Viewed: ')+esc(viewed)+'</div>':'')
-        +'<a class="d-open" href="reading.html?'+esc(r.query||'')+'">'+L('කියවීම විවෘත කරන්න →','Open reading →')+'</a></div>';
+        +'<a class="d-open" href="reading.html?'+esc(r.query||'')+'">'+L('කියවීම විවෘත කරන්න →','Open reading →')+'</a>'
+        +(r.id?' <button type="button" class="d-del" data-del="'+esc(r.id)+'" style="background:none;border:1px solid #c0392b;color:#c0392b;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:700;font-family:inherit">'+L('මකන්න','Delete')+'</button>':'')
+        +'</div>';
     }).join('');
   }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-del]'):null; if(!b)return;
+    if(!confirm(L('මෙම සුරකින ලද කියවීම මකන්නද?','Delete this saved reading?')))return;
+    var s=window.WKAuth&&WKAuth.session(); if(!s)return;
+    b.disabled=true; b.textContent=L('මකමින්...','Deleting...');
+    fetch(SB+'/rest/v1/readings?id=eq.'+encodeURIComponent(b.getAttribute('data-del')),{method:'DELETE',headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token,'Prefer':'return=minimal'}})
+      .then(function(r){ if(!r.ok)throw 0; readings=readings.filter(function(x){return String(x.id)!==b.getAttribute('data-del');}); renderReadings(); })
+      .catch(function(){ b.disabled=false; b.textContent=L('මකන්න','Delete'); alert(L('මැකීමට නොහැකි විය. නැවත උත්සාහ කරන්න.','Could not delete. Please try again.')); });
+  });
   function applyLang(){
     document.body.classList.toggle('en', LANG==='en');
     var b1=document.getElementById('lb-si'), b2=document.getElementById('lb-en');
@@ -437,10 +449,10 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
           if(pic && /^https:\/\//.test(pic)){ var im=document.getElementById('d-avatar'); im.src=pic; im.style.display=''; ini.style.display='none'; }
           if(u&&!s.name&&m.full_name){ document.getElementById('d-name').textContent=m.full_name; }
         }).catch(function(){});
-      fetch(SB+'/rest/v1/readings?select=query,d,t,p,place,created_at&order=created_at.desc&limit=50',{headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token}})
+      fetch(SB+'/rest/v1/readings?select=id,query,d,t,p,place,created_at&order=created_at.desc&limit=50',{headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token}})
         .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-        .then(function(rows){ readings=rows||[]; readingsErr=false; renderReadings(); })
-        .catch(function(){ readingsErr=true; renderReadings(); });
+        .then(function(rows){ readings=rows||[]; readingsErr=false; readingsLoaded=true; renderReadings(); })
+        .catch(function(){ readingsErr=true; readingsLoaded=true; renderReadings(); });
     });
   }
   document.addEventListener('DOMContentLoaded', function(){
@@ -491,6 +503,6 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 })();
 </script>
 <style id="wk-testfix-20261213">.wk-deep{display:none!important}</style>
-<script src="wk-reviews.js?v=1"></script>
+<script src="wk-reviews.js?v=2"></script>
 </body>
 </html>

@@ -418,6 +418,8 @@ html,body{overflow-x:hidden!important}
 <aside class="wk-ad" aria-label="Advertisement"><p class="wk-ad-label">Ad</p><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/230f2f36a44c9093223349f062871ae8"></script><div id="container-230f2f36a44c9093223349f062871ae8"></div></aside>
 <div class="card" id="formcard">
 <h2 id="t-form">ඔබේ උපන් විස්තර ඇතුළත් කරන්න</h2>
+<div id="form-error" role="alert" style="display:none;background:#fdf2f2;border:1.5px solid #c0392b;color:#8b1a1a;border-radius:12px;padding:12px 14px;margin:10px 0 4px;font-weight:700"></div>
+
 <label id="t-name">නම</label>
 <input id="f-name" type="text" maxlength="80">
 <label id="t-dob">උපන් දිනය</label>
@@ -638,7 +640,7 @@ function antardashas(md){
 }
 if (typeof module !== 'undefined') module.exports = { computeChart, dashaTimeline, antardashas, SIGNS_SI, NAK, PNAME_SI };
 </script>
-<script src="hospitals.js"></script>
+<script src="hospitals.js?v=2"></script>
 <style>
 .wk-wall{position:relative;margin:26px -6px 0;text-align:center}
 .wk-wall-bg{position:absolute;left:0;right:0;top:60px;bottom:0;z-index:0;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,.75) 72%,rgba(255,255,255,.92)),url('wheel-light.jpg') center 30%/cover no-repeat;box-shadow:0 24px 60px rgba(0,0,0,.5)}
@@ -1196,7 +1198,7 @@ function makeJudge(c, lagSign, moonS, dt){
   function planetPara(k, u){
     const lon=c.sid[k], s=signOf(k), h=houseOf(lon), own=ownsHouses[k]||[];
     const T=PJ[LANG];
-    let para='<b>'+pn[k]+'</b> '+h+' '+u.inHouse+' ('+HOUSE_TXT[LANG][h-1]+') — '+signs[s]+'.';
+    let para=(LANG==='en'?'<b>'+pn[k]+'</b> in house '+h:'<b>'+pn[k]+'</b> '+h+' '+u.inHouse)+' ('+HOUSE_TXT[LANG][h-1]+') — '+signs[s]+'.';
     if (k==='Rahu'||k==='Ketu'){
       const disp=SIGN_LORD[s], dh=houseOf(c.sid[disp]);
       para+=' '+T.disp(pn[k], pn[disp], dh, HOUSE_TXT[LANG][dh-1]);
@@ -1265,11 +1267,11 @@ function render(L){
     + '<figure><figcaption>'+u.nc+'</figcaption>'+chartSVG(byNav, navLag, navLag+1, LANG==='si' ? SGN_S[navLag]+' නවාංශකය' : signs[navLag]+' Navamsa')+'</figure></div>';
   document.getElementById('summary').innerHTML =
     '<div>'+u.lagna+'<br><b>'+signs[lagSign]+'</b></div><div>'+u.rashi+'<br><b>'+signs[moonS]+'</b></div>'+
-    '<div>'+u.nak+'<br><b>'+NK()[dt.nakIdx]+'</b> ('+nakPada+' '+u.pada+')</div><div>'+u.bdasha+'<br><b>'+pn[dt.lord]+'</b></div>';
+    '<div>'+u.nak+'<br><b>'+NK()[dt.nakIdx]+'</b> — '+u.pada+' '+nakPada+'</div><div>'+u.bdasha+'<br><b>'+pn[dt.lord]+'</b></div>';
   const tb=document.querySelector('#ptable tbody'); tb.innerHTML='';
   for (const k of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']){
     const v=c.sid[k]; const tr=document.createElement('tr');
-    tr.innerHTML='<td>'+pn[k]+'</td><td>'+signs[Math.floor(v/30)]+'</td><td>'+(v%30).toFixed(1)+'°</td><td>'+houseOf(v)+'</td>';
+    tr.innerHTML='<td>'+pn[k]+'</td><td>'+signs[Math.floor(v/30)]+'</td><td>'+(Math.floor((v%30)*10)/10).toFixed(1)+'°</td><td>'+houseOf(v)+'</td>';
     tb.appendChild(tr);
   }
   let rd='';
@@ -1319,14 +1321,29 @@ function render(L){
   adHtml+='</tbody></table>';
   document.getElementById('adbox').innerHTML=adHtml;
 }
+function wkFormError(msg, el){
+  var e=document.getElementById('form-error');
+  if(e){ e.textContent=msg; e.style.display='block'; }
+  if(el){ el.style.outline='2.5px solid #c0392b'; if(e)e.scrollIntoView({behavior:'smooth',block:'center'}); try{el.focus({preventScroll:true});}catch(_){} }
+}
+function wkFormClear(){ var e=document.getElementById('form-error'); if(e)e.style.display='none';
+  ['f-date','f-hosp','f-dist','f-ds','f-gn'].forEach(function(id){var x=document.getElementById(id);if(x)x.style.outline='';});
+  document.querySelectorAll('.et-wrap select').forEach(function(x){x.style.outline='';}); }
 document.getElementById('btn').addEventListener('click', () => {
+  /* sync hour/min selects -> hidden time (browser form-restore after Back
+     can refill the selects without firing change, leaving f-time empty) */
+  var _hs=document.querySelector('select[aria-label="Hour"]'), _ms=document.querySelector('select[aria-label="Minute"]'), _ap=document.querySelector('select[aria-label="AM PM"]');
+  if(_hs&&_ms&&_ap&&_hs.value&&_ms.value){ var _H=parseInt(_hs.value,10)%12; if(_ap.value==='PM')_H+=12; document.getElementById('f-time').value=(_H<10?'0':'')+_H+':'+_ms.value; }
+  wkFormClear();
   const dv=document.getElementById('f-date').value, tv=document.getElementById('f-time').value;
-  if (!dv||!tv){ alert(UI[LANG].alert); return; }
+  if (!dv){ wkFormError(LANG==='si'?'උපන් දිනය ඇතුළත් කරන්න.':'Please enter the date of birth.', document.getElementById('f-date')); return; }
+  if (!tv){ wkFormError(LANG==='si'?'උපන් වෙලාව තෝරන්න — පැය සහ විනාඩි දෙකම.':'Please choose the time of birth — both hour and minute.', (_hs&&!_hs.value)?_hs:_ms); return; }
   const [Y,M,D]=dv.split('-').map(Number); const [hh,mm]=tv.split(':').map(Number);
   const bd=new Date(Y,M-1,D);
-  if(!(Y>=1900)||bd>new Date()||bd.getFullYear()!==Y||bd.getMonth()!==M-1||bd.getDate()!==D){ alert(LANG==='si'?'උපන් දිනය නිවැරදි දැයි පරීක්ෂා කරන්න.':'Please check that the birth date is correct.'); return; }
+  if(!(Y>=1900)||bd>new Date()||bd.getFullYear()!==Y||bd.getMonth()!==M-1||bd.getDate()!==D){ wkFormError(LANG==='si'?'උපන් දිනය නිවැරදි දැයි පරීක්ෂා කරන්න. අනාගත දිනයක් දිය නොහැක.':'Please check that the birth date is correct. A future date cannot be used.', document.getElementById('f-date')); return; }
   const place=currentPlace();
-  if(!place){ alert(LANG==='si'?'උපන් ස්ථානය තෝරන්න.':'Please choose the place of birth.'); return; }
+  if(!place){ wkFormError(LANG==='si'?'උපන් ස්ථානය තෝරන්න.':'Please choose the place of birth.', document.getElementById(CAT==='home'?'f-dist':'f-hosp')); return; }
+  try{ sessionStorage.setItem('wk-last-chart', JSON.stringify({d:dv,t:tv,name:document.getElementById('f-name').value,hosp:document.getElementById('f-hosp').value,cat:CAT,dist:document.getElementById('f-dist').value,ds:document.getElementById('f-ds').value,gn:document.getElementById('f-gn').value})); }catch(_){}
   document.getElementById('result').classList.add('hidden');
   try{
   const c=computeChart(Y,M,D,hh+mm/60,slTZ(dv),place[2],place[3]);
@@ -1337,7 +1354,7 @@ document.getElementById('btn').addEventListener('click', () => {
   render(LAST);
   document.getElementById('result').classList.remove('hidden');
   document.getElementById('result').scrollIntoView({behavior:'smooth'});
-  }catch(e){ alert(LANG==='si'?'ගණනය කිරීමට නොහැකි විය. විස්තර පරීක්ෂා කර නැවත උත්සාහ කරන්න.':'The calculation could not be completed. Please check the details and try again.'); }
+  }catch(e){ wkFormError(LANG==='si'?'ගණනය කිරීමට නොහැකි විය. විස්තර පරීක්ෂා කර නැවත උත්සාහ කරන්න.':'The calculation could not be completed. Please check the details and try again.', document.getElementById('f-date')); }
 });
 fillPlaces(); sel.value='';
 </script>
@@ -1512,7 +1529,7 @@ function fillHospitals(){
   const selH = document.getElementById('f-hosp');
   const byD = {};
   HOSPITALS.forEach((h, i) => { (byD[h[2]] = byD[h[2]] || []).push(i); });
-  selH.innerHTML = '<option value="">උපන් ස්ථානය තෝරන්න</option>' + Object.keys(byD).sort().map(d => '<optgroup label="' + d + ' District">' + byD[d].map(i => '<option value="' + i + '">' + HOSPITALS[i][0] + '</option>').join('') + '</optgroup>').join('');
+  selH.innerHTML = '<option value="">උපන් ස්ථානය තෝරන්න / Choose birth place</option>' + Object.keys(byD).sort().map(d => '<optgroup label="' + d + ' District">' + byD[d].map(i => '<option value="' + i + '">' + HOSPITALS[i][0] + '</option>').join('') + '</optgroup>').join('');
   selH.value = '';
 }
 function currentPlace(){
@@ -1545,23 +1562,23 @@ function loadVillages(){
 }
 function fillDistricts(){
   const d = document.getElementById('f-dist');
-  d.innerHTML = '<option value="">දිස්ත්‍රික්කය තෝරන්න</option>' + Object.keys(VDATA).sort().map(x => '<option>' + x + '</option>').join('');
+  d.innerHTML = '<option value="">දිස්ත්‍රික්කය තෝරන්න / Choose district</option>' + Object.keys(VDATA).sort().map(x => '<option>' + x + '</option>').join('');
   d.value = '';
   fillDS();
 }
 function fillDS(){
   const dist = document.getElementById('f-dist').value;
   const ds = document.getElementById('f-ds');
-  if (!dist || !VDATA[dist]){ ds.innerHTML = '<option value="">ප්‍රාදේශීය ලේකම් කොට්ඨාසය තෝරන්න</option>'; fillGN(); return; }
-  ds.innerHTML = '<option value="">ප්‍රාදේශීය ලේකම් කොට්ඨාසය තෝරන්න</option>' + Object.keys(VDATA[dist]).sort().map(x => '<option>' + x + '</option>').join('');
+  if (!dist || !VDATA[dist]){ ds.innerHTML = '<option value="">ප්‍රාදේශීය ලේකම් කොට්ඨාසය තෝරන්න / Choose DS division</option>'; fillGN(); return; }
+  ds.innerHTML = '<option value="">ප්‍රාදේශීය ලේකම් කොට්ඨාසය තෝරන්න / Choose DS division</option>' + Object.keys(VDATA[dist]).sort().map(x => '<option>' + x + '</option>').join('');
   ds.value = '';
   fillGN();
 }
 function fillGN(){
   const dist = document.getElementById('f-dist').value, dsv = document.getElementById('f-ds').value;
   const g = document.getElementById('f-gn');
-  if (!dist || !dsv || !VDATA[dist] || !VDATA[dist][dsv]){ g.innerHTML = '<option value="">ගම තෝරන්න</option>'; return; }
-  g.innerHTML = '<option value="">ගම තෝරන්න</option>' + VDATA[dist][dsv].map(v => '<option value="' + v[1] + ',' + v[2] + '">' + v[0] + '</option>').join('');
+  if (!dist || !dsv || !VDATA[dist] || !VDATA[dist][dsv]){ g.innerHTML = '<option value="">ගම තෝරන්න / Choose village</option>'; return; }
+  g.innerHTML = '<option value="">ගම තෝරන්න / Choose village</option>' + VDATA[dist][dsv].map(v => '<option value="' + v[1] + ',' + v[2] + '">' + v[0] + '</option>').join('');
   g.value = '';
 }
 function setCat(c){
@@ -1595,7 +1612,7 @@ plLang();
 <!-- easy-time v1 -->
 <style>
 .et-wrap{display:flex;gap:8px;align-items:center}
-.et-wrap select{flex:1;padding:12px 10px;font-size:1.05rem;border:1px solid #d8cfb8;border-radius:10px;background:#fff;color:#1d2536}
+.et-wrap select{flex:1;min-width:0;padding:12px 6px;font-size:1rem;border:1px solid #d8cfb8;border-radius:10px;background:#fff;color:#1d2536}
 .et-wrap span{font-weight:700;color:#7c5c05}
 </style>
 <script>
@@ -1606,7 +1623,7 @@ plLang();
    var wrap=document.createElement('div'); wrap.className='et-wrap';
    var hs=document.createElement('select'); hs.setAttribute('aria-label','Hour');
    var ms=document.createElement('select'); ms.setAttribute('aria-label','Minute');
-   var ph=document.createElement('option');ph.value='';ph.textContent='පැය';hs.appendChild(ph);var pm=document.createElement('option');pm.value='';pm.textContent='විනාඩි';ms.appendChild(pm);for(var h=1;h<=12;h++){var o=document.createElement('option');o.value=pad(h);o.textContent=pad(h);hs.appendChild(o);}var ap=document.createElement('select');ap.setAttribute('aria-label','AM PM');['AM','PM'].forEach(function(x){var oo=document.createElement('option');oo.value=x;oo.textContent=x;ap.appendChild(oo);});
+   var ph=document.createElement('option');ph.value='';ph.textContent='පැය/Hour';hs.appendChild(ph);var pm=document.createElement('option');pm.value='';pm.textContent='විනාඩි/Min';ms.appendChild(pm);for(var h=1;h<=12;h++){var o=document.createElement('option');o.value=pad(h);o.textContent=pad(h);hs.appendChild(o);}var ap=document.createElement('select');ap.setAttribute('aria-label','AM PM');['AM','PM'].forEach(function(x){var oo=document.createElement('option');oo.value=x;oo.textContent=x;ap.appendChild(oo);});
    for(var m=0;m<60;m++){var o2=document.createElement('option');o2.value=pad(m);o2.textContent=pad(m);ms.appendChild(o2);}
    var colon=document.createElement('span'); colon.textContent=':';
    inp.parentNode.insertBefore(wrap,inp);
@@ -1711,7 +1728,54 @@ render();restart();
 ['lb-si','lb-en'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){setTimeout(render,60);});});
 })();
 </script>
-<script src="wk-place-search.js?v=3"></script>
-<script src="wk-reviews.js?v=1"></script>
+<script src="wk-place-search.js?v=4"></script>
+<script src="wk-reviews.js?v=2"></script>
+
+<!-- wk-bugreport14: back-restore + menu anchor close -->
+<script>
+(function(){
+  // Menu: close after any nav anchor click; Reading with no result yet -> form
+  document.querySelectorAll('.topbar nav a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var t=document.querySelector('.topbar'); if(t)t.classList.remove('open');
+      var b=document.getElementById('wk-burger'); if(b){b.textContent='☰';b.setAttribute('aria-expanded','false');}
+      if(a.getAttribute('href')==='#result'){
+        var r=document.getElementById('result');
+        if(!r||r.classList.contains('hidden')){
+          e.preventDefault();
+          var f=document.getElementById('formcard'); if(f)f.scrollIntoView({behavior:'smooth'});
+          try{history.replaceState(null,'','#formcard');}catch(_){}
+        }
+      }
+    });
+  });
+  // Back button: if the page reloads fresh (no bfcache) the form may be
+  // refilled by the browser but the chart is gone. Restore the last
+  // generated chart from sessionStorage and regenerate it once.
+  function restore(){
+    var r=document.getElementById('result');
+    if(!r||!r.classList.contains('hidden'))return;
+    var raw=null; try{raw=sessionStorage.getItem('wk-last-chart');}catch(_){}
+    if(!raw)return;
+    var v; try{v=JSON.parse(raw);}catch(_){return;}
+    if(!v||!v.d||!v.t)return;
+    var date=document.getElementById('f-date'); if(date&&!date.value)date.value=v.d;
+    var name=document.getElementById('f-name'); if(name&&!name.value&&v.name)name.value=v.name;
+    var time=document.getElementById('f-time'); if(time)time.value=v.t;
+    if(v.cat==='home'){
+      var ch=document.getElementById('cat-home'); if(ch)ch.click();
+      var dist=document.getElementById('f-dist');
+      if(dist&&v.dist){dist.value=v.dist;dist.dispatchEvent(new Event('change',{bubbles:true}));
+        var ds=document.getElementById('f-ds'); if(ds&&v.ds){ds.value=v.ds;ds.dispatchEvent(new Event('change',{bubbles:true}));}
+        var gn=document.getElementById('f-gn'); if(gn&&v.gn)gn.value=v.gn;}
+    }else{
+      var hosp=document.getElementById('f-hosp');
+      if(hosp&&v.hosp!==''&&v.hosp!=null&&!hosp.value)hosp.value=v.hosp;
+    }
+    var btn=document.getElementById('btn'); if(btn)btn.click();
+  }
+  window.addEventListener('pageshow',function(){ setTimeout(restore,350); });
+})();
+</script>
 </body>
 </html>

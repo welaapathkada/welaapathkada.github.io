@@ -293,7 +293,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <footer>Welapathkada — calculated by the traditional Lahiri method.</footer></div>
 </div>
 
-<script src="hospitals.js"></script>
+<script src="hospitals.js?v=2"></script>
 <script>
 // Welapathkada calculation engine v1 — Schlyter planetary algorithms + Lahiri ayanamsa
 // Verified against Swiss Ephemeris on Dilshan's chart (see RULES.md).
@@ -509,6 +509,7 @@ function karanaName(elong, en){
 }
 
 var TK_GEO = null;
+var TK_PENDING_CAST = false;
 var TK_LAST_PLACE = null;
 function fillPlaces(){
   var sel = tkEl('tk-place'); sel.innerHTML='';
@@ -569,7 +570,18 @@ function chartSVG_TK(map, lagS){
 var TK_CAST_DONE = false;
 function castTatkala(){
   var place = currentPlace();
-  if (!place) return;
+  if (!place){
+    /* location still arriving: remember the tap, show loading on the
+       button, and cast automatically when the location lands */
+    TK_PENDING_CAST = true;
+    var b = tkEl('tk-cast');
+    if (b){ b.disabled = true; b.dataset.orig = b.innerHTML;
+      b.innerHTML = TK_LANG==='si' ? '📍 ස්ථානය සොයමින් පවතී...' : '📍 Finding your location...'; }
+    return;
+  }
+  TK_PENDING_CAST = false;
+  var _b = tkEl('tk-cast');
+  if (_b && _b.dataset.orig){ _b.innerHTML = _b.dataset.orig; _b.disabled = false; delete _b.dataset.orig; }
   if (TK_CAST_DONE){
     var m2 = tkEl('tk-geo-msg');
     if (m2) m2.textContent = TK_LANG==='si' ? 'සටහන දැනටමත් සකසා ඇත. සම්ප්‍රදාය අනුව එම ප්‍රශ්නයම නැවත නැවත නොඇසිය යුතුය — පහත විනිශ්චය එම මොහොතට අදාළ වේ.' : 'The chart has already been cast. By tradition the same question should not be asked again and again — the judgement below belongs to that moment.';
@@ -611,7 +623,7 @@ function renderTatkala(){
   // positions table
   var rows = '';
   ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'].forEach(function(k){
-    rows += '<tr><td>'+pn(k)+'</td><td>'+sgn(signOfT(sid[k]))+'</td><td>'+(sid[k]%30).toFixed(1)+'°</td><td>'+houseFrom(lagS, sid[k])+'</td></tr>';
+    rows += '<tr><td>'+pn(k)+'</td><td>'+sgn(signOfT(sid[k]))+'</td><td>'+(Math.floor((sid[k]%30)*10)/10).toFixed(1)+'°</td><td>'+houseFrom(lagS, sid[k])+'</td></tr>';
   });
   tkEl('tk-table').innerHTML = '<table><tr><th>'+(si?'ග්‍රහයා':'Planet')+'</th><th>'+(si?'රාශිය':'Sign')+'</th><th>'+(si?'අංශක':'Degrees')+'</th><th>'+(si?'භාවය':'House')+'</th></tr>'+rows+'</table>';
   // panchanga
@@ -739,6 +751,7 @@ function tkSetGeo(pos){
   var old = sel.querySelector('option[value="geo"]'); if (old) old.remove();
   var o = document.createElement('option'); o.value='geo'; o.textContent = TK_GEO.label;
   sel.appendChild(o); sel.value = 'geo';
+  if (TK_PENDING_CAST){ TK_PENDING_CAST = false; castTatkala(); }
 }
 tkEl('tk-place').addEventListener('change', function(){
   var sel = tkEl('tk-place');
@@ -755,7 +768,9 @@ tkEl('tk-place').addEventListener('change', function(){
         } else { throw 0; }
       }).catch(function(){
         msg.textContent = TK_LANG==='si' ? 'ස්ථානය ලබාගත නොහැකි විය. ළඟම නගරය තෝරන්න.' : 'Could not get your location. Please choose the nearest town.';
-        if (TK_LAST_PLACE) sel.value = TK_LAST_PLACE;
+        TK_PENDING_CAST = false;
+        var _bf = tkEl('tk-cast'); if (_bf && _bf.dataset.orig){ _bf.innerHTML = _bf.dataset.orig; _bf.disabled = false; delete _bf.dataset.orig; }
+        if (TK_LAST_PLACE && TK_LAST_PLACE !== 'geo') sel.value = TK_LAST_PLACE;
       });
     }, {timeout: 12000, maximumAge: 600000, enableHighAccuracy: false});
   } else {

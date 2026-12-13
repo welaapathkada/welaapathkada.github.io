@@ -271,7 +271,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <div class="tool no-print">
 <div class="trow">
 <div><label><span class="tx-si">නම (අවශ්‍ය නම් පමණක්)</span><span class="tx-en">Name (optional)</span></label><input type="text" id="bc-name" maxlength="80" style="max-width:210px"></div>
-<div><label><span class="tx-si">කුමාරා / කුමරිය</span><span class="tx-en">Boy / Girl</span></label><select id="bc-gender" style="max-width:150px"><option value="m">කුමාරා</option><option value="f">කුමරිය</option></select></div>
+<div><label><span class="tx-si">කුමාරා / කුමරිය</span><span class="tx-en">Boy / Girl</span></label><select id="bc-gender" style="max-width:150px"><option value="m">කුමාරා / Boy</option><option value="f">කුමරිය / Girl</option></select></div>
 <div><label><span class="tx-si">උපන් දිනය</span><span class="tx-en">Birth date</span></label><input type="date" id="bc-date" min="1900-01-01"></div>
 <div><label><span class="tx-si">උපන් වේලාව</span><span class="tx-en">Birth time</span></label><input type="time" id="bc-time"></div>
 <div><label><span class="tx-si">උපන් ස්ථානය</span><span class="tx-en">Birth place</span></label><select id="bc-place" style="max-width:260px"></select></div>
@@ -424,7 +424,7 @@ function antardashas(md){
 }
 if (typeof module !== 'undefined') module.exports = { computeChart, dashaTimeline, antardashas, SIGNS_SI, NAK, PNAME_SI };
 </script>
-<script src="hospitals.js"></script>
+<script src="hospitals.js?v=2"></script>
 
 <script>
 var SIGN_SI=['මේෂ','වෘෂභ','මිථුන','කටක','සිංහ','කන්‍යා','තුලා','වෘශ්චික','ධනු','මකර','කුම්භ','මීන'];
@@ -446,7 +446,7 @@ function pn(k){var p=PLS.find(function(x){return x[0]===k});return LANG==='en'?p
 function signName(s){return LANG==='en'?SIGN_EN[s]:SIGN_SI[s];}
 function slTZ(ds){var d=ds.replace(/-/g,'');if(d>='19420105'&&d<'19420901')return 6;if(d>='19420901'&&d<'19451016')return 6.5;if(d>='19960525'&&d<'19961026')return 6.5;if(d>='19961026'&&d<'20060415')return 6;return 5.5;}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function degMin(lon){var d=lon%30,dd=Math.floor(d),mm=Math.round((d-dd)*60);if(mm===60){mm=0;dd++;}return dd+'°'+(mm<10?'0':'')+mm+"'";}
+function degMin(lon){var d=lon%30,dd=Math.floor(d),mm=Math.floor((d-dd)*60);return dd+'°'+(mm<10?'0':'')+mm+"'";}
 function nakOf(lon){var span=360/27;var i=Math.floor(lon/span)%27;var pada=Math.floor((lon%span)/(span/4))+1;return {i:i,pada:pada};}
 function nakName(i){return LANG==='en'?NAK_EN[i]:NAK[i];}
 function d9sign(lon){var s=Math.floor(lon/30),part=Math.floor((lon%30)/(30/9));var start=[0,9,6,3][s%4];return (start+part)%12;}
@@ -475,7 +475,7 @@ function chartSVG(map,lagS,centerTop,centerBot){
   g+='</svg>';
   return g;
 }
-(function(){var sel=document.getElementById('bc-place');var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න';sel.appendChild(ph);HOSPITALS.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent=h[0]+' — '+h[2];sel.appendChild(o);});sel.value='';})();
+(function(){var sel=document.getElementById('bc-place');var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න / Choose birth place';sel.appendChild(ph);HOSPITALS.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent=h[0]+' — '+h[2];sel.appendChild(o);});sel.value='';})();
 document.getElementById('bc-go').addEventListener('click',function(){
   var dv=document.getElementById('bc-date').value,tv=document.getElementById('bc-time').value,
       nm=document.getElementById('bc-name').value.trim(),out=document.getElementById('bc-out');
@@ -633,18 +633,18 @@ if(LANG==='en')txLang(true);
     }
     function fillGN(){
       var list=(typeof VDATA!=='undefined'&&VDATA[dSel.value]&&VDATA[dSel.value][dsSel.value])||[];
-      gnSel.innerHTML='<option value="">ගම තෝරන්න</option>'+list.map(function(v){return '<option value="'+v[1]+','+v[2]+'">'+v[0]+'</option>';}).join('');
+      gnSel.innerHTML='<option value="">ගම තෝරන්න / Choose village</option>'+list.map(function(v){return '<option value="'+v[1]+','+v[2]+'">'+v[0]+'</option>';}).join('');
       gnSel.value='';
     }
     function fillDS(){
       var ds=Object.keys(VDATA[dSel.value]||{}).sort();
-      dsSel.innerHTML='<option value="">ප්‍රාදේශීය ලේකම් කොට්ඨාසය තෝරන්න</option>'+ds.map(function(x){return '<option>'+x+'</option>';}).join('');
+      dsSel.innerHTML='<option value="">ප්‍රාදේශීය ලේකම් කොට්ඨාසය තෝරන්න / Choose DS division</option>'+ds.map(function(x){return '<option>'+x+'</option>';}).join('');
       dsSel.value='';
       fillGN();
     }
     function fillDist(){
       var ds=Object.keys(VDATA).sort();
-      dSel.innerHTML='<option value="">දිස්ත්‍රික්කය තෝරන්න</option>'+ds.map(function(x){return '<option>'+x+'</option>';}).join('');
+      dSel.innerHTML='<option value="">දිස්ත්‍රික්කය තෝරන්න / Choose district</option>'+ds.map(function(x){return '<option>'+x+'</option>';}).join('');
       dSel.value='';
       fillDS();
     }
@@ -742,7 +742,7 @@ Mercury:{Sun:[5,6,9,11,12],Moon:[2,4,6,8,10,11],Mars:[1,2,4,7,8,9,10,11],Mercury
 Jupiter:{Sun:[1,2,3,4,7,8,9,10,11],Moon:[2,5,7,9,11],Mars:[1,2,4,7,8,10,11],Mercury:[1,2,4,5,6,9,10,11],Jupiter:[1,2,3,4,7,8,10,11],Venus:[2,5,6,9,10,11],Saturn:[3,5,6,12],Lagna:[1,2,4,5,6,7,9,10,11]},
 Venus:{Sun:[8,11,12],Moon:[1,2,3,4,5,8,9,11,12],Mars:[3,5,6,9,11,12],Mercury:[3,5,6,9,11],Jupiter:[5,8,9,10,11],Venus:[1,2,3,4,5,8,9,10,11],Saturn:[3,4,5,8,9,10,11],Lagna:[1,2,3,4,5,8,9,11]},
 Saturn:{Sun:[1,2,4,7,8,10,11],Moon:[3,6,11],Mars:[3,5,6,10,11,12],Mercury:[6,8,9,10,11,12],Jupiter:[5,6,11,12],Venus:[6,11,12],Saturn:[3,5,6,11],Lagna:[1,3,4,6,10,11]}};
-function dms(x){var d=Math.floor(x),m=Math.floor((x-d)*60),s=Math.round(((x-d)*60-m)*60);if(s===60){s=0;m++;}if(m===60){m=0;d++;}return d+'°'+(m<10?'0':'')+m+'′'+(s<10?'0':'')+s+'″';}
+function dms(x){var d=Math.floor(x),m=Math.floor((x-d)*60),s=Math.floor(((x-d)*60-m)*60);return d+'°'+(m<10?'0':'')+m+'′'+(s<10?'0':'')+s+'″';}
 function subLord(lon){
   var span=360/27,ni=Math.floor(lon/span)%27,pos=lon-ni*span;
   var order=[];for(var i=0;i<9;i++)order.push(VIM[(ni+i)%9]);
@@ -1118,7 +1118,7 @@ document.getElementById('bc-go').addEventListener('click',function(){setTimeout(
 <!-- easy-time v1 -->
 <style>
 .et-wrap{display:flex;gap:8px;align-items:center;max-width:100%}.trow>div{min-width:0;max-width:100%}.et-wrap select{min-width:0}
-.et-wrap select{flex:1;padding:12px 10px;font-size:1.05rem;border:1px solid #d8cfb8;border-radius:10px;background:#fff;color:#1d2536}
+.et-wrap select{flex:1;min-width:0;padding:12px 6px;font-size:1rem;border:1px solid #d8cfb8;border-radius:10px;background:#fff;color:#1d2536}
 .et-wrap span{font-weight:700;color:#7c5c05}
 </style>
 <script>
@@ -1129,7 +1129,7 @@ document.getElementById('bc-go').addEventListener('click',function(){setTimeout(
    var wrap=document.createElement('div'); wrap.className='et-wrap';
    var hs=document.createElement('select'); hs.setAttribute('aria-label','Hour');
    var ms=document.createElement('select'); ms.setAttribute('aria-label','Minute');
-   var ph=document.createElement('option');ph.value='';ph.textContent='පැය';hs.appendChild(ph);var pm=document.createElement('option');pm.value='';pm.textContent='විනාඩි';ms.appendChild(pm);for(var h=1;h<=12;h++){var o=document.createElement('option');o.value=pad(h);o.textContent=pad(h);hs.appendChild(o);}var ap=document.createElement('select');ap.setAttribute('aria-label','AM PM');['AM','PM'].forEach(function(x){var oo=document.createElement('option');oo.value=x;oo.textContent=x;ap.appendChild(oo);});
+   var ph=document.createElement('option');ph.value='';ph.textContent='පැය/Hour';hs.appendChild(ph);var pm=document.createElement('option');pm.value='';pm.textContent='විනාඩි/Min';ms.appendChild(pm);for(var h=1;h<=12;h++){var o=document.createElement('option');o.value=pad(h);o.textContent=pad(h);hs.appendChild(o);}var ap=document.createElement('select');ap.setAttribute('aria-label','AM PM');['AM','PM'].forEach(function(x){var oo=document.createElement('option');oo.value=x;oo.textContent=x;ap.appendChild(oo);});
    for(var m=0;m<60;m++){var o2=document.createElement('option');o2.value=pad(m);o2.textContent=pad(m);ms.appendChild(o2);}
    var colon=document.createElement('span'); colon.textContent=':';
    inp.parentNode.insertBefore(wrap,inp);
@@ -1180,7 +1180,7 @@ document.getElementById('bc-go').addEventListener('click',function(){setTimeout(
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
-<script src="wk-place-search.js?v=3"></script>
+<script src="wk-place-search.js?v=4"></script>
 
 <!-- wk-loading-sun v1 -->
 <style>
