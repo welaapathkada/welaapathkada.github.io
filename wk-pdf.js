@@ -75,7 +75,7 @@
     '.wk-pdf-doc h1,.wk-pdf-doc h2,.wk-pdf-doc h3,.wk-pdf-doc h4,.wk-pdf-doc .hada h2,.wk-pdf-doc .hada h3,.wk-pdf-doc .hf-chart h4,.wk-pdf-doc figcaption,.wk-pdf-doc .orn,.wk-pdf-doc .hsub{color:#111!important}'+
     '.wk-pdf-doc .txt,.wk-pdf-doc p{color:#111!important;font-size:16.5px;line-height:1.95}'+
     '.wk-pdf-doc a{color:#111!important;text-decoration:none}'+
-    '.wk-pdf-doc table{width:100%;border-collapse:collapse;font-size:13.5px}'+
+    '.wk-pdf-doc table{width:100%;border-collapse:collapse;font-size:13.5px}.wk-pdf-doc .wk-kv-table td{padding:6px 2px;border-bottom:1px dotted #bbb;vertical-align:top}'+
     '.wk-pdf-doc th{background:#fff!important;color:#111;padding:6px 7px;border-bottom:2px solid #111;text-align:left}'+
     '.wk-pdf-doc td{padding:5px 7px;border-bottom:1px solid #ccc;color:#111}'+
     '.wk-pdf-doc .tscroll,.wk-pdf-doc .hf-scroll{overflow:visible!important}'+
@@ -87,13 +87,15 @@
     '.wk-pdf-doc .hada,.wk-pdf-doc .hf-sec{background:#fff!important;border:none!important;box-shadow:none!important;padding:2px!important;margin:0!important;border-radius:0!important}'+
     '.wk-pdf-doc .hf-charts{display:flex!important;flex-wrap:wrap;gap:12px!important;align-items:flex-start}.wk-pdf-doc .hf-chart{width:31.5%!important;flex:none}'+'.wk-pdf-doc .charts2{display:flex!important;gap:10px!important;align-items:flex-start}.wk-pdf-doc .charts2 figure{flex:1}'+'.wk-pdf-doc .charts2 figure{margin:0!important;text-align:center}'+'.wk-pdf-doc .charts2 img{width:270px!important;height:270px!important}'+
     '.wk-pdf-doc .hf-chart{padding:0 2px 12px!important;box-sizing:border-box}'+'.wk-pdf-doc .hf-chart svg{width:100%!important;height:auto!important;display:block;overflow:visible!important;margin-bottom:6px!important;aspect-ratio:1/1!important}'+
-    '.wk-pdf-doc img{max-width:100%}'+'.wk-pdf-doc #tk-chart{width:440px;max-width:100%;margin:0 auto}'+'.wk-pdf-doc #tk-chart img{width:440px!important;height:440px!important;max-width:100%!important;margin:0 auto 6px!important}'+'.wk-pdf-doc #d60-out img,.wk-pdf-doc #rect-out img{max-width:500px!important;margin:0 auto 6px!important}'+'.wk-pdf-doc .tlist{padding-left:10px!important;margin-left:4px!important}'+
+    '.wk-pdf-doc img{max-width:100%}'+'.wk-pdf-doc #tk-chart{width:440px;max-width:100%;margin:0 auto}'+'.wk-pdf-doc #tk-chart img{width:440px!important;height:440px!important;max-width:100%!important;margin:0 auto 6px!important}'+'.wk-pdf-doc #d60-out img,.wk-pdf-doc #rect-out img{max-width:500px!important;margin:0 auto 6px!important}.wk-pdf-doc.wk-pdf-land #rect-out img{width:230px!important;height:230px!important}'+'.wk-pdf-doc .tlist{padding-left:10px!important;margin-left:4px!important}'+
     '.wk-pdf-doc .seal{margin:22px auto 4px}'+
 '.wk-pdf-doc.wk-pdf-land .wk-pdf-head{margin-bottom:12px;padding-bottom:10px}'+'.wk-pdf-doc.wk-pdf-land .wk-pdf-head .wm{font-size:23px}'+'.wk-pdf-doc.wk-pdf-land .wk-pdf-title{font-size:18px}'+
     '.wk-pdf-doc .tool{background:#fff!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important}'+
     /* reading birth-detail rows: CSS grid collapses in html2canvas
        (label+value glued, place lost, 2026-12-13 A-Z) — table layout */
     '.wk-pdf-doc .wk-details{display:block!important}.wk-pdf-doc .wk-drow{display:block!important;padding:8px 0!important;border-bottom:1px solid #ddd!important}.wk-pdf-doc .wk-dlab{display:inline-block!important;width:150px!important;font-weight:700;vertical-align:top}.wk-pdf-doc .wk-dval{display:inline-block!important;max-width:520px;vertical-align:top}'+
+    '.wk-pdf-doc.wk-pdf-a5 .hf-grid{display:block!important}.wk-pdf-doc.wk-pdf-a5 .hf-grid>div{display:table!important;width:100%!important;padding:6px 2px!important}.wk-pdf-doc.wk-pdf-a5 .hf-grid>div>b{display:table-cell!important;width:150px!important;vertical-align:top}.wk-pdf-doc.wk-pdf-a5 .hf-grid>div>span{display:table-cell!important;vertical-align:top}'+
+    '.wk-pdf-doc.wk-pdf-a5 .kv{display:block!important}.wk-pdf-doc.wk-pdf-a5 .kv>div{display:table!important;width:100%!important;padding:6px 2px!important}.wk-pdf-doc.wk-pdf-a5 .kv>div>span{display:table-cell!important;width:150px!important;vertical-align:top}.wk-pdf-doc.wk-pdf-a5 .kv>div>b{display:table-cell!important;vertical-align:top;text-align:left!important}'+
     '.wk-pdf-doc svg{max-width:100%!important;height:auto!important}'+'.wk-pdf-spin{display:inline-block;width:15px;height:15px;margin-right:8px;vertical-align:-2px;border:2.5px solid rgba(17,17,17,.25);border-top-color:#111;border-radius:50%;animation:wkpdfspin .8s linear infinite}@keyframes wkpdfspin{to{transform:rotate(360deg)}}'+
     '.wk-pdf-doc .hf-chart svg{width:100%!important}'+'.wk-pdf-doc .tool>h2{display:none!important}';
     document.head.appendChild(st);
@@ -112,6 +114,7 @@
     var titleInContent=false;
     if(opts.title){ var tt0=opts.title.trim();
       el.querySelectorAll('h1,h2').forEach(function(h){
+        if(el.classList&&el.classList.contains('tool')&&h.parentNode===el) return; /* .tool>h2 hidden in PDF doc; header title must show (2026-12-13 A-Z part2: tools PDFs had no title) */
         var spans=[].slice.call(h.querySelectorAll('span')).map(function(s){return s.textContent.trim();});
         if(h.textContent.trim()===tt0 || spans.indexOf(tt0)>=0) titleInContent=true;
       });
@@ -139,17 +142,35 @@
        break never leaves rows without their header (2026-12-13) */
     clone.querySelectorAll('table').forEach(function(tb){
       var rows=[].slice.call(tb.querySelectorAll('tr'));
-      if(rows.length<=17) return;
+      if(rows.length<=13) return;
       var head=rows[0], body=rows.slice(1), parent=tb.parentNode, next=tb.nextSibling;
-      for(var i=0;i<body.length;i+=12){
+      for(var i=0;i<body.length;i+=8){
         var nt=tb.cloneNode(false);
         nt.appendChild(head.cloneNode(true));
-        body.slice(i,i+12).forEach(function(r){nt.appendChild(r.cloneNode(true));});
+        body.slice(i,i+8).forEach(function(r){nt.appendChild(r.cloneNode(true));});
         nt.style.marginBottom='10px';
         parent.insertBefore(nt,next);
       }
       tb.remove();
     });
+    /* A5 label/value rows: html2canvas glues flex/grid/table-cell
+       label+value together (2026-12-13 A-Z part2, A5 birth details
+       unreadable) — convert to a real table, which it renders true */
+    if(opts.size==='a5'){
+      clone.querySelectorAll('.hf-grid,.kv').forEach(function(g){
+        var tb=document.createElement('table'); tb.className='wk-kv-table';
+        [].slice.call(g.children).forEach(function(r){
+          var tr=document.createElement('tr');
+          [].slice.call(r.children).forEach(function(c,i){
+            var td=document.createElement('td'); td.innerHTML=c.innerHTML;
+            if(i===0) td.style.cssText='width:150px;font-weight:700';
+            tr.appendChild(td);
+          });
+          if(tr.children.length) tb.appendChild(tr);
+        });
+        g.parentNode.replaceChild(tb,g);
+      });
+    }
     doc.appendChild(clone);
     /* no in-flow footer (orphaned footer made blank last pages);
        domain footer is drawn on every page in renderDoc instead */
@@ -304,10 +325,10 @@
       return seq.then(function(){ doc.remove(); prog(96); return paint().then(function(){ return finish(pdf,first); }); });
       function chunkZones(cd){
         var top=cd.getBoundingClientRect().top, zones=[];
-        cd.querySelectorAll('.hf-chart,.charts2,figure,img,#tk-chart,h2,h3').forEach(function(n){
+        cd.querySelectorAll('.hf-chart,.charts2,figure,img,#tk-chart,h2,h3,h4,table').forEach(function(n){
           var r=n.getBoundingClientRect(); if(r.height<4) return;
-          var extra=/^H[23]$/.test(n.tagName)?120:0;
-          zones.push({top:Math.round(r.top-top)-6,bottom:Math.round(r.bottom-top+extra)+10,img:/^(FIGURE|IMG)$/.test(n.tagName)||n.classList.contains('hf-chart')||n.classList.contains('charts2')||n.id==='tk-chart'});
+          var extra=/^H[234]$/.test(n.tagName)?120:0;
+          zones.push({top:Math.round(r.top-top)-6,bottom:Math.round(r.bottom-top+extra)+10,head:/^H[234]$/.test(n.tagName),img:/^(FIGURE|IMG)$/.test(n.tagName)||n.classList.contains('hf-chart')||n.classList.contains('charts2')||n.id==='tk-chart'});
         });
         return zones;
       }
@@ -325,14 +346,27 @@
                the white gap above a chart/table is in the pixels */
             var wb=whiteBreak(canvas.getContext('2d'),canvas.width,Math.max(y+Math.floor(pagePx*0.55),end-Math.floor(pagePx*0.38)),end);
             if(wb<end-4) end=wb;
-            else{
-              /* clone layout sits up to ~170px above measured zones
-                 (chart top measured 995, rendered ~830) */
-              (zones||[]).forEach(function(z){ var zt=z.img?z.top-200:z.top; if(end>zt+6 && end<z.bottom-6 && (z.bottom-z.top)<pagePx*0.92 && zt>y+70 && (!cand||zt<cand.zt)) cand={zt:zt}; });
-              if(cand){ end=cand.zt;
-                var wb2=whiteBreak(canvas.getContext('2d'),canvas.width,Math.max(y+70,end-90),Math.min(canvas.height,end+30));
-                if(wb2>y+70 && wb2<canvas.height) end=wb2;
-              }
+            /* zone-aware break (2026-12-13 A-Z part2): a plain white-row
+               slice left headings orphaned at page bottoms and table
+               continuations headerless on the next page. If the slice
+               falls inside a chart/table, or within a heading + the
+               lines that must follow it, move the break to a white row
+               above that zone so it starts the next page whole. */
+            (zones||[]).forEach(function(z){
+              if(z.top<=y+150 || (z.bottom-z.top)>=pagePx*0.92) return;
+              /* table only: when a few rows would spill headerless
+                 or only header+row would sit at the page bottom.
+                 (Heading-orphan pushing was tried 2026-12-13 A-Z
+                 part2 and reverted: measured zones drift vs the
+                 rendered canvas, it fired on every page and made
+                 dozens of near-empty pages.) */
+              var hit=!z.head && end>z.top+6 && end<z.bottom-6 && (z.bottom-end<190 || end-z.top<190);
+              if(hit && (!cand||z.top<cand.top)) cand=z;
+            });
+            if(cand){
+              var hi=cand.top-6;
+              var wb2=whiteBreak(canvas.getContext('2d'),canvas.width,Math.max(y+70,hi-220),Math.max(y+71,hi));
+              if(wb2>y+70 && wb2<end) end=wb2;
             }
           }
           var sliceH=end-y; if(sliceH<24) break;

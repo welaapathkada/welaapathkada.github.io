@@ -546,7 +546,7 @@ document.getElementById('bc-go').addEventListener('click',function(){
     +(adRows?'<h3>'+L('වත්මන් අන්තර් දශා','Current antardashas')+'</h3><div class="tscroll"><table><tr><th>'+L('අන්තර් දශාව','Antardasha')+'</th><th>'+L('ආරම්භය','From')+'</th><th>'+L('අවසානය','To')+'</th></tr>'+adRows+'</table></div>':'')
     +'<p class="foot-note">'+L('ගණනය: ලාහිරි අයනාංශය, නිර්වාණ ක්‍රමය. දශා දින මාස මට්ටමින් නිවැරදිය. උපන් වේලාවේ කුඩා වෙනසකින් වුවද සියලු ප්‍රතිඵලයන් වෙනස් විය හැක.','Lahiri ayanamsa, sidereal. Dasha dates are accurate to the month. Even a small birth-time error can change all the results.')+'</p>'
     +'</div>'
-    +'<div class="sheetbtns no-print"><button class="btn-gold" onclick="window.__printChart()">'+L('A4 PDF බාගන්න','Download A4 PDF')+'</button><button class="btn-line" onclick="window.__printChart(\'chartonly\')">'+L('කේන්දරය පමණක් PDF','Chart only PDF')+'</button><button class="btn-line" onclick="window.__printChart(\'a5\')">'+L('පොත් ප්‍රමාණය PDF (A5)','Book size PDF (A5)')+'</button>'
+    +'<div class="sheetbtns no-print"><button class="btn-gold" onclick="window.__printChart(this)">'+L('A4 PDF බාගන්න','Download A4 PDF')+'</button><button class="btn-line" onclick="window.__printChart(this,\'chartonly\')">'+L('කේන්දරය පමණක් PDF','Chart only PDF')+'</button><button class="btn-line" onclick="window.__printChart(this,\'a5\')">'+L('පොත් ප්‍රමාණය PDF (A5)','Book size PDF (A5)')+'</button>'
     +'<a class="btn-line" href="reading.html?d='+dv+'&t='+tv+'&la='+h[3]+'&lo='+h[4]+'&pl='+encodeURIComponent(h[0])+(nm?'&n='+encodeURIComponent(nm):'')+(LANG==='en'?'&lang=en':'')+'">'+L('සම්පූර්ණ කියවීම බලන්න →','Read the full reading →')+'</a></div>';
   out.innerHTML=html;
   out.scrollIntoView({behavior:'smooth',block:'start'});
@@ -663,9 +663,9 @@ if(LANG==='en')txLang(true);
 })();
 </script>
 
-<script src="wk-pdf.js?v=16"></script>
+<script src="wk-pdf.js?v=17"></script>
 <script>
-window.__printChart=function(size){
+window.__printChart=function(btn,size){ if(typeof btn==='string'){size=btn;btn=null;}
   var pg=document.getElementById('page-size-style'); if(pg)pg.remove();
   if(size==='a5'){pg=document.createElement('style');pg.id='page-size-style';pg.textContent='@page{size:A5 portrait;margin:8mm}@media print{#print-root{font-size:88%}#print-root table{font-size:.74rem}.print-head .wm{font-size:1.35rem}}';document.head.appendChild(pg);}
   var el=document.getElementById('bc-out'); if(!el||!el.innerHTML.trim())return;
@@ -687,9 +687,9 @@ window.__printChart=function(size){
     var btns=[].slice.call(document.querySelectorAll('.sheetbtns button'));
     var orig=btns.map(function(b){return b.innerHTML;});
     btns.forEach(function(b){b.disabled=true;});
-    if(btns[0])btns[0].textContent=L('PDF එක සකස් වෙමින් පවතී…','Preparing PDF…');
+    var _pb=(btn&&btns.indexOf(btn)>=0)?btn:btns[0]; if(_pb)_pb.textContent=L('PDF එක සකස් වෙමින් පවතී…','Preparing PDF…');
     function restore(){btns.forEach(function(b,i){b.disabled=false;b.innerHTML=orig[i];});}
-    WKPDF.download(clone,fname,{size:size==='a5'?'a5':'a4',button:btns[0],en:(typeof LANG!=='undefined'&&LANG==='en')}).then(restore).catch(function(){ restore(); alert(L('PDF එක හැදුවේ නෑ. ආයෙත් ඔබන්න.','PDF failed. Please tap again.')); });
+    WKPDF.download(clone,fname,{size:size==='a5'?'a5':'a4',button:_pb,strip:size==='chartonly'?'.orn':undefined,en:(typeof LANG!=='undefined'&&LANG==='en')}).then(restore).catch(function(){ restore(); alert(L('PDF එක හැදුවේ නෑ. ආයෙත් ඔබන්න.','PDF failed. Please tap again.')); });
     return;
   }
   document.body.appendChild(root);

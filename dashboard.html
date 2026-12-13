@@ -281,8 +281,8 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
     var qs=new URLSearchParams(location.search);
     var errCode=hp.get('error_code')||qs.get('error_code')||'', err=hp.get('error')||qs.get('error')||'';
     if(errCode||err){
-      if(errCode==='otp_expired') setMsg('සබැඳියේ කාලය ඉකුත් වී ඇත. නැවත ලියාපදිංචි වී නව සබැඳියක් ලබාගන්න.',false);
-      else setMsg('පිවිසීම සම්පූර්ණ නොවීය. නැවත උත්සාහ කරන්න.',false);
+      if(errCode==='otp_expired') setMsg('This link has expired. Please sign up again to get a new link.',false);
+      else setMsg('Sign-in was not completed. Please try again.',false);
       try{ var u2=new URL(location.href); ['error','error_code','error_description'].forEach(function(k){u2.searchParams.delete(k);}); history.replaceState(null,'',u2.pathname+u2.search); }catch(e){}
     } else if(h.indexOf('access_token=')>=0){
       var p=hp;
@@ -297,7 +297,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
         return fetch(SB+'/auth/v1/user',{headers:{'apikey':KEY,'Authorization':'Bearer '+at}})
           .then(function(r){ if(r.ok) return r.json(); if(r.status===401||r.status===403) return 'bad'; return null; })
           .then(function(u){
-            if(u&&u.id){ save({access_token:at,refresh_token:rt,expires_at:ex||(Math.floor(Date.now()/1000)+ei),name:nameOf(u),email:u.email||''}); if(typ==='signup') setMsg('විද්‍යුත් තැපෑල තහවුරු කරන ලදී.',true); }
+            if(u&&u.id){ save({access_token:at,refresh_token:rt,expires_at:ex||(Math.floor(Date.now()/1000)+ei),name:nameOf(u),email:u.email||''}); if(typ==='signup') setMsg('Your email has been confirmed.',true); }
             else if(u==='bad') save(null);
           }).catch(function(){});
       }
@@ -305,7 +305,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
     var s=load();
     if(s&&expired(s)&&s.refresh_token){
       return fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})})
-        .then(function(r){ if(r.ok) return r.json(); if(r.status===400||r.status===401){ save(null); setMsg('ඔබේ පිවිසීමේ කාලය ඉකුත් වී ඇත. නැවත පිවිසෙන්න.',false); } return null; })
+        .then(function(r){ if(r.ok) return r.json(); if(r.status===400||r.status===401){ save(null); setMsg('Your session has expired. Please sign in again.',false); } return null; })
         .then(function(d){ if(d) adopt(d); })
         .catch(function(){});
     }
@@ -367,8 +367,8 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
   function resendConfirmation(email){ return fetch(SB+'/auth/v1/resend?redirect_to='+encodeURIComponent(loginRedirect()),{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({type:'signup',email:email})}).then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ if(r.ok) return {ok:true}; var e=authMsg(d,'Could not send the confirmation link. Please try again later.'); return {ok:false,code:e.code,msg:e.msg}; }); }).catch(function(){ return {ok:false,msg:NETMSG}; }); }
   function recoverPassword(email){ return fetch(SB+'/auth/v1/recover?redirect_to='+encodeURIComponent(loginRedirect()+'?reset=1'),{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email})}).then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ if(r.ok) return {ok:true}; var e=authMsg(d,'Could not send the link. Please try again later.'); return {ok:false,code:e.code,msg:e.msg}; }); }).catch(function(){ return {ok:false,msg:NETMSG}; }); }
   function updatePassword(token,password){ return fetch(SB+'/auth/v1/user',{method:'PUT',headers:{'apikey':KEY,'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({password:password})}).then(function(r){ return r.json().catch(function(){return {};}).then(function(d){ if(r.ok) return {ok:true}; var e=authMsg(d,'Could not change the password. The link may have expired.'); return {ok:false,code:e.code,msg:e.msg}; }); }).catch(function(){ return {ok:false,msg:NETMSG}; }); }
-  function signInPassword(email,password){return fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password})}).then(function(r){return r.json().catch(function(){return {};}).then(function(d){if(r.ok&&adopt(d))return{ok:true};var e=authMsg(d,'පිවිසීමට නොහැකි විය. නැවත උත්සාහ කරන්න.');return{ok:false,code:e.code,notConfirmed:!!e.notConfirmed,msg:e.msg};});}).catch(function(){return{ok:false,msg:NETMSG};});}
-  function signUpPassword(email,password,name,birthday){return fetch(SB+'/auth/v1/signup?redirect_to='+encodeURIComponent(loginRedirect()),{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password,data:{full_name:name||'',birthday:birthday||''}})}).then(function(r){return r.json().then(function(d){if(r.ok&&d.access_token&&adopt(d))return{ok:true};var u=(d&&d.user)||d;if(r.ok&&u&&Array.isArray(u.identities)&&u.identities.length===0)return{ok:false,exists:true,msg:'An account already exists for this email. Please sign in. Forgot your password? Tap Forgot password?'};if(r.ok)return signInPassword(email,password);var e=authMsg(d,'ගිණුම ආරම්භ කිරීමට නොහැකි විය.');return{ok:false,code:e.code,exists:!!e.exists,msg:e.msg};});}).catch(function(){return{ok:false,msg:NETMSG};});}
+  function signInPassword(email,password){return fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password})}).then(function(r){return r.json().catch(function(){return {};}).then(function(d){if(r.ok&&adopt(d))return{ok:true};var e=authMsg(d,'Could not sign in. Please try again.');return{ok:false,code:e.code,notConfirmed:!!e.notConfirmed,msg:e.msg};});}).catch(function(){return{ok:false,msg:NETMSG};});}
+  function signUpPassword(email,password,name,birthday){return fetch(SB+'/auth/v1/signup?redirect_to='+encodeURIComponent(loginRedirect()),{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:password,data:{full_name:name||'',birthday:birthday||''}})}).then(function(r){return r.json().then(function(d){if(r.ok&&d.access_token&&adopt(d))return{ok:true};var u=(d&&d.user)||d;if(r.ok&&u&&Array.isArray(u.identities)&&u.identities.length===0)return{ok:false,exists:true,msg:'An account already exists for this email. Please sign in. Forgot your password? Tap Forgot password?'};if(r.ok)return signInPassword(email,password);var e=authMsg(d,'Could not create the account. Please try again.');return{ok:false,code:e.code,exists:!!e.exists,msg:e.msg};});}).catch(function(){return{ok:false,msg:NETMSG};});}
   window.WKAuth={ready:ready, session:session, signIn:signIn, signOut:signOut, signInPassword:signInPassword, signUpPassword:signUpPassword, resendConfirmation:resendConfirmation, recoverPassword:recoverPassword, updatePassword:updatePassword, verifyOtp:function(email,token){return fetch(SB+'/auth/v1/verify',{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify({type:'signup',email:email,token:token})}).then(function(r){return r.json().then(function(d){if(r.ok&&adopt(d))return{ok:true};return{ok:false,msg:(d&&(d.error_description||d.msg||d.message))||'The code is incorrect or has expired.'};});}).catch(function(){return{ok:false,msg:NETMSG};});}, wallHTML:wallHTML, ctaHTML:ctaHTML, userLineHTML:userLineHTML, gbtn:gbtn};
 })();
 </script>
