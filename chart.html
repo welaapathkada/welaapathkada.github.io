@@ -657,7 +657,7 @@ if(LANG==='en')txLang(true);
 })();
 </script>
 
-<script src="wk-pdf.js?v=11"></script>
+<script src="wk-pdf.js?v=13"></script>
 <script>
 window.__printChart=function(size){
   var pg=document.getElementById('page-size-style'); if(pg)pg.remove();
@@ -667,7 +667,10 @@ window.__printChart=function(size){
   var root=document.createElement('div'); root.id='print-root';
   var head=document.createElement('div'); head.className='print-head';
   head.innerHTML='<div class="wm">වේලාපත්කඩ</div><div class="sub">Welapathkada</div>';
-  root.appendChild(head); var clone=el.cloneNode(true); if(size==='chartonly'){clone.querySelectorAll('.hf-sec').forEach(function(n){n.remove();});} root.appendChild(clone);
+  root.appendChild(head); var clone=el.cloneNode(true);
+  /* සම්පූර්ණ උපන් විස්තරය PDF එකේ උඩටම (Dilshan 2026-12-13) */
+  clone.querySelectorAll('.hf-sec').forEach(function(sec){ var h=sec.querySelector('h3'); if(h&&/සම්පූර්ණ උපන් විස්තර|Complete Birth Details/.test(h.textContent)){ clone.insertBefore(sec,clone.firstChild); } });
+  if(size==='chartonly'){clone.querySelectorAll('.hf-sec').forEach(function(n){n.remove();});} root.appendChild(clone);
   var foot=document.createElement('div'); foot.className='print-foot';
   foot.innerHTML='<img src="logo-horizontal-scorpion3.png" alt="Welapathkada" style="display:block;height:28px;width:auto;margin:0 auto 4px">welaapathkada.github.io';
   root.appendChild(foot);

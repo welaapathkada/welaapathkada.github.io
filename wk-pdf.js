@@ -26,38 +26,38 @@
     /* balanced header: title+name dead centre. Logo lives in the
        page footer with the domain (Dilshan 2026-12-13: මගේ ලෝගෝ එකත්
        පහලින් දාන්න) — no duplicate logo in the header */
-    '.wk-pdf-doc .wk-pdf-head{display:block;margin:0 0 18px;padding:2px 0 14px;border-bottom:3px double #B8860B}'+
+    '.wk-pdf-doc .wk-pdf-head{display:block;margin:0 0 18px;padding:2px 0 14px;border-bottom:3px double #111}'+
     '.wk-pdf-doc .wk-pdf-head-text{text-align:center;min-width:0}'+
-    '.wk-pdf-doc .wk-pdf-head .sub{color:#5D6A82;font-size:12.5px;letter-spacing:.4px;margin-top:3px;white-space:nowrap}'+'.wk-pdf-doc.wk-pdf-a5 .wk-pdf-head .sub{font-size:11px}'+
+    '.wk-pdf-doc .wk-pdf-head .sub{color:#111;font-size:12.5px;letter-spacing:.4px;margin-top:3px;white-space:nowrap}'+'.wk-pdf-doc.wk-pdf-a5 .wk-pdf-head .sub{font-size:11px}'+
     /* header with site line only (title already in content below):
        site line alone, centred, slightly larger so header stays balanced */
-    '.wk-pdf-doc .wk-pdf-head-notitle .sub{font-size:14px;margin-top:0;color:#7a5806}'+'.wk-pdf-doc.wk-pdf-a5 .wk-pdf-head-notitle .sub{font-size:12px}'+
-    '.wk-pdf-doc .wk-pdf-title{text-align:center;font-family:"Noto Serif Sinhala",serif;font-size:21px;font-weight:700;color:#7a5806;margin:0;line-height:1.35;white-space:nowrap}'+'.wk-pdf-doc.wk-pdf-a5 .wk-pdf-title{font-size:17px}'+
-    '.wk-pdf-doc .wk-pdf-foot{margin-top:20px;padding-top:10px;border-top:1px solid #B8860B;text-align:center;color:#7C5C05;font-size:13px}'+
+    '.wk-pdf-doc .wk-pdf-head-notitle .sub{font-size:14px;margin-top:0;color:#111}'+'.wk-pdf-doc.wk-pdf-a5 .wk-pdf-head-notitle .sub{font-size:12px}'+
+    '.wk-pdf-doc .wk-pdf-title{text-align:center;font-family:"Noto Serif Sinhala",serif;font-size:21px;font-weight:700;color:#111;margin:0;line-height:1.35;white-space:nowrap}'+'.wk-pdf-doc.wk-pdf-a5 .wk-pdf-title{font-size:17px}'+
+    '.wk-pdf-doc .wk-pdf-foot{margin-top:20px;padding-top:10px;border-top:1px solid #111;text-align:center;color:#111;font-size:13px}'+
     '.wk-pdf-doc .tslider,.wk-pdf-doc .rect-scale{display:none!important}'+
     '.wk-pdf-doc button,.wk-pdf-doc input,.wk-pdf-doc select,.wk-pdf-doc textarea,.wk-pdf-doc .trow,.wk-pdf-doc .no-print,.wk-pdf-doc .wk-wall,.wk-pdf-doc .wk-inline-auth,.wk-pdf-doc .print-bar,.wk-pdf-doc .desc,.wk-pdf-doc .hb-row,.wk-pdf-doc .hb-panel{display:none!important}'+
     /* no frames in PDF (Dilshan 2026-12-13: වටේ frame අයින් කරන්න):
        card/offer/figure borders slice across pages and look broken —
        plain text on white, headings separate the sections */
-    '.wk-pdf-doc *{box-shadow:none!important}'+
+    '.wk-pdf-doc *{box-shadow:none!important;color:#111!important;background-color:transparent!important}.wk-pdf-doc{background:#fff!important}'+
     '.wk-pdf-doc .card,.wk-pdf-doc .offer,.wk-pdf-doc .sageframe,.wk-pdf-doc .charts figure,.wk-pdf-doc .now,.wk-pdf-doc section,.wk-pdf-doc article{background:#fff!important;color:#111!important;border:none!important;box-shadow:none!important;padding:4px 2px!important;margin:0 0 18px!important;border-radius:0!important}'+
     '.wk-pdf-doc #story::before{content:none!important}'+
     '.wk-pdf-doc .tkverdict,.wk-pdf-doc .note,.wk-pdf-doc .tnote{background:#fff!important;border:none!important;border-radius:0!important;padding:6px 2px!important;margin:8px 0!important}'+
-    '.wk-pdf-doc h2{color:#7a5806!important;border-bottom:2px solid rgba(201,162,39,.5);padding-bottom:6px;font-size:21px;line-height:1.5}'+
-    '.wk-pdf-doc h3{color:#7a5806!important}'+
+    '.wk-pdf-doc h2{color:#111!important;border-bottom:2px solid rgba(201,162,39,.5);padding-bottom:6px;font-size:21px;line-height:1.5}'+
+    '.wk-pdf-doc h1,.wk-pdf-doc h2,.wk-pdf-doc h3,.wk-pdf-doc h4,.wk-pdf-doc .hada h2,.wk-pdf-doc .hada h3,.wk-pdf-doc .hf-chart h4,.wk-pdf-doc figcaption,.wk-pdf-doc .orn,.wk-pdf-doc .hsub{color:#111!important}'+
     '.wk-pdf-doc .txt,.wk-pdf-doc p{color:#111!important;font-size:16.5px;line-height:1.95}'+
-    '.wk-pdf-doc a{color:#7a5806!important;text-decoration:none}'+
+    '.wk-pdf-doc a{color:#111!important;text-decoration:none}'+
     '.wk-pdf-doc table{width:100%;border-collapse:collapse;font-size:13.5px}'+
-    '.wk-pdf-doc th{background:#fdf6e0!important;color:#7C5C05;padding:6px 7px;border-bottom:2px solid #d8c690;text-align:left}'+
-    '.wk-pdf-doc td{padding:5px 7px;border-bottom:1px solid #eee2c4;color:#111}'+
+    '.wk-pdf-doc th{background:#fff!important;color:#111;padding:6px 7px;border-bottom:2px solid #111;text-align:left}'+
+    '.wk-pdf-doc td{padding:5px 7px;border-bottom:1px solid #ccc;color:#111}'+
     '.wk-pdf-doc .tscroll,.wk-pdf-doc .hf-scroll{overflow:visible!important}'+
     /* fit-to-page (2026-12-13): wide tables must shrink/wrap inside A4,
        never clip at right edge; charts in a fixed 3-col grid */
     '.wk-pdf-doc .hf-table{white-space:normal!important;font-size:11.5px!important;table-layout:auto}'+
     '.wk-pdf-doc .hf-table th,.wk-pdf-doc .hf-table td{padding:4px 5px!important;word-break:break-word;overflow-wrap:anywhere}'+
     '.wk-pdf-doc table td,.wk-pdf-doc table th{word-break:break-word;overflow-wrap:anywhere}'+
-    '.wk-pdf-doc .hada{padding:22px 18px!important;margin:0!important}'+
-    '.wk-pdf-doc .hf-charts{grid-template-columns:repeat(3,1fr)!important;gap:12px!important}'+'.wk-pdf-doc .charts2{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}'+'.wk-pdf-doc .charts2 figure{margin:0!important;text-align:center}'+'.wk-pdf-doc .charts2 img{width:295px!important;height:295px!important}'+
+    '.wk-pdf-doc .hada,.wk-pdf-doc .hf-sec{background:#fff!important;border:none!important;box-shadow:none!important;padding:2px!important;margin:0!important;border-radius:0!important}'+
+    '.wk-pdf-doc .hf-charts{display:flex!important;flex-wrap:wrap;gap:12px!important;align-items:flex-start}.wk-pdf-doc .hf-chart{width:31.5%!important;flex:none}'+'.wk-pdf-doc .charts2{display:flex!important;gap:10px!important;align-items:flex-start}.wk-pdf-doc .charts2 figure{flex:1}'+'.wk-pdf-doc .charts2 figure{margin:0!important;text-align:center}'+'.wk-pdf-doc .charts2 img{width:270px!important;height:270px!important}'+
     '.wk-pdf-doc .hf-chart{padding:0 2px 12px!important;box-sizing:border-box}'+'.wk-pdf-doc .hf-chart svg{width:100%!important;height:auto!important;display:block;overflow:visible!important;margin-bottom:6px!important;aspect-ratio:1/1!important}'+
     '.wk-pdf-doc img{max-width:100%}'+'.wk-pdf-doc #tk-chart{width:440px;max-width:100%;margin:0 auto}'+'.wk-pdf-doc #tk-chart img{width:440px!important;height:440px!important;max-width:100%!important;margin:0 auto 6px!important}'+'.wk-pdf-doc #d60-out img,.wk-pdf-doc #rect-out img{max-width:500px!important;margin:0 auto 6px!important}'+'.wk-pdf-doc .tlist{padding-left:10px!important;margin-left:4px!important}'+
     '.wk-pdf-doc .seal{margin:22px auto 4px}'+
@@ -131,15 +131,15 @@
       var w=sv.getBoundingClientRect().width;
       if(!(w>0 && vb.length===4 && vb[2]>0)) return;
       sv.setAttribute('xmlns','http://www.w3.org/2000/svg');
-      sv.setAttribute('width','900'); sv.setAttribute('height',String(Math.round(900*vb[3]/vb[2])));
+      sv.removeAttribute('style'); sv.setAttribute('width',String(vb[2])); sv.setAttribute('height',String(vb[3]));
       sv.setAttribute('font-family','"Noto Sans Sinhala",sans-serif');
       var sty=document.createElementNS('http://www.w3.org/2000/svg','style');
-      sty.textContent='line{stroke:#8a6d1f;stroke-width:1}.num{fill:#b8860b;font-size:9px;font-weight:700}.plt{fill:#1a1a2e;font-size:11px;font-weight:700}.ctr{fill:#1a1a2e;font-size:14px;font-weight:800}.lgm{fill:#8a6d1f;font-size:9px;font-weight:700}text{font-family:"Noto Sans Sinhala",sans-serif}';
+      sty.textContent='line,rect{stroke:#111!important}line{stroke-width:1}.num{fill:#111;font-size:9px;font-weight:700}.plt{fill:#111;font-size:11px;font-weight:700}.ctr{fill:#111;font-size:14px;font-weight:800}.lgm{fill:#111;font-size:9px;font-weight:700}text{fill:#111!important;font-family:"Noto Sans Sinhala",sans-serif}';
       sv.insertBefore(sty,sv.firstChild);
       var bg=document.createElementNS('http://www.w3.org/2000/svg','rect');
       bg.setAttribute('x',vb[0]); bg.setAttribute('y',vb[1]);
       bg.setAttribute('width',vb[2]); bg.setAttribute('height',vb[3]);
-      bg.setAttribute('fill','none'); bg.setAttribute('stroke','#8a6d1f'); bg.setAttribute('stroke-width','1.2');
+      bg.setAttribute('fill','none'); bg.setAttribute('stroke','#111'); bg.setAttribute('stroke-width','1.2');
       sv.insertBefore(bg,sty.nextSibling);
       var img=document.createElement('img');
       img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(sv));
@@ -168,7 +168,20 @@
     return loadLibs().then(function(){
       var doc=buildDoc(el,opts);
       var imgs=[].slice.call(doc.querySelectorAll('img'));
-      return Promise.all(imgs.map(function(im){ return im.complete?Promise.resolve():new Promise(function(r){im.onload=r;im.onerror=r;}); })).then(function(){ return renderDoc(doc,opts,filename); });
+      return Promise.all(imgs.map(function(im){ return im.complete?Promise.resolve():new Promise(function(r){im.onload=r;im.onerror=r;}); })).then(function(){
+        /* iOS html2canvas draws data-URI SVG imgs at natural size and
+           crops them (chart showed only top-left triangle, 2026-12-13):
+           rasterise each SVG img to PNG at 3x display size first */
+        return Promise.all(imgs.filter(function(im){return im.src.indexOf('data:image/svg')===0;}).map(function(im){
+          return new Promise(function(res){
+            var w=im.getBoundingClientRect().width||300, h=im.getBoundingClientRect().height||w;
+            var c=document.createElement('canvas'); c.width=Math.round(w*3); c.height=Math.round(h*3);
+            var cx=c.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,c.width,c.height);
+            try{ cx.drawImage(im,0,0,c.width,c.height); im.src=c.toDataURL('image/png'); }catch(e){}
+            if(im.complete) res(); else { im.onload=res; im.onerror=res; }
+          });
+        }));
+      }).then(function(){ return renderChunked(doc,opts,filename); });
     }).then(function(r){ wkBusy=false; return r; },function(e){ wkBusy=false; throw e; });
   }
   function collectZones(doc,scale){
@@ -185,6 +198,95 @@
     });
     return zones;
   }
+
+  function renderChunked(doc,opts,filename){
+    var scale=1.12;
+    var pwMm=opts.landscape?297:(opts.size==='a5'?148:210), phMm=opts.landscape?210:(opts.size==='a5'?210:297);
+    var pageCss=(phMm-27)*doc.offsetWidth/(pwMm-20);
+    /* flatten into blocks that must not split (charts stay whole) */
+    var blocks=[];
+    function addBlocks(node){
+      [].slice.call(node.children).forEach(function(ch){
+        var h=ch.getBoundingClientRect().height;
+        if(h>pageCss*0.92 && ch.children.length>1 && !/^(TABLE|FIGURE)$/.test(ch.tagName)) addBlocks(ch);
+        else if(h>2) blocks.push(ch);
+      });
+    }
+    addBlocks(doc);
+    /* pack blocks into page chunks */
+    var chunks=[], cur=[], curH=0;
+    blocks.forEach(function(b){
+      var h=b.getBoundingClientRect().height+18;
+      var isHead=/^H[123]$/.test(b.tagName);
+      if(cur.length && (curH+h>pageCss || (isHead && curH+430>pageCss))){ chunks.push(cur); cur=[]; curH=0; }
+      cur.push(b); curH+=h;
+    });
+    if(cur.length) chunks.push(cur);
+    var logoReady=new Promise(function(res){
+      var im=new Image();
+      im.onload=function(){ try{ var c=document.createElement('canvas'); c.width=430; c.height=120; c.getContext('2d').drawImage(im,0,0,430,120); res(c.toDataURL('image/png')); }catch(e){ res(null); } };
+      im.onerror=function(){ res(null); };
+      im.src='logo-horizontal-scorpion3.png';
+    });
+    var width=doc.offsetWidth;
+    var seq=Promise.resolve(), canvases=[];
+    chunks.forEach(function(chunk){
+      seq=seq.then(function(){
+        var cd=document.createElement('div'); cd.className=doc.className; cd.style.width=width+'px';
+        cd.style.padding='6px 40px';
+        chunk.forEach(function(b){ cd.appendChild(b); });
+        document.body.appendChild(cd);
+        return window.html2canvas(cd,{scale:scale,backgroundColor:'#ffffff',useCORS:true,logging:false,width:width,windowWidth:width}).then(function(cv){ canvases.push(cv); cd.remove(); });
+      });
+    });
+    return Promise.all([logoReady,seq]).then(function(pair){
+      var logoData=pair[0]; doc.remove();
+      var size=opts.size==='a5'?'a5':'a4';
+      var pdf=new window.jspdf.jsPDF({unit:'mm',format:size,orientation:opts.landscape?'landscape':'portrait',compress:true});
+      var pw=pdf.internal.pageSize.getWidth(), ph=pdf.internal.pageSize.getHeight();
+      var margin=10, imgW=pw-margin*2;
+      var first=true;
+      canvases.forEach(function(canvas){
+        var pxPerMm=canvas.width/imgW;
+        var pagePx=Math.floor((ph-margin-17)*pxPerMm);
+        var y=0;
+        while(y<canvas.height){
+          var end=Math.min(y+pagePx,canvas.height);
+          if(end<canvas.height) end=whiteBreak(canvas.getContext('2d'),canvas.width,Math.max(y+36,end-Math.floor(pagePx*0.08)),end);
+          var sliceH=end-y; if(sliceH<24) break;
+          var c=document.createElement('canvas'); c.width=canvas.width; c.height=sliceH;
+          var cx=c.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,c.width,c.height);
+          cx.drawImage(canvas,0,y,canvas.width,sliceH,0,0,canvas.width,sliceH);
+          if(!first) pdf.addPage(size,opts.landscape?'landscape':'portrait');
+          first=false;
+          pdf.addImage(c.toDataURL('image/jpeg',0.72),'JPEG',margin,margin,imgW,sliceH/pxPerMm);
+          if(logoData){ var lh=(size==='a5'?5.5:7), lw=lh*860/240;
+            pdf.addImage(logoData,'PNG',pw/2-lw/2,ph-15.5,lw,lh); }
+          pdf.setFont('helvetica','normal'); pdf.setFontSize(8); pdf.setTextColor(17,17,17);
+          pdf.text('welaapathkada.github.io',pw/2,ph-4.5,{align:'center'});
+          y=end;
+        }
+      });
+      var blob=pdf.output('blob'); var pages=pdf.getNumberOfPages();
+      function directDownload(){
+        var url=URL.createObjectURL(blob); var a=document.createElement('a');
+        a.href=url; a.download=filename; a.rel='noopener';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){URL.revokeObjectURL(url);},60000);
+        return {pages:pages,via:'download'};
+      }
+      try{
+        var file=new File([blob],filename,{type:'application/pdf'});
+        if(navigator.canShare && navigator.canShare({files:[file]})){
+          return navigator.share({files:[file]}).then(function(){return{pages:pages,via:'share-save'};}).catch(function(e){
+            if(e && e.name==='AbortError') return {pages:pages,via:'share-cancelled'};
+            return directDownload();
+          });
+        }
+      }catch(e){}
+      return directDownload();
+    });
+  }
   function renderDoc(doc,opts,filename){
       var scale=1.12;
       /* footer logo (same logo as topbar), loaded once as PNG data
@@ -197,7 +299,7 @@
         im.src='logo-horizontal-scorpion3.png';
       });
       return Promise.all([logoReady,window.html2canvas(doc,{scale:scale,backgroundColor:'#ffffff',useCORS:true,logging:false,width:doc.offsetWidth,windowWidth:doc.offsetWidth})]).then(function(pair){ var logoData=pair[0], canvas=pair[1];
-        var zones=collectZones(doc,canvas.width/doc.offsetWidth);
+        var zones=collectZones(doc,canvas.width/doc.offsetWidth); var vfac=canvas.height/(doc.offsetHeight*(canvas.width/doc.offsetWidth)); zones.forEach(function(z){z.top=Math.round(z.top*vfac);z.bottom=Math.round(z.bottom*vfac);});
         doc.remove();
         var size=opts.size==='a5'?'a5':'a4';
         var pdf=new window.jspdf.jsPDF({unit:'mm',format:size,orientation:opts.landscape?'landscape':'portrait',compress:true});
@@ -218,28 +320,11 @@
         while(y<contentH){
           var end=Math.min(y+pagePx,contentH);
           if(end<contentH){
-            end=whiteBreak(ctx,canvas.width,y+Math.floor(pagePx*0.75),end);
-            /* never break inside a chart/table-row/heading zone: move the
-               break to just above the zone so it starts the next page whole */
-            for(var pass=0;pass<12;pass++){
-              var cand=null, any=null;
-              for(var zi=0;zi<zones.length;zi++){
-                var z=zones[zi];
-                if(end>z.top+4 && end<z.bottom-4 && (z.bottom-z.top)<pagePx*0.92){
-                  if(z.img && (!cand || z.top<cand.top)) cand=z;
-                  if(!any) any=z;
-                }
-              }
-              var pick=cand||any;
-              if(!pick) break;
-              if(cand && cand.top>y+pagePx*0.15){ end=cand.top; break; }
-              else if(pick.bottom<=y+pagePx && (pick.bottom-pick.top)<pagePx*0.35){ end=pick.bottom; }
-              else if(pick.top>y+pagePx*0.25){ end=pick.top; break; }
-              else break;
-            }
-            /* snap the final break to a white row so no text line is
-               cut in half at the page edge */
-            if(end<contentH && end>y+pagePx*0.4) end=whiteBreak(ctx,canvas.width,Math.max(y+36,end-Math.floor(pagePx*0.08)),end);
+            var cand=null;
+            for(var zi=0;zi<zones.length;zi++){ var z=zones[zi];
+              if(z.img && end>z.top+6 && end<z.bottom-6 && (z.bottom-z.top)<pagePx*0.92 && z.top>y+70 && (!cand||z.top<cand.top)) cand=z; }
+            if(cand) end=cand.top;
+            else end=whiteBreak(ctx,canvas.width,Math.max(y+36,end-Math.floor(pagePx*0.06)),end);
           }
           var sliceH=end-y; if(sliceH<36 && !first) break;
           var c=document.createElement('canvas'); c.width=canvas.width; c.height=sliceH;
@@ -254,7 +339,7 @@
           if(logoData){ var lh=(size==='a5'?5.5:7), lw=lh*860/240;
             pdf.addImage(logoData,'PNG',pw/2-lw/2,ph-15.5,lw,lh); }
           pdf.setFont('helvetica','normal'); pdf.setFontSize(8);
-          pdf.setTextColor(122,88,6);
+          pdf.setTextColor(17,17,17);
           pdf.text('welaapathkada.github.io',pw/2,ph-4.5,{align:'center'});
           y=end;
         }
