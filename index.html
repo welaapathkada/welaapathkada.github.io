@@ -364,13 +364,6 @@ html,body{overflow-x:hidden!important}
 .hm-card::after{content:none!important;display:none!important;background:none!important}
 .hm-card img{opacity:1!important;filter:none!important}
 </style>
-<style id="wk-coming-soon">
-.wk-cs{position:relative;background:#f4f4f5;color:#111111;border-bottom:1px solid #e3e3e6;padding:12px 44px 12px 16px;text-align:center;font-family:'Noto Sans Sinhala',sans-serif}
-.wk-cs b{display:block;font-size:15.5px;line-height:1.45}
-.wk-cs .wk-cs-pill{display:inline-block;background:#111111;color:#ffffff;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:800;letter-spacing:.08em;vertical-align:2px;margin-right:6px}
-.wk-cs p{margin:2px 0 0;font-size:13px;line-height:1.55;color:#3d3d42}
-.wk-cs-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:none;background:transparent;color:#55555c;font-size:20px;line-height:1;cursor:pointer;border-radius:50%}
-</style>
 <meta name="theme-color" content="#ffffff"><style id="wk-os-audit-v1">html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{-webkit-tap-highlight-color:rgba(176,141,87,.25)}#wk-burger{min-width:44px;min-height:44px}.topbar .langbar button{min-height:36px;padding:8px 10px}#wk-signin{padding:8px 2px;margin-top:-8px}@media(min-width:900px){#wk-signin{display:none!important}}:focus-visible{outline:2px solid #b08d57;outline-offset:2px}</style><style id="wk-sun-bigger-v1">
 .hm-wheel{margin-top:54px!important}
 .hm .wheel-wrap{width:234px!important;animation:wkSunFloat 6s ease-in-out infinite;will-change:transform,filter}
@@ -396,11 +389,6 @@ html,body{overflow-x:hidden!important}
 <div class="langbar"><button id="lb-si" class="on">සිං</button><button id="lb-en">En</button></div>
 </div>
 
-<div class="wk-cs" id="wk-cs" role="status">
-<b><span class="wk-cs-pill">PRO</span><span class="tx-si">ඉක්මනින්ම පැමිණේ — වේලාපත්කඩ Pro සංස්කරණය</span><span class="tx-en">Coming soon — Welapathkada Pro</span></b>
-<p><span class="tx-si">වත්මන් සේවාවන්හි යම් ගැටලු ඇති විය හැකිය. තව දින කිහිපයකින් සම්පූර්ණ Pro අත්දැකීම ඔබ වෙත ගෙන එන්නෙමු. එතෙක් වත්මන් සේවාවන් භාවිත කළ හැකිය.</span><span class="tx-en">Some current services may have issues. The full Pro experience arrives in a few days. You can keep using everything here until then.</span></p>
-<button class="wk-cs-x" id="wk-cs-x" aria-label="Close">&times;</button>
-</div>
 <div class="hero-band">
 <section class="hero hm">
 <div class="hm-wheel"><span class="wheel-wrap"><img class="wheel-bg" src="wheel-light.jpg" alt=""></span></div>
@@ -1725,7 +1713,6 @@ render();restart();
 ['lb-si','lb-en'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){setTimeout(render,60);});});
 })();
 </script>
-<script>(function(){try{if(sessionStorage.getItem('wk-cs-hide'))document.getElementById('wk-cs').style.display='none';}catch(e){}document.getElementById('wk-cs-x').addEventListener('click',function(){document.getElementById('wk-cs').style.display='none';try{sessionStorage.setItem('wk-cs-hide','1');}catch(e){}});})();</script>
 <script src="wk-place-search.js?v=3"></script>
 <script src="wk-reviews.js?v=1"></script>
 </body>
