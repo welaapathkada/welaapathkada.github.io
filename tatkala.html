@@ -809,7 +809,11 @@ document.getElementById('lb-si').addEventListener('click',function(){txLang(fals
 </script>
 
 <script>
-(function(){ var r=document.getElementById('tk-result'); if(r) r.appendChild(window.__mkPrintBtn(r)); })();
+(function(){ var r=document.getElementById('tk-result'); if(!r) return;
+  var b=window.__mkPrintBtn(r); b.style.display='block'; b.style.margin='18px auto 4px';
+  r.appendChild(b); /* PDF button bottom end only (Dilshan 2026-12-13) */
+  new MutationObserver(function(){ if(r.lastElementChild!==b) r.appendChild(b); }).observe(r,{childList:true});
+})();
 </script>
 
 <!-- wk-audit-v1: nav/footer language, language persistence, AM/PM labels -->

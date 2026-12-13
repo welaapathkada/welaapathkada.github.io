@@ -230,7 +230,7 @@ h2{color:#7a5806}
 input,select,textarea{box-sizing:border-box;max-width:100%}
 .trow input,.trow select{width:100%}
 .et-wrap{max-width:100%}.et-wrap select{flex:1 1 0!important;min-width:0!important;width:auto!important}
-</style><style id="wk-az-tools">.tnote a{color:#8a6408;font-weight:700}.tool .print-btn{display:none}.tool.has-out .print-btn{display:inline-block}.tool .desc{color:#2b2b2b}.tbtn{margin-top:14px}</style><style id="wk-tools-beauty-v1">
+</style><style id="wk-az-tools">.tnote a{color:#8a6408;font-weight:700}.tool .print-btn{display:none}.tool.has-out .print-btn{display:block;margin:18px auto 4px}.tool .desc{color:#2b2b2b}.tbtn{margin-top:14px}</style><style id="wk-tools-beauty-v1">
 .wrap h1{font-size:2.1rem;color:#111;text-align:center;margin-top:26px}
 .wrap h1::after{content:"✦";display:block;color:#c9a227;font-size:1.05rem;margin-top:10px}
 .lead{text-align:center;max-width:34em;margin:10px auto 26px;color:#333;line-height:1.7}
@@ -856,7 +856,9 @@ document.getElementById('houses-go').addEventListener('click',function(){
 <script>
 document.querySelectorAll('.tool').forEach(function(sec){ sec.appendChild(window.__mkPrintBtn(sec,true));
   var out=sec.querySelector('[id$="-out"]');
-  function chk(){ sec.classList.toggle('has-out', !!(out&&out.querySelector('table,.tlist,.bigtime,svg,.hada'))); }
+  function chk(){ sec.classList.toggle('has-out', !!(out&&out.querySelector('table,.tlist,.bigtime,svg,.hada')));
+    var btn=sec.querySelector(':scope > .print-btn');
+    if(btn&&sec.lastElementChild!==btn) sec.appendChild(btn); } /* PDF button bottom end only */
   if(out){ new MutationObserver(chk).observe(out,{childList:true,subtree:true}); chk(); }
 });
 </script>
@@ -1013,5 +1015,7 @@ document.querySelectorAll('.tool').forEach(function(sec){ sec.appendChild(window
 })();
 </script>
 <script src="wk-place-search.js?v=3"></script>
+<style id="wk-tool-deeplink-v1">.tool{scroll-margin-top:112px}.tool.wk-target{outline:3px solid #6b4fb8;outline-offset:4px}</style>
+<script id="wk-tool-deeplink-js">(function(){function go(){var id=(location.hash||'').slice(1);if(!id)return;var el=document.getElementById(id);if(!el||!el.classList.contains('tool'))return;el.classList.add('wk-target');var stop=false;['touchstart','wheel','keydown'].forEach(function(ev){window.addEventListener(ev,function(){stop=true;},{once:true,passive:true});});[80,450,1100].forEach(function(t){setTimeout(function(){if(!stop)el.scrollIntoView({block:'start'});},t);});setTimeout(function(){el.classList.remove('wk-target');},3200);}window.addEventListener('load',go);window.addEventListener('hashchange',go);if(document.readyState!=='loading')go();})();</script>
 </body>
 </html>

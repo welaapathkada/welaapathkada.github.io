@@ -1079,6 +1079,8 @@ function build2(){
   var btns=sheet.querySelector('.sheetbtns');
   var div=document.createElement('div');div.innerHTML=html;
   if(btns)sheet.insertBefore(div,btns);else sheet.appendChild(div);
+  var sb=out.querySelector('.sheetbtns');
+  if(sb) out.appendChild(sb); /* PDF buttons bottom end only (Dilshan 2026-12-13) */
 }
 document.getElementById('bc-go').addEventListener('click',function(){setTimeout(build2,90);});
 })();

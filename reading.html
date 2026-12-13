@@ -2769,14 +2769,14 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
 (function(){
   var story=document.getElementById('story'); if(!story) return;
   function tryAdd(){
-    if(document.getElementById('reading-print-bar')) return;
+    var bar=document.getElementById('reading-print-bar');
+    if(bar){ if(story.lastElementChild!==bar) story.appendChild(bar); return; }
     var h2s=story.querySelectorAll('.card h2'), real=false;
     h2s.forEach(function(h){ if(/ඔබේ ජීවිත කතාව|Your Life Story/.test(h.textContent)) real=true; });
     if(!real) return;
-    var bar=document.createElement('div'); bar.id='reading-print-bar'; bar.className='print-bar no-print';
+    bar=document.createElement('div'); bar.id='reading-print-bar'; bar.className='print-bar no-print';
     bar.appendChild(window.__mkPrintBtn(story));
-    var first=story.querySelector('.card');
-    if(first&&first.nextSibling) story.insertBefore(bar,first.nextSibling); else story.appendChild(bar);
+    story.appendChild(bar); /* PDF button at bottom end only (Dilshan 2026-12-13) */
   }
   new MutationObserver(tryAdd).observe(story,{childList:true,subtree:true});
   tryAdd();
