@@ -18,6 +18,34 @@
     });
     return loading;
   }
+  var logoPromise=null;
+  function loadLogo(){
+    if(logoPromise) return logoPromise;
+    logoPromise=new Promise(function(res){
+      var im=new Image();
+      im.onload=function(){ try{ var c=document.createElement('canvas'); c.width=300; c.height=84; var cx=c.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,300,84); cx.drawImage(im,0,0,300,84); res(c.toDataURL('image/jpeg',0.85)); }catch(e){ res(null); } };
+      im.onerror=function(){ res(null); };
+      im.src='logo-horizontal-scorpion3.png';
+    });
+    return logoPromise;
+  }
+  /* clear loading progress on the tapped button (Dilshan 2026-12-13:
+     PDF slow, button looked dead — spinner + % + fill bar, updated
+     between chunks with a paint yield so it really shows) */
+  function makeProgress(opts){
+    var btn=opts&&opts.button; if(!btn) return function(){};
+    ensureStyle();
+    var en=opts.en!=null?!!opts.en:(function(){try{return localStorage.getItem('wk-lang')==='en';}catch(e){return false;}})();
+    return function(pct,page,total){
+      pct=Math.max(0,Math.min(100,Math.round(pct)));
+      var label=en?('Preparing PDF… '+pct+'%'):('PDF එක සකස් වෙමින්… '+pct+'%');
+      if(page&&total) label+=' ('+(en?'page ':'පිටු ')+page+'/'+total+')';
+      btn.innerHTML='<span class="wk-pdf-spin"></span>'+label;
+      btn.style.background='linear-gradient(90deg,rgba(201,162,39,.5) '+pct+'%,rgba(201,162,39,.08) '+pct+'%)';
+    };
+  }
+  function clearProgress(opts){ var btn=opts&&opts.button; if(btn) btn.style.background=''; }
+  function paint(){ return new Promise(function(r){ requestAnimationFrame(function(){ setTimeout(r,0); }); }); }
   function ensureStyle(){
     if(document.getElementById('wk-pdf-style')) return;
     var st=document.createElement('style'); st.id='wk-pdf-style';
@@ -66,7 +94,7 @@
     /* reading birth-detail rows: CSS grid collapses in html2canvas
        (label+value glued, place lost, 2026-12-13 A-Z) — table layout */
     '.wk-pdf-doc .wk-details{display:block!important}.wk-pdf-doc .wk-drow{display:block!important;padding:8px 0!important;border-bottom:1px solid #ddd!important}.wk-pdf-doc .wk-dlab{display:inline-block!important;width:150px!important;font-weight:700;vertical-align:top}.wk-pdf-doc .wk-dval{display:inline-block!important;max-width:520px;vertical-align:top}'+
-    '.wk-pdf-doc svg{max-width:100%!important;height:auto!important}'+
+    '.wk-pdf-doc svg{max-width:100%!important;height:auto!important}'+'.wk-pdf-spin{display:inline-block;width:15px;height:15px;margin-right:8px;vertical-align:-2px;border:2.5px solid rgba(17,17,17,.25);border-top-color:#111;border-radius:50%;animation:wkpdfspin .8s linear infinite}@keyframes wkpdfspin{to{transform:rotate(360deg)}}'+
     '.wk-pdf-doc .hf-chart svg{width:100%!important}'+'.wk-pdf-doc .tool>h2{display:none!important}';
     document.head.appendChild(st);
   }
@@ -155,11 +183,16 @@
     /* find a mostly-white row near yMax to break pages between text lines */
     try{
       var img=ctx.getImageData(0,yMin,w,yMax-yMin), d=img.data;
-      for(var y=yMax-yMin-1;y>0;y-=2){
+      var bestY=yMax, bestDark=1e9;
+      for(var y=yMax-yMin-1;y>0;y-=1){
         var dark=0, off=y*w*4;
-        for(var x=0;x<w;x+=8){ if(d[off+x*4]<235||d[off+x*4+1]<235||d[off+x*4+2]<235){ dark++; if(dark>6) break; } }
-        if(dark<=6) return yMin+y;
+        for(var x=0;x<w;x+=1){ if(d[off+x*4]<235||d[off+x*4+1]<235||d[off+x*4+2]<235){ dark++; if(dark>60) break; } }
+        if(dark<=1) return yMin+y;
+        if(dark<bestDark){ bestDark=dark; bestY=yMin+y; }
       }
+      /* no fully white row (dotted table lines): break at the
+         emptiest row in the window instead of cutting a chart */
+      if(bestDark<=40) return bestY;
     }catch(e){}
     return yMax;
   }
@@ -168,9 +201,11 @@
     if(wkBusy) return Promise.resolve({pages:0,via:'busy'});
     wkBusy=true;
     opts=opts||{};
-    return loadLibs().then(function(){
+    var prog=makeProgress(opts); prog(3);
+    return paint().then(loadLibs).then(function(){ prog(10); return paint(); }).then(function(){
       var doc=buildDoc(el,opts);
       var imgs=[].slice.call(doc.querySelectorAll('img'));
+      prog(14);
       return Promise.all(imgs.map(function(im){ return im.complete?Promise.resolve():new Promise(function(r){im.onload=r;im.onerror=r;}); })).then(function(){
         /* iOS html2canvas draws data-URI SVG imgs at natural size and
            crops them (chart showed only top-left triangle, 2026-12-13):
@@ -178,14 +213,14 @@
         return Promise.all(imgs.filter(function(im){return im.src.indexOf('data:image/svg')===0;}).map(function(im){
           return new Promise(function(res){
             var w=im.getBoundingClientRect().width||300, h=im.getBoundingClientRect().height||w;
-            var c=document.createElement('canvas'); c.width=Math.round(w*2); c.height=Math.round(h*2);
+            var c=document.createElement('canvas'); c.width=Math.round(w*1.3); c.height=Math.round(h*1.3);
             var cx=c.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,c.width,c.height);
-            try{ cx.drawImage(im,0,0,c.width,c.height); im.src=c.toDataURL('image/png'); }catch(e){}
+            try{ cx.drawImage(im,0,0,c.width,c.height); im.src=c.toDataURL('image/jpeg',0.88); }catch(e){}
             if(im.complete) res(); else { im.onload=res; im.onerror=res; }
           });
         }));
-      }).then(function(){ return renderChunked(doc,opts,filename); });
-    }).then(function(r){ wkBusy=false; return r; },function(e){ wkBusy=false; throw e; });
+      }).then(function(){ prog(18); return paint().then(function(){ return renderChunked(doc,opts,filename,prog); }); });
+    }).then(function(r){ clearProgress(opts); wkBusy=false; return r; },function(e){ clearProgress(opts); wkBusy=false; throw e; });
   }
   function collectZones(doc,scale){
     /* elements a page break must never cut through (charts, rows, headings) */
@@ -202,7 +237,7 @@
     return zones;
   }
 
-  function renderChunked(doc,opts,filename){
+  function renderChunked(doc,opts,filename,prog){ prog=prog||function(){};
     var scale=1.0;
     var pwMm=opts.landscape?297:(opts.size==='a5'?148:210), phMm=opts.landscape?210:(opts.size==='a5'?210:297);
     var pageCss=(phMm-27)*doc.offsetWidth/(pwMm-20);
@@ -227,17 +262,18 @@
     blocks.forEach(function(b){
       var h=b.getBoundingClientRect().height+18;
       var isHead=/^H[123]$/.test(b.tagName);
-      if(cur.length && (curH+h>pageCss || (isHead && curH+200>pageCss))){ chunks.push(cur); cur=[]; curH=0; }
+      /* pack ~3 pages per html2canvas call (2026-12-13 speed: each
+         call re-parses every stylesheet; chart A4 was 11 calls =
+         ~98s at 4x CPU throttle. 3-page canvas 794x~3400 is well
+         inside iOS canvas limits; page slices below avoid cutting
+         charts via zones) */
+      if(cur.length && (curH+h>pageCss*3 || (isHead && curH+200>pageCss*3))){ chunks.push(cur); cur=[]; curH=0; }
       cur.push(b); curH+=h;
     });
     if(cur.length) chunks.push(cur);
-    var logoReady=new Promise(function(res){
-      var im=new Image();
-      im.onload=function(){ try{ var c=document.createElement('canvas'); c.width=430; c.height=120; c.getContext('2d').drawImage(im,0,0,430,120); res(c.toDataURL('image/png')); }catch(e){ res(null); } };
-      im.onerror=function(){ res(null); };
-      im.src='logo-horizontal-scorpion3.png';
-    });
+    var logoReady=loadLogo();
     var width=doc.offsetWidth;
+    var estPages=Math.max(1,Math.round(blocks.reduce(function(a,b){return a+b.getBoundingClientRect().height+18;},0)/pageCss));
     /* render + add to PDF one chunk at a time and release its canvas
        (2026-12-13: keeping every page canvas alive crashed iPhone
        Safari on the chart A4 PDF — button looked dead / page gosak) */
@@ -247,27 +283,58 @@
       var pw=pdf.internal.pageSize.getWidth(), ph=pdf.internal.pageSize.getHeight();
       var margin=10, imgW=pw-margin*2;
       var first=true;
-      var seq=Promise.resolve();
-      chunks.forEach(function(chunk){
+      var seq=Promise.resolve(), donePages=0;
+      chunks.forEach(function(chunk,ci){
         seq=seq.then(function(){
+          prog(18+74*ci/chunks.length,Math.min(donePages+1,estPages),estPages);
+          return paint();
+        }).then(function(){
           var cd=document.createElement('div'); cd.className=doc.className; cd.style.width=width+'px';
           cd.style.padding='6px 40px';
           chunk.forEach(function(b){ cd.appendChild(b); });
           document.body.appendChild(cd);
-          return window.html2canvas(cd,{scale:scale,backgroundColor:'#ffffff',useCORS:true,logging:false,width:width,windowWidth:width}).then(function(canvas){
+          var zones=chunkZones(cd);
+          return window.html2canvas(cd,{scale:scale,backgroundColor:'#ffffff',useCORS:true,logging:false,width:width,windowWidth:width,imageTimeout:0}).then(function(canvas){
             cd.remove();
-            addCanvas(canvas); canvas.width=canvas.height=0;
+            donePages+=addCanvas(canvas,zones); canvas.width=canvas.height=0;
+            prog(18+74*(ci+1)/chunks.length,Math.min(donePages,estPages),estPages);
           });
         });
       });
-      return seq.then(function(){ doc.remove(); return finish(pdf,first); });
-      function addCanvas(canvas){
+      return seq.then(function(){ doc.remove(); prog(96); return paint().then(function(){ return finish(pdf,first); }); });
+      function chunkZones(cd){
+        var top=cd.getBoundingClientRect().top, zones=[];
+        cd.querySelectorAll('.hf-chart,.charts2,figure,img,#tk-chart,h2,h3').forEach(function(n){
+          var r=n.getBoundingClientRect(); if(r.height<4) return;
+          var extra=/^H[23]$/.test(n.tagName)?120:0;
+          zones.push({top:Math.round(r.top-top)-6,bottom:Math.round(r.bottom-top+extra)+10,img:/^(FIGURE|IMG)$/.test(n.tagName)||n.classList.contains('hf-chart')||n.classList.contains('charts2')||n.id==='tk-chart'});
+        });
+        return zones;
+      }
+      function addCanvas(canvas,zones){
         var pxPerMm=canvas.width/imgW;
         var pagePx=Math.floor((ph-margin-17)*pxPerMm);
-        var y=0;
+        var y=0, made=0;
         while(y<canvas.height){
           var end=Math.min(y+pagePx,canvas.height);
-          if(end<canvas.height) end=whiteBreak(canvas.getContext('2d'),canvas.width,Math.max(y+36,end-Math.floor(pagePx*0.08)),end);
+          if(end<canvas.height){
+            var cand=null;
+            /* break at a real white row in the rendered canvas,
+               searching back up to 38% of a page: measured zones
+               drift vs html2canvas clone layout and cut charts;
+               the white gap above a chart/table is in the pixels */
+            var wb=whiteBreak(canvas.getContext('2d'),canvas.width,Math.max(y+Math.floor(pagePx*0.55),end-Math.floor(pagePx*0.38)),end);
+            if(wb<end-4) end=wb;
+            else{
+              /* clone layout sits up to ~170px above measured zones
+                 (chart top measured 995, rendered ~830) */
+              (zones||[]).forEach(function(z){ var zt=z.img?z.top-200:z.top; if(end>zt+6 && end<z.bottom-6 && (z.bottom-z.top)<pagePx*0.92 && zt>y+70 && (!cand||zt<cand.zt)) cand={zt:zt}; });
+              if(cand){ end=cand.zt;
+                var wb2=whiteBreak(canvas.getContext('2d'),canvas.width,Math.max(y+70,end-90),Math.min(canvas.height,end+30));
+                if(wb2>y+70 && wb2<canvas.height) end=wb2;
+              }
+            }
+          }
           var sliceH=end-y; if(sliceH<24) break;
           var c=document.createElement('canvas'); c.width=canvas.width; c.height=sliceH;
           var cx=c.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,c.width,c.height);
@@ -275,12 +342,14 @@
           if(!first) pdf.addPage(size,opts.landscape?'landscape':'portrait');
           first=false;
           pdf.addImage(c.toDataURL('image/jpeg',0.72),'JPEG',margin,margin,imgW,sliceH/pxPerMm);
+          c.width=c.height=0; made++;
           if(logoData){ var lh=(size==='a5'?5.5:7), lw=lh*860/240;
-            pdf.addImage(logoData,'PNG',pw/2-lw/2,ph-15.5,lw,lh); }
+            pdf.addImage(logoData,'JPEG',pw/2-lw/2,ph-15.5,lw,lh); }
           pdf.setFont('helvetica','normal'); pdf.setFontSize(8); pdf.setTextColor(17,17,17);
           pdf.text('welaapathkada.github.io',pw/2,ph-4.5,{align:'center'});
           y=end;
         }
+        return made;
       }
       function finish(pdf,first){
       var blob=pdf.output('blob'); var pages=pdf.getNumberOfPages();
@@ -387,4 +456,11 @@
       }).catch(function(e){ doc.remove(); throw e; });
   }
   window.WKPDF={download:download};
+  /* preload the 550KB PDF libs while idle so the tap starts
+     rendering at once instead of downloading+parsing first */
+  try{
+    var preload=function(){ if(navigator.connection&&navigator.connection.saveData) return; loadLibs().catch(function(){}); loadLogo(); };
+    if(window.requestIdleCallback) requestIdleCallback(preload,{timeout:6000});
+    else setTimeout(preload,3500);
+  }catch(e){}
 })();

@@ -2756,7 +2756,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
 </script>
 <script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
-<script src="wk-pdf.js?v=15"></script>
+<script src="wk-pdf.js?v=16"></script>
 <script>
 (function(){
   function printArea(el,land){
@@ -2783,7 +2783,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       var titleEl=tool?(tool.querySelector('h2 .tx-si')||tool.querySelector('h2')):null;
       var opts={landscape:!!land, title:titleEl?titleEl.textContent.trim():'', photo:tid==='story'?'sage.jpg':'wheel-light.jpg'};
       function done(){ b.disabled=false; b.innerHTML=orig; }
-      if(window.WKPDF){ WKPDF.download(target,name,opts).then(done).catch(function(){ done(); printArea(target,land); }); }
+      if(window.WKPDF){ opts.button=b; WKPDF.download(target,name,opts).then(done).catch(function(){ done(); printArea(target,land); }); }
       else { done(); printArea(target,land); }
     });
     return b;

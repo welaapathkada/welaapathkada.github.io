@@ -663,7 +663,7 @@ if(LANG==='en')txLang(true);
 })();
 </script>
 
-<script src="wk-pdf.js?v=15"></script>
+<script src="wk-pdf.js?v=16"></script>
 <script>
 window.__printChart=function(size){
   var pg=document.getElementById('page-size-style'); if(pg)pg.remove();
@@ -689,7 +689,7 @@ window.__printChart=function(size){
     btns.forEach(function(b){b.disabled=true;});
     if(btns[0])btns[0].textContent=L('PDF එක සකස් වෙමින් පවතී…','Preparing PDF…');
     function restore(){btns.forEach(function(b,i){b.disabled=false;b.innerHTML=orig[i];});}
-    WKPDF.download(clone,fname,{size:size==='a5'?'a5':'a4'}).then(restore).catch(function(){ restore(); alert(L('PDF එක හැදුවේ නෑ. ආයෙත් ඔබන්න.','PDF failed. Please tap again.')); });
+    WKPDF.download(clone,fname,{size:size==='a5'?'a5':'a4',button:btns[0],en:(typeof LANG!=='undefined'&&LANG==='en')}).then(restore).catch(function(){ restore(); alert(L('PDF එක හැදුවේ නෑ. ආයෙත් ඔබන්න.','PDF failed. Please tap again.')); });
     return;
   }
   document.body.appendChild(root);

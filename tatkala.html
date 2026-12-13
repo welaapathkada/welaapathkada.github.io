@@ -772,7 +772,7 @@ document.getElementById('lb-en').addEventListener('click',function(){txLang(true
 document.getElementById('lb-si').addEventListener('click',function(){txLang(false)});
 </script>
 
-<script src="wk-pdf.js?v=15"></script>
+<script src="wk-pdf.js?v=16"></script>
 <script>
 (function(){
   function printArea(el,land){
@@ -799,7 +799,7 @@ document.getElementById('lb-si').addEventListener('click',function(){txLang(fals
       var titleEl=tool?(tool.querySelector('h2 .tx-si')||tool.querySelector('h2')):null;
       var opts={landscape:!!land, title:titleEl?titleEl.textContent.trim():(tid==='tk-result'?'මොහොතේ සටහන':''), photo:tid==='story'?'sage.jpg':'wheel-light.jpg'};
       function done(){ b.disabled=false; b.innerHTML=orig; }
-      if(window.WKPDF){ WKPDF.download(target,name,opts).then(done).catch(function(){ done(); printArea(target,land); }); }
+      if(window.WKPDF){ opts.button=b; WKPDF.download(target,name,opts).then(done).catch(function(){ done(); printArea(target,land); }); }
       else { done(); printArea(target,land); }
     });
     return b;

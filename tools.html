@@ -817,7 +817,7 @@ document.getElementById('houses-go').addEventListener('click',function(){
 </script>
 
 
-<script src="wk-pdf.js?v=15"></script>
+<script src="wk-pdf.js?v=16"></script>
 <script>
 (function(){
   function printArea(el,land){
@@ -844,7 +844,7 @@ document.getElementById('houses-go').addEventListener('click',function(){
       var _en=false; try{_en=localStorage.getItem('wk-lang')==='en';}catch(e){} var titleEl=tool?(tool.querySelector(_en?'h2 .tx-en':'h2 .tx-si')||tool.querySelector('h2')):null;
       var opts={landscape:!!land, title:titleEl?titleEl.textContent.trim():'', photo:tid==='story'?'sage.jpg':'wheel-light.jpg'};
       function done(){ b.disabled=false; b.innerHTML=orig; }
-      if(window.WKPDF){ WKPDF.download(target,name,opts).then(done).catch(function(){ done(); printArea(target,land); }); }
+      if(window.WKPDF){ opts.button=b; WKPDF.download(target,name,opts).then(done).catch(function(){ done(); printArea(target,land); }); }
       else { done(); printArea(target,land); }
     });
     return b;
