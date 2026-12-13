@@ -2917,7 +2917,9 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         +(hard?'This is a heavier, more difficult stretch. ':good?'This is a favourable stretch for moving forward. ':'This stretch is mixed — good and difficult together. ')
         +'It runs until <b>'+endStr+'</b>, then shifts to the next phase.';
     }
-    story.insertAdjacentHTML('afterbegin','<div id="present-hook" class="card" style="border:2px solid #b8860b;margin-bottom:18px"><h2 style="font-size:1.05rem">'+(si?'මේ මොහොතේ ඔබ':'You, right now')+'</h2><p class="txt">'+txt+'</p></div>');
+    var _hookHtml='<div id="present-hook" class="card" style="border:2px solid #b8860b;margin-bottom:18px"><h2 style="font-size:1.05rem">'+(si?'මේ මොහොතේ ඔබ':'You, right now')+'</h2><p class="txt">'+txt+'</p></div>';
+    var _top=story.querySelector('.wk-topcard');
+    if(_top) _top.insertAdjacentHTML('afterend',_hookHtml); else story.insertAdjacentHTML('afterbegin',_hookHtml);
    }catch(e){ if(_tries2<80) setTimeout(poll2,500); }
  })();
 })();

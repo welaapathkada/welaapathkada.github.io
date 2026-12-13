@@ -544,7 +544,7 @@ document.getElementById('bc-go').addEventListener('click',function(){
     +'<h3>'+L('විම්ශෝත්තරී මහා දශා','Vimshottari mahadashas')+'</h3>'
     +'<div class="tscroll"><table><tr><th>'+L('මහා දශාව','Mahadasha')+'</th><th>'+L('ආරම්භය','From')+'</th><th>'+L('අවසානය','To')+'</th></tr>'+mdRows+'</table></div>'
     +(adRows?'<h3>'+L('වත්මන් අන්තර් දශා','Current antardashas')+'</h3><div class="tscroll"><table><tr><th>'+L('අන්තර් දශාව','Antardasha')+'</th><th>'+L('ආරම්භය','From')+'</th><th>'+L('අවසානය','To')+'</th></tr>'+adRows+'</table></div>':'')
-    +'<p class="foot-note">'+L('ගණනය: ලාහිරි අයනාංශය, නිර්වාණ ක්‍රමය. දශා දින මාස මට්ටමින් නිවැරදිය. උපන් වේලාවේ කුඩා වෙනසකින් වුවද සියලු ප්‍රතිඵලයන් වෙනස් විය හැක.','Lahiri ayanamsa, sidereal. Dasha dates are accurate to the month. Even a small birth-time error can change all the results.')+'<br>welaapathkada.github.io</p>'
+    +'<p class="foot-note">'+L('ගණනය: ලාහිරි අයනාංශය, නිර්වාණ ක්‍රමය. දශා දින මාස මට්ටමින් නිවැරදිය. උපන් වේලාවේ කුඩා වෙනසකින් වුවද සියලු ප්‍රතිඵලයන් වෙනස් විය හැක.','Lahiri ayanamsa, sidereal. Dasha dates are accurate to the month. Even a small birth-time error can change all the results.')+'</p>'
     +'</div>'
     +'<div class="sheetbtns no-print"><button class="btn-gold" onclick="window.__printChart()">'+L('A4 PDF බාගන්න','Download A4 PDF')+'</button><button class="btn-line" onclick="window.__printChart(\'chartonly\')">'+L('කේන්දරය පමණක් PDF','Chart only PDF')+'</button><button class="btn-line" onclick="window.__printChart(\'a5\')">'+L('පොත් ප්‍රමාණය PDF (A5)','Book size PDF (A5)')+'</button>'
     +'<a class="btn-line" href="reading.html?d='+dv+'&t='+tv+'&la='+h[3]+'&lo='+h[4]+'&pl='+encodeURIComponent(h[0])+(nm?'&n='+encodeURIComponent(nm):'')+(LANG==='en'?'&lang=en':'')+'">'+L('සම්පූර්ණ කියවීම බලන්න →','Read the full reading →')+'</a></div>';
@@ -675,7 +675,7 @@ window.__printChart=function(size){
   head.innerHTML='<div class="wm">වේලාපත්කඩ</div><div class="sub">Welapathkada</div>';
   root.appendChild(head); var clone=el.cloneNode(true);
   /* සම්පූර්ණ උපන් විස්තරය PDF එකේ උඩටම (Dilshan 2026-12-13) */
-  clone.querySelectorAll('.hf-sec').forEach(function(sec){ var h=sec.querySelector('h3'); if(h&&/සම්පූර්ණ උපන් විස්තර|Complete Birth Details/.test(h.textContent)){ clone.insertBefore(sec,clone.firstChild); } });
+  var _trad=clone.querySelector('.trad-open'); if(_trad)clone.insertBefore(_trad,clone.firstChild);
   if(size==='chartonly'){clone.querySelectorAll('.hf-sec').forEach(function(n){n.remove();});} root.appendChild(clone);
   var foot=document.createElement('div'); foot.className='print-foot';
   foot.innerHTML='<img src="logo-horizontal-scorpion3.png" alt="Welapathkada" style="display:block;height:28px;width:auto;margin:0 auto 4px">welaapathkada.github.io';
@@ -857,7 +857,8 @@ function build(){
   var siPeya=Math.floor(sinceRise/24), siVinadi=sinceRise%24;
   var tradOpen='<div style="break-inside:avoid"><div style="text-align:center;font-family:\'Noto Serif Sinhala\',serif;margin:4px 0 10px"><div style="font-size:1.25rem;color:#7C5C05;font-weight:700">නමඃ ශ්‍රී</div></div>'
     +'<p class="hf-sum" style="margin-bottom:10px">ශ්‍රී ශකාබ්ද වර්ෂයෙන් '+shaka+' වැන්නේ සූර්ය මාස ක්‍රමයෙන් '+solarMonths[signOf.Sun]+' මාස '+signName(signOf.Sun)+' රවිට පැමිණි සඳ '+wdNames[wd]+' දින උදයැයි සිංහල පැය '+siPeya+' යි විනාඩි '+siVinadi+' ට උපත ලැබූ මෙම '+(document.getElementById('bc-gender')&&document.getElementById('bc-gender').value==='f'?'කුමරියගේ':'කුමාරාගේ')+' ජන්ම පත්‍රයයි.</p></div>';
-  html+='<div class="hf-sec">'+(LANG==='en'?'':tradOpen)+'<h3>'+L('සාරාංශය','Summary')+'</h3><p class="hf-sum">'
+  if(LANG!=='en') html='<div class="hf-sec trad-open">'+tradOpen+'</div>'+html;
+  html+='<div class="hf-sec"><h3>'+L('සාරාංශය','Summary')+'</h3><p class="hf-sum">'
     +(LANG==='en'
       ? 'Born on '+dv+' ('+wdNames[wd]+') at '+tv+' in '+esc(h[0])+'. The lagna is '+signName(lagS)+' '+dms(c.lagna%30)+', ruled by '+pn(lagLord)+' placed in '+signName(signOf[lagLord])+' (house '+(((signOf[lagLord]-lagS)%12+12)%12+1)+'). The Moon is in '+signName(signOf.Moon)+', '+nakName(mNak.i)+' nakshatra pada '+mNak.pada+', giving a '+pn(tl.lord)+' mahadasha balance of '+balY+' years and '+balM+' months at birth.'
       : dv+' '+wdNames[wd]+' දින '+tv+' ට '+esc(h[0])+' හි උපත ලැබූ අතර, ලග්නය '+signName(lagS)+' රාශියේ '+dms(c.lagna%30)+' කි. ලග්නාධිපති '+pn(lagLord)+' '+signName(signOf[lagLord])+' රාශියේ '+(((signOf[lagLord]-lagS)%12+12)%12+1)+' වන භාවයේ පිහිටා ඇත. චන්ද්‍රයා '+signName(signOf.Moon)+' රාශියේ '+nakName(mNak.i)+' නැකතේ '+mNak.pada+' වන පාදයේ පිහිටි බැවින්, උපතේදී '+pn(tl.lord)+' මහා දශා ශේෂය අවුරුදු '+balY+' ක් සහ මාස '+balM+' කි.')
@@ -930,6 +931,10 @@ function build(){
   var sheet=out.querySelector('.hada');
   var btns=sheet.querySelector('.sheetbtns');
   var div=document.createElement('div');div.innerHTML=html;
+  /* පිළිවෙල: නමඃ ශ්‍රී උඩින්ම, ඊට පස්සේ සම්පූර්ණ උපන් විස්තර, ඊට පස්සේ හදහන (2026-12-13) */
+  var secs=[].slice.call(div.querySelectorAll(':scope > .hf-sec'));
+  var topSecs=secs.filter(function(sec){return sec.classList.contains('trad-open')||/සම්පූර්ණ උපන් විස්තර|Complete Birth Details/.test(sec.textContent);});
+  topSecs.slice().reverse().forEach(function(sec){sheet.insertBefore(sec,sheet.firstChild);});
   if(btns)sheet.insertBefore(div,btns);else sheet.appendChild(div);
 }
 document.getElementById('bc-go').addEventListener('click',function(){setTimeout(build,30);});
