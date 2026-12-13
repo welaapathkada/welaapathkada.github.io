@@ -8,15 +8,15 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="වේලාපත්කඩ — Welapathkada">
 <meta property="og:title" content="මගේ පිටුව — My Page · Welapathkada">
-<meta property="og:description" content="ඔබේ වේලාපත්කඩ ගිණුම — සුරකින ලද කියවීම් සහ ඔබේ අදහස්. Your Welapathkada page — your saved readings and your reviews.">
+<meta property="og:description" content="ඔබේ වේලාපත්කඩ ගිණුම — සුරකින ලද කියවීම්. Your Welapathkada page — your saved readings.">
 <meta property="og:url" content="https://welaapathkada.github.io/dashboard.html">
 <meta property="og:image" content="https://welaapathkada.github.io/og-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="මගේ පිටුව — My Page · Welapathkada">
-<meta name="twitter:description" content="ඔබේ වේලාපත්කඩ ගිණුම — සුරකින ලද කියවීම් සහ ඔබේ අදහස්. Your Welapathkada page — your saved readings and your reviews.">
+<meta name="twitter:description" content="ඔබේ වේලාපත්කඩ ගිණුම — සුරකින ලද කියවීම්. Your Welapathkada page — your saved readings.">
 <meta name="twitter:image" content="https://welaapathkada.github.io/og-share.jpg">
 
-<meta name="description" content="ඔබේ වේලාපත්කඩ ගිණුම — සුරකින ලද කියවීම් සහ ඔබේ අදහස්. Your Welapathkada page — your saved readings and your reviews.">
+<meta name="description" content="ඔබේ වේලාපත්කඩ ගිණුම — සුරකින ලද කියවීම්. Your Welapathkada page — your saved readings.">
 <link rel="canonical" href="https://welaapathkada.github.io/dashboard.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,10 +71,8 @@ body.en .tx-si{display:none}
 .d-place{font-weight:700;color:var(--gold2);font-size:1.05rem}
 .d-meta{color:var(--muted);font-size:.9rem;margin-top:2px}
 .d-open{display:inline-block;margin-top:8px;color:#0a1120;background:linear-gradient(180deg,#e6c65c,#b8860b);font-weight:800;text-decoration:none;border-radius:999px;padding:8px 18px;font-size:.92rem}
-.d-star{color:#f3d27a;letter-spacing:2px}
 .d-body{margin:6px 0 4px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
 .d-empty{color:var(--muted);padding:10px 0 2px;line-height:1.8}
-.d-note{color:var(--muted);font-size:.85rem;margin-top:14px;line-height:1.7}
 #dash-wall .wk-wall{margin-top:6px}
 @media (max-width:720px){.d-logout{margin-left:0}}
 
@@ -195,9 +193,6 @@ h2{color:#7a5806}
 .svc-pic::after{display:none!important}
 .catbtn{color:#333!important;border-color:#b8860b!important;font-weight:700}
 .sublab{color:#555!important}
-#reviews{box-shadow:0 10px 30px rgba(90,70,10,.10)!important;border:1px solid #e3ddcf;border-radius:20px}
-#reviews::before{display:none!important}
-#rv-msg{color:#1a7a2e!important}
 .wk-wall h2,.wk-card h2{text-shadow:none!important}
 .wk-deep{color:#7a5806!important}
 input,select,textarea{box-sizing:border-box;max-width:100%}
@@ -244,11 +239,6 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <div id="d-readings"><p class="d-empty"><span class="tx-si">පූරණය වෙමින් පවතී...</span><span class="tx-en">Loading...</span></p></div>
 </div>
 
-<div class="card">
-<h2><span class="tx-si">මගේ අදහස්</span><span class="tx-en">My reviews</span></h2>
-<div id="d-reviews"><p class="d-empty"><span class="tx-si">පූරණය වෙමින් පවතී...</span><span class="tx-en">Loading...</span></p></div>
-<p class="d-note"><span class="tx-si">සටහන: අදහස් ඔබේ නමින් සොයා පෙන්වන බැවින්, එකම නම ඇති වෙනත් අයෙකුගේ අදහසක්ද මෙහි පෙනෙන්නට පුළුවන.</span><span class="tx-en">Note: reviews are found by your display name, so a review by someone else with the same name could also appear here.</span></p>
-</div>
 </div>
 
 <div class="foot-wrap"><nav class="foot-nav"><a href="index.html">Chart</a><a href="index.html#offers">Services</a><a href="articles.html">Articles</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
@@ -376,10 +366,9 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 (function(){
   var SB='https://wnmpwgtxhelhmmjdmtyl.supabase.co', KEY='sb_publishable_rTQKUOU5Apze560o0uZEaQ_OeNQs2MX';
   var LANG=(new URLSearchParams(location.search).get('lang')==='en')?'en':'si';
-  var readings=[], reviews=[], started=false, readingsErr=false, reviewsErr=false;
+  var readings=[], started=false, readingsErr=false;
   function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function L(si,en){return LANG==='en'?en:si;}
-  function starStr(n){var s='';for(var i=1;i<=5;i++)s+=(i<=n?'\u2605':'\u2606');return s;}
   function fmtDate(iso){ try{ return new Date(iso).toLocaleDateString(LANG==='en'?'en-GB':'si-LK',{year:'numeric',month:'long',day:'numeric'}); }catch(e){ return ''; } }
   function renderReadings(){
     var el=document.getElementById('d-readings'); if(!el) return;
@@ -398,14 +387,6 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
         +'<a class="d-open" href="reading.html?'+esc(r.query||'')+'">'+L('කියවීම විවෘත කරන්න →','Open reading →')+'</a></div>';
     }).join('');
   }
-  function renderReviews(){
-    var el=document.getElementById('d-reviews'); if(!el) return;
-    if(reviewsErr){ el.innerHTML='<p class="d-empty">'+L('පූරණය කිරීමට නොහැකි විය.','Could not be loaded.')+' <button type="button" onclick="location.reload()" style="background:none;border:1px solid #b8860b;border-radius:999px;padding:4px 14px;cursor:pointer;font-weight:700">'+L('නැවත උත්සාහ කරන්න','Try again')+'</button></p>'; return; }
-    if(!reviews.length){ el.innerHTML='<p class="d-empty">'+L('ඔබේ නමින් අදහස් තවමත් නැත.','No reviews under your name yet.')+'</p>'; return; }
-    el.innerHTML=reviews.map(function(x){
-      return '<div class="d-item"><span class="d-star">'+starStr(x.stars||5)+'</span> <span class="d-meta">'+esc(fmtDate(x.created_at))+'</span><div class="d-body">'+esc(x.body)+'</div></div>';
-    }).join('');
-  }
   function applyLang(){
     document.body.classList.toggle('en', LANG==='en');
     var b1=document.getElementById('lb-si'), b2=document.getElementById('lb-en');
@@ -413,7 +394,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
     if(b2) b2.classList.toggle('on', LANG==='en');
     var w=document.getElementById('dash-wall');
     if(w && w.style.display!=='none' && window.WKAuth) w.innerHTML=WKAuth.wallHTML(LANG);
-    renderReadings(); renderReviews();
+    renderReadings();
   }
   function showWall(){
     document.getElementById('dash-main').style.display='none';
@@ -446,12 +427,6 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
         .then(function(r){ if(!r.ok) throw 0; return r.json(); })
         .then(function(rows){ readings=rows||[]; readingsErr=false; renderReadings(); })
         .catch(function(){ readingsErr=true; renderReadings(); });
-      if(s.name){
-        fetch(SB+'/rest/v1/reviews?select=name,stars,body,created_at&order=created_at.desc&limit=30&name=eq.'+encodeURIComponent(s.name),{headers:{'apikey':KEY,'Authorization':'Bearer '+KEY}})
-          .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-          .then(function(rows){ reviews=rows||[]; reviewsErr=false; renderReviews(); })
-          .catch(function(){ reviewsErr=true; renderReviews(); });
-      } else { reviews=[]; renderReviews(); }
     });
   }
   document.addEventListener('DOMContentLoaded', function(){

@@ -273,9 +273,6 @@ h2{color:#7a5806}
 .svc-pic::after{display:none!important}
 .catbtn{color:#333!important;border-color:#b8860b!important;font-weight:700}
 .sublab{color:#555!important}
-#reviews{box-shadow:0 10px 30px rgba(90,70,10,.10)!important;border:1px solid #e3ddcf;border-radius:20px}
-#reviews::before{display:none!important}
-#rv-msg{color:#1a7a2e!important}
 .wk-wall h2,.wk-card h2{text-shadow:none!important}
 .wk-deep{color:#7a5806!important}
 input,select,textarea{box-sizing:border-box;max-width:100%}
@@ -470,28 +467,6 @@ html,body{overflow-x:hidden!important}
 </div>
 </div>
 
-<style>
-#reviews{display:block;max-width:760px;margin:26px auto 40px;background:#ffffff;color:#111111;border-radius:6px;box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(201,162,39,.55), inset 0 0 0 6px #060b1a, inset 0 0 0 7.5px rgba(201,162,39,.75);padding:34px 26px 38px;position:relative;font-family:'Noto Serif Sinhala',serif}
-#reviews::before{content:'';position:absolute;inset:15px;border:1.5px solid rgba(201,162,39,.35);border-radius:4px;pointer-events:none}
-#reviews h2{color:#111111;text-align:center;margin:0 0 6px;font-size:1.45rem}
-#reviews .rv-sub{text-align:center;color:#5d6a82;margin:0 0 20px;font-size:.98rem}
-#reviews label{display:block;margin:14px 0 6px;color:#111111;font-size:.95rem}
-#reviews input[type=text],#reviews textarea{width:100%;box-sizing:border-box;background:#ffffff;color:var(--text);border:1px solid rgba(201,162,39,.5);border-radius:8px;padding:11px 12px;font-size:1rem;font-family:inherit}
-#reviews input[type=text]:focus,#reviews textarea:focus{outline:none;border-color:#f3d67c;box-shadow:0 0 0 3px rgba(243,214,124,.18)}
-#rv-stars{font-size:30px;line-height:1}
-#rv-stars button{background:none;border:none;font-size:30px;cursor:pointer;color:#5a5340;padding:2px 3px}
-#rv-stars button.on{color:#f3d27a}
-#rv-send{margin-top:16px;background:linear-gradient(180deg,#e9c860,#b98a1e);color:#231a02;border:none;border-radius:9px;padding:12px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;font-family:inherit}
-#rv-send:disabled{opacity:.55}
-#rv-msg{margin-top:10px;min-height:1.2em;color:#a7e8a0;font-size:.95rem}
-.rv-item{border-top:1px solid rgba(201,162,39,.28);padding:14px 2px 6px;margin-top:14px}
-.rv-item .rv-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
-.rv-item .rv-name{font-weight:700;color:#111111}
-.rv-item .rv-star{color:#b8860b;letter-spacing:2px}
-.rv-item .rv-date{color:#5d6a82;font-size:.82rem;margin-left:auto}
-.rv-item .rv-body{margin:6px 0 8px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
-#rv-empty{color:#5d6a82;text-align:center;padding:12px 0 2px}
-</style>
 <div class="sec-head"><div class="kicker"><span class="tx-si">ක්‍රමය</span><span class="tx-en">How it works</span></div>
 <h2><span class="tx-si">පියවර තුනෙන් ඔබේ කියවීම</span><span class="tx-en">Your reading in three steps</span></h2><div class="sec-rule"></div></div>
 <section class="how">
@@ -509,11 +484,6 @@ html,body{overflow-x:hidden!important}
 <a class="acard" href="navamsa.html"><h3><span class="tx-si">නවාංශකය (D9)</span><span class="tx-en">Navamsa (D9)</span></h3><p><span class="tx-si">විවාහය සහ ග්‍රහ ශක්තිය ගැන ගැඹුරෙන් බලන නවාංශක සටහන.</span><span class="tx-en">The navamsa chart — marriage and planetary strength in depth.</span></p><span class="offer-go"><span class="tx-si">කියවන්න →</span><span class="tx-en">Read →</span></span></a>
 <div class="articles-all"><a class="cta" href="articles.html"><span class="tx-si">සියලුම ලිපි කියවන්න</span><span class="tx-en">Read all articles</span></a></div>
 </section>
-
-<div id="reviews">
-<h2><span class="tx-si">අදහස් සහ ඇගයීම්</span><span class="tx-en">Reviews &amp; Comments</span></h2>
-<div id="rv-list"></div>
-</div>
 
 
 <div class="foot-wrap"><nav class="foot-nav"><a href="#formcard">Chart</a><a href="#offers">Services</a><a href="articles.html">Articles</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
@@ -1616,51 +1586,6 @@ document.getElementById('lb-si').addEventListener('click', () => setTimeout(plLa
 document.getElementById('lb-en').addEventListener('click', () => setTimeout(plLang, 30));
 fillHospitals();
 plLang();
-</script>
-<script>
-(function(){
-  if (window.__checkMode) return;
-  var SB='https://wnmpwgtxhelhmmjdmtyl.supabase.co', KEY='sb_publishable_rTQKUOU5Apze560o0uZEaQ_OeNQs2MX';
-  var stars=5;
-  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-  function starStr(n){var s='';for(var i=1;i<=5;i++)s+=(i<=n?'★':'☆');return s;}
-  function paintStars(){document.querySelectorAll('#rv-stars button').forEach(function(b){b.classList.toggle('on', +b.dataset.v<=stars);});}
-  window.loadReviews=function(){
-    try{
-      fetch(SB+'/rest/v1/reviews?select=name,stars,body,created_at&order=created_at.desc&limit=30',{headers:{'apikey':KEY,'Authorization':'Bearer '+KEY}})
-      .then(function(r){if(!r.ok)throw 0;return r.json();})
-      .then(function(rows){
-        var L=document.getElementById('rv-list'); if(!L) return;
-        if(!rows || !rows.length){var _en=false;try{_en=localStorage.getItem('wk-lang')==='en';}catch(e){} L.innerHTML='<div id="rv-empty">'+(_en?'No reviews yet.':'තවමත් අදහස් නැත.')+'</div>'; return;}
-        L.innerHTML=rows.map(function(x){
-          var d=''; try{d=new Date(x.created_at).toLocaleDateString((function(){try{return localStorage.getItem('wk-lang')==='en'?'en-GB':'si-LK';}catch(e){return 'si-LK';}})(),{year:'numeric',month:'long',day:'numeric'});}catch(e){}
-          return '<div class="rv-item"><div class="rv-head"><span class="rv-name">'+esc(x.name)+'</span><span class="rv-star">'+starStr(x.stars||5)+'</span><span class="rv-date">'+esc(d)+'</span></div><div class="rv-body">'+esc(x.body)+'</div></div>';
-        }).join('');
-      }).catch(function(){var L=document.getElementById('rv-list');if(L)var _en2=false;try{_en2=localStorage.getItem('wk-lang')==='en';}catch(e){} L.innerHTML='<div id="rv-empty">'+(_en2?'Reviews could not be loaded. ':'අදහස් පූරණය කිරීමට නොහැකි විය. ')+'<button type="button" onclick="loadReviews()" style="background:none;border:1px solid #b8860b;border-radius:999px;padding:4px 14px;cursor:pointer;font-weight:700">'+(_en2?'Try again':'නැවත උත්සාහ කරන්න')+'</button></div>';});
-    }catch(e){}
-  };
-  document.addEventListener('DOMContentLoaded', function(){
-    var sb=document.querySelectorAll('#rv-stars button');
-    sb.forEach(function(b){b.addEventListener('click', function(){stars=+b.dataset.v; paintStars(); window.loadReviews();});});
-    paintStars(); window.loadReviews();
-    var send=document.getElementById('rv-send');
-    if(send) send.addEventListener('click', function(){
-      var name=document.getElementById('rv-name').value.trim();
-      var body=document.getElementById('rv-body').value.trim();
-      var msg=document.getElementById('rv-msg');
-      var en=document.getElementById('story') && document.getElementById('story').classList.contains('en');
-      if(document.getElementById('rv-web').value){return;}
-      if(!name || !body){msg.style.color='#f2a0a0'; msg.textContent=en?'Please write your name and a comment.':'නම සහ අදහස යන දෙකම ලියන්න.'; return;}
-      send.disabled=true; msg.style.color='#cfc39f'; msg.textContent=en?'Posting...':'ඇතුළත් කරමින් පවතී...';
-      fetch(SB+'/rest/v1/reviews',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:name,stars:stars,body:body})})
-      .then(function(r){
-        if(r.ok){msg.style.color='#a7e8a0'; msg.textContent=en?'Thank you!':'ස්තූතියි!'; document.getElementById('rv-body').value=''; window.loadReviews();}
-        else{msg.style.color='#f2a0a0'; msg.textContent=en?'It did not go through — please try again.':'ඇතුළත් කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න.';}
-        send.disabled=false;
-      }).catch(function(){msg.style.color='#f2a0a0'; msg.textContent=en?'It did not go through — please try again.':'ඇතුළත් කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න.'; send.disabled=false;});
-    });
-  });
-})();
 </script>
 <script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>(function(){var v=document.querySelector(".magic-orb video");if(!v)return;function go(){var p=v.play();if(p&&p.catch)p.catch(function(){});}go();document.addEventListener("touchstart",go,{once:true,passive:true});document.addEventListener("click",go,{once:true});})();</script>

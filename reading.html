@@ -140,7 +140,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
 @media print{
   body.printing>*:not(#print-root){display:none!important}
   #print-root{display:block!important;background:#fff;color:#1D2536;padding:6mm 4mm}
-  #print-root button,#print-root input,#print-root select,#print-root textarea,#print-root .trow,#print-root .no-print,#print-root #reviews,#print-root #offers,#print-root #adbox{display:none!important}
+  #print-root button,#print-root input,#print-root select,#print-root textarea,#print-root .trow,#print-root .no-print,#print-root #offers,#print-root #adbox{display:none!important}
   #print-root table{width:100%;border-collapse:collapse;font-size:.74rem}
   #print-root td,#print-root th{padding:3px 4px;white-space:nowrap}
   @page land{size:A4 landscape;margin:8mm}
@@ -268,9 +268,6 @@ h2{color:#7a5806}
 .svc-pic::after{display:none!important}
 .catbtn{color:#333!important;border-color:#b8860b!important;font-weight:700}
 .sublab{color:#555!important}
-#reviews{box-shadow:0 10px 30px rgba(90,70,10,.10)!important;border:1px solid #e3ddcf;border-radius:20px}
-#reviews::before{display:none!important}
-#rv-msg{color:#1a7a2e!important}
 .wk-wall h2,.wk-card h2{text-shadow:none!important}
 .wk-deep{color:#7a5806!important}
 input,select,textarea{box-sizing:border-box;max-width:100%}
@@ -317,46 +314,6 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <div class="lstep"><span class="tx-si">නැවත වරක් කියවා පරීක්ෂා කරමින් පවතී...</span><span class="tx-en">Reading it once more...</span></div>
 </div>
 <div id="story"></div>
-<style>
-#reviews{display:none;max-width:760px;margin:26px auto 40px;background:#ffffff;color:#111111;border-radius:6px;box-shadow:0 18px 44px rgba(90,70,10,.18), inset 0 0 0 1px rgba(184,134,11,.55), inset 0 0 0 6px #ffffff, inset 0 0 0 7.5px rgba(184,134,11,.75);padding:34px 26px 38px;position:relative;font-family:'Noto Serif Sinhala',serif}
-#reviews::before{content:'';position:absolute;inset:15px;border:1.5px solid rgba(201,162,39,.35);border-radius:4px;pointer-events:none}
-#reviews h2{color:#111111;text-align:center;margin:0 0 6px;font-size:1.45rem}
-#reviews .rv-sub{text-align:center;color:#5d6a82;margin:0 0 20px;font-size:.98rem}
-#reviews label{display:block;margin:14px 0 6px;color:#111111;font-size:.95rem}
-#reviews input[type=text],#reviews textarea{width:100%;box-sizing:border-box;background:#ffffff;color:var(--text);border:1px solid rgba(201,162,39,.5);border-radius:8px;padding:11px 12px;font-size:1rem;font-family:inherit}
-#reviews input[type=text]:focus,#reviews textarea:focus{outline:none;border-color:#f3d67c;box-shadow:0 0 0 3px rgba(243,214,124,.18)}
-#rv-stars{font-size:30px;line-height:1}
-#rv-stars button{background:none;border:none;font-size:30px;cursor:pointer;color:#5a5340;padding:2px 3px}
-#rv-stars button.on{color:#f3d27a}
-#rv-send{margin-top:16px;background:linear-gradient(180deg,#e9c860,#b98a1e);color:#231a02;border:none;border-radius:9px;padding:12px 26px;font-size:1.05rem;font-weight:700;cursor:pointer;font-family:inherit}
-#rv-send:disabled{opacity:.55}
-#rv-msg{margin-top:10px;min-height:1.2em;color:#a7e8a0;font-size:.95rem}
-.rv-item{border-top:1px solid rgba(201,162,39,.28);padding:14px 2px 6px;margin-top:14px}
-.rv-item .rv-head{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
-.rv-item .rv-name{font-weight:700;color:#111111}
-.rv-item .rv-star{color:#b8860b;letter-spacing:2px}
-.rv-item .rv-date{color:#5d6a82;font-size:.82rem;margin-left:auto}
-.rv-item .rv-body{margin:6px 0 8px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
-#rv-empty{color:#5d6a82;text-align:center;padding:12px 0 2px}
-</style>
-<div id="reviews">
-<h2><span class="tx-si">අදහස් සහ ඇගයීම්</span><span class="tx-en">Reviews &amp; Comments</span></h2>
-<div id="rv-lock" style="display:none">
-<p class="rv-sub"><span class="tx-si">අදහසක් ඇතුළත් කිරීමට පෙර පිවිසෙන්න.</span><span class="tx-en">Please sign in before posting a comment.</span></p>
-<p style="text-align:center;margin:6px 0 4px"><button type="button" class="wk-gbtn" onclick="WKAuth.signIn()"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span class="wk-gmain">පිවිසෙන්න</span><span class="wk-gsub">· Continue with Google</span></button></p>
-</div>
-<label><span class="tx-si">ඔබේ නම</span><span class="tx-en">Your name</span></label>
-<input type="text" id="rv-name" maxlength="60" autocomplete="name">
-<label><span class="tx-si">ඔබේ ඇගයීම</span><span class="tx-en">Your rating</span></label>
-<div id="rv-stars"><button type="button" data-v="1">★</button><button type="button" data-v="2">★</button><button type="button" data-v="3">★</button><button type="button" data-v="4">★</button><button type="button" data-v="5">★</button></div>
-<label><span class="tx-si">ඔබේ අදහස</span><span class="tx-en">Your comment</span></label>
-<textarea id="rv-body" maxlength="500" rows="4"></textarea>
-<input type="text" id="rv-web" style="display:none" tabindex="-1" autocomplete="off">
-<button id="rv-send" type="button"><span class="tx-si">අදහස ඇතුළත් කරන්න</span><span class="tx-en">Post comment</span></button>
-<div id="rv-msg"></div>
-<div id="rv-list"></div>
-</div>
-
 <div style="display:none">
 <div class="topbar">
 <a href="index.html" class="wmlink" aria-label="Welapathkada — Home"><span class="wmshine"><img class="wm" src="logo-horizontal-scorpion3.png" alt="වේලාපත්කඩ — Welapathkada"></span></a>
@@ -1438,7 +1395,6 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         +'<p class="txt">'+(_en?'Your birth date, time and place of birth are needed to prepare the reading.':'කියවීම සකස් කිරීමට ඔබේ උපන් දිනය, වෙලාව සහ උපන් ස්ථානය අවශ්‍ය වේ.')+'</p>'
         +'<p style="margin-top:18px"><a href="index.html#formcard" style="display:inline-block;background:#d4af37;color:#0a1128;font-weight:700;padding:13px 24px;border-radius:10px;text-decoration:none">'+(_en?'Enter birth details':'උපන් විස්තර ඇතුළත් කරන්න')+' →</a></p></div>';
     }
-    var _rv=document.getElementById('reviews'); if(_rv) _rv.style.display='none';
   }
   if (typeof PLACES !== 'undefined' && !PLACES[Number(pi)]) pi = '8';
   document.getElementById('f-date').value = dv;
@@ -2653,7 +2609,6 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         const S = document.getElementById('story');
         if (!S.textContent.trim()){ S.innerHTML='<div class="card" style="max-width:640px;margin:38px auto;text-align:center;padding:30px 24px"><p class="txt">කියවීම සකස් කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න.</p><p style="margin-top:14px"><a href="index.html#formcard">උපන් විස්තර නැවත ඇතුළත් කරන්න →</a></p></div>'; }
         S.style.opacity = '0'; S.style.display = 'block';
-        const R = document.getElementById('reviews'); if (R) { R.style.display = 'block'; if (window.loadReviews) loadReviews(); }
         requestAnimationFrame(() => { S.style.opacity = '1'; });
         window.scrollTo(0, 0);
       }, 920);
@@ -2663,70 +2618,6 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
   const rebuild = () => { if(!window.__wkParamsOk) return; setTimeout(() => { document.getElementById('btn').click(); safeBuild(); }, 80); };
   document.getElementById('lb-si').addEventListener('click', rebuild);
   document.getElementById('lb-en').addEventListener('click', rebuild);
-})();
-</script>
-<script>
-(function(){
-  if (window.__checkMode) return;
-  var SB='https://wnmpwgtxhelhmmjdmtyl.supabase.co', KEY='sb_publishable_rTQKUOU5Apze560o0uZEaQ_OeNQs2MX';
-  var stars=5;
-  function applyReviewAuth(){
-    var R=document.getElementById('reviews'); if(!R) return;
-    var sess=window.WKAuth?WKAuth.session():null;
-    var lock=document.getElementById('rv-lock');
-    var els=R.querySelectorAll('label,#rv-name,#rv-stars,#rv-body,#rv-send,#rv-msg');
-    if(sess){
-      if(lock) lock.style.display='none';
-      els.forEach(function(e){e.style.display='';});
-      var ni=document.getElementById('rv-name');
-      if(ni){ ni.value=sess.name||''; ni.readOnly=!!sess.name; }
-    } else {
-      if(lock) lock.style.display='block';
-      els.forEach(function(e){e.style.display='none';});
-    }
-  }
-  document.addEventListener('DOMContentLoaded', function(){
-    if(window.WKAuth&&WKAuth.ready) WKAuth.ready.then(applyReviewAuth); else applyReviewAuth();
-  });
-  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-  function starStr(n){var s='';for(var i=1;i<=5;i++)s+=(i<=n?'\u2605':'\u2606');return s;}
-  function paintStars(){document.querySelectorAll('#rv-stars button').forEach(function(b){b.classList.toggle('on', +b.dataset.v<=stars);});}
-  window.loadReviews=function(){
-    try{
-      fetch(SB+'/rest/v1/reviews?select=name,stars,body,created_at&order=created_at.desc&limit=30',{headers:{'apikey':KEY,'Authorization':'Bearer '+KEY}})
-      .then(function(r){if(!r.ok)throw 0;return r.json();})
-      .then(function(rows){
-        var L=document.getElementById('rv-list'); if(!L) return;
-        if(!rows || !rows.length){var _en=false;try{_en=localStorage.getItem('wk-lang')==='en';}catch(e){} L.innerHTML='<div id="rv-empty">'+(_en?'No reviews yet.':'තවමත් අදහස් නැත.')+'</div>'; return;}
-        L.innerHTML=rows.map(function(x){
-          var d=''; try{d=new Date(x.created_at).toLocaleDateString((function(){try{return localStorage.getItem('wk-lang')==='en'?'en-GB':'si-LK';}catch(e){return 'si-LK';}})(),{year:'numeric',month:'long',day:'numeric'});}catch(e){}
-          return '<div class="rv-item"><div class="rv-head"><span class="rv-name">'+esc(x.name)+'</span><span class="rv-star">'+starStr(x.stars||5)+'</span><span class="rv-date">'+esc(d)+'</span></div><div class="rv-body">'+esc(x.body)+'</div></div>';
-        }).join('');
-      }).catch(function(){var L=document.getElementById('rv-list');if(L)var _en2=false;try{_en2=localStorage.getItem('wk-lang')==='en';}catch(e){} L.innerHTML='<div id="rv-empty">'+(_en2?'Reviews could not be loaded. ':'අදහස් පූරණය කිරීමට නොහැකි විය. ')+'<button type="button" onclick="loadReviews()" style="background:none;border:1px solid #b8860b;border-radius:999px;padding:4px 14px;cursor:pointer;font-weight:700">'+(_en2?'Try again':'නැවත උත්සාහ කරන්න')+'</button></div>';});
-    }catch(e){}
-  };
-  document.addEventListener('DOMContentLoaded', function(){
-    var sb=document.querySelectorAll('#rv-stars button');
-    sb.forEach(function(b){b.addEventListener('click', function(){stars=+b.dataset.v; paintStars();});});
-    paintStars();
-    var send=document.getElementById('rv-send');
-    if(send) send.addEventListener('click', function(){
-      var name=document.getElementById('rv-name').value.trim();
-      var body=document.getElementById('rv-body').value.trim();
-      var msg=document.getElementById('rv-msg');
-      var en=document.getElementById('story') && document.getElementById('story').classList.contains('en');
-      if(!(window.WKAuth && WKAuth.session())){msg.style.color='#f2a0a0'; msg.textContent=en?'Please sign in first.':'පළමුව පිවිසෙන්න.'; return;}
-      if(document.getElementById('rv-web').value){return;}
-      if(!name || !body){msg.style.color='#f2a0a0'; msg.textContent=en?'Please write your name and a comment.':'නම සහ අදහස යන දෙකම ලියන්න.'; return;}
-      send.disabled=true; msg.style.color='#cfc39f'; msg.textContent=en?'Posting...':'ඇතුළත් කරමින් පවතී...';
-      fetch(SB+'/rest/v1/reviews',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({name:name,stars:stars,body:body})})
-      .then(function(r){
-        if(r.ok){msg.style.color='#a7e8a0'; msg.textContent=en?'Thank you!':'ස්තූතියි!'; document.getElementById('rv-body').value=''; window.loadReviews();}
-        else{msg.style.color='#f2a0a0'; msg.textContent=en?'It did not go through — please try again.':'ඇතුළත් කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න.';}
-        send.disabled=false;
-      }).catch(function(){msg.style.color='#f2a0a0'; msg.textContent=en?'It did not go through — please try again.':'ඇතුළත් කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න.'; send.disabled=false;});
-    });
-  });
 })();
 </script>
 <script>
