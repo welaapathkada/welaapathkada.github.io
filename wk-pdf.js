@@ -63,6 +63,9 @@
     '.wk-pdf-doc .seal{margin:22px auto 4px}'+
 '.wk-pdf-doc.wk-pdf-land .wk-pdf-head{margin-bottom:12px;padding-bottom:10px}'+'.wk-pdf-doc.wk-pdf-land .wk-pdf-head .wm{font-size:23px}'+'.wk-pdf-doc.wk-pdf-land .wk-pdf-title{font-size:18px}'+
     '.wk-pdf-doc .tool{background:#fff!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important}'+
+    /* reading birth-detail rows: CSS grid collapses in html2canvas
+       (label+value glued, place lost, 2026-12-13 A-Z) — table layout */
+    '.wk-pdf-doc .wk-details{display:block!important}.wk-pdf-doc .wk-drow{display:block!important;padding:8px 0!important;border-bottom:1px solid #ddd!important}.wk-pdf-doc .wk-dlab{display:inline-block!important;width:150px!important;font-weight:700;vertical-align:top}.wk-pdf-doc .wk-dval{display:inline-block!important;max-width:520px;vertical-align:top}'+
     '.wk-pdf-doc svg{max-width:100%!important;height:auto!important}'+
     '.wk-pdf-doc .hf-chart svg{width:100%!important}'+'.wk-pdf-doc .tool>h2{display:none!important}';
     document.head.appendChild(st);
@@ -211,7 +214,10 @@
         /* recurse into any tall container (2026-12-13: a story card
            ~0.85 page tall was one unbreakable block, jumped to page 2
            and left page 1 mostly empty). Paragraphs must flow. */
-        if(h>pageCss*0.38 && ch.children.length>1 && !/^(TABLE|FIGURE)$/.test(ch.tagName) && !ch.classList.contains('hf-chart') && !ch.classList.contains('hf-charts') && !ch.classList.contains('charts2') && !ch.classList.contains('charts') && ch.id!=='tk-chart') addBlocks(ch);
+        /* single-child wrappers too (2026-12-13 A-Z: tools result
+           #eph-out>.tscroll>table was one tall block; header alone
+           packed as chunk 1 = empty first PDF page) */
+        if(h>pageCss*0.38 && ch.children.length>=1 && !/^(TABLE|FIGURE)$/.test(ch.tagName) && !ch.classList.contains('hf-chart') && !ch.classList.contains('hf-charts') && !ch.classList.contains('charts2') && !ch.classList.contains('charts') && ch.id!=='tk-chart') addBlocks(ch);
         else if(h>2) blocks.push(ch);
       });
     }
