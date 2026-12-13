@@ -131,8 +131,6 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
 #story a{color:#e6c65c}
 #story.en{font-family:'Caveat','Noto Serif Sinhala',cursive}
 #story.en .txt{font-size:1.5rem;line-height:1.8}
-.seal{margin:28px auto 2px;width:132px;height:132px;border:3.5px double #d4695a;border-radius:50%;color:#e08a7a;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-8deg);opacity:.9;font-weight:700;line-height:1.4;font-size:1.02rem}
-.seal span{font-size:.8rem;font-weight:600}
 </style><link rel="icon" type="image/png" href="favicon.png">
 <!-- print-pdf v1 -->
 <style>
@@ -180,7 +178,6 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
   #print-root h2{color:#7a5806!important;border-bottom:2px solid rgba(201,162,39,.5);padding-bottom:6px;font-size:1.25rem}
   #print-root .txt,#print-root p{color:#111!important;font-size:1.02rem;line-height:1.95}
   #print-root a{color:#7a5806!important;text-decoration:none}
-  #print-root .seal{margin:22px auto 4px}
 }
 </style>
 <style>/* compact topbar v1 */
@@ -2621,7 +2618,6 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     }
     h += para(T.t22d);
     h += '</div>';
-    h += '<div class="seal"><div>' + (LANG === 'si' ? 'වේලාපත්කඩ' : 'Welapathkada') + '<br><span>' + (LANG === 'si' ? 'සත්‍ය විග්‍රහය' : 'True Reading') + '</span></div></div>';
     const ST = document.getElementById('story'); ST.innerHTML = h; ST.classList.toggle('en', LANG === 'en');
   }
 
@@ -2765,7 +2761,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
 </script>
 <script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
-<script src="wk-pdf.js?v=17"></script>
+<script src="wk-pdf.js?v=18"></script>
 <script>
 (function(){
   function printArea(el,land){
