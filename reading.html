@@ -2497,6 +2497,31 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     h += '<div class="card"><h2>' + (LANG==='si' ? 'හතරවැනි කොටස — ඉදිරියට එන කාලේ' : 'Part 4 — The Time Ahead') + '</h2>';
     h += para(T.t16);
     if (MODE !== 'child' && ageNow < 60 && FR.pts >= 5 && !(FR.pts >= 6 && (FR.tied(curMD.lord) || FR.tied(curAD.lord)))) { let win = null; outer: for (const p of dt.periods) { if (p.end <= now) continue; if (p.start - now > 12*365.25*864e5) break; for (const a of antardashas(p)) { if (a.end <= now) continue; if (FR.tied(a.lord)) { win = a; break outer; } } } if (win) h += para(LANG==='si' ? 'විදේශගත වීම ගැන කියනවා නම් — ඒකට හොඳම අවස්ථාව එන්නේ ' + fmtM(win.start) + ' ඉඳන් ' + fmtM(win.end) + ' වෙනකම් තියෙන ' + pn[win.lord] + ' උප කාලේ ඇතුළතයි. ඒ කාලේදී විදේශයකට යන්න, එහේ පදිංචි වෙන්න පාර ඇරෙන්න ඉඩ තියෙනවා.' : 'About going abroad — the best opening for it comes inside the ' + pn[win.lord] + ' sub-period, from ' + fmtM(win.start) + ' to ' + fmtM(win.end) + '. In that window, the road to travel to a foreign country and settle there can open.'); }
+    { // Part 4 real future content (2026-12-13, Dilshan: intro promised, told nothing):
+      // upcoming antardashas with dates, cross-factor good/hard/mixed, areas.
+      const upAds = [];
+      for (const mp of dt.periods) { if (mp.end <= now) continue; if (mp.start - now > 12*365.25*864e5) break;
+        for (const a of antardashas(mp)) { if (a.start <= now) continue; if ((a.start - dt.periods[0].start) >= 90*365.25*864e5) continue; upAds.push({md: mp, ad: a}); if (upAds.length >= 6) break; }
+        if (upAds.length >= 6) break; }
+      const POSW2 = /ගෞරව|උසස්|දියුණු|සාර්ථක|වාසනා|සැප|හොඳ|ශක්ති|ලැබෙන්න ඉඩ|ඉහළට|ජය|honour|honor|higher|progress|success|fortune|comfort|good|strength|may come|rise|victory/i;
+      const NEGW2 = /අමාරු|බාධා|දුක්|අහිමි|ප්‍රමාද|රණ්ඩු|බර|පීඩන|කනස්සල|ගැටුම්|නොසන්සුන්|hard|obstacle|sorrow|loss|delay|quarrel|burden|pressure|anxiety|conflict|restless|friction/i;
+      for (const u2 of upAds) {
+        const sc2 = J.bandOf(u2.ad.lord) + J.bandOf(u2.md.lord);
+        const lab2 = sc2 >= 2 ? (LANG==='si' ? 'මේක හොඳ කාලයක් වෙන්න ඉඩ වැඩියි' : 'this is more likely a good period')
+          : sc2 <= -2 ? (LANG==='si' ? 'මේක අමාරු කාලයක් වෙන්න ඉඩ වැඩියි — පරිස්සමෙන් යන්න ඕනේ කාලයක්' : 'this is more likely a hard period — one to move through carefully')
+          : (LANG==='si' ? 'මේක හොඳ නරක මිශ්‍ර කාලයක්' : 'this is a mixed period, good and hard together');
+        let s2 = LANG==='si'
+          ? '<b>' + fmtM(u2.ad.start) + ' ඉඳන් ' + fmtM(u2.ad.end) + ' වෙනකම් — ' + pn[u2.md.lord] + ' මහා දශාවේ ' + pn[u2.ad.lord] + ' අන්තර් දශාව:</b> ' + lab2 + '.'
+          : '<b>' + fmtM(u2.ad.start) + ' to ' + fmtM(u2.ad.end) + ' — ' + pn[u2.ad.lord] + ' antardasha in the ' + pn[u2.md.lord] + ' mahadasha:</b> ' + lab2 + '.';
+        const g2 = groupsOf(u2.ad.lord, 'fut', u2.ad);
+        let gl2 = grpLines(g2, 'fut', u2.ad);
+        if (!gl2) { const hh3 = J.houseOf(c.sid[u2.ad.lord]); if (stageOk(hh3, u2.ad)) gl2 = ' ' + (LANG==='si' ? 'මේ කාලේ ඉදිරියට එන පැත්ත: ' + PH[LANG][hh3-1] + '.' : 'The side that comes forward in this period: ' + PH[LANG][hh3-1] + '.'); }
+        s2 += gl2;
+        let cb2 = comboBlock(u2.ad.lord, u2.md.lord, 3, hh2 => stageOk(hh2, u2.ad));
+        if (cb2) { cb2 = cb2.split(/(?<=\.)\s+/).filter(x => !(sc2 <= -2 && POSW2.test(x) && !NEGW2.test(x)) && !(sc2 >= 2 && NEGW2.test(x) && !POSW2.test(x))).join(' '); if (cb2) s2 += ' ' + cb2; }
+        h += para(s2);
+      }
+    }
     for (const p of dt.periods){ if (p.start > now && (p.start - dt.periods[0].start) < 90*365.25*864e5){
       let s = fill(T.t17, {startYM: fmtM(p.start), lord: pn[p.lord]});
       if (MODE === 'child') { const g = groupsOf(p.lord, 'fut', p); s += grpLines(g, 'fut', p); }
