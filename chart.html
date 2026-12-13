@@ -431,6 +431,7 @@ function antardashas(md){
 if (typeof module !== 'undefined') module.exports = { computeChart, dashaTimeline, antardashas, SIGNS_SI, NAK, PNAME_SI };
 </script>
 <script src="hospitals.js?v=2"></script>
+<script src="wk-world-cities.js?v=1"></script>
 
 <script>
 var SIGN_SI=['මේෂ','වෘෂභ','මිථුන','කටක','සිංහ','කන්‍යා','තුලා','වෘශ්චික','ධනු','මකර','කුම්භ','මීන'];
@@ -555,7 +556,7 @@ function mainChartSVG(items,lagS,degTxt,signTxt,arMap){
   g+='</svg>';
   return g;
 }
-(function(){var sel=document.getElementById('bc-place');var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න / Choose birth place';sel.appendChild(ph);HOSPITALS.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent=h[0]+' — '+h[2];sel.appendChild(o);});sel.value='';})();
+(function(){var sel=document.getElementById('bc-place');var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න / Choose birth place';sel.appendChild(ph);HOSPITALS.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent=h[1]==='WORLD'?h[0]:h[0]+' — '+h[2];sel.appendChild(o);});sel.value='';})();
 document.getElementById('bc-go').addEventListener('click',function(){
   var dv=document.getElementById('bc-date').value,tv=document.getElementById('bc-time').value,
       nm=document.getElementById('bc-name').value.trim(),out=document.getElementById('bc-out');
@@ -566,7 +567,7 @@ document.getElementById('bc-go').addEventListener('click',function(){
   var h=HOSPITALS[+document.getElementById('bc-place').value];
   if(!h){out.innerHTML='<p class="tnote">'+L('උපන් ස්ථානය තෝරන්න.','Please choose the place of birth.')+'</p>';return;}
   var dp=dv.split('-').map(Number),tp=tv.split(':').map(Number);
-  var hour=tp[0]+tp[1]/60,tz=slTZ(dv);
+  var hour=tp[0]+tp[1]/60,tz=wkPlaceOffset(h,dv,hour);
   var c=computeChart(dp[0],dp[1],dp[2],hour,tz,h[3],h[4]);
   var birth=new Date(dp[0],dp[1]-1,dp[2],tp[0],tp[1]);
   var lagS=Math.floor(c.lagna/30),moonS=Math.floor(c.sid.Moon/30);
@@ -685,7 +686,7 @@ document.getElementById('bc-go').addEventListener('click',function(){
     +'<p class="foot-note">'+L('ගණනය: ලාහිරි අයනාංශය, නිර්වාණ ක්‍රමය. දශා දින මාස මට්ටමින් නිවැරදිය. උපන් වේලාවේ කුඩා වෙනසකින් වුවද සියලු ප්‍රතිඵලයන් වෙනස් විය හැක.','Lahiri ayanamsa, sidereal. Dasha dates are accurate to the month. Even a small birth-time error can change all the results.')+'</p>'
     +'</div>'
     +'<div class="sheetbtns no-print"><button class="btn-gold" onclick="window.__printChart(this)">'+L('A4 PDF බාගන්න','Download A4 PDF')+'</button><button class="btn-line" onclick="window.__printChart(this,\'chartonly\')">'+L('කේන්දරය පමණක් PDF','Chart only PDF')+'</button><button class="btn-line" onclick="window.__printChart(this,\'a5\')">'+L('පොත් ප්‍රමාණය PDF (A5)','Book size PDF (A5)')+'</button>'
-    +'<a class="btn-line" href="reading.html?d='+dv+'&t='+tv+'&la='+h[3]+'&lo='+h[4]+'&pl='+encodeURIComponent(h[0])+(nm?'&n='+encodeURIComponent(nm):'')+(LANG==='en'?'&lang=en':'')+'" title="Free horoscope reading — birth chart analysis">'+L('සම්පූර්ණ කියවීම බලන්න →','Read the full reading →')+'</a></div>';
+    +'<a class="btn-line" href="reading.html?d='+dv+'&t='+tv+'&la='+h[3]+'&lo='+h[4]+'&pl='+encodeURIComponent(h[0])+(h[5]?'&tz='+encodeURIComponent(h[5]):'')+(nm?'&n='+encodeURIComponent(nm):'')+(LANG==='en'?'&lang=en':'')+'" title="Free horoscope reading — birth chart analysis">'+L('සම්පූර්ණ කියවීම බලන්න →','Read the full reading →')+'</a></div>';
   out.innerHTML=html;
   out.scrollIntoView({behavior:'smooth',block:'start'});
 });
@@ -801,7 +802,7 @@ if(LANG==='en')txLang(true);
 })();
 </script>
 
-<script src="wk-pdf.js?v=19"></script>
+<script src="wk-pdf.js?v=20"></script>
 <script>
 window.__printChart=function(btn,size){ if(typeof btn==='string'){size=btn;btn=null;}
   var pg=document.getElementById('page-size-style'); if(pg)pg.remove();
@@ -953,7 +954,7 @@ function build(){
   var h=HOSPITALS[+document.getElementById('bc-place').value];
   if(!h)return;
   var dp=dv.split('-').map(Number),tp=tv.split(':').map(Number);
-  var hour=tp[0]+tp[1]/60,tz=slTZ(dv);
+  var hour=tp[0]+tp[1]/60,tz=wkPlaceOffset(h,dv,hour);
   var c=computeChart(dp[0],dp[1],dp[2],hour,tz,h[3],h[4]);
   var lagS=Math.floor(c.lagna/30);
   var signOf={Lagna:lagS};
@@ -977,7 +978,7 @@ function build(){
     +row(L('දේශාංශය','Longitude'),dms(Math.abs(h[4]))+(h[4]>=0?' E':' W'))
     +row(L('උපන් දිනය','Birth date'),dv)
     +row(L('උපන් වෙලාව','Birth time'),tv)
-    +row(L('වේලා කලාපය','Time zone'),'UTC+'+tz)
+    +row(L('වේලා කලාපය','Time zone'),'UTC'+(tz<0?'−':'+')+Math.abs(tz)+(h[5]?' ('+h[5]+')':''))
     +row(L('අයනාංශය (ලාහිරි)','Ayanamsa (Lahiri)'),dms(c.ayanamsa))
     +row(L('ලග්නය','Lagna'),signName(lagS)+' '+dms(c.lagna%30))
     +row(L('චන්ද්‍ර රාශිය','Moon sign'),signName(signOf.Moon))
@@ -1126,7 +1127,7 @@ function build2(){
   var h=HOSPITALS[+document.getElementById('bc-place').value];
   if(!h)return;
   var dp=dv.split('-').map(Number),tp=tv.split(':').map(Number);
-  var hour=tp[0]+tp[1]/60,tz=slTZ(dv);
+  var hour=tp[0]+tp[1]/60,tz=wkPlaceOffset(h,dv,hour);
   var c=computeChart(dp[0],dp[1],dp[2],hour,tz,h[3],h[4]);
   var lagS=Math.floor(c.lagna/30),moonS=Math.floor(c.sid.Moon/30);
   var mNak=nakOf(c.sid.Moon);
@@ -1310,14 +1311,14 @@ document.getElementById('bc-go').addEventListener('click',function(){setTimeout(
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
-<script src="wk-place-search.js?v=4"></script>
+<script src="wk-place-search.js?v=5"></script>
 
 <!-- wk-loading-sun v1 -->
 <style>
-/* wk-loading-sun v2 — Dilshan 2026-12-13: blend into page background, no separate photo/card */
-.wk-loadwrap{position:relative;max-width:680px;margin:0 auto;background:transparent;overflow:visible}
+/* wk-loading-sun v3 — smaller, never stretched (2026-12-13) — Dilshan 2026-12-13: blend into page background, no separate photo/card */
+.wk-loadwrap{position:relative;width:min(340px,86vw);max-width:340px;margin:0 auto;background:transparent;overflow:visible}
 .wk-loadwrap::before{content:'';position:absolute;left:50%;top:36%;width:72%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,205,80,.34) 0%,rgba(255,220,130,.16) 42%,rgba(255,255,255,0) 70%);animation:wkLoadGlow 2.4s ease-in-out infinite alternate;pointer-events:none}
-.wk-loadwrap img{width:100%;display:block;position:relative;-webkit-mask-image:radial-gradient(ellipse 74% 72% at 50% 48%,#000 58%,rgba(0,0,0,.55) 82%,transparent 99%);mask-image:radial-gradient(ellipse 74% 72% at 50% 48%,#000 58%,rgba(0,0,0,.55) 82%,transparent 99%);animation:wkLoadZoom 3.2s ease-in-out infinite alternate;transform-origin:50% 36%}
+.wk-loadwrap img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;display:block;position:relative;-webkit-mask-image:radial-gradient(ellipse 74% 72% at 50% 48%,#000 58%,rgba(0,0,0,.55) 82%,transparent 99%);mask-image:radial-gradient(ellipse 74% 72% at 50% 48%,#000 58%,rgba(0,0,0,.55) 82%,transparent 99%);animation:wkLoadZoom 3.2s ease-in-out infinite alternate;transform-origin:50% 36%}
 .wk-loadwrap::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,226,140,.30) 50%,transparent 62%);transform:translateX(-120%);animation:wkLoadShine 2.6s ease-in-out infinite;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 74% 72% at 50% 48%,#000 58%,transparent 99%);mask-image:radial-gradient(ellipse 74% 72% at 50% 48%,#000 58%,transparent 99%)}
 @keyframes wkLoadZoom{from{transform:scale(1) translateY(0);filter:brightness(1)}to{transform:scale(1.035) translateY(-4px);filter:brightness(1.06)}}
 @keyframes wkLoadGlow{from{opacity:.55;transform:translate(-50%,-50%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%) scale(1.06)}}
@@ -1329,7 +1330,7 @@ document.getElementById('bc-go').addEventListener('click',function(){setTimeout(
 
 #wk-chart-loader{position:fixed;inset:0;z-index:9999;background:#fff;display:none;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;opacity:0;transition:opacity .35s ease}
 #wk-chart-loader.on{display:flex;opacity:1}
-#wk-chart-loader .wk-loadwrap{width:min(720px,100%)}
+#wk-chart-loader .wk-loadwrap{width:min(340px,86vw)}
 </style>
 <div id="wk-chart-loader" aria-hidden="true"><div class="wk-loadwrap"><img src="loading-sun.jpg" alt="" decoding="async" width="828" height="552" loading="lazy"><div class="wk-loadtrack"><div id="wk-chart-fill" class="wk-loadfill"></div></div><div id="wk-chart-pct" class="wk-loadpct">0%</div></div></div>
 <script>

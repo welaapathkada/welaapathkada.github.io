@@ -8,11 +8,12 @@
     if(window.html2canvas && window.jspdf) return Promise.resolve();
     if(loading) return loading;
     loading=new Promise(function(res,rej){
-      var n=0;
+      var n=0,done=false;
+      var timer=setTimeout(function(){ if(!done){done=true;loading=null;rej(new Error('lib load timeout'));} },20000);
       ['html2canvas.min.js','jspdf.umd.min.js'].forEach(function(src){
         var s=document.createElement('script'); s.src=src;
-        s.onload=function(){ if(++n===2) res(); };
-        s.onerror=function(){ loading=null; rej(new Error('lib load failed')); };
+        s.onload=function(){ if(++n===2&&!done){done=true;clearTimeout(timer);res();} };
+        s.onerror=function(){ if(!done){done=true;clearTimeout(timer);loading=null;rej(new Error('lib load failed'));} };
         document.head.appendChild(s);
       });
     });
@@ -67,7 +68,7 @@
     /* no frames in PDF (Dilshan 2026-12-13: වටේ frame අයින් කරන්න):
        card/offer/figure borders slice across pages and look broken —
        plain text on white, headings separate the sections */
-    '.wk-pdf-doc *{box-shadow:none!important;color:#111!important;background-color:transparent!important}.wk-pdf-doc{background:#fff!important}'+
+    '.wk-pdf-doc *{animation:none!important;transition:none!important;box-shadow:none!important;color:#111!important;background-color:transparent!important}.wk-pdf-doc{background:#fff!important}'+
     '.wk-pdf-doc .card,.wk-pdf-doc .offer,.wk-pdf-doc .sageframe,.wk-pdf-doc .charts figure,.wk-pdf-doc .now,.wk-pdf-doc section,.wk-pdf-doc article{background:#fff!important;color:#111!important;border:none!important;box-shadow:none!important;padding:4px 2px!important;margin:0 0 18px!important;border-radius:0!important}'+
     '.wk-pdf-doc #story::before{content:none!important}'+
     '.wk-pdf-doc .tkverdict,.wk-pdf-doc .note,.wk-pdf-doc .tnote{background:#fff!important;border:none!important;border-radius:0!important;padding:6px 2px!important;margin:8px 0!important}'+
@@ -127,6 +128,14 @@
     /* no photo band (Dilshan 2026-12-13: sun logo stretched, remove) */
     var clone=el.cloneNode(true);
     clone.removeAttribute('id');
+    /* iframes/scripts/video + cross-origin imgs stall html2canvas on
+       iPhone (imageTimeout was 0 = wait forever, stuck at 18%
+       2026-12-13) — a PDF document never needs them */
+    clone.querySelectorAll('iframe,script,video,audio,object,embed,canvas').forEach(function(n){n.remove();});
+    clone.querySelectorAll('img').forEach(function(im){
+      var src=im.getAttribute('src')||'';
+      if(/^https?:\/\//i.test(src) && src.indexOf(location.origin)!==0) im.remove();
+    });
     if(opts.strip) clone.querySelectorAll(opts.strip).forEach(function(n){n.remove();});
     /* pad chart SVG viewBoxes so edge strokes (bottom border) are never
        clipped by html2canvas rasterisation (2026-12-13 fix) */
@@ -226,7 +235,7 @@
       var doc=buildDoc(el,opts);
       var imgs=[].slice.call(doc.querySelectorAll('img'));
       prog(14);
-      return Promise.all(imgs.map(function(im){ return im.complete?Promise.resolve():new Promise(function(r){im.onload=r;im.onerror=r;}); })).then(function(){
+      return Promise.all(imgs.map(function(im){ return im.complete?Promise.resolve():new Promise(function(r){var t=setTimeout(r,4000);im.onload=function(){clearTimeout(t);r();};im.onerror=function(){clearTimeout(t);r();};}); })).then(function(){
         /* iOS html2canvas draws data-URI SVG imgs at natural size and
            crops them (chart showed only top-left triangle, 2026-12-13):
            rasterise each SVG img to PNG at 3x display size first */
@@ -287,7 +296,7 @@
          ~98s at 4x CPU throttle. 3-page canvas 794x~3400 is well
          inside iOS canvas limits; page slices below avoid cutting
          charts via zones) */
-      if(cur.length && (curH+h>pageCss*3 || (isHead && curH+200>pageCss*3))){ chunks.push(cur); cur=[]; curH=0; }
+      if(cur.length && (curH+h>pageCss*1.6 || (isHead && curH+200>pageCss*1.6))){ chunks.push(cur); cur=[]; curH=0; }
       cur.push(b); curH+=h;
     });
     if(cur.length) chunks.push(cur);
@@ -304,22 +313,41 @@
       var margin=10, imgW=pw-margin*2;
       var first=true;
       var seq=Promise.resolve(), donePages=0;
+      function renderBlocks(blocks,ci,sc,depth){
+        var cd=document.createElement('div'); cd.className=doc.className; cd.style.width=width+'px';
+        cd.style.padding='6px 40px';
+        blocks.forEach(function(b){ cd.appendChild(b); });
+        document.body.appendChild(cd);
+        var zones=chunkZones(cd);
+        /* heartbeat: % creeps toward chunk end so button never looks
+           frozen at 18% on a slow iPhone (2026-12-13) */
+        var from=18+74*ci/chunks.length, to=18+74*(ci+1)/chunks.length, tick=from;
+        var hb=setInterval(function(){ tick=Math.min(to-1,tick+1); prog(tick,Math.min(donePages+1,estPages),estPages); },900);
+        var timedOut=false;
+        var render=window.html2canvas(cd,{scale:sc,backgroundColor:'#ffffff',useCORS:true,logging:false,width:width,windowWidth:width,imageTimeout:4000});
+        var guard=new Promise(function(res,rej){ setTimeout(function(){ timedOut=true; rej(new Error('chunk timeout')); },35000); });
+        return Promise.race([render,guard]).then(function(canvas){
+          clearInterval(hb); cd.remove();
+          donePages+=addCanvas(canvas,zones); canvas.width=canvas.height=0;
+          prog(to,Math.min(donePages,estPages),estPages);
+        },function(e){
+          clearInterval(hb); cd.remove();
+          /* robust fallback: split the chunk in half and retry each
+             piece smaller; last resort lower scale. Never hang. */
+          if(blocks.length>1 && depth<3){
+            var half=Math.ceil(blocks.length/2);
+            return renderBlocks(blocks.slice(0,half),ci,sc,depth+1)
+              .then(function(){ return renderBlocks(blocks.slice(half),ci,sc,depth+1); });
+          }
+          if(sc>0.8) return renderBlocks(blocks,ci,0.8,depth+1);
+          throw e;
+        });
+      }
       chunks.forEach(function(chunk,ci){
         seq=seq.then(function(){
           prog(18+74*ci/chunks.length,Math.min(donePages+1,estPages),estPages);
           return paint();
-        }).then(function(){
-          var cd=document.createElement('div'); cd.className=doc.className; cd.style.width=width+'px';
-          cd.style.padding='6px 40px';
-          chunk.forEach(function(b){ cd.appendChild(b); });
-          document.body.appendChild(cd);
-          var zones=chunkZones(cd);
-          return window.html2canvas(cd,{scale:scale,backgroundColor:'#ffffff',useCORS:true,logging:false,width:width,windowWidth:width,imageTimeout:0}).then(function(canvas){
-            cd.remove();
-            donePages+=addCanvas(canvas,zones); canvas.width=canvas.height=0;
-            prog(18+74*(ci+1)/chunks.length,Math.min(donePages,estPages),estPages);
-          });
-        });
+        }).then(function(){ return renderBlocks(chunk,ci,scale,0); });
       });
       return seq.then(function(){ doc.remove(); prog(96); return paint().then(function(){ return finish(pdf,first); }); });
       function chunkZones(cd){

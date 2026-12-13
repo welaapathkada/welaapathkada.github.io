@@ -50,8 +50,8 @@ function enhance(sel){
   var wrap=document.createElement('div');wrap.className='wk-ps';
   var row=document.createElement('div');row.className='wk-ps-row';
   var inp=document.createElement('input');inp.type='text';inp.inputMode='search';inp.autocomplete='off';
-  inp.placeholder='රෝහලේ නම ලියන්න… / Type hospital name…';
-  inp.setAttribute('aria-label','රෝහලේ නම ලියා සොයන්න');
+  inp.placeholder='රෝහල / නගරය ලියන්න… / Type hospital or city…';
+  inp.setAttribute('aria-label','රෝහල හෝ නගරය ලියා සොයන්න / Search hospital or city');
   var clr=document.createElement('button');clr.type='button';clr.className='wk-ps-clear';clr.textContent='✕';clr.setAttribute('aria-label','Clear');
   var list=document.createElement('div');list.className='wk-ps-list';
   row.appendChild(inp);row.appendChild(clr);wrap.appendChild(row);wrap.appendChild(list);

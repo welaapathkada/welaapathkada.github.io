@@ -653,6 +653,7 @@ function antardashas(md){
 if (typeof module !== 'undefined') module.exports = { computeChart, dashaTimeline, antardashas, SIGNS_SI, NAK, PNAME_SI };
 </script>
 <script src="hospitals.js?v=2"></script>
+<script src="wk-world-cities.js?v=1"></script>
 <style>
 .wk-wall{position:relative;margin:26px -6px 0;text-align:center}
 .wk-wall-bg{position:absolute;left:0;right:0;top:60px;bottom:0;z-index:0;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,.75) 72%,rgba(255,255,255,.92)),url('wheel-light.jpg') center 30%/cover no-repeat;box-shadow:0 24px 60px rgba(0,0,0,.5)}
@@ -760,7 +761,7 @@ if (typeof module !== 'undefined') module.exports = { computeChart, dashaTimelin
         if(dv&&tv&&place){
           var nm=document.getElementById('f-name').value;
           var lg='si'; try{ lg=(typeof LANG!=='undefined'&&LANG==='en')?'en':'si'; }catch(e){}
-          return 'reading.html?v=2&d='+dv+'&t='+tv+'&la='+place[2]+'&lo='+place[3]+'&pl='+encodeURIComponent(place[1])+(nm?'&n='+encodeURIComponent(nm):'')+'&lang='+lg;
+          return 'reading.html?v=2&d='+dv+'&t='+tv+'&la='+place[2]+'&lo='+place[3]+'&pl='+encodeURIComponent(place[1])+(place[4]?'&tz='+encodeURIComponent(place[4]):'')+(nm?'&n='+encodeURIComponent(nm):'')+'&lang='+lg;
         }
       }
     }catch(e){}
@@ -1023,7 +1024,7 @@ const YOGA_TXT = {
 };
 const SIGN_LORD = ['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
 const sel = document.getElementById('f-place');
-function fillPlaces(){ sel.innerHTML=''; PLACES.forEach((p,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent = LANG==='si'?p[0]:p[1]; sel.appendChild(o); }); }
+function fillPlaces(){ if(window.WK_WORLD&&!PLACES._wk){PLACES._wk=1;WK_WORLD.forEach(c=>PLACES.push(['🌍 '+c[0]+' — '+c[1],'🌍 '+c[0]+' — '+c[1],c[2],c[3],c[4]]));} sel.innerHTML=''; PLACES.forEach((p,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent = LANG==='si'?p[0]:p[1]; sel.appendChild(o); }); }
 function fmt(dt){ const M = LANG==='si'?MONTHS_SI:MONTHS_EN; return dt.getFullYear()+' '+M[dt.getMonth()]+' '+dt.getDate(); }
 function fmtM(dt){ const M = LANG==='si'?MONTHS_SI:MONTHS_EN; return dt.getFullYear()+' '+M[dt.getMonth()]; }
 function slTZ(ds){ if (ds>='1942-01-05'&&ds<'1942-09-01') return 6.0; if (ds>='1942-09-01'&&ds<'1945-10-16') return 6.5; if (ds>='1996-05-25'&&ds<'1996-10-26') return 6.5; if (ds>='1996-10-26'&&ds<'2006-04-15') return 6.0; return 5.5; }
@@ -1423,11 +1424,11 @@ document.getElementById('btn').addEventListener('click', () => {
   try{ sessionStorage.setItem('wk-last-chart', JSON.stringify({d:dv,t:tv,name:document.getElementById('f-name').value,hosp:document.getElementById('f-hosp').value,cat:CAT,dist:document.getElementById('f-dist').value,ds:document.getElementById('f-ds').value,gn:document.getElementById('f-gn').value})); }catch(_){}
   document.getElementById('result').classList.add('hidden');
   try{
-  const c=computeChart(Y,M,D,hh+mm/60,slTZ(dv),place[2],place[3]);
+  const c=computeChart(Y,M,D,hh+mm/60,wkPlaceOffset(place,dv,hh+mm/60),place[2],place[3]);
   const lagSign=Math.floor(c.lagna/30), moonS=Math.floor(c.sid.Moon/30);
   const dt=dashaTimeline(c.sid.Moon, new Date(Y,M-1,D,hh,mm));
   const nakPada=Math.floor((c.sid.Moon%(360/27))/(360/108))+1;
-  const _nd=new Date(Y,M-1,D+1); const _c2=computeChart(_nd.getFullYear(),_nd.getMonth()+1,_nd.getDate(),hh+mm/60,slTZ(dv),place[2],place[3]);
+  const _nd=new Date(Y,M-1,D+1); const _c2=computeChart(_nd.getFullYear(),_nd.getMonth()+1,_nd.getDate(),hh+mm/60,wkPlaceOffset(place,dv,hh+mm/60),place[2],place[3]);
   const retro={}; for(const k of ['Mars','Mercury','Jupiter','Venus','Saturn']){ retro[k]=(((_c2.sid[k]-c.sid[k])%360+540)%360-180)<0; }
   LAST={c,dt,lagSign,moonS,nakPada,retro};
   render(LAST);
@@ -1531,7 +1532,7 @@ function buildDeep(){
   const parts = dv.split('-').map(Number), tp = tv.split(':').map(Number);
   const place = currentPlace();
   if(!place) return;
-  const c = computeChart(parts[0], parts[1], parts[2], tp[0] + tp[1]/60, slTZ(dv), place[2], place[3]);
+  const c = computeChart(parts[0], parts[1], parts[2], tp[0] + tp[1]/60, wkPlaceOffset(place,dv,tp[0]+tp[1]/60), place[2], place[3]);
   const moonSign = Math.floor(c.sid.Moon/30), lagnaSign = Math.floor(c.lagna/30);
   const av = ashtakavarga(c.sid, c.lagna);
   const tSid = transitSidereal();
@@ -1591,7 +1592,7 @@ function buildDeep(){
   var _locked = !(window.WKAuth && WKAuth.session());
   card.innerHTML = '<h2>' + u.title + '</h2>' + (_locked ? '<div class="wk-blurwrap" aria-hidden="true"><div class="wk-blur">' + '<div class="wk-skel" style="width:92%"></div><div class="wk-skel" style="width:100%"></div><div class="wk-skel" style="width:84%"></div><div class="wk-skel" style="width:96%"></div><div class="wk-skel" style="width:70%"></div><div class="wk-skel" style="width:90%"></div><div class="wk-skel" style="width:78%"></div>' + '</div></div>' : pdHtml +
     '<p class="txt">' + sadeHtml + sadeExtra + '</p>' + savHtml) +
-    '<p style="margin-top:16px;text-align:center"><a href="reading.html?v=2&d=' + dv + '&t=' + document.getElementById('f-time').value + '&la=' + place[2] + '&lo=' + place[3] + '&pl=' + encodeURIComponent(place[1]) + (nmv ? '&n=' + encodeURIComponent(nmv) : '') + '&lang=' + LANG + '" style="display:inline-block;background:#d4af37;color:#0a1128;font-weight:700;padding:13px 24px;border-radius:10px;text-decoration:none;font-size:1.05rem" title="Free horoscope reading — birth chart analysis">' + (LANG === 'si' ? '📖 සම්පූර්ණ දීර්ඝ කියවීම — ඔබේ ජීවිත කතාව' : '📖 Full Long Reading — Your Life Story') + ' →</a></p>';
+    '<p style="margin-top:16px;text-align:center"><a href="reading.html?v=2&d=' + dv + '&t=' + document.getElementById('f-time').value + '&la=' + place[2] + '&lo=' + place[3] + '&pl=' + encodeURIComponent(place[1]) + (place[4] ? '&tz=' + encodeURIComponent(place[4]) : '') + (nmv ? '&n=' + encodeURIComponent(nmv) : '') + '&lang=' + LANG + '" style="display:inline-block;background:#d4af37;color:#0a1128;font-weight:700;padding:13px 24px;border-radius:10px;text-decoration:none;font-size:1.05rem" title="Free horoscope reading — birth chart analysis">' + (LANG === 'si' ? '📖 සම්පූර්ණ දීර්ඝ කියවීම — ඔබේ ජීවිත කතාව' : '📖 Full Long Reading — Your Life Story') + ' →</a></p>';
   const res = document.getElementById('result');
   res.insertBefore(card, res.children[3] || null);
   deepBuilt = true;
@@ -1608,7 +1609,7 @@ function fillHospitals(){
   const selH = document.getElementById('f-hosp');
   const byD = {};
   HOSPITALS.forEach((h, i) => { (byD[h[2]] = byD[h[2]] || []).push(i); });
-  selH.innerHTML = '<option value="">උපන් ස්ථානය තෝරන්න / Choose birth place</option>' + Object.keys(byD).sort().map(d => '<optgroup label="' + d + ' District">' + byD[d].map(i => '<option value="' + i + '">' + HOSPITALS[i][0] + '</option>').join('') + '</optgroup>').join('');
+  selH.innerHTML = '<option value="">උපන් ස්ථානය තෝරන්න / Choose birth place</option>' + Object.keys(byD).sort().map(d => '<optgroup label="' + (d.indexOf('World')===0 ? '🌍 World cities / ලෝක නගර' : d + ' District') + '">' + byD[d].map(i => '<option value="' + i + '">' + HOSPITALS[i][0] + '</option>').join('') + '</optgroup>').join('');
   selH.value = '';
 }
 function currentPlace(){
@@ -1617,7 +1618,7 @@ function currentPlace(){
     const v = document.getElementById('f-hosp').value;
     if (v === '') return null;
     const h = HOSPITALS[Number(v)];
-    if (h) return [h[0], h[0], h[3], h[4]];
+    if (h) return [h[0], h[0], h[3], h[4], h[5]];
     return null;
   } else {
     const g = document.getElementById('f-gn');
@@ -1807,7 +1808,7 @@ render();restart();
 ['lb-si','lb-en'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){setTimeout(render,60);});});
 })();
 </script>
-<script src="wk-place-search.js?v=4"></script>
+<script src="wk-place-search.js?v=5"></script>
 <script src="wk-reviews.js?v=4"></script>
 
 <!-- wk-bugreport14: back-restore + menu anchor close -->
