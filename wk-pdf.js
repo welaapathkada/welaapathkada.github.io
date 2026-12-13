@@ -12,7 +12,7 @@
       ['html2canvas.min.js','jspdf.umd.min.js'].forEach(function(src){
         var s=document.createElement('script'); s.src=src;
         s.onload=function(){ if(++n===2) res(); };
-        s.onerror=function(){ rej(new Error('lib load failed')); };
+        s.onerror=function(){ loading=null; rej(new Error('lib load failed')); };
         document.head.appendChild(s);
       });
     });
@@ -175,7 +175,7 @@
         return Promise.all(imgs.filter(function(im){return im.src.indexOf('data:image/svg')===0;}).map(function(im){
           return new Promise(function(res){
             var w=im.getBoundingClientRect().width||300, h=im.getBoundingClientRect().height||w;
-            var c=document.createElement('canvas'); c.width=Math.round(w*3); c.height=Math.round(h*3);
+            var c=document.createElement('canvas'); c.width=Math.round(w*2); c.height=Math.round(h*2);
             var cx=c.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,c.width,c.height);
             try{ cx.drawImage(im,0,0,c.width,c.height); im.src=c.toDataURL('image/png'); }catch(e){}
             if(im.complete) res(); else { im.onload=res; im.onerror=res; }
@@ -200,7 +200,7 @@
   }
 
   function renderChunked(doc,opts,filename){
-    var scale=1.12;
+    var scale=1.0;
     var pwMm=opts.landscape?297:(opts.size==='a5'?148:210), phMm=opts.landscape?210:(opts.size==='a5'?210:297);
     var pageCss=(phMm-27)*doc.offsetWidth/(pwMm-20);
     /* flatten into blocks that must not split (charts stay whole) */
@@ -208,7 +208,10 @@
     function addBlocks(node){
       [].slice.call(node.children).forEach(function(ch){
         var h=ch.getBoundingClientRect().height;
-        if(h>pageCss*0.92 && ch.children.length>1 && !/^(TABLE|FIGURE)$/.test(ch.tagName)) addBlocks(ch);
+        /* recurse into any tall container (2026-12-13: a story card
+           ~0.85 page tall was one unbreakable block, jumped to page 2
+           and left page 1 mostly empty). Paragraphs must flow. */
+        if(h>pageCss*0.38 && ch.children.length>1 && !/^(TABLE|FIGURE)$/.test(ch.tagName) && !ch.classList.contains('hf-chart') && !ch.classList.contains('hf-charts') && !ch.classList.contains('charts2') && !ch.classList.contains('charts') && ch.id!=='tk-chart') addBlocks(ch);
         else if(h>2) blocks.push(ch);
       });
     }
@@ -218,7 +221,7 @@
     blocks.forEach(function(b){
       var h=b.getBoundingClientRect().height+18;
       var isHead=/^H[123]$/.test(b.tagName);
-      if(cur.length && (curH+h>pageCss || (isHead && curH+430>pageCss))){ chunks.push(cur); cur=[]; curH=0; }
+      if(cur.length && (curH+h>pageCss || (isHead && curH+200>pageCss))){ chunks.push(cur); cur=[]; curH=0; }
       cur.push(b); curH+=h;
     });
     if(cur.length) chunks.push(cur);
@@ -229,24 +232,30 @@
       im.src='logo-horizontal-scorpion3.png';
     });
     var width=doc.offsetWidth;
-    var seq=Promise.resolve(), canvases=[];
-    chunks.forEach(function(chunk){
-      seq=seq.then(function(){
-        var cd=document.createElement('div'); cd.className=doc.className; cd.style.width=width+'px';
-        cd.style.padding='6px 40px';
-        chunk.forEach(function(b){ cd.appendChild(b); });
-        document.body.appendChild(cd);
-        return window.html2canvas(cd,{scale:scale,backgroundColor:'#ffffff',useCORS:true,logging:false,width:width,windowWidth:width}).then(function(cv){ canvases.push(cv); cd.remove(); });
-      });
-    });
-    return Promise.all([logoReady,seq]).then(function(pair){
-      var logoData=pair[0]; doc.remove();
+    /* render + add to PDF one chunk at a time and release its canvas
+       (2026-12-13: keeping every page canvas alive crashed iPhone
+       Safari on the chart A4 PDF — button looked dead / page gosak) */
+    return logoReady.then(function(logoData){
       var size=opts.size==='a5'?'a5':'a4';
       var pdf=new window.jspdf.jsPDF({unit:'mm',format:size,orientation:opts.landscape?'landscape':'portrait',compress:true});
       var pw=pdf.internal.pageSize.getWidth(), ph=pdf.internal.pageSize.getHeight();
       var margin=10, imgW=pw-margin*2;
       var first=true;
-      canvases.forEach(function(canvas){
+      var seq=Promise.resolve();
+      chunks.forEach(function(chunk){
+        seq=seq.then(function(){
+          var cd=document.createElement('div'); cd.className=doc.className; cd.style.width=width+'px';
+          cd.style.padding='6px 40px';
+          chunk.forEach(function(b){ cd.appendChild(b); });
+          document.body.appendChild(cd);
+          return window.html2canvas(cd,{scale:scale,backgroundColor:'#ffffff',useCORS:true,logging:false,width:width,windowWidth:width}).then(function(canvas){
+            cd.remove();
+            addCanvas(canvas); canvas.width=canvas.height=0;
+          });
+        });
+      });
+      return seq.then(function(){ doc.remove(); return finish(pdf,first); });
+      function addCanvas(canvas){
         var pxPerMm=canvas.width/imgW;
         var pagePx=Math.floor((ph-margin-17)*pxPerMm);
         var y=0;
@@ -266,7 +275,8 @@
           pdf.text('welaapathkada.github.io',pw/2,ph-4.5,{align:'center'});
           y=end;
         }
-      });
+      }
+      function finish(pdf,first){
       var blob=pdf.output('blob'); var pages=pdf.getNumberOfPages();
       function directDownload(){
         var url=URL.createObjectURL(blob); var a=document.createElement('a');
@@ -285,6 +295,7 @@
         }
       }catch(e){}
       return directDownload();
+      }
     });
   }
   function renderDoc(doc,opts,filename){

@@ -663,7 +663,7 @@ if(LANG==='en')txLang(true);
 })();
 </script>
 
-<script src="wk-pdf.js?v=13"></script>
+<script src="wk-pdf.js?v=14"></script>
 <script>
 window.__printChart=function(size){
   var pg=document.getElementById('page-size-style'); if(pg)pg.remove();
@@ -682,7 +682,14 @@ window.__printChart=function(size){
   root.appendChild(foot);
   if(window.WKPDF){
     var fname=size==='a5'?'welapathkada-chart-a5.pdf':size==='chartonly'?'welapathkada-chart-only.pdf':'welapathkada-chart.pdf';
-    WKPDF.download(clone,fname,{size:size==='a5'?'a5':'a4'}).catch(function(){ document.body.appendChild(root); document.body.classList.add('printing'); setTimeout(function(){window.print();},60); });
+    /* visible feedback + lock while building (2026-12-13: button looked
+       dead / crashed on iPhone, double taps did nothing silently) */
+    var btns=[].slice.call(document.querySelectorAll('.sheetbtns button'));
+    var orig=btns.map(function(b){return b.innerHTML;});
+    btns.forEach(function(b){b.disabled=true;});
+    if(btns[0])btns[0].textContent=L('PDF එක සකස් වෙමින් පවතී…','Preparing PDF…');
+    function restore(){btns.forEach(function(b,i){b.disabled=false;b.innerHTML=orig[i];});}
+    WKPDF.download(clone,fname,{size:size==='a5'?'a5':'a4'}).then(restore).catch(function(){ restore(); alert(L('PDF එක හැදුවේ නෑ. ආයෙත් ඔබන්න.','PDF failed. Please tap again.')); });
     return;
   }
   document.body.appendChild(root);

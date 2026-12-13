@@ -1286,7 +1286,8 @@ function render(L){
       pls.forEach((p,i)=>{ t+='<text class="plt" x="'+(sl.x+sl.dx*i)+'" y="'+(sl.y+sl.dy*i)+'" text-anchor="middle">'+p+'</text>'; });
       g+=t;
     }
-    g+='<text class="ctr" x="150" y="150" text-anchor="middle">'+centerTxt+'</text><text class="lgm" x="150" y="176" text-anchor="middle">'+ctrLabel+'</text></svg>';
+    var _w=ctrLabel.split(' '),_h=Math.ceil(_w.length/2),_l1=_w.slice(0,_h).join(' '),_l2=_w.slice(_h).join(' ');
+    g+='<text class="ctr" x="150" y="142" text-anchor="middle">'+centerTxt+'</text><text class="lgm" x="150" y="166" text-anchor="middle">'+_l1+'</text>'+(_l2?'<text class="lgm" x="150" y="184" text-anchor="middle">'+_l2+'</text>':'')+'</svg>';
     return g;
   }
   document.getElementById('chart').innerHTML = '<div class="charts">'
