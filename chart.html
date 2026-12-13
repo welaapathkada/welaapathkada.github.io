@@ -266,7 +266,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <div><label><span class="tx-si">උපන් ස්ථානය</span><span class="tx-en">Birth place</span></label><select id="bc-place" style="max-width:260px"></select></div>
 <button class="tbtn" id="bc-go"><span class="tx-si">හදහන සාදන්න</span><span class="tx-en">Cast chart</span></button>
 </div>
-<p class="tnote"><span class="tx-si">සටහන: උපන් වේලාවේ මිනිත්තු කිහිපයක වෙනසකින් වුව ලග්නය වෙනස් විය හැක — නිවැරදි වේලාවම යොදන්න.</span><span class="tx-en">Note: a few minutes' difference in birth time can change the lagna — use the exact time.</span></p>
+<p class="tnote"><span class="tx-si">සටහන: උපන් වේලාවේ මිනිත්තු කිහිපයක වෙනසකින් වුවද සියලු ප්‍රතිඵලයන් වෙනස් විය හැක — නිවැරදි වේලාවම යොදන්න.</span><span class="tx-en">Note: a difference of even a few minutes in birth time can change all the results — use the exact time.</span></p>
 </div>
 <div id="bc-out"></div>
 <div class="foot-wrap"><nav class="foot-nav"><a href="index.html">Home</a><a href="index.html#offers">Services</a><a href="articles.html">Articles</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
@@ -538,7 +538,7 @@ document.getElementById('bc-go').addEventListener('click',function(){
     +'<h3>'+L('විම්ශෝත්තරී මහා දශා','Vimshottari mahadashas')+'</h3>'
     +'<div class="tscroll"><table><tr><th>'+L('මහා දශාව','Mahadasha')+'</th><th>'+L('ආරම්භය','From')+'</th><th>'+L('අවසානය','To')+'</th></tr>'+mdRows+'</table></div>'
     +(adRows?'<h3>'+L('වත්මන් අන්තර් දශා','Current antardashas')+'</h3><div class="tscroll"><table><tr><th>'+L('අන්තර් දශාව','Antardasha')+'</th><th>'+L('ආරම්භය','From')+'</th><th>'+L('අවසානය','To')+'</th></tr>'+adRows+'</table></div>':'')
-    +'<p class="foot-note">'+L('ගණනය: ලාහිරි අයනාංශය, නිර්වාණ ක්‍රමය. දශා දින මාස මට්ටමින් නිවැරදිය. උපන් වේලාවේ කුඩා වෙනසකින් ලග්නය වෙනස් විය හැක.','Lahiri ayanamsa, sidereal. Dasha dates are accurate to the month. A small birth-time error can change the lagna.')+'<br>welaapathkada.github.io</p>'
+    +'<p class="foot-note">'+L('ගණනය: ලාහිරි අයනාංශය, නිර්වාණ ක්‍රමය. දශා දින මාස මට්ටමින් නිවැරදිය. උපන් වේලාවේ කුඩා වෙනසකින් වුවද සියලු ප්‍රතිඵලයන් වෙනස් විය හැක.','Lahiri ayanamsa, sidereal. Dasha dates are accurate to the month. Even a small birth-time error can change all the results.')+'<br>welaapathkada.github.io</p>'
     +'</div>'
     +'<div class="sheetbtns no-print"><button class="btn-gold" onclick="window.__printChart()">'+L('A4 PDF බාගන්න','Download A4 PDF')+'</button><button class="btn-line" onclick="window.__printChart(\'chartonly\')">'+L('කේන්දරය පමණක් PDF','Chart only PDF')+'</button><button class="btn-line" onclick="window.__printChart(\'a5\')">'+L('පොත් ප්‍රමාණය PDF (A5)','Book size PDF (A5)')+'</button>'
     +'<a class="btn-line" href="reading.html?d='+dv+'&t='+tv+'&la='+h[3]+'&lo='+h[4]+'&pl='+encodeURIComponent(h[0])+(nm?'&n='+encodeURIComponent(nm):'')+(LANG==='en'?'&lang=en':'')+'">'+L('සම්පූර්ණ කියවීම බලන්න →','Read the full reading →')+'</a></div>';
@@ -637,7 +637,7 @@ if(LANG==='en')txLang(true);
     bH.addEventListener('click',function(){
       bH.classList.add('on');bHome.classList.remove('on');
       panel.style.display='none';sel.style.display='';
-      if(hospVal!==''&&+hospVal!==homeIdx){sel.value=hospVal;sel.dispatchEvent(new Event('change',{bubbles:true}));}
+      if(hospVal!==''&&+hospVal!==homeIdx){sel.value=hospVal;}else if(+sel.value===homeIdx){sel.value='';}sel.dispatchEvent(new Event('change',{bubbles:true}));
     });
     bHome.addEventListener('click',function(){
       if(+sel.value!==homeIdx)hospVal=sel.value;
@@ -1146,6 +1146,6 @@ document.getElementById('bc-go').addEventListener('click',function(){setTimeout(
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
-<script src="wk-place-search.js?v=2"></script>
+<script src="wk-place-search.js?v=3"></script>
 </body>
 </html>

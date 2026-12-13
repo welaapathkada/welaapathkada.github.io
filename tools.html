@@ -928,7 +928,7 @@ document.querySelectorAll('.tool').forEach(function(sec){ sec.appendChild(window
     bH.addEventListener('click',function(){
       bH.classList.add('on');bHome.classList.remove('on');
       panel.style.display='none';sel.style.display='';
-      if(hospVal!==''&&+hospVal!==homeIdx){sel.value=hospVal;sel.dispatchEvent(new Event('change',{bubbles:true}));}
+      if(hospVal!==''&&+hospVal!==homeIdx){sel.value=hospVal;}else if(+sel.value===homeIdx){sel.value='';}sel.dispatchEvent(new Event('change',{bubbles:true}));
     });
     bHome.addEventListener('click',function(){
       if(+sel.value!==homeIdx)hospVal=sel.value;
@@ -1012,6 +1012,6 @@ document.querySelectorAll('.tool').forEach(function(sec){ sec.appendChild(window
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
-<script src="wk-place-search.js?v=2"></script>
+<script src="wk-place-search.js?v=3"></script>
 </body>
 </html>
