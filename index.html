@@ -1633,12 +1633,12 @@ plLang();
       .then(function(r){if(!r.ok)throw 0;return r.json();})
       .then(function(rows){
         var L=document.getElementById('rv-list'); if(!L) return;
-        if(!rows || !rows.length){L.innerHTML='<div id="rv-empty">තවමත් අදහස් නැත.</div>'; return;}
+        if(!rows || !rows.length){var _en=false;try{_en=localStorage.getItem('wk-lang')==='en';}catch(e){} L.innerHTML='<div id="rv-empty">'+(_en?'No reviews yet.':'තවමත් අදහස් නැත.')+'</div>'; return;}
         L.innerHTML=rows.map(function(x){
-          var d=''; try{d=new Date(x.created_at).toLocaleDateString('si-LK',{year:'numeric',month:'long',day:'numeric'});}catch(e){}
+          var d=''; try{d=new Date(x.created_at).toLocaleDateString((function(){try{return localStorage.getItem('wk-lang')==='en'?'en-GB':'si-LK';}catch(e){return 'si-LK';}})(),{year:'numeric',month:'long',day:'numeric'});}catch(e){}
           return '<div class="rv-item"><div class="rv-head"><span class="rv-name">'+esc(x.name)+'</span><span class="rv-star">'+starStr(x.stars||5)+'</span><span class="rv-date">'+esc(d)+'</span></div><div class="rv-body">'+esc(x.body)+'</div></div>';
         }).join('');
-      }).catch(function(){var L=document.getElementById('rv-list');if(L)L.innerHTML='<div id="rv-empty">අදහස් පූරණය කිරීමට නොහැකි විය. <button type="button" onclick="loadReviews()" style="background:none;border:1px solid #b8860b;border-radius:999px;padding:4px 14px;cursor:pointer;font-weight:700">නැවත උත්සාහ කරන්න</button></div>';});
+      }).catch(function(){var L=document.getElementById('rv-list');if(L)var _en2=false;try{_en2=localStorage.getItem('wk-lang')==='en';}catch(e){} L.innerHTML='<div id="rv-empty">'+(_en2?'Reviews could not be loaded. ':'අදහස් පූරණය කිරීමට නොහැකි විය. ')+'<button type="button" onclick="loadReviews()" style="background:none;border:1px solid #b8860b;border-radius:999px;padding:4px 14px;cursor:pointer;font-weight:700">'+(_en2?'Try again':'නැවත උත්සාහ කරන්න')+'</button></div>';});
     }catch(e){}
   };
   document.addEventListener('DOMContentLoaded', function(){
@@ -1765,7 +1765,10 @@ function render(){
   el.style.pointerEvents=d<=1?'auto':'none';});
  track.dataset.centre=CARDS[centre][0];
  var t=document.getElementById('hm-title');
- if(t&&t.textContent!==CARDS[centre][0]){if(!t.textContent){t.textContent=CARDS[centre][0];}else{t.classList.add('fade');setTimeout(function(){t.textContent=CARDS[centre][0];t.classList.remove('fade');},250);}}
+ var EN={'ගැඹුරු කියවීම':'Deep Reading','ග්‍රහ පිහිටුම් වගු':'Ephemeris Tables','ග්‍රහ මාරු සෙවුම':'Ingress Search','සූක්ෂම සටහන':'Sukshma Chart (D-60)','ගණන් ක්‍රම තේරීම':'Calculation Options','තරු සහ ලොට්':'Stars and Lots','උපන් වෙලාව නිවැරදි කිරීම':'Birth-Time Rectification','භාව ක්‍රම සංසන්දනය':'House Systems Compared','හදහන':'Birth Chart','තත්කාල':'Tatkala','පොරොන්දම්':'Porondam'};
+ var en=false; try{en=localStorage.getItem('wk-lang')==='en';}catch(e){}
+ var title=(en&&EN[CARDS[centre][0]])?EN[CARDS[centre][0]]:CARDS[centre][0];
+ if(t&&t.textContent!==title){if(!t.textContent){t.textContent=title;}else{t.classList.add('fade');setTimeout(function(){t.textContent=title;t.classList.remove('fade');},250);}}
 }
 function next(){centre=(centre-1+CARDS.length)%CARDS.length;render();}
 function restart(){clearInterval(timer);
@@ -1779,6 +1782,7 @@ car.addEventListener('mouseenter',function(){clearInterval(timer);});
 car.addEventListener('mouseleave',restart);
 document.addEventListener('visibilitychange',function(){document.hidden?clearInterval(timer):restart();});
 render();restart();
+['lb-si','lb-en'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){setTimeout(render,60);});});
 })();
 </script>
 <script>(function(){try{if(sessionStorage.getItem('wk-cs-hide'))document.getElementById('wk-cs').style.display='none';}catch(e){}document.getElementById('wk-cs-x').addEventListener('click',function(){document.getElementById('wk-cs').style.display='none';try{sessionStorage.setItem('wk-cs-hide','1');}catch(e){}});})();</script>

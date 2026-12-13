@@ -2690,12 +2690,12 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       .then(function(r){if(!r.ok)throw 0;return r.json();})
       .then(function(rows){
         var L=document.getElementById('rv-list'); if(!L) return;
-        if(!rows || !rows.length){L.innerHTML='<div id="rv-empty">තවමත් අදහස් නැත.</div>'; return;}
+        if(!rows || !rows.length){var _en=false;try{_en=localStorage.getItem('wk-lang')==='en';}catch(e){} L.innerHTML='<div id="rv-empty">'+(_en?'No reviews yet.':'තවමත් අදහස් නැත.')+'</div>'; return;}
         L.innerHTML=rows.map(function(x){
-          var d=''; try{d=new Date(x.created_at).toLocaleDateString('si-LK',{year:'numeric',month:'long',day:'numeric'});}catch(e){}
+          var d=''; try{d=new Date(x.created_at).toLocaleDateString((function(){try{return localStorage.getItem('wk-lang')==='en'?'en-GB':'si-LK';}catch(e){return 'si-LK';}})(),{year:'numeric',month:'long',day:'numeric'});}catch(e){}
           return '<div class="rv-item"><div class="rv-head"><span class="rv-name">'+esc(x.name)+'</span><span class="rv-star">'+starStr(x.stars||5)+'</span><span class="rv-date">'+esc(d)+'</span></div><div class="rv-body">'+esc(x.body)+'</div></div>';
         }).join('');
-      }).catch(function(){var L=document.getElementById('rv-list');if(L)L.innerHTML='<div id="rv-empty">අදහස් පූරණය කිරීමට නොහැකි විය. <button type="button" onclick="loadReviews()" style="background:none;border:1px solid #b8860b;border-radius:999px;padding:4px 14px;cursor:pointer;font-weight:700">නැවත උත්සාහ කරන්න</button></div>';});
+      }).catch(function(){var L=document.getElementById('rv-list');if(L)var _en2=false;try{_en2=localStorage.getItem('wk-lang')==='en';}catch(e){} L.innerHTML='<div id="rv-empty">'+(_en2?'Reviews could not be loaded. ':'අදහස් පූරණය කිරීමට නොහැකි විය. ')+'<button type="button" onclick="loadReviews()" style="background:none;border:1px solid #b8860b;border-radius:999px;padding:4px 14px;cursor:pointer;font-weight:700">'+(_en2?'Try again':'නැවත උත්සාහ කරන්න')+'</button></div>';});
     }catch(e){}
   };
   document.addEventListener('DOMContentLoaded', function(){
@@ -2842,11 +2842,13 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
  function d60(lon){var sign=Math.floor(lon/30),deg=lon-sign*30,part=Math.floor(deg*2)+1;
    var idx=(sign%2===0)?part-1:60-part;
    return {sign:(sign+part-1)%12,part:part,deity:DEITY[idx]};}
- document.getElementById('btn').addEventListener('click',function(){
-  setTimeout(function(){
+ var _tries=0;
+ (function poll(){
+  _tries++;
    try{
-    if(typeof LAST==='undefined'||!LAST) return;
-    var story=document.getElementById('story'); if(!story||document.getElementById('d60-sec')) return;
+    var story=document.getElementById('story');
+    if(typeof LAST==='undefined'||!LAST||!story||story.offsetParent===null||story.innerText.length<500){ if(_tries<80) setTimeout(poll,500); return; }
+    if(document.getElementById('d60-sec')) return;
     var c=LAST.c, si=(typeof LANG!=='undefined'&&LANG==='si');
     var lag=d60(c.lagna), moon=d60(c.sid.Moon), sun=d60(c.sid.Sun);
     var html='<div id="d60-sec" class="card" style="margin-top:18px">'
@@ -2861,9 +2863,8 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         ?'සටහන: උපන් වේලාවේ විනාඩි දෙක තුනක වෙනසකින් වුවද සූක්ෂම සටහන වෙනස් විය හැකිය. එබැවින් මෙය සහාය විමර්ශනයක් පමණි.'
         :'Note: a difference of two or three minutes in birth time can change this chart, so it is a supporting view only.')+'</p></div>';
     story.insertAdjacentHTML('beforeend',html);
-   }catch(e){}
-  },600);
- });
+   }catch(e){ if(_tries<80) setTimeout(poll,500); }
+ })();
 })();
 </script>
 <!-- present-hook v1 -->
@@ -2871,11 +2872,13 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
 (function(){
  var THEME={1:'ඔබ ගැනම සහ ශරීරය ගැන',2:'මුදල් සහ පවුල ගැන',3:'උත්සාහය සහ සහෝදරයන් ගැන',4:'නිවස සහ මව ගැන',5:'දරුවන් සහ අධ්‍යාපනය ගැන',6:'රැකියාවේ බාධා, ණය සහ සෞඛ්‍යය ගැන',7:'විවාහය සහ සහකරු ගැන',8:'හදිසි වෙනස්කම් සහ සැඟවුණු කරුණු ගැන',9:'වාසනාව සහ දුර ගමන් ගැන',10:'රැකියාව සහ ගෞරවය ගැන',11:'ආදායම සහ ලාභ ගැන',12:'වියදම් සහ පිටරට කරුණු ගැන'};
  var THEME_EN={1:'yourself and your body',2:'money and family',3:'effort and siblings',4:'home and mother',5:'children and education',6:'work obstacles, debts and health',7:'marriage and partner',8:'sudden changes and hidden matters',9:'fortune and long journeys',10:'career and respect',11:'income and gains',12:'expenses and foreign matters'};
- document.getElementById('btn').addEventListener('click',function(){
-  setTimeout(function(){
+ var _tries2=0;
+ (function poll2(){
+  _tries2++;
    try{
-    if(typeof LAST==='undefined'||!LAST||document.getElementById('present-hook')) return;
-    var story=document.getElementById('story'); if(!story) return;
+    if(document.getElementById('present-hook')) return;
+    var story=document.getElementById('story');
+    if(typeof LAST==='undefined'||!LAST||!story||story.offsetParent===null||story.innerText.length<500){ if(_tries2<80) setTimeout(poll2,500); return; }
     var now=new Date(), dt=LAST.dt, c=LAST.c;
     var md=dt.periods.find(function(p){return now>=p.start&&now<p.end;}); if(!md) return;
     var ad=antardashas(md).find(function(p){return now>=p.start&&now<p.end;}); if(!ad) return;
@@ -2906,9 +2909,8 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         +'It runs until <b>'+endStr+'</b>, then shifts to the next phase.';
     }
     story.insertAdjacentHTML('afterbegin','<div id="present-hook" class="card" style="border:2px solid #b8860b;margin-bottom:18px"><h2 style="font-size:1.05rem">'+(si?'මේ මොහොතේ ඔබ':'You, right now')+'</h2><p class="txt">'+txt+'</p></div>');
-   }catch(e){}
-  },700);
- });
+   }catch(e){ if(_tries2<80) setTimeout(poll2,500); }
+ })();
 })();
 </script>
 
