@@ -410,11 +410,19 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 #wk-form{max-width:380px;margin:18px auto;background:#fff;border:1px solid #eee;border-radius:18px;padding:22px;box-shadow:0 4px 24px rgba(0,0,0,.08);text-align:left}
 #wk-form label{display:block;font-size:.9rem;margin:12px 0 4px;color:#111}
 #wk-form input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:1rem}
-#wk-form button{width:100%;padding:13px;margin-top:16px;border:0;border-radius:999px;background:linear-gradient(180deg,#e6c65c,#b8860b);color:#111!important;-webkit-text-fill-color:#111;font-weight:800;cursor:pointer;font-size:1rem;font-family:inherit}
+#wk-form button{width:100%;padding:13px;margin-top:16px;border:1px solid #ddd;border-radius:999px;background:#fff;color:#111!important;-webkit-text-fill-color:#111;font-weight:800;cursor:pointer;font-size:1rem;font-family:inherit}
 #wk-form #wk-google-btn{color:#111!important;-webkit-text-fill-color:#111;background:#fff}
 #wk-msg{margin-top:12px;font-size:.9rem;color:#b00020;min-height:1.2em}
 #wk-toggle{text-align:center;margin-top:12px;font-size:.9rem}
 #wk-toggle a{color:#b8860b;font-weight:700;cursor:pointer}
+#wk-waiting{text-align:center;padding:8px 2px}
+.wk-wait-ring{width:74px;height:74px;margin:8px auto 16px;border-radius:50%;border:5px solid #f0dfae;border-top-color:#b8860b;animation:wkspin 1s linear infinite;display:flex;align-items:center;justify-content:center;font-size:30px}
+@keyframes wkspin{to{transform:rotate(360deg)}}
+.wk-wait-dots span{animation:wkblink 1.2s infinite}.wk-wait-dots span:nth-child(2){animation-delay:.2s}.wk-wait-dots span:nth-child(3){animation-delay:.4s}
+@keyframes wkblink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+#wk-waiting .wk-secondary{background:#fff;border:1px solid #b8860b}
+#wk-waiting a{color:#8a6408;font-weight:700;cursor:pointer}
+
 </style>
 <script>
 (function(){
@@ -475,6 +483,56 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
     });};
     msg.appendChild(document.createElement('br')); msg.appendChild(b);
   }
+
+  var waitTimer=null, waitStop=false;
+  function stopWaiting(){waitStop=true; if(waitTimer)clearTimeout(waitTimer); waitTimer=null;}
+  function showWaiting(email,pass){
+    var form=document.getElementById('wk-form');
+    Array.prototype.forEach.call(form.children,function(c){c.style.display='none';});
+    var w=document.createElement('div'); w.id='wk-waiting';
+    w.innerHTML='<div class="wk-wait-ring" aria-hidden="true">✉️</div><h2 style="margin:0 0 10px">Waiting for email confirmation<span class="wk-wait-dots"><span>.</span><span>.</span><span>.</span></span></h2><p style="color:#333;line-height:1.55">We sent a confirmation link to<br><b id="wk-wait-email"></b></p><p style="color:#555;line-height:1.55">Tap the link in that email. This page will sign you in automatically — even if the link opens in another browser.</p><div id="wk-wait-msg" style="min-height:1.3em;color:#555;font-size:.92rem"></div><button type="button" id="wk-wait-resend" class="wk-secondary">Resend the confirmation link</button><p style="margin-top:16px"><a id="wk-wait-back">Use a different email</a> · <a id="wk-wait-signin">Back to sign in</a></p>';
+    form.appendChild(w);
+    document.getElementById('wk-wait-email').textContent=email;
+    var started=Date.now(), delay=4000, resendBtn=document.getElementById('wk-wait-resend'), waitMsg=document.getElementById('wk-wait-msg');
+    waitStop=false;
+    function restore(targetMode){
+      stopWaiting(); pass='';
+      if(w.parentNode)w.parentNode.removeChild(w);
+      Array.prototype.forEach.call(form.children,function(c){c.style.display='';});
+      document.getElementById('wk-pass').value='';document.getElementById('wk-pass2').value='';
+      mode=targetMode;
+      document.getElementById('wk-name-row').style.display=(mode==='up')?'block':'none';
+      document.getElementById('wk-bday-row').style.display=(mode==='up')?'block':'none';
+      document.getElementById('wk-pass2-row').style.display=(mode==='up')?'block':'none';
+      document.getElementById('wk-forgot-row').style.display='block';
+      applyFormLang();
+    }
+    document.getElementById('wk-wait-back').onclick=function(){restore('up');};
+    document.getElementById('wk-wait-signin').onclick=function(){restore('in');};
+    resendBtn.onclick=function(){
+      resendBtn.disabled=true; waitMsg.style.color='#555'; waitMsg.textContent='Sending again...';
+      WKAuth.resendConfirmation(email).then(function(r){
+        if(r.ok){waitMsg.style.color='#1a7a2e';waitMsg.textContent='✓ Confirmation link sent again. Check spam too.';}
+        else{waitMsg.style.color='#b00020';waitMsg.textContent=r.msg;}
+        setTimeout(function(){resendBtn.disabled=false;},60000);
+      });
+    };
+    function poll(){
+      if(waitStop)return;
+      if(Date.now()-started>10*60*1000){
+        waitMsg.style.color='#b00020';
+        waitMsg.textContent='Still waiting. Tap Resend, or go back and sign in after confirming.';
+        return;
+      }
+      WKAuth.signInPassword(email,pass).then(function(r){
+        if(waitStop)return;
+        if(r.ok){stopWaiting();pass='';waitMsg.style.color='#1a7a2e';waitMsg.textContent='✓ Email confirmed. Signing you in...';setTimeout(function(){location.replace(safeNext2());},500);return;}
+        delay=(r.code&&/rate/.test(r.code))?20000:4000;
+        waitTimer=setTimeout(poll,delay);
+      }).catch(function(){ if(!waitStop)waitTimer=setTimeout(poll,8000); });
+    }
+    waitTimer=setTimeout(poll,2500);
+  }
   document.getElementById('wk-go').onclick=function(){
     var email=document.getElementById('wk-email').value.trim(), pass=document.getElementById('wk-pass').value, name=document.getElementById('wk-name').value.trim(), msg=document.getElementById('wk-msg'), go=document.getElementById('wk-go');
     if(go.disabled) return;
@@ -528,7 +586,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
     var pr=(mode==='in')?WKAuth.signInPassword(email,pass):WKAuth.signUpPassword(email,pass,name,document.getElementById('wk-bday').value);
     pr.then(function(r){
       go.disabled=false;
-      if(r.ok&&r.confirm){msg.style.color='#1a7a2e';msg.textContent=en?'Please tap the link sent to your email to confirm, then sign in again.':'විද්‍යුත් තැපෑලට යැවූ සබැඳිය ඔබා තහවුරු කර, නැවත පිවිසෙන්න.';showResend(email,msg);}
+      if(r.ok&&r.confirm){showWaiting(email,pass);}
       else if(r.ok){location.replace(safeNext2());}
       else{msg.style.color='#b00020';if(r.exists){msg.innerHTML='An account already exists for this email. Please sign in. <a id="wk-msg-forgot" style="color:#8a6408;font-weight:800;text-decoration:underline;cursor:pointer">Forgot password?</a>';document.getElementById('wk-msg-forgot').onclick=function(){location.href='login.html?forgot=1'+(function(){var n=new URLSearchParams(location.search).get('next');return n?'&next='+encodeURIComponent(n):'';})();};}else msg.textContent=r.msg;if(r.notConfirmed)showResend(email,msg);}
     });

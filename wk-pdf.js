@@ -36,7 +36,13 @@
     '.wk-pdf-doc .wk-pdf-foot{margin-top:20px;padding-top:10px;border-top:1px solid #B8860B;text-align:center;color:#7C5C05;font-size:13px}'+
     '.wk-pdf-doc .tslider,.wk-pdf-doc .rect-scale{display:none!important}'+
     '.wk-pdf-doc button,.wk-pdf-doc input,.wk-pdf-doc select,.wk-pdf-doc textarea,.wk-pdf-doc .trow,.wk-pdf-doc .no-print,.wk-pdf-doc .wk-wall,.wk-pdf-doc .wk-inline-auth,.wk-pdf-doc .print-bar,.wk-pdf-doc .desc,.wk-pdf-doc .hb-row,.wk-pdf-doc .hb-panel{display:none!important}'+
-    '.wk-pdf-doc .card{background:#fff!important;color:#111!important;border:1px solid #e5d9b8!important;box-shadow:none!important;padding:18px 20px!important;margin:0 0 16px!important;border-radius:10px}'+
+    /* no frames in PDF (Dilshan 2026-12-13: වටේ frame අයින් කරන්න):
+       card/offer/figure borders slice across pages and look broken —
+       plain text on white, headings separate the sections */
+    '.wk-pdf-doc *{box-shadow:none!important}'+
+    '.wk-pdf-doc .card,.wk-pdf-doc .offer,.wk-pdf-doc .sageframe,.wk-pdf-doc .charts figure,.wk-pdf-doc .now,.wk-pdf-doc section,.wk-pdf-doc article{background:#fff!important;color:#111!important;border:none!important;box-shadow:none!important;padding:4px 2px!important;margin:0 0 18px!important;border-radius:0!important}'+
+    '.wk-pdf-doc #story::before{content:none!important}'+
+    '.wk-pdf-doc .tkverdict,.wk-pdf-doc .note,.wk-pdf-doc .tnote{background:#fff!important;border:none!important;border-radius:0!important;padding:6px 2px!important;margin:8px 0!important}'+
     '.wk-pdf-doc h2{color:#7a5806!important;border-bottom:2px solid rgba(201,162,39,.5);padding-bottom:6px;font-size:21px;line-height:1.5}'+
     '.wk-pdf-doc h3{color:#7a5806!important}'+
     '.wk-pdf-doc .txt,.wk-pdf-doc p{color:#111!important;font-size:16.5px;line-height:1.95}'+
@@ -154,26 +160,33 @@
     }catch(e){}
     return yMax;
   }
+  var wkBusy=false;
   function download(el,filename,opts){
+    if(wkBusy) return Promise.resolve({pages:0,via:'busy'});
+    wkBusy=true;
     opts=opts||{};
     return loadLibs().then(function(){
       var doc=buildDoc(el,opts);
       var imgs=[].slice.call(doc.querySelectorAll('img'));
       return Promise.all(imgs.map(function(im){ return im.complete?Promise.resolve():new Promise(function(r){im.onload=r;im.onerror=r;}); })).then(function(){ return renderDoc(doc,opts,filename); });
-    });
+    }).then(function(r){ wkBusy=false; return r; },function(e){ wkBusy=false; throw e; });
   }
   function collectZones(doc,scale){
     /* elements a page break must never cut through (charts, rows, headings) */
     var docTop=doc.getBoundingClientRect().top, zones=[];
-    doc.querySelectorAll('.hf-chart,.charts2,figure,table,tr,h2,h3,h4,.kv>div,.hf-grid>div,.wk-pdf-photo,svg,img,#tk-chart,.tkchips,#tk-verdict,#tk-notes').forEach(function(n){
+    /* NOT whole tables / verdict blocks: treating a tall table as one
+       unbreakable zone pushed it to the next page and left a third of
+       the page white (2026-12-13). Rows are zones; text splits at
+       white rows between lines. */
+    doc.querySelectorAll('.hf-chart,.charts2,figure,tr,h2,h3,h4,.kv>div,.hf-grid>div,.wk-pdf-photo,svg,img,#tk-chart,.tkchips').forEach(function(n){
       var r=n.getBoundingClientRect(); if(r.height<4) return;
-      var extra=/^H[234]$/.test(n.tagName)?130:0; /* keep heading with what follows */
+      var extra=/^H[234]$/.test(n.tagName)?36:0; /* keep heading with what follows */
       zones.push({top:Math.round((r.top-docTop)*scale)-8,bottom:Math.round((r.bottom-docTop+extra)*scale)+14,img:(n.tagName==='IMG'||n.classList.contains('hf-chart')||n.classList.contains('charts2')||n.id==='tk-chart')});
     });
     return zones;
   }
   function renderDoc(doc,opts,filename){
-      var scale=1.3;
+      var scale=1.12;
       /* footer logo (same logo as topbar), loaded once as PNG data
          so jsPDF can draw it small and centred above the domain
          on every page, true aspect (860x240), never stretched */
@@ -205,7 +218,7 @@
         while(y<contentH){
           var end=Math.min(y+pagePx,contentH);
           if(end<contentH){
-            end=whiteBreak(ctx,canvas.width,y+Math.floor(pagePx*0.82),end);
+            end=whiteBreak(ctx,canvas.width,y+Math.floor(pagePx*0.75),end);
             /* never break inside a chart/table-row/heading zone: move the
                break to just above the zone so it starts the next page whole */
             for(var pass=0;pass<12;pass++){
@@ -224,6 +237,9 @@
               else if(pick.top>y+pagePx*0.25){ end=pick.top; break; }
               else break;
             }
+            /* snap the final break to a white row so no text line is
+               cut in half at the page edge */
+            if(end<contentH && end>y+pagePx*0.4) end=whiteBreak(ctx,canvas.width,Math.max(y+36,end-Math.floor(pagePx*0.08)),end);
           }
           var sliceH=end-y; if(sliceH<36 && !first) break;
           var c=document.createElement('canvas'); c.width=canvas.width; c.height=sliceH;
@@ -231,7 +247,7 @@
           cx.drawImage(canvas,0,y,canvas.width,sliceH,0,0,canvas.width,sliceH);
           if(!first) pdf.addPage(size,opts.landscape?'landscape':'portrait');
           first=false;
-          pdf.addImage(c.toDataURL('image/jpeg',0.74),'JPEG',margin,margin,imgW,sliceH/pxPerMm);
+          pdf.addImage(c.toDataURL('image/jpeg',0.66),'JPEG',margin,margin,imgW,sliceH/pxPerMm);
           /* logo + domain at the very bottom of every page
              (Dilshan 2026-12-13): logo centred, small, true aspect,
              domain directly under it */
@@ -259,7 +275,7 @@
         try{
           var file=new File([blob],filename,{type:'application/pdf'});
           if(navigator.canShare && navigator.canShare({files:[file]})){
-            return navigator.share({files:[file],title:filename}).then(function(){return{pages:pages,via:'share-save'};}).catch(function(e){
+            return navigator.share({files:[file]}).then(function(){return{pages:pages,via:'share-save'};}).catch(function(e){
               if(e && e.name==='AbortError') return {pages:pages,via:'share-cancelled'};
               return directDownload();
             });
