@@ -1165,5 +1165,38 @@ document.getElementById('bc-go').addEventListener('click',function(){setTimeout(
 })();
 </script>
 <script src="wk-place-search.js?v=3"></script>
+
+<!-- wk-loading-sun v1 -->
+<style>
+/* wk-loading-sun v1 — Dilshan 2026-12-13: sun-wheel loading, sage removed */
+.wk-loadwrap{position:relative;max-width:640px;margin:2px auto 10px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 34px rgba(146,110,20,.18)}
+.wk-loadwrap img{width:100%;display:block;animation:wkLoadZoom 2.6s ease-in-out infinite alternate;transform-origin:50% 38%}
+.wk-loadwrap::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,226,140,.34) 50%,transparent 62%);transform:translateX(-120%);animation:wkLoadShine 2.2s ease-in-out infinite;pointer-events:none}
+@keyframes wkLoadZoom{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.045);filter:brightness(1.07)}}
+@keyframes wkLoadShine{0%{transform:translateX(-120%)}65%,100%{transform:translateX(120%)}}
+.wk-loadtrack{position:absolute;left:20.3%;top:73.1%;width:53.4%;height:4.7%;border-radius:99px;background:#e9e4d8;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)}
+.wk-loadfill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#b8860b,#f3c93f,#ffe58a);transition:width .12s linear}
+.wk-loadpct{position:absolute;left:74.4%;top:72.2%;min-height:5.4%;display:flex;align-items:center;background:#fff;color:#5b4a12;font-weight:800;font-size:clamp(.78rem,3.4vw,1.05rem);line-height:1.25;padding:0 .18em;border-radius:6px;min-width:2.6em;text-align:left}
+@media (prefers-reduced-motion:reduce){.wk-loadwrap img,.wk-loadwrap::after{animation:none}}
+
+#wk-chart-loader{position:fixed;inset:0;z-index:9999;background:#fff;display:none;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;opacity:0;transition:opacity .35s ease}
+#wk-chart-loader.on{display:flex;opacity:1}
+#wk-chart-loader .wk-loadwrap{width:min(720px,100%)}
+</style>
+<div id="wk-chart-loader" aria-hidden="true"><div class="wk-loadwrap"><img src="loading-sun.jpg" alt=""><div class="wk-loadtrack"><div id="wk-chart-fill" class="wk-loadfill"></div></div><div id="wk-chart-pct" class="wk-loadpct">0%</div></div></div>
+<script>
+(function(){var b=document.getElementById('bc-go'),ov=document.getElementById('wk-chart-loader');if(!b||!ov)return;var busy=false;
+b.addEventListener('click',function(){if(busy)return;
+ var d=document.getElementById('bc-date'),t=document.getElementById('bc-time'),pl=document.getElementById('bc-place');
+ if(!d||!t||!pl||!d.value||!t.value||pl.value==='')return;
+ busy=true;var fill=document.getElementById('wk-chart-fill'),pct=document.getElementById('wk-chart-pct');
+ ov.classList.add('on');ov.setAttribute('aria-hidden','false');
+ var t0=performance.now(),DUR=1500;
+ function tick(now){var p=Math.min(1,(now-t0)/DUR),e=1-Math.pow(1-p,2),v=Math.round(e*100);
+  fill.style.width=v+'%';pct.textContent=v+'%';
+  if(p<1)requestAnimationFrame(tick);else setTimeout(function(){ov.style.opacity='0';
+   setTimeout(function(){ov.classList.remove('on');ov.style.opacity='';ov.setAttribute('aria-hidden','true');busy=false;},360);},180);}
+ requestAnimationFrame(tick);});})();
+</script>
 </body>
 </html>

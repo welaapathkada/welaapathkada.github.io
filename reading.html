@@ -87,8 +87,16 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:28px}
 #ppct{text-align:center;color:#d4af37;font-weight:700;font-size:1.05rem}
 #loader{transition:opacity .9s ease}
 #story{transition:opacity 1s ease}
-.sageframe{max-width:340px;margin:2px auto 16px;border-radius:14px;overflow:hidden;border:2px solid rgba(212,175,55,.65);box-shadow:0 0 34px rgba(212,175,55,.35)}
-.sagevid{width:100%;display:block}
+/* wk-loading-sun v1 — Dilshan 2026-12-13: sun-wheel loading, sage removed */
+.wk-loadwrap{position:relative;max-width:640px;margin:2px auto 10px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 34px rgba(146,110,20,.18)}
+.wk-loadwrap img{width:100%;display:block;animation:wkLoadZoom 2.6s ease-in-out infinite alternate;transform-origin:50% 38%}
+.wk-loadwrap::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,226,140,.34) 50%,transparent 62%);transform:translateX(-120%);animation:wkLoadShine 2.2s ease-in-out infinite;pointer-events:none}
+@keyframes wkLoadZoom{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.045);filter:brightness(1.07)}}
+@keyframes wkLoadShine{0%{transform:translateX(-120%)}65%,100%{transform:translateX(120%)}}
+.wk-loadtrack{position:absolute;left:20.3%;top:73.1%;width:53.4%;height:4.7%;border-radius:99px;background:#e9e4d8;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)}
+.wk-loadfill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#b8860b,#f3c93f,#ffe58a);transition:width .12s linear}
+.wk-loadpct{position:absolute;left:74.4%;top:72.2%;min-height:5.4%;display:flex;align-items:center;background:#fff;color:#5b4a12;font-weight:800;font-size:clamp(.78rem,3.4vw,1.05rem);line-height:1.25;padding:0 .18em;border-radius:6px;min-width:2.6em;text-align:left}
+@media (prefers-reduced-motion:reduce){.wk-loadwrap img,.wk-loadwrap::after{animation:none}}
 @keyframes spn{to{transform:rotate(360deg)}}
 .lstep{opacity:.28;text-align:left;max-width:420px;margin:9px auto;font-size:1rem;transition:opacity .4s}
 .lstep.on{opacity:1}
@@ -301,15 +309,14 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <p class="small" style="margin:2px 0 0"><span class="tx-si">ඉපදුන දා සිට — අතීතය, වර්තමානය, අනාගතය</span><span class="tx-en">From the day you were born — past, present, future</span></p>
 </div>
 <a class="backlink" href="index.html">← ආපසු / Back</a>
-<div id="loader" class="card"><div class="sageframe"><video class="sagevid" src="sage.mp4" poster="sage.jpg" autoplay muted loop playsinline></video></div>
+<div id="loader" class="card"><div class="wk-loadwrap" role="img" aria-label="Welapathkada loading"><img src="loading-sun.jpg" alt=""><div class="wk-loadtrack"><div id="pfill" class="wk-loadfill"></div></div><div id="ppct" class="wk-loadpct">0%</div></div>
 <h2 style="margin:4px 0 14px"><span class="tx-si">ඔබේ කියවීම සකස් වෙමින් පවතී...</span><span class="tx-en">Your reading is being written...</span></h2>
 <div class="lstep"><span class="tx-si">උපන් සටහන ගණනය කරමින් පවතී...</span><span class="tx-en">Working out your birth chart...</span></div>
 <div class="lstep"><span class="tx-si">ග්‍රහයන් සිටින ස්ථාන පරීක්ෂා කරමින් පවතී...</span><span class="tx-en">Looking at where your planets sit...</span></div>
 <div class="lstep"><span class="tx-si">ඔබ දැන් සිටින කාලය පරීක්ෂා කරමින් පවතී...</span><span class="tx-en">Checking the time you are in now...</span></div>
 <div class="lstep"><span class="tx-si">ඔබේ කතාව සරල වචනවලින් ලියමින් පවතී...</span><span class="tx-en">Writing your story in simple words...</span></div>
 <div class="lstep"><span class="tx-si">නැවත වරක් කියවා පරීක්ෂා කරමින් පවතී...</span><span class="tx-en">Reading it once more...</span></div>
-<div class="pbar"><div id="pfill"></div></div>
-<div id="ppct">0%</div></div>
+</div>
 <div id="story"></div>
 <style>
 #reviews{display:none;max-width:760px;margin:26px auto 40px;background:#ffffff;color:#111111;border-radius:6px;box-shadow:0 18px 44px rgba(90,70,10,.18), inset 0 0 0 1px rgba(184,134,11,.55), inset 0 0 0 6px #ffffff, inset 0 0 0 7.5px rgba(184,134,11,.75);padding:34px 26px 38px;position:relative;font-family:'Noto Serif Sinhala',serif}
