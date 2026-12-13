@@ -772,15 +772,15 @@ document.getElementById('lb-en').addEventListener('click',function(){txLang(true
 document.getElementById('lb-si').addEventListener('click',function(){txLang(false)});
 </script>
 
-<script src="wk-pdf.js"></script>
+<script src="wk-pdf.js?v=9"></script>
 <script>
 (function(){
   function printArea(el,land){
     var old=document.getElementById('print-root'); if(old) old.remove();
     var root=document.createElement('div'); root.id='print-root'; if(land) root.className='land';
-    var head=document.createElement('div');head.className='print-head';head.innerHTML='<div class="wm">වේලාපත්කඩ</div><div class="sub">Welapathkada · welaapathkada.github.io</div>';root.appendChild(head);root.appendChild(el.cloneNode(true));
+    var head=document.createElement('div');head.className='print-head';head.innerHTML='<div class="wm">වේලාපත්කඩ</div><div class="sub">Welapathkada</div>';root.appendChild(head);root.appendChild(el.cloneNode(true));
     var foot=document.createElement('div'); foot.className='print-foot';
-    foot.textContent='වේලාපත්කඩ — Welapathkada · welaapathkada.github.io';
+    foot.innerHTML='<img src="logo-horizontal-scorpion3.png" alt="Welapathkada" style="display:block;height:28px;width:auto;margin:0 auto 4px">welaapathkada.github.io';
     root.appendChild(foot);
     document.body.appendChild(root);
     document.body.classList.add('printing');
@@ -797,7 +797,7 @@ document.getElementById('lb-si').addEventListener('click',function(){txLang(fals
       var tid=(target.id||''), tool=target.closest?target.closest('.tool'):null;
       var name= tid==='story' ? 'welapathkada-reading.pdf' : tid==='tk-result' ? 'welapathkada-tatkala.pdf' : tool&&tool.id ? 'welapathkada-'+tool.id+'.pdf' : 'welapathkada.pdf';
       var titleEl=tool?(tool.querySelector('h2 .tx-si')||tool.querySelector('h2')):null;
-      var opts={landscape:!!land, title:titleEl?titleEl.textContent.trim():'', photo:tid==='story'?'sage.jpg':'wheel-light.jpg'};
+      var opts={landscape:!!land, title:titleEl?titleEl.textContent.trim():(tid==='tk-result'?'මොහොතේ සටහන':''), photo:tid==='story'?'sage.jpg':'wheel-light.jpg'};
       function done(){ b.disabled=false; b.innerHTML=orig; }
       if(window.WKPDF){ WKPDF.download(target,name,opts).then(done).catch(function(){ done(); printArea(target,land); }); }
       else { done(); printArea(target,land); }

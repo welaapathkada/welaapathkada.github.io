@@ -23,10 +23,16 @@
     var st=document.createElement('style'); st.id='wk-pdf-style';
     st.textContent=
     '.wk-pdf-doc{position:absolute;left:-10000px;top:0;background:#fff;color:#111;font-family:"Noto Sans Sinhala",sans-serif;padding:34px 40px;box-sizing:border-box}'+
-    '.wk-pdf-doc .wk-pdf-head{text-align:center;margin:0 0 18px;padding-bottom:12px;border-bottom:3px double #B8860B}'+
-    '.wk-pdf-doc .wk-pdf-head .wm{font-family:"Noto Serif Sinhala",serif;font-size:30px;font-weight:700;color:#7C5C05;line-height:1.35}'+
-    '.wk-pdf-doc .wk-pdf-head .sub{color:#5D6A82;font-size:13px;margin-top:2px}'+
-    '.wk-pdf-doc .wk-pdf-title{text-align:center;font-family:"Noto Serif Sinhala",serif;font-size:20px;font-weight:700;color:#7a5806;margin:0 0 14px}'+
+    /* balanced header: title+name dead centre. Logo lives in the
+       page footer with the domain (Dilshan 2026-12-13: මගේ ලෝගෝ එකත්
+       පහලින් දාන්න) — no duplicate logo in the header */
+    '.wk-pdf-doc .wk-pdf-head{display:block;margin:0 0 18px;padding:2px 0 14px;border-bottom:3px double #B8860B}'+
+    '.wk-pdf-doc .wk-pdf-head-text{text-align:center;min-width:0}'+
+    '.wk-pdf-doc .wk-pdf-head .sub{color:#5D6A82;font-size:12.5px;letter-spacing:.4px;margin-top:3px;white-space:nowrap}'+'.wk-pdf-doc.wk-pdf-a5 .wk-pdf-head .sub{font-size:11px}'+
+    /* header with site line only (title already in content below):
+       site line alone, centred, slightly larger so header stays balanced */
+    '.wk-pdf-doc .wk-pdf-head-notitle .sub{font-size:14px;margin-top:0;color:#7a5806}'+'.wk-pdf-doc.wk-pdf-a5 .wk-pdf-head-notitle .sub{font-size:12px}'+
+    '.wk-pdf-doc .wk-pdf-title{text-align:center;font-family:"Noto Serif Sinhala",serif;font-size:21px;font-weight:700;color:#7a5806;margin:0;line-height:1.35;white-space:nowrap}'+'.wk-pdf-doc.wk-pdf-a5 .wk-pdf-title{font-size:17px}'+
     '.wk-pdf-doc .wk-pdf-foot{margin-top:20px;padding-top:10px;border-top:1px solid #B8860B;text-align:center;color:#7C5C05;font-size:13px}'+
     '.wk-pdf-doc .tslider,.wk-pdf-doc .rect-scale{display:none!important}'+
     '.wk-pdf-doc button,.wk-pdf-doc input,.wk-pdf-doc select,.wk-pdf-doc textarea,.wk-pdf-doc .trow,.wk-pdf-doc .no-print,.wk-pdf-doc .wk-wall,.wk-pdf-doc .wk-inline-auth,.wk-pdf-doc .print-bar,.wk-pdf-doc .desc,.wk-pdf-doc .hb-row,.wk-pdf-doc .hb-panel{display:none!important}'+
@@ -45,11 +51,11 @@
     '.wk-pdf-doc .hf-table th,.wk-pdf-doc .hf-table td{padding:4px 5px!important;word-break:break-word;overflow-wrap:anywhere}'+
     '.wk-pdf-doc table td,.wk-pdf-doc table th{word-break:break-word;overflow-wrap:anywhere}'+
     '.wk-pdf-doc .hada{padding:22px 18px!important;margin:0!important}'+
-    '.wk-pdf-doc .hf-charts{grid-template-columns:repeat(3,1fr)!important;gap:12px!important}'+
+    '.wk-pdf-doc .hf-charts{grid-template-columns:repeat(3,1fr)!important;gap:12px!important}'+'.wk-pdf-doc .charts2{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}'+'.wk-pdf-doc .charts2 figure{margin:0!important;text-align:center}'+'.wk-pdf-doc .charts2 img{width:295px!important;height:295px!important}'+
     '.wk-pdf-doc .hf-chart{padding:0 2px 12px!important;box-sizing:border-box}'+'.wk-pdf-doc .hf-chart svg{width:100%!important;height:auto!important;display:block;overflow:visible!important;margin-bottom:6px!important;aspect-ratio:1/1!important}'+
-    '.wk-pdf-doc img{max-width:100%}'+'.wk-pdf-doc #tk-chart img,.wk-pdf-doc #d60-out img,.wk-pdf-doc #rect-out img{max-width:500px!important;margin:0 auto 6px!important}'+'.wk-pdf-doc .tlist{padding-left:10px!important;margin-left:4px!important}'+
+    '.wk-pdf-doc img{max-width:100%}'+'.wk-pdf-doc #tk-chart{width:440px;max-width:100%;margin:0 auto}'+'.wk-pdf-doc #tk-chart img{width:440px!important;height:440px!important;max-width:100%!important;margin:0 auto 6px!important}'+'.wk-pdf-doc #d60-out img,.wk-pdf-doc #rect-out img{max-width:500px!important;margin:0 auto 6px!important}'+'.wk-pdf-doc .tlist{padding-left:10px!important;margin-left:4px!important}'+
     '.wk-pdf-doc .seal{margin:22px auto 4px}'+
-    '.wk-pdf-doc .wk-pdf-photo{display:block;width:100%;height:170px;object-fit:cover;object-position:center 42%;border-radius:12px;margin:0 0 16px;border:1px solid #e5d9b8}'+'.wk-pdf-doc.wk-pdf-land .wk-pdf-photo{height:105px}'+
+'.wk-pdf-doc.wk-pdf-land .wk-pdf-head{margin-bottom:12px;padding-bottom:10px}'+'.wk-pdf-doc.wk-pdf-land .wk-pdf-head .wm{font-size:23px}'+'.wk-pdf-doc.wk-pdf-land .wk-pdf-title{font-size:18px}'+
     '.wk-pdf-doc .tool{background:#fff!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important}'+
     '.wk-pdf-doc svg{max-width:100%!important;height:auto!important}'+
     '.wk-pdf-doc .hf-chart svg{width:100%!important}'+'.wk-pdf-doc .tool>h2{display:none!important}';
@@ -57,15 +63,29 @@
   }
   function buildDoc(el,opts){
     ensureStyle();
-    var doc=document.createElement('div'); doc.className='wk-pdf-doc'+(opts.landscape?' wk-pdf-land':'');
+    var doc=document.createElement('div'); doc.className='wk-pdf-doc'+(opts.landscape?' wk-pdf-land':'')+(opts.size==='a5'?' wk-pdf-a5':'');
     doc.style.width=(opts.landscape?1123:(opts.size==='a5'?559:794))+'px';
     var head=document.createElement('div'); head.className='wk-pdf-head';
-    head.innerHTML='<div class="wm">වේලාපත්කඩ</div><div class="sub">Welapathkada · welaapathkada.github.io</div>';
+    head.innerHTML='<div class="wk-pdf-head-text"></div>';
+    var headText=head.querySelector('.wk-pdf-head-text');
+    /* centred header text only (logo is in the footer).
+       If the content already carries this title as its heading
+       (tatkala: මොහොතේ සටහන), header keeps logo + site line only —
+       no duplicate title on top (Dilshan 2026-12-13) */
+    var titleInContent=false;
+    if(opts.title){ var tt0=opts.title.trim();
+      el.querySelectorAll('h1,h2').forEach(function(h){
+        var spans=[].slice.call(h.querySelectorAll('span')).map(function(s){return s.textContent.trim();});
+        if(h.textContent.trim()===tt0 || spans.indexOf(tt0)>=0) titleInContent=true;
+      });
+    }
+    if(opts.title && !titleInContent){ var t=document.createElement('div'); t.className='wk-pdf-title'; t.textContent=opts.title; headText.appendChild(t); }
+    else head.classList.add('wk-pdf-head-notitle');
+    /* domain lives in the page footer only (Dilshan 2026-12-13:
+       Domain website එකේ පහලින්ම දාන්න) — header keeps name only */
+    var sub=document.createElement('div'); sub.className='sub'; sub.textContent='Welapathkada'; headText.appendChild(sub);
     doc.appendChild(head);
-    var photo=document.createElement('img'); photo.className='wk-pdf-photo';
-    photo.src=opts.photo||'wheel-light.jpg'; photo.alt='';
-    doc.appendChild(photo);
-    if(opts.title){ var t=document.createElement('div'); t.className='wk-pdf-title'; t.textContent=opts.title; doc.appendChild(t); }
+    /* no photo band (Dilshan 2026-12-13: sun logo stretched, remove) */
     var clone=el.cloneNode(true);
     clone.removeAttribute('id');
     if(opts.strip) clone.querySelectorAll(opts.strip).forEach(function(n){n.remove();});
@@ -78,10 +98,24 @@
         sv.setAttribute('viewBox',(vb[0]-px)+' '+(vb[1]-py)+' '+(vb[2]+px*2)+' '+(vb[3]+py*2));
       }
     });
+    /* long tables: split into chunks with repeated header so a page
+       break never leaves rows without their header (2026-12-13) */
+    clone.querySelectorAll('table').forEach(function(tb){
+      var rows=[].slice.call(tb.querySelectorAll('tr'));
+      if(rows.length<=17) return;
+      var head=rows[0], body=rows.slice(1), parent=tb.parentNode, next=tb.nextSibling;
+      for(var i=0;i<body.length;i+=12){
+        var nt=tb.cloneNode(false);
+        nt.appendChild(head.cloneNode(true));
+        body.slice(i,i+12).forEach(function(r){nt.appendChild(r.cloneNode(true));});
+        nt.style.marginBottom='10px';
+        parent.insertBefore(nt,next);
+      }
+      tb.remove();
+    });
     doc.appendChild(clone);
-    var foot=document.createElement('div'); foot.className='wk-pdf-foot';
-    foot.textContent='වේලාපත්කඩ — Welapathkada · welaapathkada.github.io';
-    doc.appendChild(foot);
+    /* no in-flow footer (orphaned footer made blank last pages);
+       domain footer is drawn on every page in renderDoc instead */
     document.body.appendChild(doc);
     /* html2canvas truncates inline SVG height (chart bottom border lost):
        replace each chart SVG with an <img> of the same SVG at explicit
@@ -103,7 +137,7 @@
       sv.insertBefore(bg,sty.nextSibling);
       var img=document.createElement('img');
       img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(sv));
-      img.style.cssText='width:100%;height:auto;display:block;margin:0 auto 6px';
+      var iw=Math.min(w,460); img.style.cssText='width:'+iw+'px;height:'+Math.round(iw*vb[3]/vb[2])+'px;max-width:100%;display:block;margin:0 auto 6px';
       sv.parentNode.replaceChild(img,sv);
     });
     return doc;
@@ -131,57 +165,107 @@
   function collectZones(doc,scale){
     /* elements a page break must never cut through (charts, rows, headings) */
     var docTop=doc.getBoundingClientRect().top, zones=[];
-    doc.querySelectorAll('.hf-chart,figure,tr,h2,h3,h4,.kv>div,.hf-grid>div,.wk-pdf-photo,svg,img,#tk-chart,.tkchips').forEach(function(n){
+    doc.querySelectorAll('.hf-chart,.charts2,figure,table,tr,h2,h3,h4,.kv>div,.hf-grid>div,.wk-pdf-photo,svg,img,#tk-chart,.tkchips,#tk-verdict,#tk-notes').forEach(function(n){
       var r=n.getBoundingClientRect(); if(r.height<4) return;
       var extra=/^H[234]$/.test(n.tagName)?130:0; /* keep heading with what follows */
-      zones.push({top:Math.round((r.top-docTop)*scale)-8,bottom:Math.round((r.bottom-docTop+extra)*scale)+14});
+      zones.push({top:Math.round((r.top-docTop)*scale)-8,bottom:Math.round((r.bottom-docTop+extra)*scale)+14,img:(n.tagName==='IMG'||n.classList.contains('hf-chart')||n.classList.contains('charts2')||n.id==='tk-chart')});
     });
     return zones;
   }
   function renderDoc(doc,opts,filename){
-      var scale=1.5;
-      var zones=collectZones(doc,scale);
-      return window.html2canvas(doc,{scale:scale,backgroundColor:'#ffffff',useCORS:true,logging:false,width:doc.offsetWidth,windowWidth:doc.offsetWidth}).then(function(canvas){
+      var scale=1.3;
+      /* footer logo (same logo as topbar), loaded once as PNG data
+         so jsPDF can draw it small and centred above the domain
+         on every page, true aspect (860x240), never stretched */
+      var logoReady=new Promise(function(res){
+        var im=new Image();
+        im.onload=function(){ try{ var c=document.createElement('canvas'); c.width=430; c.height=120; c.getContext('2d').drawImage(im,0,0,430,120); res(c.toDataURL('image/png')); }catch(e){ res(null); } };
+        im.onerror=function(){ res(null); };
+        im.src='logo-horizontal-scorpion3.png';
+      });
+      return Promise.all([logoReady,window.html2canvas(doc,{scale:scale,backgroundColor:'#ffffff',useCORS:true,logging:false,width:doc.offsetWidth,windowWidth:doc.offsetWidth})]).then(function(pair){ var logoData=pair[0], canvas=pair[1];
+        var zones=collectZones(doc,canvas.width/doc.offsetWidth);
         doc.remove();
         var size=opts.size==='a5'?'a5':'a4';
         var pdf=new window.jspdf.jsPDF({unit:'mm',format:size,orientation:opts.landscape?'landscape':'portrait',compress:true});
         var pw=pdf.internal.pageSize.getWidth(), ph=pdf.internal.pageSize.getHeight();
         var margin=10, imgW=pw-margin*2;
         var pxPerMm=canvas.width/imgW;
-        var pagePx=Math.floor((ph-margin*2)*pxPerMm);
+        /* reserve bottom strip for footer logo + domain so content
+           never runs under them */
+        var pagePx=Math.floor((ph-margin-17)*pxPerMm);
         var ctx=canvas.getContext('2d');
+        /* trim trailing white so no blank last page */
+        var contentH=canvas.height;
+        try{ var id=ctx.getImageData(0,0,canvas.width,canvas.height),dd=id.data;
+          outer: for(var yy=canvas.height-1;yy>0;yy-=3){ var off=yy*canvas.width*4;
+            for(var xx=0;xx<canvas.width;xx+=6){ if(dd[off+xx*4]<205||dd[off+xx*4+1]<205||dd[off+xx*4+2]<205){ contentH=Math.min(canvas.height,yy+24); break outer; } } }
+        }catch(e){}
         var y=0, first=true;
-        while(y<canvas.height){
-          var end=Math.min(y+pagePx,canvas.height);
-          if(end<canvas.height){
+        while(y<contentH){
+          var end=Math.min(y+pagePx,contentH);
+          if(end<contentH){
             end=whiteBreak(ctx,canvas.width,y+Math.floor(pagePx*0.82),end);
             /* never break inside a chart/table-row/heading zone: move the
                break to just above the zone so it starts the next page whole */
             for(var pass=0;pass<12;pass++){
-              var moved=false;
+              var cand=null, any=null;
               for(var zi=0;zi<zones.length;zi++){
                 var z=zones[zi];
-                if(end>z.top && end<z.bottom && (z.bottom-z.top)<pagePx*0.92){
-                  if(z.bottom<=y+pagePx){ end=z.bottom; }
-                  else if(z.top>y+pagePx*0.25){ end=z.top; }
-                  else continue;
-                  moved=true; break;
+                if(end>z.top+4 && end<z.bottom-4 && (z.bottom-z.top)<pagePx*0.92){
+                  if(z.img && (!cand || z.top<cand.top)) cand=z;
+                  if(!any) any=z;
                 }
               }
-              if(!moved) break;
+              var pick=cand||any;
+              if(!pick) break;
+              if(cand && cand.top>y+pagePx*0.15){ end=cand.top; break; }
+              else if(pick.bottom<=y+pagePx && (pick.bottom-pick.top)<pagePx*0.35){ end=pick.bottom; }
+              else if(pick.top>y+pagePx*0.25){ end=pick.top; break; }
+              else break;
             }
           }
-          var sliceH=end-y;
+          var sliceH=end-y; if(sliceH<36 && !first) break;
           var c=document.createElement('canvas'); c.width=canvas.width; c.height=sliceH;
           var cx=c.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,c.width,c.height);
           cx.drawImage(canvas,0,y,canvas.width,sliceH,0,0,canvas.width,sliceH);
           if(!first) pdf.addPage(size,opts.landscape?'landscape':'portrait');
           first=false;
-          pdf.addImage(c.toDataURL('image/jpeg',0.82),'JPEG',margin,margin,imgW,sliceH/pxPerMm);
+          pdf.addImage(c.toDataURL('image/jpeg',0.74),'JPEG',margin,margin,imgW,sliceH/pxPerMm);
+          /* logo + domain at the very bottom of every page
+             (Dilshan 2026-12-13): logo centred, small, true aspect,
+             domain directly under it */
+          if(logoData){ var lh=(size==='a5'?5.5:7), lw=lh*860/240;
+            pdf.addImage(logoData,'PNG',pw/2-lw/2,ph-15.5,lw,lh); }
+          pdf.setFont('helvetica','normal'); pdf.setFontSize(8);
+          pdf.setTextColor(122,88,6);
+          pdf.text('welaapathkada.github.io',pw/2,ph-4.5,{align:'center'});
           y=end;
         }
-        pdf.save(filename);
-        return {pages:pdf.getNumberOfPages()};
+        /* Direct download only (Dilshan 2026-12-13: no opening in
+           browser). iOS Safari: share sheet = system Save to Files
+           dialog, file lands in Files, PDF never opens in browser.
+           Fallback: <a download> blob click (download prompt). */
+        var blob=pdf.output('blob');
+        var pages=pdf.getNumberOfPages();
+        function directDownload(){
+          var url=URL.createObjectURL(blob);
+          var a=document.createElement('a');
+          a.href=url; a.download=filename; a.rel='noopener';
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function(){URL.revokeObjectURL(url);},60000);
+          return {pages:pages,via:'download'};
+        }
+        try{
+          var file=new File([blob],filename,{type:'application/pdf'});
+          if(navigator.canShare && navigator.canShare({files:[file]})){
+            return navigator.share({files:[file],title:filename}).then(function(){return{pages:pages,via:'share-save'};}).catch(function(e){
+              if(e && e.name==='AbortError') return {pages:pages,via:'share-cancelled'};
+              return directDownload();
+            });
+          }
+        }catch(e){}
+        return directDownload();
       }).catch(function(e){ doc.remove(); throw e; });
   }
   window.WKPDF={download:download};
