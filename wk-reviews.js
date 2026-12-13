@@ -26,6 +26,19 @@ function sessionKey(){var q=location.search||'home';
   }
   var h=0;for(var i=0;i<q.length;i++)h=((h<<5)-h+q.charCodeAt(i))|0;return Promise.resolve('h'+(h>>>0).toString(16));}
 
+function accountName(u,s){
+  var m=(u&&u.user_metadata)||{};
+  var n=(s&&s.name)||m.full_name||m.name||m.display_name||'';
+  return String(n).trim();
+}
+function reviewName(r){
+  var n=String((r&&r.display_name)||'').trim();
+  return (n&&n.toLowerCase()!=='anonymous')?n:'';
+}
+/* Name-only policy (2026-12-13): old anonymous reviews are never shown —
+   filtered in the query and again here. DB rows are left untouched. */
+function namedOnly(rows){return (rows||[]).filter(function(r){return !r.anonymous&&reviewName(r);});}
+
 var CSS=''
 +'.wkr{--navy:#14213d;--gold:#b8860b;--gold2:#d4af37;--mut:#5b6478;font-family:"Noto Sans Sinhala",sans-serif;color:var(--navy);max-width:860px;margin:34px auto;padding:0 4px}'
 +'.wkr *{box-sizing:border-box}'
@@ -64,8 +77,8 @@ var CSS=''
 +'.wkr-pick{display:flex;gap:4px}'
 +'.wkr-pick button{background:none;border:0;font-size:36px;line-height:1;color:#ddd6c2;cursor:pointer;padding:4px 3px;min-width:44px;min-height:48px;transition:transform .15s,color .15s}'
 +'.wkr-pick button.on{color:var(--gold2)}.wkr-pick button:hover{transform:scale(1.15)}'
-+'.wkr-anon{display:flex;align-items:center;gap:10px;font-weight:400!important;cursor:pointer}'
-+'.wkr-anon input{width:20px;height:20px;accent-color:var(--gold)}'
++'.wkr-byname{margin-top:16px;color:var(--mut);font-size:14px;line-height:1.7}'
++'.wkr-byname b{color:var(--navy)}'
 +'.wkr-submit{display:block;width:100%;margin-top:20px;background:linear-gradient(135deg,var(--navy),#22345c);color:#f3d27a;border:0;border-radius:14px;padding:15px;font:inherit;font-size:16px;font-weight:800;cursor:pointer;min-height:52px;transition:opacity .2s}'
 +'.wkr-submit:disabled{opacity:.55}'
 +'.wkr-msg{border-radius:12px;padding:12px 16px;margin-top:14px;line-height:1.7;font-size:14.5px;display:none}'
@@ -97,7 +110,7 @@ function mountDisplay(el){
     return h+'</div></div>';
   }
   function itemHTML(r){
-    var name=r.anonymous?'Anonymous':(r.display_name||'Anonymous');
+    var name=reviewName(r);
     return '<article class="wkr-item"><div class="wkr-head"><div class="wkr-ava">'+esc(name.charAt(0).toUpperCase())+'</div>'
       +'<div><div class="wkr-name">'+esc(name)
       +(r.verified?'<span class="wkr-badge">✓ තහවුරු කළ කියවීමක්</span>':'')
@@ -119,8 +132,8 @@ function mountDisplay(el){
     if(reset){list.innerHTML='<div class="wkr-load">පූරණය වෙමින් පවතී…</div>';}
     more.disabled=true;
     var order=sort==='top'?'rating.desc,created_at.desc':'created_at.desc';
-    api('wk_reviews?select=id,display_name,anonymous,rating,body,verified,helpful_count,created_at&hidden=eq.false&order='+order+'&limit='+PAGE+'&offset='+offset)
-    .then(function(rows){
+    api('wk_reviews?select=id,display_name,anonymous,rating,body,verified,helpful_count,created_at&hidden=eq.false&anonymous=eq.false&order='+order+'&limit='+PAGE+'&offset='+offset)
+    .then(function(rows){rows=namedOnly(rows);
       if(reset)list.innerHTML=rows.length?'':'<p class="wkr-empty">තවමත් අදහස් කිසිවක් නැත.</p>';
       rows.forEach(function(r){list.insertAdjacentHTML('beforeend',itemHTML(r));});
       offset+=rows.length;
@@ -146,10 +159,11 @@ function mountDisplay(el){
   }
   function init(){
     me().then(function(u){user=u;
-      var jobs=[api('wk_reviews?select=rating&hidden=eq.false&limit=1000')];
+      var jobs=[api('wk_reviews?select=rating,anonymous,display_name&hidden=eq.false&anonymous=eq.false&limit=1000')];
       if(u)jobs.push(api('wk_review_helpful?select=review_id&user_id=eq.'+u.id).catch(function(){return[];}));
       return Promise.all(jobs).then(function(res){
         (res[1]||[]).forEach(function(r){myHelp[r.review_id]=true;});
+        res[0]=namedOnly(res[0]);
         total=res[0].length;renderShell(summaryHTML(res[0]));offset=0;load(true);
       });
     }).catch(function(){el.innerHTML='<div class="wkr-card"><h2>අපගේ පාඨකයන්ගේ අදහස්</h2><div class="wkr-rule"></div>'+errHTML()+'</div>';bindRetry();});
@@ -165,33 +179,34 @@ function mountForm(el){
     if(!u){el.innerHTML='<div class="wkr-card"><h2>ඔබගේ අත්දැකීම</h2><div class="wkr-rule"></div>'
       +'<div class="wkr-signin">ඔබගේ අදහස පළ කිරීමට පිවිසෙන්න.<br>'
       +'<a href="login.html?next='+encodeURIComponent('reading.html'+location.search)+'">Sign in</a></div></div>';return;}
-    var s=session(),rating=0,existing=null;
+    var s=session(),rating=0,existing=null,myName=accountName(u,s);
     el.innerHTML='<div class="wkr-card"><h2>ඔබගේ අත්දැකීම</h2><div class="wkr-rule"></div>'
       +'<label>ඔබගේ Rating එක</label><div class="wkr-pick" role="radiogroup" aria-label="Rating">'
       +[1,2,3,4,5].map(function(i){return '<button type="button" data-r="'+i+'" aria-label="'+i+'">★</button>';}).join('')+'</div>'
       +'<label for="wkr-body">ඔබගේ අදහස ලියන්න</label>'
       +'<textarea id="wkr-body" maxlength="1000" placeholder="ඔබගේ කියවීම ගැන අදහස…"></textarea>'
-      +'<label class="wkr-anon"><input type="checkbox" id="wkr-anon"> Anonymous ලෙස පළ කරන්න</label>'
+      +'<p class="wkr-byname">ඔබගේ නමින් පළ වේ: <b>'+esc(myName||'—')+'</b></p>'
       +'<button type="button" class="wkr-submit">Review එක පළ කරන්න</button>'
       +'<div class="wkr-msg" role="status"></div></div>';
     var pick=el.querySelector('.wkr-pick'),body=el.querySelector('#wkr-body'),
-        anon=el.querySelector('#wkr-anon'),btn=el.querySelector('.wkr-submit'),msg=el.querySelector('.wkr-msg');
+        btn=el.querySelector('.wkr-submit'),msg=el.querySelector('.wkr-msg');
     function paint(){pick.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',+b.dataset.r<=rating);});}
     pick.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){rating=+b.dataset.r;paint();});});
     function show(t,ok){msg.textContent=t;msg.className='wkr-msg '+(ok?'ok':'bad');}
     sessionKey().then(function(key){
       return api('wk_reviews?select=id,rating,body,anonymous&user_id=eq.'+u.id+'&session_key=eq.'+key)
-      .then(function(rows){if(rows&&rows[0]){existing=rows[0];rating=existing.rating;body.value=existing.body;anon.checked=!!existing.anonymous;paint();
+      .then(function(rows){if(rows&&rows[0]){existing=rows[0];rating=existing.rating;body.value=existing.body;paint();
         btn.textContent='Review එක යාවත්කාලීන කරන්න';
         show('ඔබ මෙම කියවීම සඳහා දැනටමත් අදහසක් පළ කර ඇත. එය මෙතැනින් වෙනස් කළ හැකිය.',true);}});
     }).catch(function(){});
     btn.addEventListener('click',function(){
       if(!rating){show('කරුණාකර තරු ඇගයීමක් තෝරන්න.',false);return;}
       if(body.value.trim().length<3){show('කරුණාකර ඔබගේ අදහස ලියන්න.',false);body.focus();return;}
+      if(!myName){show('ඔබගේ ගිණුමේ නමක් නැත. අදහස නමින් පළ කිරීමට ගිණුමේ නම සකසන්න.',false);return;}
       btn.disabled=true;btn.textContent='පළ වෙමින් පවතී…';
       sessionKey().then(function(key){
-        var row={rating:rating,body:body.value.trim(),anonymous:anon.checked,
-                 display_name:anon.checked?'Anonymous':((s&&s.name)||'Anonymous')};
+        var row={rating:rating,body:body.value.trim(),anonymous:false,
+                 display_name:myName};
         if(existing)return api('wk_reviews?id=eq.'+existing.id,{method:'PATCH',headers2:1,body:JSON.stringify(row)});
         row.user_id=u.id;row.session_key=key;
         return api('wk_reviews',{method:'POST',body:JSON.stringify(row)});
@@ -215,15 +230,15 @@ function mountManage(el){
     if(!u){el.innerHTML='';return;}
     api('wk_admins?select=user_id&user_id=eq.'+u.id).catch(function(){return[];}).then(function(adm){
       var isAdmin=adm&&adm.length>0;
-      var q=isAdmin?'wk_reviews?select=id,display_name,anonymous,rating,body,verified,hidden,helpful_count,created_at&order=created_at.desc&limit=100'
-                   :'wk_reviews?select=id,display_name,anonymous,rating,body,verified,hidden,helpful_count,created_at&user_id=eq.'+u.id+'&order=created_at.desc';
-      api(q).then(function(rows){
+      var q=isAdmin?'wk_reviews?select=id,display_name,anonymous,rating,body,verified,hidden,helpful_count,created_at&anonymous=eq.false&order=created_at.desc&limit=100'
+                   :'wk_reviews?select=id,display_name,anonymous,rating,body,verified,hidden,helpful_count,created_at&anonymous=eq.false&user_id=eq.'+u.id+'&order=created_at.desc';
+      api(q).then(function(rows){rows=namedOnly(rows);
         var h='<div class="wkr-card"><h2>'+(isAdmin?'අදහස් කළමනාකරණය / Manage reviews':'මගේ අදහස් / My reviews')+'</h2><div class="wkr-rule"></div>';
         if(!rows.length)h+='<p class="wkr-empty">තවමත් අදහස් නැත.</p>';
         el.innerHTML=h+'</div><div class="wkr-list"></div>';
         var list=el.querySelector('.wkr-list');
         rows.forEach(function(r){
-          var name=r.anonymous?'Anonymous':(r.display_name||'Anonymous');
+          var name=reviewName(r);
           var d=document.createElement('article');d.className='wkr-item';
           d.innerHTML='<div class="wkr-head"><div class="wkr-ava">'+esc(name.charAt(0).toUpperCase())+'</div><div>'
             +'<div class="wkr-name">'+esc(name)+(r.hidden?' <span class="wkr-hidden-tag">(සඟවා ඇත)</span>':'')+'</div>'
