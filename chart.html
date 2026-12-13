@@ -118,7 +118,8 @@ table.eph td:first-child{font-weight:700;text-align:center}
 .sheetbtns a,.sheetbtns button{padding:11px 24px;border-radius:999px;font-weight:800;font-family:inherit;font-size:.98rem;cursor:pointer;text-decoration:none}
 .btn-gold{border:none;background:linear-gradient(180deg,#e6c65c,#b8860b);color:#0a1120}
 .btn-line{border:1.5px solid var(--gold);background:transparent;color:var(--gold2)}
-@media (max-width:640px){.hada table{font-size:.86rem}.hada th,.hada td{padding:7px 5px}.kv{grid-template-columns:1fr}.charts2{grid-template-columns:1fr}.hada{padding:24px 14px 20px}}
+@media (max-width:640px){.hada table{font-size:.86rem}.hada th,.hada td{padding:7px 5px}}
+@media (max-width:480px){.hada table{font-size:.78rem}.hada th,.hada td{padding:5px 2px}.kv{grid-template-columns:1fr}.charts2{grid-template-columns:1fr}.hada{padding:24px 14px 20px}}
 @media print{.topbar,.band,.no-print,.foot-wrap{display:none!important}body{background:#fff}.wrap{max-width:none;padding:0}.hada{box-shadow:none;margin:0}}
 </style>
 <!-- home-birth v1 -->
@@ -526,9 +527,12 @@ document.getElementById('bc-go').addEventListener('click',function(){
       return '<tr'+(cur?' class="cur"':'')+'><td>'+pn(curMd.lord)+' – '+pn(p.lord)+'</td><td class="num">'+fmtDate(p.start)+'</td><td class="num">'+fmtDate(p.end)+'</td></tr>';
     }).join('');
   }
+  var EXALT={Sun:0,Moon:1,Mars:9,Mercury:5,Jupiter:3,Venus:11,Saturn:6};
+  function digMark(k,sg){ if(EXALT[k]===undefined)return ''; if(EXALT[k]===sg)return ' <span style="color:#1e7d32;font-weight:700">'+L('උච්ච','Exalted')+'</span>'; if((EXALT[k]+6)%12===sg)return ' <span style="color:#b03a37;font-weight:700">'+L('නීච','Debilitated')+'</span>'; return ''; }
+  function retroMark(k){ return (isRetro(k)||k==='Rahu'||k==='Ketu')?' <span style="color:#b03a37;font-weight:700">'+L('වක්‍ර','R')+'</span>':''; }
   var posRows=PLS.map(function(p){
     var lon=c.sid[p[0]],s=Math.floor(lon/30),nk=nakOf(lon),house=((s-lagS)%12+12)%12+1;
-    return '<tr><td><b>'+pn(p[0])+'</b>'+(isRetro(p[0])?' <span style="color:#b03a37;font-weight:700">'+L('වක්‍ර','R')+'</span>':'')+'</td><td>'+signName(s)+'</td><td class="num">'+degMin(lon)+'</td><td>'+nakName(nk.i)+'</td><td class="num">'+nk.pada+'</td><td class="num">'+house+'</td></tr>';
+    return '<tr><td><b>'+pn(p[0])+'</b>'+retroMark(p[0])+digMark(p[0],s)+'</td><td>'+signName(s)+'</td><td class="num">'+degMin(lon)+'</td><td>'+nakName(nk.i)+'</td><td class="num">'+nk.pada+'</td><td class="num">'+house+'</td></tr>';
   }).join('');
   var lagNak=nakOf(c.lagna);
   var html='<div class="hada"><div class="orn">✦ ✦ ✦</div><h2>'+L('හදහන','Birth Chart')+'</h2>'
@@ -719,7 +723,7 @@ window.__printChart=function(btn,size){ if(typeof btn==='string'){size=btn;btn=n
 .hf-grid div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted #d8c690;padding:4px 0}
 .hf-grid b{color:#7C5C05;font-weight:600}
 .hf-sum{line-height:1.95;text-align:justify}
-.hf-scroll{overflow-x:auto}
+.hf-scroll{overflow-x:auto;max-width:100%}.hf-sec{max-width:100%;overflow:hidden}
 .hf-table{width:100%;border-collapse:collapse;font-size:.86rem;white-space:nowrap}
 .hf-table th{background:#FFFFFF;color:#7C5C05;padding:6px 7px;border-bottom:2px solid #d8c690;text-align:left}
 .hf-table td{padding:5px 7px;border-bottom:1px solid #eee2c4}
@@ -887,7 +891,10 @@ function build(){
     +'<th>'+L('ග්‍රහයා','Graha')+'</th><th>'+L('ස්ඵුටය','Longitude')+'</th><th>'+L('රාශිය','Sign')+'</th><th>'+L('රාශි අධිපති','Sign lord')+'</th><th>'+L('භාවය','House')+'</th><th>'+L('නැකත','Nakshatra')+'</th><th>'+L('නැකත් අධිපති','Nak. lord')+'</th><th>'+L('උප අධිපති','Sub lord')+'</th><th>'+L('උප-උප අධිපති','Sub-sub')+'</th><th>'+L('බාලාදී අවස්ථාව','Baladi avastha')+'</th></tr></thead><tbody>';
   rows.forEach(function(r){
     var k=r[0],lon=r[1],s=Math.floor(lon/30),nk=nakOf(lon),sl=subLord(lon);
-    var name=k==='Lagna'?L('ලග්නය','Lagna'):pn(k)+(karOf[k]?' <small>'+karOf[k]+'</small>':'');
+    var _EX={Sun:0,Moon:1,Mars:9,Mercury:5,Jupiter:3,Venus:11,Saturn:6};
+    var _dig=(_EX[k]!==undefined&&_EX[k]===s)?' <span style="color:#1e7d32;font-weight:700">'+L('උච්ච','Exalted')+'</span>':(_EX[k]!==undefined&&(_EX[k]+6)%12===s)?' <span style="color:#b03a37;font-weight:700">'+L('නීච','Debilitated')+'</span>':'';
+    var _ret=(k==='Rahu'||k==='Ketu')?' <span style="color:#b03a37;font-weight:700">'+L('වක්‍ර','R')+'</span>':'';
+    var name=k==='Lagna'?L('ලග්නය','Lagna'):pn(k)+_ret+_dig+(karOf[k]?' <small>'+karOf[k]+'</small>':'');
     html+='<tr><td>'+name+'</td><td>'+dms(lon%30)+'</td><td>'+signName(s)+'</td><td>'+pn(LORDS[s])+'</td><td>'+(((s-lagS)%12+12)%12+1)+'</td><td>'+nakName(nk.i)+' '+nk.pada+'</td><td>'+pn(VIM[nk.i%9][0])+'</td><td>'+pn(sl.sub)+'</td><td>'+pn(sl.subsub)+'</td><td>'+balaadi(lon)+'</td></tr>';
   });
   html+='</tbody></table></div></div>';

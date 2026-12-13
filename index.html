@@ -455,7 +455,7 @@ html,body{overflow-x:hidden!important}
 
 <div class="card">
 <h2 id="t-pos">ග්‍රහ පිහිටීම</h2>
-<table id="ptable"><thead><tr><th id="t-p1">ග්‍රහයා</th><th id="t-p2">රාශිය</th><th id="t-p3">අංශක</th><th id="t-p4">භාවය</th></tr></thead><tbody></tbody></table>
+<div style="overflow-x:auto"><table id="ptable"><thead><tr><th id="t-p1">ග්‍රහයා</th><th id="t-p2">රාශිය</th><th id="t-p3">අංශක</th><th id="t-p5">නැකත</th><th id="t-p4">භාවය</th></tr></thead><tbody></tbody></table></div>
 </div>
 
 <div class="card">
@@ -1269,9 +1269,15 @@ function render(L){
     '<div>'+u.lagna+'<br><b>'+signs[lagSign]+'</b></div><div>'+u.rashi+'<br><b>'+signs[moonS]+'</b></div>'+
     '<div>'+u.nak+'<br><b>'+NK()[dt.nakIdx]+'</b> — '+u.pada+' '+nakPada+'</div><div>'+u.bdasha+'<br><b>'+pn[dt.lord]+'</b></div>';
   const tb=document.querySelector('#ptable tbody'); tb.innerHTML='';
+  { const _p5=document.getElementById('t-p5'); if(_p5)_p5.textContent=LANG==='si'?'නැකත':'Nakshatra'; }
+  const _EX={Sun:0,Moon:1,Mars:9,Mercury:5,Jupiter:3,Venus:11,Saturn:6};
   for (const k of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']){
-    const v=c.sid[k]; const tr=document.createElement('tr');
-    tr.innerHTML='<td>'+pn[k]+'</td><td>'+signs[Math.floor(v/30)]+'</td><td>'+(Math.floor((v%30)*10)/10).toFixed(1)+'°</td><td>'+houseOf(v)+'</td>';
+    const v=c.sid[k], sg=Math.floor(v/30); const tr=document.createElement('tr');
+    const _d=v%30, _deg=Math.floor(_d), _min=Math.floor((_d-_deg)*60);
+    const _nk=Math.floor(v/(360/27)), _pada=Math.floor((v%(360/27))/(360/108))+1;
+    const _ret=((L.retro&&L.retro[k])||k==='Rahu'||k==='Ketu')?' <span style="color:#b03a37;font-weight:700">'+(LANG==='si'?'වක්‍ර':'R')+'</span>':'';
+    const _dig=(_EX[k]!==undefined&&_EX[k]===sg)?' <span style="color:#1e7d32;font-weight:700">'+(LANG==='si'?'උච්ච':'Exalted')+'</span>':(_EX[k]!==undefined&&(_EX[k]+6)%12===sg)?' <span style="color:#b03a37;font-weight:700">'+(LANG==='si'?'නීච':'Debilitated')+'</span>':'';
+    tr.innerHTML='<td><b>'+pn[k]+'</b>'+_ret+_dig+'</td><td>'+signs[sg]+'</td><td>'+_deg+'°'+(_min<10?'0':'')+_min+"'"+'</td><td>'+NK()[_nk]+' '+_pada+'</td><td>'+houseOf(v)+'</td>';
     tb.appendChild(tr);
   }
   let rd='';
@@ -1350,7 +1356,9 @@ document.getElementById('btn').addEventListener('click', () => {
   const lagSign=Math.floor(c.lagna/30), moonS=Math.floor(c.sid.Moon/30);
   const dt=dashaTimeline(c.sid.Moon, new Date(Y,M-1,D,hh,mm));
   const nakPada=Math.floor((c.sid.Moon%(360/27))/(360/108))+1;
-  LAST={c,dt,lagSign,moonS,nakPada};
+  const _nd=new Date(Y,M-1,D+1); const _c2=computeChart(_nd.getFullYear(),_nd.getMonth()+1,_nd.getDate(),hh+mm/60,slTZ(dv),place[2],place[3]);
+  const retro={}; for(const k of ['Mars','Mercury','Jupiter','Venus','Saturn']){ retro[k]=(((_c2.sid[k]-c.sid[k])%360+540)%360-180)<0; }
+  LAST={c,dt,lagSign,moonS,nakPada,retro};
   render(LAST);
   document.getElementById('result').classList.remove('hidden');
   document.getElementById('result').scrollIntoView({behavior:'smooth'});
