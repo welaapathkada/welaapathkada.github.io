@@ -565,9 +565,9 @@ function mainChartSVG(items,lagS,degTxt,signTxt,arMap){
   var sel=document.getElementById('bc-place');
   var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න / Choose birth place';sel.appendChild(ph);
   var byD={};
-  HOSPITALS.forEach(function(h,i){(byD[h[2]]=byD[h[2]]||[]).push(i);});
+  HOSPITALS.forEach(function(h,i){if(h[1]==='HOME')return;(byD[h[2]]=byD[h[2]]||[]).push(i);});
   var districts=Object.keys(byD).filter(function(d){return d.indexOf('World')!==0;}).sort();
-  var order=Object.keys(byD).filter(function(d){return d.indexOf('World')===0;}).concat(districts);
+  var order=(LANG==='en'?Object.keys(byD).filter(function(d){return d.indexOf('World')===0;}):[]).concat(districts); /* world cities English-only (Dilshan 2026-12-14); Sinhala = Sri Lanka only */
   order.forEach(function(d){
     var g=document.createElement('optgroup');
     g.label=d.indexOf('World')===0?'🌍 World cities / ලෝක නගර':d+' District';
@@ -752,7 +752,7 @@ if(LANG==='en')txLang(true);
   }
   function tx(si,en){var _en=false;try{_en=localStorage.getItem('wk-lang')==='en';}catch(e){}return '<span class="tx-si"'+(_en?' style="display:none"':'')+'>'+si+'</span><span class="tx-en"'+(_en?' style="display:inline"':'')+'>'+en+'</span>';} /* bughunt 2026-12-14: injected after txLang init, must honour saved language (Rule #53) */
   function enhance(sel){
-    if(!sel||sel.dataset.hb)return; sel.dataset.hb='1';
+    if(!sel||sel.dataset.hb)return; if(typeof LANG!=='undefined'&&LANG==='en')return; /* no home-birth in English mode (Dilshan 2026-12-14) */ sel.dataset.hb='1';
     var hospVal=sel.value, homeIdx=-1;
     var row=document.createElement('div'); row.className='hb-row no-print';
     var bH=document.createElement('button'); bH.type='button'; bH.className='hb-btn on';
@@ -1334,7 +1334,7 @@ document.getElementById('bc-go').addEventListener('click',function(){setTimeout(
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
-<script src="wk-place-search.js?v=5"></script>
+<script src="wk-place-search.js?v=6"></script>
 
 <!-- wk-loading-sun v1 -->
 <style>

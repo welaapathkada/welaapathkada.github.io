@@ -547,7 +547,7 @@ document.getElementById('asp-go').addEventListener('click',function(){
 <script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 var BLOCK_TAGS={P:1,DIV:1,TABLE:1,H1:1,H2:1,H3:1,UL:1,OL:1,LI:1,SECTION:1,ARTICLE:1};
-function txLang(en){document.querySelectorAll('option[data-si]').forEach(function(o){o.textContent=en?o.dataset.en:o.dataset.si;});document.querySelectorAll('.tx-si').forEach(function(e){e.style.display=en?'none':(BLOCK_TAGS[e.tagName]?'block':'inline')});document.querySelectorAll('.tx-en').forEach(function(e){e.style.display=en?(BLOCK_TAGS[e.tagName]?'block':'inline'):'none'});document.getElementById('lb-si').classList.toggle('on',!en);document.getElementById('lb-en').classList.toggle('on',en);}
+function txLang(en){window.__wkEn=en;if(typeof wkRefillPlaces==='function')wkRefillPlaces();document.querySelectorAll('.hb-row').forEach(function(r){r.style.display=en?'none':'';});if(en){document.querySelectorAll('.hb-panel').forEach(function(p){p.style.display='none';});['d60-place','calc-place','stars-place','rect-place','houses-place'].forEach(function(id){var sel=document.getElementById(id);if(!sel)return;sel.style.display='';var o=sel.options[sel.selectedIndex];if(o&&HOSPITALS[+o.value]&&HOSPITALS[+o.value][1]==='HOME')sel.value='';});} /* no home-birth in English mode (Dilshan 2026-12-14) */document.querySelectorAll('option[data-si]').forEach(function(o){o.textContent=en?o.dataset.en:o.dataset.si;});document.querySelectorAll('.tx-si').forEach(function(e){e.style.display=en?'none':(BLOCK_TAGS[e.tagName]?'block':'inline')});document.querySelectorAll('.tx-en').forEach(function(e){e.style.display=en?(BLOCK_TAGS[e.tagName]?'block':'inline'):'none'});document.getElementById('lb-si').classList.toggle('on',!en);document.getElementById('lb-en').classList.toggle('on',en);}
 document.getElementById('lb-en').addEventListener('click',function(){txLang(true)});
 document.getElementById('lb-si').addEventListener('click',function(){txLang(false)});
 if(LANG==='en')txLang(true); /* night-audit p4: arriving in English must render English */
@@ -599,7 +599,8 @@ var lay=wkCell(sl.s,pls.length,13.5,LANG==='en'?1.1:1.7,0);
 g+='<text x="'+lay.num[0]+'" y="'+lay.num[1]+'" text-anchor="middle" font-size="10" fill="'+(ds===lagS?'#b03a37':'#9a9a9a')+'"'+(ds===lagS?' font-weight="700"':'')+'>'+(ds+1)+'</text>';
 pls.forEach(function(k,i){var pt=lay.pts[i];g+='<text x="'+pt[0]+'" y="'+pt[1]+'" text-anchor="middle" font-size="'+lay.f+'" font-weight="600" fill="#1d2536">'+(LANG==='en'?k.slice(0,2):D60_SHORT[k])+'</text>';});});
 g+='<text x="150" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2536">'+(lagS+1)+'</text>';g+='<text x="150" y="168" text-anchor="middle" font-size="11.5" fill="#666666">'+(LANG==='en'?SIGN_EN[lagS]+' Lagna':SIGN_SI[lagS]+' ලග්නය')+'</text></svg>';return g;}
-function wkFillPlaceGrouped(sel){var byD={};HOSPITALS.forEach(function(h,i){(byD[h[2]]=byD[h[2]]||[]).push(i);});var order=Object.keys(byD).filter(function(d){return d.indexOf('World')===0;}).concat(Object.keys(byD).filter(function(d){return d.indexOf('World')!==0;}).sort());order.forEach(function(d){var g=document.createElement('optgroup');g.label=d.indexOf('World')===0?'🌍 World cities / ලෝක නගර':d+' District';byD[d].forEach(function(i){var h=HOSPITALS[i],o=document.createElement('option');o.value=i;o.textContent=h[1]==='WORLD'?h[0]:h[0]+' — '+h[2];g.appendChild(o);});sel.appendChild(g);});} /* bughunt 2026-12-14: world cities first, not buried after 1211 SL hospitals */
+function wkFillPlaceGrouped(sel){var byD={};HOSPITALS.forEach(function(h,i){if(h[1]==='HOME')return;(byD[h[2]]=byD[h[2]]||[]).push(i);});var _en=(typeof window.__wkEn!=='undefined')?window.__wkEn:(LANG==='en');var order=(_en?Object.keys(byD).filter(function(d){return d.indexOf('World')===0;}):[]).concat(Object.keys(byD).filter(function(d){return d.indexOf('World')!==0;}).sort()); /* world cities English-only (Dilshan 2026-12-14) */order.forEach(function(d){var g=document.createElement('optgroup');g.label=d.indexOf('World')===0?'🌍 World cities / ලෝක නගර':d+' District';byD[d].forEach(function(i){var h=HOSPITALS[i],o=document.createElement('option');o.value=i;o.textContent=h[1]==='WORLD'?h[0]:h[0]+' — '+h[2];g.appendChild(o);});sel.appendChild(g);});} /* bughunt 2026-12-14: world cities first, not buried after 1211 SL hospitals */
+function wkRefillPlaces(){['d60','calc','stars','rect','houses'].forEach(function(p){var sel=document.getElementById(p+'-place');if(!sel||!sel.options.length)return;if(p!=='d60'&&!sel.dataset.filled)return;var keep=sel.value,homeOpt=null;Array.prototype.slice.call(sel.options).forEach(function(o){if(HOSPITALS[+o.value]&&HOSPITALS[+o.value][1]==='HOME')homeOpt=o;});sel.innerHTML='';var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න / Choose birth place';sel.appendChild(ph);wkFillPlaceGrouped(sel);if(homeOpt&&!window.__wkEn)sel.appendChild(homeOpt);sel.value=keep;});} /* language toggle: world group appears (EN) / disappears (SI), selection kept if still present */
 (function(){var sel=document.getElementById('d60-place');var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න / Choose birth place';sel.appendChild(ph);wkFillPlaceGrouped(sel);sel.value='';})();
 document.getElementById('d60-go').addEventListener('click',function(){
   var dv=document.getElementById('d60-date').value, tv=document.getElementById('d60-time').value, out=document.getElementById('d60-out');
@@ -629,11 +630,11 @@ function fillPlace(p){var sel=document.getElementById(p+'-place');if(!sel||sel.d
   sel.dataset.filled='1';
   var keep=sel.value, homeOpt=null;
   /* preserve a home-birth option appended before the list was filled */
-  Array.prototype.slice.call(sel.options).forEach(function(o){ if(+o.value>=HOSPITALS.length) homeOpt=o; });
+  Array.prototype.slice.call(sel.options).forEach(function(o){ if(HOSPITALS[+o.value]&&HOSPITALS[+o.value][1]==='HOME') homeOpt=o; });
   sel.innerHTML='';
   var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න / Choose birth place';sel.appendChild(ph);
   wkFillPlaceGrouped(sel);
-  if(homeOpt)sel.appendChild(homeOpt);
+  if(homeOpt&&!window.__wkEn)sel.appendChild(homeOpt); /* no home-birth in English mode */
   sel.value=keep||'';}
 /* Heavy-page fix: do not build ~1,211 options x4 on load. Placeholder only;
    the full list fills on first focus/tap of that tool's place field. */
@@ -954,14 +955,14 @@ document.querySelectorAll('.tool').forEach(function(sec){ sec.appendChild(window
   }
   function tx(si,en){var _en=false;try{_en=localStorage.getItem('wk-lang')==='en';}catch(e){}return '<span class="tx-si"'+(_en?' style="display:none"':'')+'>'+si+'</span><span class="tx-en"'+(_en?' style="display:inline"':'')+'>'+en+'</span>';} /* bughunt 2026-12-14: injected after txLang init, must honour saved language (Rule #53) */
   function enhance(sel){
-    if(!sel||sel.dataset.hb)return; sel.dataset.hb='1';
+    if(!sel||sel.dataset.hb)return; sel.dataset.hb='1'; var _hbEn=(typeof window.__wkEn!=='undefined')?window.__wkEn:(typeof LANG!=='undefined'&&LANG==='en');
     var hospVal=sel.value, homeIdx=-1;
     var row=document.createElement('div'); row.className='hb-row no-print';
     var bH=document.createElement('button'); bH.type='button'; bH.className='hb-btn on';
     bH.innerHTML=tx('🏥 රෝහලේ උපත','🏥 Born in a hospital');
     var bHome=document.createElement('button'); bHome.type='button'; bHome.className='hb-btn';
     bHome.innerHTML=tx('🏠 නිවසේ උපත','🏠 Born at home');
-    row.appendChild(bH); row.appendChild(bHome);
+    row.appendChild(bH); row.appendChild(bHome); if(_hbEn)row.style.display='none'; /* no home-birth in English mode */
     var panel=document.createElement('div'); panel.className='hb-panel no-print'; panel.style.display='none';
     panel.innerHTML=
       '<label>'+tx('දිස්ත්‍රික්කය','District')+'</label><select class="hb-dist"></select>'+
@@ -1091,7 +1092,7 @@ document.querySelectorAll('.tool').forEach(function(sec){ sec.appendChild(window
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
-<script src="wk-place-search.js?v=5"></script>
+<script src="wk-place-search.js?v=6"></script>
 <style id="wk-tool-deeplink-v1">.tool{scroll-margin-top:112px}.tool.wk-target{outline:3px solid #6b4fb8;outline-offset:4px}</style>
 <script id="wk-tool-deeplink-js">(function(){function go(){var id=(location.hash||'').slice(1);if(!id)return;var el=document.getElementById(id);if(!el||!el.classList.contains('tool'))return;el.classList.add('wk-target');var stop=false;['touchstart','wheel','keydown'].forEach(function(ev){window.addEventListener(ev,function(){stop=true;},{once:true,passive:true});});[80,450,1100].forEach(function(t){setTimeout(function(){if(!stop)el.scrollIntoView({block:'start'});},t);});setTimeout(function(){el.classList.remove('wk-target');},3200);}window.addEventListener('load',go);window.addEventListener('hashchange',go);if(document.readyState!=='loading')go();})();</script>
 </body>

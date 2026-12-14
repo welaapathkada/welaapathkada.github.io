@@ -1024,7 +1024,7 @@ const YOGA_TXT = {
 };
 const SIGN_LORD = ['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
 const sel = document.getElementById('f-place');
-function fillPlaces(){ if(window.WK_WORLD&&!PLACES._wk){PLACES._wk=1;WK_WORLD.forEach(c=>PLACES.push(['🌍 '+c[0]+' — '+c[1],'🌍 '+c[0]+' — '+c[1],c[2],c[3],c[4]]));} sel.innerHTML=''; PLACES.forEach((p,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent = LANG==='si'?p[0]:p[1]; sel.appendChild(o); }); }
+function fillPlaces(){ if(window.WK_WORLD&&!PLACES._wk){PLACES._wk=1;WK_WORLD.forEach(c=>PLACES.push(['🌍 '+c[0]+' — '+c[1],'🌍 '+c[0]+' — '+c[1],c[2],c[3],c[4]]));} sel.innerHTML=''; /* Dilshan 2026-12-14: world cities ONLY in English mode; Sinhala = Sri Lanka only, as before */ const idx=PLACES.map((p,i)=>i).filter(i=>LANG==='en'||PLACES[i][0].indexOf('🌍')!==0); if(LANG==='en')idx.sort((a,b)=>((PLACES[a][0].indexOf('🌍')===0?0:1)-(PLACES[b][0].indexOf('🌍')===0?0:1))||a-b); idx.forEach(i=>{ const p=PLACES[i],o=document.createElement('option'); o.value=i; o.textContent = LANG==='si'?p[0]:p[1]; sel.appendChild(o); }); }
 function fmt(dt){ const M = LANG==='si'?MONTHS_SI:MONTHS_EN; return dt.getFullYear()+' '+M[dt.getMonth()]+' '+dt.getDate(); }
 function fmtM(dt){ const M = LANG==='si'?MONTHS_SI:MONTHS_EN; return dt.getFullYear()+' '+M[dt.getMonth()]; }
 function slTZ(ds){ if (ds>='1942-01-05'&&ds<'1942-09-01') return 6.0; if (ds>='1942-09-01'&&ds<'1945-10-16') return 6.5; if (ds>='1996-05-25'&&ds<'1996-10-26') return 6.5; if (ds>='1996-10-26'&&ds<'2006-04-15') return 6.0; return 5.5; }
@@ -1405,7 +1405,7 @@ function wkFormError(msg, el){
   if(el){ el.style.outline='2.5px solid #c0392b'; if(e)e.scrollIntoView({behavior:'smooth',block:'center'}); try{el.focus({preventScroll:true});}catch(_){} }
 }
 function wkFormClear(){ var e=document.getElementById('form-error'); if(e)e.style.display='none';
-  ['f-date','f-hosp','f-dist','f-ds','f-gn'].forEach(function(id){var x=document.getElementById(id);if(x)x.style.outline='';});
+  ['f-date','f-hosp','f-dist','f-ds','f-gn'].forEach(function(id){var x=document.getElementById(id);if(x)x.style.outline='';}); var _ps=document.querySelector('#hosp-panel .wk-ps input'); if(_ps)_ps.style.outline='';
   document.querySelectorAll('.et-wrap select').forEach(function(x){x.style.outline='';}); }
 document.getElementById('btn').addEventListener('click', () => {
   /* sync hour/min selects -> hidden time (browser form-restore after Back
@@ -1420,7 +1420,7 @@ document.getElementById('btn').addEventListener('click', () => {
   const bd=new Date(Y,M-1,D);
   if(!(Y>=1900)||bd>new Date()||bd.getFullYear()!==Y||bd.getMonth()!==M-1||bd.getDate()!==D){ wkFormError(LANG==='si'?'උපන් දිනය නිවැරදි දැයි පරීක්ෂා කරන්න. අනාගත දිනයක් දිය නොහැක.':'Please check that the birth date is correct. A future date cannot be used.', document.getElementById('f-date')); return; }
   const place=currentPlace();
-  if(!place){ wkFormError(LANG==='si'?'උපන් ස්ථානය තෝරන්න.':'Please choose the place of birth.', document.getElementById(CAT==='home'?'f-dist':'f-hosp')); return; }
+  if(!place){ wkFormError(LANG==='si'?'උපන් ස්ථානය තෝරන්න.':'Please choose the place of birth.', CAT==='home'?document.getElementById('f-dist'):(document.querySelector('#hosp-panel .wk-ps input')||document.getElementById('f-hosp'))); return; }
   try{ sessionStorage.setItem('wk-last-chart', JSON.stringify({d:dv,t:tv,name:document.getElementById('f-name').value,hosp:document.getElementById('f-hosp').value,cat:CAT,dist:document.getElementById('f-dist').value,ds:document.getElementById('f-ds').value,gn:document.getElementById('f-gn').value})); }catch(_){}
   document.getElementById('result').classList.add('hidden');
   try{
@@ -1608,8 +1608,8 @@ let CAT = 'hosp';
 function fillHospitals(){
   const selH = document.getElementById('f-hosp');
   const byD = {};
-  HOSPITALS.forEach((h, i) => { (byD[h[2]] = byD[h[2]] || []).push(i); });
-  selH.innerHTML = '<option value="">උපන් ස්ථානය තෝරන්න / Choose birth place</option>' + Object.keys(byD).filter(d=>d.indexOf('World')===0).concat(Object.keys(byD).filter(d=>d.indexOf('World')!==0).sort()).map(d => '<optgroup label="' + (d.indexOf('World')===0 ? '🌍 World cities / ලෝක නගර' : d + ' District') + '">' + byD[d].map(i => '<option value="' + i + '">' + HOSPITALS[i][0] + '</option>').join('') + '</optgroup>').join('');
+  HOSPITALS.forEach((h, i) => { if(h[1]==='HOME')return; (byD[h[2]] = byD[h[2]] || []).push(i); });
+  selH.innerHTML = '<option value="">උපන් ස්ථානය තෝරන්න / Choose birth place</option>' + (LANG==='en'?Object.keys(byD).filter(d=>d.indexOf('World')===0):[]).concat(Object.keys(byD).filter(d=>d.indexOf('World')!==0).sort()) /* world cities English-only (Dilshan 2026-12-14) */.map(d => '<optgroup label="' + (d.indexOf('World')===0 ? '🌍 World cities / ලෝක නගර' : d + ' District') + '">' + byD[d].map(i => '<option value="' + i + '">' + HOSPITALS[i][0] + '</option>').join('') + '</optgroup>').join('');
   selH.value = '';
 }
 function currentPlace(){
@@ -1671,6 +1671,10 @@ function setCat(c){
 }
 const PLBL = { si: ['🏥 රෝහලේ උපත', '🏠 නිවසේ උපත', 'දිස්ත්‍රික්කය', 'ප්‍රාදේශීය ලේකම් කොට්ඨාසය', 'ගම (ග්‍රාම නිලධාරී වසම)'], en: ['🏥 Born in a hospital', '🏠 Born at home', 'District', 'Divisional Secretariat', 'Village (GN Division)'] };
 function plLang(){
+  /* Dilshan 2026-12-14: English mode has NO home-birth option at all */
+  const _row=document.querySelector('.catrow');
+  if(LANG==='en'){ if(CAT==='home')setCat('hosp'); if(_row)_row.style.display='none'; document.getElementById('home-panel').style.display='none'; }
+  else if(_row)_row.style.display='';
   const t = PLBL[LANG] || PLBL.si;
   document.getElementById('cat-hosp').textContent = t[0];
   document.getElementById('cat-home').textContent = t[1];
@@ -1684,6 +1688,8 @@ document.getElementById('f-dist').addEventListener('change', fillDS);
 document.getElementById('f-ds').addEventListener('change', fillGN);
 document.getElementById('lb-si').addEventListener('click', () => setTimeout(plLang, 30));
 document.getElementById('lb-en').addEventListener('click', () => setTimeout(plLang, 30));
+document.getElementById('lb-si').addEventListener('click', () => { const v=document.getElementById('f-hosp').value; fillHospitals(); document.getElementById('f-hosp').value=v; });
+document.getElementById('lb-en').addEventListener('click', () => { const v=document.getElementById('f-hosp').value; fillHospitals(); document.getElementById('f-hosp').value=v; });
 fillHospitals();
 plLang();
 </script>
@@ -1808,7 +1814,7 @@ render();restart();
 ['lb-si','lb-en'].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener('click',function(){setTimeout(render,60);});});
 })();
 </script>
-<script src="wk-place-search.js?v=5"></script>
+<script src="wk-place-search.js?v=6"></script>
 <script src="wk-reviews.js?v=5"></script>
 
 <!-- wk-bugreport14: back-restore + menu anchor close -->

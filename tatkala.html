@@ -522,8 +522,8 @@ function fillPlaces(){
   go.value = 'geo'; go.textContent = '📍 ' + (TK_LANG==='si' ? 'මගේ වර්තමාන ස්ථානය' : 'My current location');
   sel.appendChild(go);
   /* bughunt 2026-12-14: world cities grouped first (world users), then SL districts */
-  var byD={}; HOSPITALS.forEach(function(h,i){(byD[h[2]]=byD[h[2]]||[]).push(i);});
-  var order=Object.keys(byD).filter(function(d){return d.indexOf('World')===0;}).concat(Object.keys(byD).filter(function(d){return d.indexOf('World')!==0;}).sort());
+  var byD={}; HOSPITALS.forEach(function(h,i){if(h[1]==='HOME')return;(byD[h[2]]=byD[h[2]]||[]).push(i);});
+  var order=(TK_LANG==='en'?Object.keys(byD).filter(function(d){return d.indexOf('World')===0;}):[]).concat(Object.keys(byD).filter(function(d){return d.indexOf('World')!==0;}).sort()); /* world cities English-only (Dilshan 2026-12-14) */
   order.forEach(function(d){
     var g=document.createElement('optgroup');
     g.label=d.indexOf('World')===0?'🌍 World cities / ලෝක නගර':d+' District';
@@ -832,8 +832,9 @@ tkEl('tk-place').addEventListener('change', function(){
   sel.dispatchEvent(new Event('change'));
 })();
 function tkSubjectLang(){ document.querySelectorAll('#tk-subject option').forEach(function(o){ o.textContent = TK_LANG==='en' ? o.dataset.en : o.dataset.si; }); }
-document.getElementById('lb-en').addEventListener('click', function(){ TK_LANG='en'; tkSubjectLang(); renderTatkala(); });
-document.getElementById('lb-si').addEventListener('click', function(){ TK_LANG='si'; tkSubjectLang(); renderTatkala(); });
+function tkRefillPlaces(){ var sel=tkEl('tk-place'),v=sel.value; fillPlaces(); sel.value=v; if(sel.value!==v)sel.value='geo'; TK_LAST_PLACE=sel.value; }
+document.getElementById('lb-en').addEventListener('click', function(){ TK_LANG='en'; tkRefillPlaces(); tkSubjectLang(); renderTatkala(); });
+document.getElementById('lb-si').addEventListener('click', function(){ TK_LANG='si'; tkRefillPlaces(); tkSubjectLang(); renderTatkala(); });
 fillPlaces();
 tkSubjectLang();
 TK_LAST_PLACE = tkEl('tk-place').value;
@@ -928,5 +929,6 @@ document.getElementById('lb-si').addEventListener('click',function(){txLang(fals
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
+<script src="wk-place-search.js?v=6"></script>
 </body>
 </html>

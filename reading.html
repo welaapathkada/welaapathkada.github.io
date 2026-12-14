@@ -752,7 +752,7 @@ const YOGA_TXT = {
 };
 const SIGN_LORD = ['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
 const sel = document.getElementById('f-place');
-function fillPlaces(){ if(window.WK_WORLD&&!PLACES._wk){PLACES._wk=1;WK_WORLD.forEach(c=>PLACES.push(['🌍 '+c[0]+' — '+c[1],'🌍 '+c[0]+' — '+c[1],c[2],c[3],c[4]]));} sel.innerHTML=''; PLACES.forEach((p,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent = LANG==='si'?p[0]:p[1]; sel.appendChild(o); }); }
+function fillPlaces(){ if(window.WK_WORLD&&!PLACES._wk){PLACES._wk=1;WK_WORLD.forEach(c=>PLACES.push(['🌍 '+c[0]+' — '+c[1],'🌍 '+c[0]+' — '+c[1],c[2],c[3],c[4]]));} sel.innerHTML=''; /* Dilshan 2026-12-14: world cities ONLY in English mode; Sinhala = Sri Lanka only, as before */ const idx=PLACES.map((p,i)=>i).filter(i=>LANG==='en'||PLACES[i][0].indexOf('🌍')!==0); if(LANG==='en')idx.sort((a,b)=>((PLACES[a][0].indexOf('🌍')===0?0:1)-(PLACES[b][0].indexOf('🌍')===0?0:1))||a-b); idx.forEach(i=>{ const p=PLACES[i],o=document.createElement('option'); o.value=i; o.textContent = LANG==='si'?p[0]:p[1]; sel.appendChild(o); }); }
 function fmt(dt){ const M = LANG==='si'?MONTHS_SI:MONTHS_EN; return dt.getFullYear()+' '+M[dt.getMonth()]+' '+dt.getDate(); }
 function fmtM(dt){ const M = LANG==='si'?MONTHS_SI:MONTHS_EN; return dt.getFullYear()+' '+M[dt.getMonth()]; }
 function slTZ(ds){ if (ds>='1942-01-05'&&ds<'1942-09-01') return 6.0; if (ds>='1942-09-01'&&ds<'1945-10-16') return 6.5; if (ds>='1996-05-25'&&ds<'1996-10-26') return 6.5; if (ds>='1996-10-26'&&ds<'2006-04-15') return 6.0; return 5.5; }
@@ -1472,7 +1472,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
 <script>
 (function(){
   const q = new URLSearchParams(location.search);
-  if (q.get('lang') === 'en') LANG = 'en';
+  if (q.get('lang') === 'en'){ LANG = 'en'; const _pv=document.getElementById('f-place').value; fillPlaces(); document.getElementById('f-place').value=_pv||'8'; } /* world cities appear in English mode */
   let dv = q.get('d') || '', tv = q.get('t') || '', pi = q.get('p') || '8'; const nm = (q.get('n') || '').slice(0,80);
   var _bd = /^\d{4}-\d{2}-\d{2}$/.test(dv) ? new Date(+dv.slice(0,4),+dv.slice(5,7)-1,+dv.slice(8,10)) : null;
   var _paramsOk = !!(_bd && !isNaN(_bd) && +dv.slice(0,4)>=1900 && _bd<=new Date() && _bd.getFullYear()===+dv.slice(0,4) && _bd.getMonth()===+dv.slice(5,7)-1 && _bd.getDate()===+dv.slice(8,10) && /^([01]\d|2[0-3]):[0-5]\d$/.test(tv));
@@ -2982,6 +2982,6 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
 </script>
-<script src="wk-place-search.js?v=5"></script>
+<script src="wk-place-search.js?v=6"></script>
 <script src="wk-reviews.js?v=5"></script>
 </body></html>
