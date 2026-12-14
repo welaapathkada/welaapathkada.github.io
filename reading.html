@@ -324,7 +324,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <h1 class="shero-h"><span class="tx-si">ඔබේ ජීවිත කතාව</span><span class="tx-en">Your Life Story</span></h1>
 <p class="small" style="margin:2px 0 0"><span class="tx-si">ඉපදුන දා සිට — අතීතය, වර්තමානය, අනාගතය</span><span class="tx-en">From the day you were born — past, present, future</span></p>
 </div>
-<a class="backlink" href="index.html" title="Welapathkada — free horoscope Sri Lanka">← ආපසු / Back</a>
+<a class="backlink" href="index.html" title="Welapathkada — free horoscope Sri Lanka">← <span class="tx-si">ආපසු</span><span class="tx-en">Back</span></a>
 <div id="loader" class="card"><div class="wk-loadwrap" role="img" aria-label="Welapathkada loading"><img src="loading-sun.jpg" alt="" decoding="async" width="828" height="552" loading="lazy"><div class="wk-loadtrack"><div id="pfill" class="wk-loadfill"></div></div><div id="ppct" class="wk-loadpct">0%</div></div>
 <h2 style="margin:4px 0 14px"><span class="tx-si">ඔබේ කියවීම සකස් වෙමින් පවතී...</span><span class="tx-en">Your reading is being written...</span></h2>
 <div class="lstep"><span class="tx-si">උපන් සටහන ගණනය කරමින් පවතී...</span><span class="tx-en">Working out your birth chart...</span></div>
@@ -2797,8 +2797,9 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
   function mkBtn(target,land){
     var b=document.createElement('button'); b.type='button'; b.className='print-btn no-print';
     b.innerHTML='⬇ <span class="tx-si">PDF ලෙස බාගන්න</span><span class="tx-en">Download PDF</span>';
+    try{var _en=(new URLSearchParams(location.search).get('lang')==='en')||localStorage.getItem('wk-lang')==='en';b.querySelector('.tx-si').style.display=_en?'none':'inline';b.querySelector('.tx-en').style.display=_en?'inline':'none';}catch(e){}
     b.addEventListener('click',function(){
-      var orig=b.innerHTML; b.disabled=true; b.innerHTML='PDF එක සකස් වෙමින් පවතී…';
+      var orig=b.innerHTML; b.disabled=true; b.innerHTML=((new URLSearchParams(location.search).get('lang')==='en')||localStorage.getItem('wk-lang')==='en')?'Preparing your PDF…':'PDF එක සකස් වෙමින් පවතී…';
       var tid=(target.id||''), tool=target.closest?target.closest('.tool'):null;
       var name= tid==='story' ? 'welapathkada-reading.pdf' : tid==='tk-result' ? 'welapathkada-tatkala.pdf' : tool&&tool.id ? 'welapathkada-'+tool.id+'.pdf' : 'welapathkada.pdf';
       var titleEl=tool?(tool.querySelector('h2 .tx-si')||tool.querySelector('h2')):null;
@@ -2982,5 +2983,5 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
 })();
 </script>
 <script src="wk-place-search.js?v=5"></script>
-<script src="wk-reviews.js?v=4"></script>
+<script src="wk-reviews.js?v=5"></script>
 </body></html>

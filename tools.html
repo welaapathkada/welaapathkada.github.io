@@ -599,7 +599,8 @@ var lay=wkCell(sl.s,pls.length,13.5,LANG==='en'?1.1:1.7,0);
 g+='<text x="'+lay.num[0]+'" y="'+lay.num[1]+'" text-anchor="middle" font-size="10" fill="'+(ds===lagS?'#b03a37':'#9a9a9a')+'"'+(ds===lagS?' font-weight="700"':'')+'>'+(ds+1)+'</text>';
 pls.forEach(function(k,i){var pt=lay.pts[i];g+='<text x="'+pt[0]+'" y="'+pt[1]+'" text-anchor="middle" font-size="'+lay.f+'" font-weight="600" fill="#1d2536">'+(LANG==='en'?k.slice(0,2):D60_SHORT[k])+'</text>';});});
 g+='<text x="150" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2536">'+(lagS+1)+'</text>';g+='<text x="150" y="168" text-anchor="middle" font-size="11.5" fill="#666666">'+(LANG==='en'?SIGN_EN[lagS]+' Lagna':SIGN_SI[lagS]+' ලග්නය')+'</text></svg>';return g;}
-(function(){var sel=document.getElementById('d60-place');var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න / Choose birth place';sel.appendChild(ph);HOSPITALS.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent=h[1]==='WORLD'?h[0]:h[0]+' — '+h[2];sel.appendChild(o);});sel.value='';})();
+function wkFillPlaceGrouped(sel){var byD={};HOSPITALS.forEach(function(h,i){(byD[h[2]]=byD[h[2]]||[]).push(i);});var order=Object.keys(byD).filter(function(d){return d.indexOf('World')===0;}).concat(Object.keys(byD).filter(function(d){return d.indexOf('World')!==0;}).sort());order.forEach(function(d){var g=document.createElement('optgroup');g.label=d.indexOf('World')===0?'🌍 World cities / ලෝක නගර':d+' District';byD[d].forEach(function(i){var h=HOSPITALS[i],o=document.createElement('option');o.value=i;o.textContent=h[1]==='WORLD'?h[0]:h[0]+' — '+h[2];g.appendChild(o);});sel.appendChild(g);});} /* bughunt 2026-12-14: world cities first, not buried after 1211 SL hospitals */
+(function(){var sel=document.getElementById('d60-place');var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න / Choose birth place';sel.appendChild(ph);wkFillPlaceGrouped(sel);sel.value='';})();
 document.getElementById('d60-go').addEventListener('click',function(){
   var dv=document.getElementById('d60-date').value, tv=document.getElementById('d60-time').value, out=document.getElementById('d60-out');
   if(!dv||!tv){out.innerHTML='<p class="tnote">'+L('දිනය සහ වේලාව ඇතුළත් කරන්න.','Enter date and time.')+'</p>';return;}
@@ -631,7 +632,7 @@ function fillPlace(p){var sel=document.getElementById(p+'-place');if(!sel||sel.d
   Array.prototype.slice.call(sel.options).forEach(function(o){ if(+o.value>=HOSPITALS.length) homeOpt=o; });
   sel.innerHTML='';
   var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න / Choose birth place';sel.appendChild(ph);
-  HOSPITALS.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent=h[1]==='WORLD'?h[0]:h[0]+' — '+h[2];sel.appendChild(o);});
+  wkFillPlaceGrouped(sel);
   if(homeOpt)sel.appendChild(homeOpt);
   sel.value=keep||'';}
 /* Heavy-page fix: do not build ~1,211 options x4 on load. Placeholder only;
@@ -912,8 +913,9 @@ document.getElementById('houses-go').addEventListener('click',function(){
   function mkBtn(target,land){
     var b=document.createElement('button'); b.type='button'; b.className='print-btn no-print';
     b.innerHTML='⬇ <span class="tx-si">PDF ලෙස බාගන්න</span><span class="tx-en">Download PDF</span>';
+    try{var _en=(new URLSearchParams(location.search).get('lang')==='en')||localStorage.getItem('wk-lang')==='en';b.querySelector('.tx-si').style.display=_en?'none':'inline';b.querySelector('.tx-en').style.display=_en?'inline':'none';}catch(e){}
     b.addEventListener('click',function(){
-      var orig=b.innerHTML; b.disabled=true; b.innerHTML='PDF එක සකස් වෙමින් පවතී…';
+      var orig=b.innerHTML; b.disabled=true; b.innerHTML=((new URLSearchParams(location.search).get('lang')==='en')||localStorage.getItem('wk-lang')==='en')?'Preparing your PDF…':'PDF එක සකස් වෙමින් පවතී…';
       var tid=(target.id||''), tool=target.closest?target.closest('.tool'):null;
       var name= tid==='story' ? 'welapathkada-reading.pdf' : tid==='tk-result' ? 'welapathkada-tatkala.pdf' : tool&&tool.id ? 'welapathkada-'+tool.id+'.pdf' : 'welapathkada.pdf';
       var _en=false; try{_en=localStorage.getItem('wk-lang')==='en';}catch(e){} var titleEl=tool?(tool.querySelector(_en?'h2 .tx-en':'h2 .tx-si')||tool.querySelector('h2')):null;
@@ -950,7 +952,7 @@ document.querySelectorAll('.tool').forEach(function(sec){ sec.appendChild(window
     s.onerror=function(){loading=false;waiters.splice(0).forEach(function(f){f(true);});};
     document.head.appendChild(s);
   }
-  function tx(si,en){return '<span class="tx-si">'+si+'</span><span class="tx-en">'+en+'</span>';}
+  function tx(si,en){var _en=false;try{_en=localStorage.getItem('wk-lang')==='en';}catch(e){}return '<span class="tx-si"'+(_en?' style="display:none"':'')+'>'+si+'</span><span class="tx-en"'+(_en?' style="display:inline"':'')+'>'+en+'</span>';} /* bughunt 2026-12-14: injected after txLang init, must honour saved language (Rule #53) */
   function enhance(sel){
     if(!sel||sel.dataset.hb)return; sel.dataset.hb='1';
     var hospVal=sel.value, homeIdx=-1;

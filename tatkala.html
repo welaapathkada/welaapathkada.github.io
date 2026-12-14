@@ -298,7 +298,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <footer>Welapathkada — calculated by the traditional Lahiri method.</footer></div>
 </div>
 
-<script src="hospitals.js?v=2"></script>
+<script src="hospitals.js?v=2"></script><script src="wk-world-cities.js?v=1"></script>
 <script>
 // Welapathkada calculation engine v1 — Schlyter planetary algorithms + Lahiri ayanamsa
 // Verified against Swiss Ephemeris on Dilshan's chart (see RULES.md).
@@ -442,7 +442,7 @@ if (typeof module !== 'undefined') module.exports = { computeChart, dashaTimelin
 </script>
 <script>
 // ---- Tatkala (moment chart) app ----
-var TK_LANG = 'si';
+var TK_LANG = 'si'; try{ if(localStorage.getItem('wk-lang')==='en') TK_LANG='en'; }catch(e){} /* bughunt 2026-12-14: arriving in English must render English (Rule #53) */
 var TK_LAST = null;
 var SIGN_LORD_TK = ['Mars','Venus','Mercury','Moon','Sun','Mercury','Venus','Mars','Jupiter','Saturn','Saturn','Jupiter'];
 var EXALT = {Sun:0, Moon:1, Mars:9, Mercury:5, Jupiter:3, Venus:11, Saturn:6};
@@ -521,12 +521,18 @@ function fillPlaces(){
   var go = document.createElement('option');
   go.value = 'geo'; go.textContent = '📍 ' + (TK_LANG==='si' ? 'මගේ වර්තමාන ස්ථානය' : 'My current location');
   sel.appendChild(go);
-  var defIdx = 0;
-  HOSPITALS.forEach(function(h, i){
-    var o = document.createElement('option');
-    o.value = 'h'+i; o.textContent = h[0]+' — '+h[2];
-    sel.appendChild(o);
-    if (h[0].indexOf('Colombo')>=0 && defIdx===0) defIdx = i;
+  /* bughunt 2026-12-14: world cities grouped first (world users), then SL districts */
+  var byD={}; HOSPITALS.forEach(function(h,i){(byD[h[2]]=byD[h[2]]||[]).push(i);});
+  var order=Object.keys(byD).filter(function(d){return d.indexOf('World')===0;}).concat(Object.keys(byD).filter(function(d){return d.indexOf('World')!==0;}).sort());
+  order.forEach(function(d){
+    var g=document.createElement('optgroup');
+    g.label=d.indexOf('World')===0?'🌍 World cities / ලෝක නගර':d+' District';
+    byD[d].forEach(function(i){
+      var h=HOSPITALS[i],o=document.createElement('option');
+      o.value='h'+i; o.textContent=h[1]==='WORLD'?h[0]:h[0]+' — '+h[2];
+      g.appendChild(o);
+    });
+    sel.appendChild(g);
   });
   sel.value = 'geo';
 }
@@ -543,6 +549,7 @@ function currentPlace(){
   }
   var h = HOSPITALS[parseInt(v.slice(1),10)];
   if (!h) return null;
+  if(h[1]==='WORLD'){ var _now=new Date(),_ds=_now.getFullYear()+'-'+('0'+(_now.getMonth()+1)).slice(-2)+'-'+('0'+_now.getDate()).slice(-2); return {label:h[0], lat:h[3], lon:h[4], tz:(typeof wkPlaceOffset==='function'?wkPlaceOffset(h,_ds,_now.getHours()):5.5), tzName:h[5], sl:false}; }
   return {label: h[0]+' — '+h[2], lat: h[3], lon: h[4], tz: 5.5, sl: true};
 }
 
@@ -629,12 +636,15 @@ function castTatkala(){
   var subj = SUBJECTS[tkEl('tk-subject').value];
   var now = new Date();
   var Y, M, D, hourDec, stamp;
-  if (place.sl){
+  if (place.sl || place.tzName){
+    var _zone = place.tzName || 'Asia/Colombo';
     var parts = {};
-    new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Colombo',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(now).forEach(function(p){ parts[p.type]=p.value; });
+    new Intl.DateTimeFormat('en-GB',{timeZone:_zone,year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(now).forEach(function(p){ parts[p.type]=p.value; });
     Y=+parts.year; M=+parts.month; D=+parts.day;
     hourDec = (+parts.hour)%24 + (+parts.minute)/60;
-    stamp = Y+'-'+pad2(M)+'-'+pad2(D)+' '+fmtH(hourDec)+' (Asia/Colombo)';
+    /* refresh offset for the actual local date in that zone (DST) */
+    if(place.tzName && typeof wkTzOffsetHours==='function'){ var _off=wkTzOffsetHours(_zone,Y+'-'+pad2(M)+'-'+pad2(D),hourDec); if(_off!==null&&isFinite(_off)) place.tz=_off; }
+    stamp = Y+'-'+pad2(M)+'-'+pad2(D)+' '+fmtH(hourDec)+' ('+_zone+')';
   } else {
     Y=now.getFullYear(); M=now.getMonth()+1; D=now.getDate();
     hourDec = now.getHours() + now.getMinutes()/60;
@@ -825,6 +835,7 @@ function tkSubjectLang(){ document.querySelectorAll('#tk-subject option').forEac
 document.getElementById('lb-en').addEventListener('click', function(){ TK_LANG='en'; tkSubjectLang(); renderTatkala(); });
 document.getElementById('lb-si').addEventListener('click', function(){ TK_LANG='si'; tkSubjectLang(); renderTatkala(); });
 fillPlaces();
+tkSubjectLang();
 TK_LAST_PLACE = tkEl('tk-place').value;
 
 </script>
@@ -856,8 +867,9 @@ document.getElementById('lb-si').addEventListener('click',function(){txLang(fals
   function mkBtn(target,land){
     var b=document.createElement('button'); b.type='button'; b.className='print-btn no-print';
     b.innerHTML='⬇ <span class="tx-si">PDF ලෙස බාගන්න</span><span class="tx-en">Download PDF</span>';
+    try{var _en=(new URLSearchParams(location.search).get('lang')==='en')||localStorage.getItem('wk-lang')==='en';b.querySelector('.tx-si').style.display=_en?'none':'inline';b.querySelector('.tx-en').style.display=_en?'inline':'none';}catch(e){}
     b.addEventListener('click',function(){
-      var orig=b.innerHTML; b.disabled=true; b.innerHTML='PDF එක සකස් වෙමින් පවතී…';
+      var orig=b.innerHTML; b.disabled=true; b.innerHTML=((new URLSearchParams(location.search).get('lang')==='en')||localStorage.getItem('wk-lang')==='en')?'Preparing your PDF…':'PDF එක සකස් වෙමින් පවතී…';
       var tid=(target.id||''), tool=target.closest?target.closest('.tool'):null;
       var name= tid==='story' ? 'welapathkada-reading.pdf' : tid==='tk-result' ? 'welapathkada-tatkala.pdf' : tool&&tool.id ? 'welapathkada-'+tool.id+'.pdf' : 'welapathkada.pdf';
       var titleEl=tool?(tool.querySelector('h2 .tx-si')||tool.querySelector('h2')):null;

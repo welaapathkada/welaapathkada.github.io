@@ -556,7 +556,30 @@ function mainChartSVG(items,lagS,degTxt,signTxt,arMap){
   g+='</svg>';
   return g;
 }
-(function(){var sel=document.getElementById('bc-place');var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න / Choose birth place';sel.appendChild(ph);HOSPITALS.forEach(function(h,i){var o=document.createElement('option');o.value=i;o.textContent=h[1]==='WORLD'?h[0]:h[0]+' — '+h[2];sel.appendChild(o);});sel.value='';})();
+/* Birth place picker grouped like index.html (2026-12-14): world cities in
+   their own 🌍 group first so they are visible in the dropdown instead of
+   buried after all Sri Lanka hospitals; then Sri Lanka districts A–Z.
+   Option values stay HOSPITALS indexes; SL option text keeps the district
+   suffix so place-search by district still matches. */
+(function(){
+  var sel=document.getElementById('bc-place');
+  var ph=document.createElement('option');ph.value='';ph.textContent='උපන් ස්ථානය තෝරන්න / Choose birth place';sel.appendChild(ph);
+  var byD={};
+  HOSPITALS.forEach(function(h,i){(byD[h[2]]=byD[h[2]]||[]).push(i);});
+  var districts=Object.keys(byD).filter(function(d){return d.indexOf('World')!==0;}).sort();
+  var order=Object.keys(byD).filter(function(d){return d.indexOf('World')===0;}).concat(districts);
+  order.forEach(function(d){
+    var g=document.createElement('optgroup');
+    g.label=d.indexOf('World')===0?'🌍 World cities / ලෝක නගර':d+' District';
+    byD[d].forEach(function(i){
+      var h=HOSPITALS[i],o=document.createElement('option');
+      o.value=i;o.textContent=h[1]==='WORLD'?h[0]:h[0]+' — '+h[2];
+      g.appendChild(o);
+    });
+    sel.appendChild(g);
+  });
+  sel.value='';
+})();
 document.getElementById('bc-go').addEventListener('click',function(){
   var dv=document.getElementById('bc-date').value,tv=document.getElementById('bc-time').value,
       nm=document.getElementById('bc-name').value.trim(),out=document.getElementById('bc-out');
@@ -727,7 +750,7 @@ if(LANG==='en')txLang(true);
     s.onerror=function(){loading=false;waiters.splice(0).forEach(function(f){f(true);});};
     document.head.appendChild(s);
   }
-  function tx(si,en){return '<span class="tx-si">'+si+'</span><span class="tx-en">'+en+'</span>';}
+  function tx(si,en){var _en=false;try{_en=localStorage.getItem('wk-lang')==='en';}catch(e){}return '<span class="tx-si"'+(_en?' style="display:none"':'')+'>'+si+'</span><span class="tx-en"'+(_en?' style="display:inline"':'')+'>'+en+'</span>';} /* bughunt 2026-12-14: injected after txLang init, must honour saved language (Rule #53) */
   function enhance(sel){
     if(!sel||sel.dataset.hb)return; sel.dataset.hb='1';
     var hospVal=sel.value, homeIdx=-1;
