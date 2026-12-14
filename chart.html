@@ -277,7 +277,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <div class="tool no-print">
 <div class="trow">
 <div><label><span class="tx-si">නම (අවශ්‍ය නම් පමණක්)</span><span class="tx-en">Name (optional)</span></label><input type="text" id="bc-name" maxlength="80" style="max-width:210px"></div>
-<div><label><span class="tx-si">කුමාරා / කුමරිය</span><span class="tx-en">Boy / Girl</span></label><select id="bc-gender" style="max-width:150px"><option value="m">කුමාරා / Boy</option><option value="f">කුමරිය / Girl</option></select></div>
+<div><label><span class="tx-si">කුමාරා / කුමරිය</span><span class="tx-en">Boy / Girl</span></label><select id="bc-gender" style="max-width:150px"><option value="m" data-si="කුමාරා" data-en="Boy">කුමාරා</option><option value="f" data-si="කුමරිය" data-en="Girl">කුමරිය</option></select></div>
 <div><label><span class="tx-si">උපන් දිනය</span><span class="tx-en">Birth date</span></label><input type="date" id="bc-date" min="1900-01-01"></div>
 <div><label><span class="tx-si">උපන් වේලාව</span><span class="tx-en">Birth time</span></label><input type="time" id="bc-time"></div>
 <div><label><span class="tx-si">උපන් ස්ථානය</span><span class="tx-en">Birth place</span></label><select id="bc-place" style="max-width:260px"></select></div>
@@ -718,7 +718,7 @@ document.getElementById('bc-go').addEventListener('click',function(){
 <script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 var BLOCK_TAGS={P:1,DIV:1,TABLE:1,H1:1,H2:1,H3:1,UL:1,OL:1,LI:1,SECTION:1,ARTICLE:1};
-function txLang(en){document.querySelectorAll('.tx-si').forEach(function(e){e.style.display=en?'none':(BLOCK_TAGS[e.tagName]?'block':'inline')});document.querySelectorAll('.tx-en').forEach(function(e){e.style.display=en?(BLOCK_TAGS[e.tagName]?'block':'inline'):'none'});document.getElementById('lb-si').classList.toggle('on',!en);document.getElementById('lb-en').classList.toggle('on',en);try{localStorage.setItem('wk-lang',en?'en':'si');}catch(e){}}
+function txLang(en){document.querySelectorAll('.tx-si').forEach(function(e){e.style.display=en?'none':(BLOCK_TAGS[e.tagName]?'block':'inline')});document.querySelectorAll('.tx-en').forEach(function(e){e.style.display=en?(BLOCK_TAGS[e.tagName]?'block':'inline'):'none'});document.querySelectorAll('option[data-si]').forEach(function(o){o.textContent=en?o.dataset.en:o.dataset.si;});document.getElementById('lb-si').classList.toggle('on',!en);document.getElementById('lb-en').classList.toggle('on',en);try{localStorage.setItem('wk-lang',en?'en':'si');}catch(e){}}
 function wkSaveChartForm(){ try{ sessionStorage.setItem('wk-chart-form',JSON.stringify({
   name:document.getElementById('bc-name').value, gender:document.getElementById('bc-gender').value,
   date:document.getElementById('bc-date').value, time:document.getElementById('bc-time').value,
@@ -1274,16 +1274,20 @@ document.getElementById('bc-go').addEventListener('click',function(){setTimeout(
 .et-wrap{display:flex;gap:8px;align-items:center;max-width:100%}.trow>div{min-width:0;max-width:100%}.et-wrap select{min-width:0}
 .et-wrap select{flex:1;min-width:0;padding:12px 6px;font-size:1rem;border:1px solid #d8cfb8;border-radius:10px;background:#fff;color:#1d2536}
 .et-wrap span{font-weight:700;color:#7c5c05}
+.et-wrap select[aria-label="AM PM"]{flex:1.45}
 </style>
 <script>
 (function(){
  function pad(n){return (n<10?'0':'')+n;}
+ function etEn(){try{return new URLSearchParams(location.search).get('lang')==='en'||localStorage.getItem('wk-lang')==='en';}catch(e){return false;}}
+ function etApply(en){document.querySelectorAll('option[data-et-ph]').forEach(function(o){o.textContent=o.dataset.etPh==='hour'?(en?'Hour':'පැය'):(en?'Min':'විනාඩි');});}
+ document.addEventListener('click',function(e){if(e.target&&e.target.id==='lb-en')etApply(true);else if(e.target&&e.target.id==='lb-si')etApply(false);});
  document.querySelectorAll('input[type="time"]').forEach(function(inp){
    if(inp.dataset.etDone) return; inp.dataset.etDone='1';
    var wrap=document.createElement('div'); wrap.className='et-wrap';
    var hs=document.createElement('select'); hs.setAttribute('aria-label','Hour');
    var ms=document.createElement('select'); ms.setAttribute('aria-label','Minute');
-   var ph=document.createElement('option');ph.value='';ph.textContent='පැය/Hour';hs.appendChild(ph);var pm=document.createElement('option');pm.value='';pm.textContent='විනාඩි/Min';ms.appendChild(pm);for(var h=1;h<=12;h++){var o=document.createElement('option');o.value=pad(h);o.textContent=pad(h);hs.appendChild(o);}var ap=document.createElement('select');ap.setAttribute('aria-label','AM PM');['AM','PM'].forEach(function(x){var oo=document.createElement('option');oo.value=x;oo.textContent=x;ap.appendChild(oo);});
+   var ph=document.createElement('option');ph.value='';ph.dataset.etPh='hour';ph.textContent=etEn()?'Hour':'පැය';hs.appendChild(ph);var pm=document.createElement('option');pm.value='';pm.dataset.etPh='min';pm.textContent=etEn()?'Min':'විනාඩි';ms.appendChild(pm);for(var h=1;h<=12;h++){var o=document.createElement('option');o.value=pad(h);o.textContent=pad(h);hs.appendChild(o);}var ap=document.createElement('select');ap.setAttribute('aria-label','AM PM');['AM','PM'].forEach(function(x){var oo=document.createElement('option');oo.value=x;oo.textContent=x;ap.appendChild(oo);});
    for(var m=0;m<60;m++){var o2=document.createElement('option');o2.value=pad(m);o2.textContent=pad(m);ms.appendChild(o2);}
    var colon=document.createElement('span'); colon.textContent=':';
    inp.parentNode.insertBefore(wrap,inp);
@@ -1316,7 +1320,7 @@ document.getElementById('bc-go').addEventListener('click',function(){setTimeout(
    });
    document.querySelectorAll('select[aria-label="AM PM"]').forEach(function(sel){
      sel.style.fontWeight='800'; sel.style.borderColor='#b8860b';
-     Array.prototype.forEach.call(sel.options,function(o){ o.textContent=(l==='en'?o.value:(o.value==='AM'?'පෙ.ව. (AM)':'ප.ව. (PM)')); });
+     Array.prototype.forEach.call(sel.options,function(o){ o.textContent=(l==='en'?o.value:(o.value==='AM'?'පෙ.ව.':'ප.ව.')); });
    });
  }
  function init(){

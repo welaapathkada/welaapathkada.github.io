@@ -911,7 +911,7 @@ document.getElementById('lb-si').addEventListener('click',function(){txLang(fals
    });
    document.querySelectorAll('select[aria-label="AM PM"]').forEach(function(sel){
      sel.style.fontWeight='800'; sel.style.borderColor='#b8860b';
-     Array.prototype.forEach.call(sel.options,function(o){ o.textContent=(l==='en'?o.value:(o.value==='AM'?'පෙ.ව. (AM)':'ප.ව. (PM)')); });
+     Array.prototype.forEach.call(sel.options,function(o){ o.textContent=(l==='en'?o.value:(o.value==='AM'?'පෙ.ව.':'ප.ව.')); });
    });
  }
  function init(){

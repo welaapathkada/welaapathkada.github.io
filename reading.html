@@ -2836,16 +2836,20 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
 .et-wrap{display:flex;gap:8px;align-items:center}
 .et-wrap select{flex:1;min-width:0;padding:12px 6px;font-size:1rem;border:1px solid #d8cfb8;border-radius:10px;background:#fff;color:#1d2536}
 .et-wrap span{font-weight:700;color:#7c5c05}
+.et-wrap select[aria-label="AM PM"]{flex:1.45}
 </style>
 <script>
 (function(){
  function pad(n){return (n<10?'0':'')+n;}
+ function etEn(){try{return new URLSearchParams(location.search).get('lang')==='en'||localStorage.getItem('wk-lang')==='en';}catch(e){return false;}}
+ function etApply(en){document.querySelectorAll('option[data-et-ph]').forEach(function(o){o.textContent=o.dataset.etPh==='hour'?(en?'Hour':'පැය'):(en?'Min':'විනාඩි');});}
+ document.addEventListener('click',function(e){if(e.target&&e.target.id==='lb-en')etApply(true);else if(e.target&&e.target.id==='lb-si')etApply(false);});
  document.querySelectorAll('input[type="time"]').forEach(function(inp){
    if(inp.dataset.etDone) return; inp.dataset.etDone='1';
    var wrap=document.createElement('div'); wrap.className='et-wrap';
    var hs=document.createElement('select'); hs.setAttribute('aria-label','Hour');
    var ms=document.createElement('select'); ms.setAttribute('aria-label','Minute');
-   var ph=document.createElement('option');ph.value='';ph.textContent='පැය/Hour';hs.appendChild(ph);var pm=document.createElement('option');pm.value='';pm.textContent='විනාඩි/Min';ms.appendChild(pm);for(var h=1;h<=12;h++){var o=document.createElement('option');o.value=pad(h);o.textContent=pad(h);hs.appendChild(o);}var ap=document.createElement('select');ap.setAttribute('aria-label','AM PM');['AM','PM'].forEach(function(x){var oo=document.createElement('option');oo.value=x;oo.textContent=x;ap.appendChild(oo);});
+   var ph=document.createElement('option');ph.value='';ph.dataset.etPh='hour';ph.textContent=etEn()?'Hour':'පැය';hs.appendChild(ph);var pm=document.createElement('option');pm.value='';pm.dataset.etPh='min';pm.textContent=etEn()?'Min':'විනාඩි';ms.appendChild(pm);for(var h=1;h<=12;h++){var o=document.createElement('option');o.value=pad(h);o.textContent=pad(h);hs.appendChild(o);}var ap=document.createElement('select');ap.setAttribute('aria-label','AM PM');['AM','PM'].forEach(function(x){var oo=document.createElement('option');oo.value=x;oo.textContent=x;ap.appendChild(oo);});
    for(var m=0;m<60;m++){var o2=document.createElement('option');o2.value=pad(m);o2.textContent=pad(m);ms.appendChild(o2);}
    var colon=document.createElement('span'); colon.textContent=':';
    inp.parentNode.insertBefore(wrap,inp);
@@ -2964,7 +2968,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
    });
    document.querySelectorAll('select[aria-label="AM PM"]').forEach(function(sel){
      sel.style.fontWeight='800'; sel.style.borderColor='#b8860b';
-     Array.prototype.forEach.call(sel.options,function(o){ o.textContent=(l==='en'?o.value:(o.value==='AM'?'පෙ.ව. (AM)':'ප.ව. (PM)')); });
+     Array.prototype.forEach.call(sel.options,function(o){ o.textContent=(l==='en'?o.value:(o.value==='AM'?'පෙ.ව.':'ප.ව.')); });
    });
  }
  function init(){
