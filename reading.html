@@ -337,9 +337,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <div data-wk-reviews="form"></div>
 <div data-wk-reviews="display"></div>
 
-<!-- wk-adsterra-safe-v1: below form/result only, fixed reserved height, no fetchpriority (2026-12-15) -->
-<style id="wk-adsterra-css">.wk-ad{box-sizing:border-box;width:calc(100% - 24px);max-width:360px;height:312px;margin:44px auto 52px;padding:10px 12px 12px;background:#fafafa;border:1px solid #e3e3e3;border-radius:14px;overflow:hidden;text-align:center}.wk-ad-label{margin:0 0 8px;color:#666;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}.wk-ad #container-230f2f36a44c9093223349f062871ae8{width:100%;height:262px;overflow:hidden}.wk-ad iframe{display:block;width:100%!important;max-width:100%!important;height:100%!important;border:0!important}.wk-ad img{max-width:100%!important;max-height:100%!important}</style>
-<aside class="wk-ad" aria-label="Advertisement"><p class="wk-ad-label"><span class="tx-si">දැන්වීම</span><span class="tx-en">Advertisement</span></p><script async data-cfasync="false" src="https://bauval.org/21/230f2f36a44c9093223349f062871ae8"></script><div id="container-230f2f36a44c9093223349f062871ae8"></div></aside>
+<!-- Ads removed 2026-12-15: accidental redirects; chart-fix-only deploy, ad-free -->
 <div style="display:none">
 <div class="topbar">
 <a href="index.html" title="Welapathkada — free horoscope Sri Lanka" class="wmlink" aria-label="Welapathkada — Home"><span class="wmshine"><img class="wm" src="logo-horizontal-scorpion3.png" alt="වේලාපත්කඩ — Welapathkada" decoding="async" width="860" height="240"></span></a>
@@ -1005,24 +1003,53 @@ function render(L){
 
 /* wk chart polish: neat in-box layout, shrink/wrap crowded cells (2026-12-13) */
 function wkCell(s,n,base,lw,arN){
-  var C={9:[150,60,0],3:[150,240,0],0:[50,152,0],6:[250,152,0],10:[63,32,1],11:[31,63,1],8:[237,32,1],7:[269,63,1],1:[31,237,1],2:[63,268,1],5:[269,237,1],4:[237,268,1]};
+  var C={9:[150,52,0],3:[150,248,0],0:[50,150,0],6:[250,150,0],10:[68,30,1],11:[30,68,1],8:[232,30,1],7:[270,68,1],1:[30,232,1],2:[68,270,1],5:[270,232,1],4:[232,270,1]};
   var NUM={9:[112,17],3:[112,292],0:[14,116],6:[286,116],10:[87,66],11:[88,88],8:[213,66],7:[212,88],1:[88,212],2:[87,234],5:[212,212],4:[213,234]};
   var AR={9:[192,17,'end',1],3:[192,292,'end',-1],0:[8,192,'start',-1],6:[292,192,'end',-1],10:[10,16,'start',1],11:[10,94,'start',-1],8:[290,16,'end',1],7:[290,94,'end',-1],1:[10,206,'start',1],2:[10,293,'start',-1],5:[290,206,'end',1],4:[290,293,'end',-1]};
   var c=C[s],tri=c[2],cx=c[0],cy=c[1];
   var arLines=arN?Math.max(1,Math.ceil(arN/(tri?2:3))):0;
-  if(tri&&arN>=3){ cx+=(cx<150?6:-6); cy+=(AR[s][3]>0?6:-6); }
-  if(arLines>1){ if(AR[s][3]>0)cy+=(arLines-1)*9; else cy-=(arLines-1)*9; }
-  var cols=n<=1?1:n===2?2:n===3?(tri?2:3):n===4?2:n<=6?(tri?2:3):3;
+  if(arLines>1){ if(AR[s][3]>0)cy+=(arLines-1)*7; else cy-=(arLines-1)*7; }
+  var cols=n<=1?1:tri?2:(n===2?2:n<=6?3:3);
+  if(!tri&&n===4)cols=2;
   var rows=Math.max(1,Math.ceil(n/cols));
-  var f=base*(n<=1?1:n===2?0.96:n===3?0.9:n===4?0.84:n===5?0.74:n===6?0.70:0.64);
-  if(tri&&cols>=3)f*=0.86;
-  if(arN>=4)f*=0.9; else if(arN>=3)f*=0.95;
-  var maxW=tri?80:94;
-  while(cols*(f*(lw+0.35)+6)>maxW&&f>8)f*=0.94;
-  var dx=f*(lw+0.35)+7,dy=f*1.45,pts=[];
-  for(var i=0;i<n;i++){
-    var row=Math.floor(i/cols),inRow=Math.min(cols,n-row*cols),col=i%cols;
-    pts.push([Math.round((cx+(col-(inRow-1)/2)*dx)*10)/10,Math.round((cy+(row-(rows-1)/2)*dy+f*0.36)*10)/10]);
+  var f0=base*(n<=1?1:n===2?0.96:n===3?0.9:n===4?0.84:n===5?0.74:n===6?0.70:0.64);
+  if(arN>=4)f0*=0.9; else if(arN>=3)f0*=0.95;
+  /* polygon-safe fit (2026-12-15): every glyph box must stay inside its
+     own cell, clear of the diagonal lines, even when crowded */
+  var VS=(s===10||s===11||s===5||s===4)?1:-1;
+  function fits(pts,f){
+    var hw=f*Math.max(0.66,lw*0.64)+2.5;
+    for(var i=0;i<pts.length;i++){
+      var x=pts[i][0],y=pts[i][1],l=x-hw,r=x+hw,t=y-f*0.98,b=y+f*0.30;
+      if(s===9){if(l<104||r>196||t<4||b>96)return false;}
+      else if(s===3){if(l<104||r>196||t<204||b>296)return false;}
+      else if(s===0){if(l<4||r>96||t<104||b>196)return false;}
+      else if(s===6){if(l<204||r>296||t<104||b>196)return false;}
+      else if(s===10){if(r>96||t<4||b-l>-4)return false;}
+      else if(s===11){if(l<4||b>96||t-r<4)return false;}
+      else if(s===8){if(l<204||t<4||b+r>296)return false;}
+      else if(s===7){if(r>296||b>96||t+l<304)return false;}
+      else if(s===1){if(l<4||t<204||b+r>296)return false;}
+      else if(s===2){if(r>96||b>296||t+l<304)return false;}
+      else if(s===5){if(r>296||t<204||b-l>-4)return false;}
+      else if(s===4){if(l<204||b>296||t-r<4)return false;}
+    }
+    return true;
+  }
+  var f=f0,pts=[],done=false;
+  for(var sc=1;sc>=0.30&&!done;sc*=0.93){
+    f=f0*sc;
+    var dx=f*(lw+0.62)+6,dy=f*1.34;
+    var offs=[[0,0],[-6,0],[6,0],[0,-6],[0,6],[-10,-6],[10,-6],[-10,6],[10,6],[-14,0],[14,0],[0,-12],[0,12],[-14,-10],[14,-10],[-14,10],[14,10]];
+    for(var oi=0;oi<offs.length&&!done;oi++){
+      pts=[];
+      for(var i=0;i<n;i++){
+        var row=Math.floor(i/cols),inRow=Math.min(cols,n-row*cols),col=i%cols;
+        var shift=tri?VS*(row-(rows-1)/2)*dy*0.5:0;
+        pts.push([Math.round((cx+offs[oi][0]+shift+(col-(inRow-1)/2)*dx)*10)/10,Math.round((cy+offs[oi][1]+(row-(rows-1)/2)*dy+f*0.36)*10)/10]);
+      }
+      if(fits(pts,f))done=true;
+    }
   }
   return {f:Math.round(f*10)/10,pts:pts,num:NUM[s],ar:AR[s]};
 }
