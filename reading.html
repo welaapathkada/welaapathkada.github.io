@@ -337,7 +337,9 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
 <div data-wk-reviews="form"></div>
 <div data-wk-reviews="display"></div>
 
-<!-- Adsterra ad removed 2026-12-15: redirect complaint (propvint.com). Restore note: ads-redirect-check-2026-12-15/RESTORE.md -->
+<!-- wk-adsterra-safe-v1: below form/result only, fixed reserved height, no fetchpriority (2026-12-15) -->
+<style id="wk-adsterra-css">.wk-ad{box-sizing:border-box;width:calc(100% - 24px);max-width:360px;height:312px;margin:44px auto 52px;padding:10px 12px 12px;background:#fafafa;border:1px solid #e3e3e3;border-radius:14px;overflow:hidden;text-align:center}.wk-ad-label{margin:0 0 8px;color:#666;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}.wk-ad #container-230f2f36a44c9093223349f062871ae8{width:100%;height:262px;overflow:hidden}.wk-ad iframe{display:block;width:100%!important;max-width:100%!important;height:100%!important;border:0!important}.wk-ad img{max-width:100%!important;max-height:100%!important}</style>
+<aside class="wk-ad" aria-label="Advertisement"><p class="wk-ad-label"><span class="tx-si">දැන්වීම</span><span class="tx-en">Advertisement</span></p><script async data-cfasync="false" src="https://bauval.org/21/230f2f36a44c9093223349f062871ae8"></script><div id="container-230f2f36a44c9093223349f062871ae8"></div></aside>
 <div style="display:none">
 <div class="topbar">
 <a href="index.html" title="Welapathkada — free horoscope Sri Lanka" class="wmlink" aria-label="Welapathkada — Home"><span class="wmshine"><img class="wm" src="logo-horizontal-scorpion3.png" alt="වේලාපත්කඩ — Welapathkada" decoding="async" width="860" height="240"></span></a>
@@ -1500,6 +1502,9 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
   }
   const PH = { si: ['ඔයාගේම හිත සහ ශරීරය','සල්ලි සහ පවුලේ වියදම්','සහෝදරයෝ සහ කෙටි ගමන්','ගෙදර සහ අම්මා','දරුවෝ සහ ඉගෙනීම','ලෙඩ රෝග, ණය සහ සතුරෝ','විවාහය සහ හවුල් වැඩ','හදිසි වෙනස්කම්','තාත්තා සහ වාසනාව','රැකියාව','ආදායම සහ මිතුරෝ','වියදම් සහ විදේශ ජීවිතය'],
     en: ['your own mind and body','money and family expenses','siblings and short journeys','home and mother','children and learning','illness, debts and rivals','marriage and partnerships','sudden changes','father and fortune','career','income and friends','expenses and foreign life'] };
+  // RULE #59 — child theme labels: same houses, life-stage words (no debts/rivals/career/income for a child)
+  const PHC = { si: ['දරුවාගේ හිත සහ ශරීරය','පවුලේ වියදම්','සහෝදරයෝ සහ කෙටි ගමන්','ගෙදර සහ අම්මා','ඉගෙනීම සහ සෙල්ලම','සෞඛ්‍යය','යාළුවෝ සහ හවුල් වැඩ','හදිසි වෙනස්කම්','තාත්තා සහ වාසනාව','අනාගත වැඩ','මිතුරෝ සහ බලාපොරොත්තු','වියදම් සහ දුර ගමන්'],
+    en: ['your child’s mind and body','family expenses','siblings and short journeys','home and mother','learning and play','health','friends and shared activities','sudden changes','father and fortune','future work','friends and hopes','expenses and long journeys'] };
   const BW2 = { si: {2:'ඉතා හොඳ',1:'හොඳ',0:'මිශ්‍ර','-1':'අමාරු','-2':'ඉතා අමාරු'}, en: {2:'very good',1:'good',0:'mixed','-1':'hard','-2':'very hard'} };
   const TPL = {
    si: {
@@ -1561,7 +1566,21 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     mGood2:'{ym} — හොඳ මාසයක්. {theme} පැත්ත හයියෙන්ම තියෙන මාසයක් මේක.', mMix2:'{ym} — සාමාන්‍ය මාසයක්. {theme} පැත්තේ හොඳයි නරකයි දෙකම පොඩ්ඩක් තියෙනවා.', mHard2:'{ym} — ටිකක් අමාරු මාසයක්. {theme} පැත්ත ගැන ටිකක් සැලකිලිමත් වෙන්න ඕන මාසයක්.',
     tRelief:'{endYM} ඉඳන් {nextLord} උප කාලේ පටන් ගන්නවා — එදා ඉඳන් ඔයාට සහනයක් තියෙනවා.',
     t22d:'මේ ඔයාගේ කේන්දරේ කියවෙන ඔයාගේ කතාව. හොඳ කාලවල් තිබුණා, අමාරු කාලවලුත් තිබුණා — ඒ දෙකම ඇත්ත. ඉදිරියට එන කාලෙත් ඒ විදියටමයි: හොඳ පැති අල්ලගෙන, අමාරු පැති වලින් පරිස්සම් වෙලා යන එක තමයි කරන්න තියෙන්නෙ.',
-    r3:'මේ කාලයේ රාහුගේ බලපෑමත් එක්ක, නව තාක්ෂණය සහ online පැත්තෙන් අවස්ථා එන්න ඉඩ තියෙනවා.'
+    r3:'මේ කාලයේ රාහුගේ බලපෑමත් එක්ක, නව තාක්ෂණය සහ online පැත්තෙන් අවස්ථා එන්න ඉඩ තියෙනවා.',
+    t8c:'තව දෙයක් කියන්න ඕනෙ — දැන් දරුවාට ඒරාෂ්ටකය කියන කාලේ යනවා. ඒ කියන්නෙ ශනි ග්‍රහයා දරුවාගේ සඳු ඉන්න පැත්තට ළඟින් යන කාලේ. මේ කාලෙදි හිතට පීඩනය වැඩි වෙන්න, වැඩ ප්‍රමාද වෙන්න ඉඩ තියෙනවා. මේක හැමෝටම එන කාලයක් — ඉවසීමෙන්, සැලකිල්ලෙන් ඉන්න ඕන කාලයක්.',
+    t9c:'ඊට පස්සේ අපි පොඩ්ඩක් දරුවාගේ අතීතය ගැන බලමු. ගියපු කාලවල් වල මොනවද වුණේ කියලා එකින් එක බලමු.',
+    t14babyc:'ඒ කාලේ දරුවා හරිම පොඩියි. ඉතින් ඒ කාලේ බලපෑම දරුවාට කෙලින්ම දැනුණේ නෑ — ඒක පෙනුණේ අම්මා තාත්තා හරහා, ගෙදර තත්ත්වයෙන්, දරුවාගේ සෞඛ්‍යයෙන්.',
+    t14schoolc:'ඒ කාලේ දරුවා පාසල් යන වයසේ. ඉතින් ඒ කාලේ බලපෑම වැඩිපුරම පෙනුණේ ඉගෙනීම පැත්තෙන් සහ ගෙදර ජීවිතේ පැත්තෙන්.',
+    t14teenc:'ඒ කාලේ දරුවා යොවුන් වියේ. හිත වෙනස් වෙන, තමන්ගේම තීරණ ගන්න පටන් ගන්න කාලයක් ඒක — ඒ කාලේ බලපෑම හිතටයි, ඉගෙනීමටයි, ගෙදරටයි හොඳටම දැනුණා.',
+    t15c:'ඒ කාලේ ඇතුළෙත් හොඳ නරක කාලවල් තිබුණා. {bestAD} උප කාලේ තමයි ඒ අතරින් හොඳම වුණේ — ඒ දවස්වල ටිකක් හරි සැහැල්ලුවක් තිබුණා. {worstAD} උප කාලේ තමයි අමාරුම වුණේ — ඒ දවස්වල තමයි වැඩිපුරම අමාරුකම් ආවේ.',
+    t16c:'දැන් අපි ඉදිරියට එන කාලවල් ගැන බලමු. මේවා වෙන්න ඉඩ තියෙන දේවල් විදියට කියන්නෙ — හරියටම එහෙමම වෙයි කියලා කාටවත් කියන්න බෑ, හැබැයි දරුවාගේ කේන්දරේ පෙන්වන දිශාව මේකයි.',
+    tMonthsc:'අපි දැන් ඊළඟ අවුරුදු දෙක මාසෙන් මාසෙ බලමු. හැම මාසෙම කියන්නේ එදා දරුවා ඉන්න දශාවයි, එදා ග්‍රහයෝ යන විදියයි — දෙකම එකට බලලා.',
+    t20c:'අන්තිමට, දරුවාගේ කේන්දරේ ඉන්න ග්‍රහයෝ එකින් එක ගැන සරලව බලමු. කවුද ශක්තිමත්, කවුද දුර්වල, ඒක දරුවාගේ ජීවිතේට කොහොමද බලපාන්නෙ කියලා.',
+    t21c:'{planet} ඉන්නෙ {houseTheme} පැත්තේ. ඒ පැත්තෙන් {planet}ගේ තත්ත්වය {bandWord} — ඉතින් ඒ පැත්ත දරුවාගේ ජීවිතේට බලපාන්නෙ ඒ විදියටයි.',
+    t21sc:'දරුවාගේ ශක්තිමත්ම ග්‍රහයා {planet} ඉන්නෙ {houseTheme} පැත්තේ. ඒ පැත්තෙන් {planet}ගේ තත්ත්වය {bandWord}.',
+    t22bc:'{planet} ගෙදර පැත්තේ ඉන්න නිසා, ගෙදර තත්ත්වය එක හැටියටම නොතිබෙන්න ඉඩ තියෙනවා. නිතර වෙනස්කම්, සන්සුන් නැති ගතියක්, මුල් ඉගෙනීමටත් බාධා එන්න ඉඩ තියෙනවා.',
+    t22cc:'දරුවාගේ සඳු ඉරට හරිම ළඟයි. ඒ නිසා හිත එක තැනක තියාගන්න අමාරුයි — හැඟීම් ඉක්මනට වෙනස් වෙනවා, හිතට නිදහස අඩු වෙන්න පුළුවන්.',
+    t22dc:'මේ දරුවාගේ කේන්දරේ කියවෙන කතාව. හොඳ කාලවල් තිබුණා, අමාරු කාලවලුත් තිබුණා — ඒ දෙකම ඇත්ත. ඉදිරියට එන කාලෙත් ඒ විදියටමයි: හොඳ පැති අල්ලගෙන, අමාරු පැති ගැන සැලකිලිමත් වෙලා යන එක තමයි කරන්න තියෙන්නෙ.'
    },
    en: {
     t1:'So {name}, right now you are under a lot of mental pressure, aren’t you. Your mind gets no rest — everything feels like a weight. This has been with you since about {adStartYM}, hasn’t it — that is when this heaviness started.',
@@ -1623,7 +1642,21 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     tRelief:'From {endYM}, the {nextLord} sub-period begins — there is relief for you from that day.',
     t22d:'This is your story, as your chart tells it. There were good times, and there were hard times too — both of them are true. The time ahead is the same: hold on to the good sides, be careful with the hard sides, and go on.',
     t21s:'Your strongest planet is {planet}, sitting on the side of {houseTheme}. Its condition on that side is {bandWord}.',
-    r3:'With Rahu’s influence in this period, opportunities can also come through new technology and online work.'
+    r3:'With Rahu’s influence in this period, opportunities can also come through new technology and online work.',
+    t8c:'There is one more thing to tell you — your child is in the time people call Erashtaka (Sade Sati). That means Saturn is passing close to the side where your child’s Moon sits. In this time, mental pressure can be higher and things can be delayed. This is a time that comes to everyone — a time for patience and a little extra care.',
+    t9c:'After that, let us look a little at your child’s past. We will go through the times that have gone by, one by one, and see what happened.',
+    t14babyc:'At that time your child was very small. So the effect of that period did not come to the child directly — it showed through mother and father, through the state of the home, and through the child’s health.',
+    t14schoolc:'At that time your child was of school-going age. So the effect of that period showed mostly in studies and in life at home.',
+    t14teenc:'At that time your child was in the teenage years. It is the age when the mind changes and a young person starts making their own decisions — the effect of that period was felt strongly in the mind, in studies, and at home.',
+    t15c:'Inside that period too, there were good times and hard times. The {bestAD} sub-period was the best of them — in those days there was at least some relief. The {worstAD} sub-period was the hardest — those were the days the most difficulties came.',
+    t16c:'Now let us look at the times ahead. These are said as things that are likely to happen — nobody can say they will happen exactly so, but this is the direction your child’s chart shows.',
+    tMonthsc:'Now let us look at the next two years, month by month. Each month is read from two things together: the dasha your child is in then, and where the planets are travelling then.',
+    t20c:'Finally, let us look simply, one by one, at the planets in your child’s chart — who is strong, who is weak, and how that touches your child’s life.',
+    t21c:'{planet} sits on the side of {houseTheme}. On that side, the condition of {planet} is {bandWord} — so that is how that side affects your child’s life.',
+    t21sc:'Your child’s strongest planet is {planet}, sitting on the side of {houseTheme}. Its condition on that side is {bandWord}.',
+    t22bc:'Because {planet} sits on the home side, the state of the home may not stay steady. Frequent changes, a restless feeling, and obstacles to early schooling are possible.',
+    t22cc:'Your child’s Moon is very close to the Sun. Because of that, it is hard to keep the mind in one place — feelings change quickly, and the mind can get little rest.',
+    t22dc:'This is your child’s story, as the chart tells it. There were good times, and there were hard times too — both of them are true. The time ahead is the same: hold on to the good sides, take care with the hard sides, and go on.'
    } };
   /* Combination-method clause library (writing-method-proposal.md, 2026-12-09).
      The composer below writes Part 1 (Present) for adult/elder readings from
@@ -1639,6 +1672,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     mdIntro:'ඒ අතරේ ලොකු කාලය විදියට {md} මහා දශාව {mdEnd} වෙනකම් තියෙනවා — ඒකේ ස්වභාවය පසුබිමේ හැම වෙලේම වැඩ කරනවා.',
     anchor:'{p} ඉන්නේ {s} රාශියේ, {h} වැනි භාවයේ — {theme} පැත්තේ. {phala}',
     lordHead:'{p} තමයි ඔයාගේ {otheme} පැත්ත බාර ග්‍රහයා',
+    lordHeadC:'{p} තමයි දරුවාගේ {otheme} පැත්ත බාර ග්‍රහයා',
     lordIn:'ඒ ග්‍රහයා {h} වැනි භාවයේ, {theme} පැත්තේ ඉන්න නිසා {clause}',
     strain7:'{p} තමයි ඔයාගේ විවාහය පැත්ත බාර ග්‍රහයා — ඒ ග්‍රහයා {h} වැනි භාවයේ, {theme} පැත්තේ ඉන්නවා. විවාහය ගැන කේන්දරේ පේන අමාරු තත්ත්වයත් එක්ක බලනකොට, මේ තැන ඒ පැත්ත තවත් බර කරනවා.',
     capMix7:'විවාහය පැත්තේ එකඟතාව හදාගන්න අමතර උත්සාහයක් ඕන වෙන ස්වභාවයක් තියෙනවා — ඒ පැත්තේ බරකුත් පේනවා',
@@ -1882,6 +1916,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     mdIntro:'In the background, the great period of {md} runs until {mdEnd} — its nature is at work the whole time.',
     anchor:'{p} is in {s}, in the {h} house — the side of {theme}. {phala}',
     lordHead:'{p} is the planet in charge of your {otheme} side',
+    lordHeadC:'{p} is the planet in charge of your child’s {otheme} side',
     lordIn:'because that planet is in the {h} house, on the side of {theme}, {clause}',
     strain7:'{p} is the planet in charge of your marriage side — that planet is in the {h} house, on the side of {theme}. Together with the hard marriage picture the chart already shows, this placement adds more weight to that side.',
     capMix7:'agreement on the marriage side needs extra effort — a weight shows on that side too',
@@ -2267,16 +2302,18 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     const frameTxt = MODE==='child' ? (LANG==='si' ? 'මේ කියවීම ලියවිලා තියෙන්නේ මේ දරුවා වෙනුවෙන් බලන අම්මාට, තාත්තාට හෝ භාරකාරයෙකුටයි — දරුවාගේ වයස තාම ' + ageTxt + ' නිසා, කියවීම දරුවාගේ ඒ වයසට ගැලපෙන විදියටයි ලියවිලා තියෙන්නේ: සෞඛ්‍යය, වර්ධනය, ඉගෙනීම සහ පවුලේ සැනසීම මුල් කරගෙන.' : 'This reading is written for the mother, father or guardian reading it for this child — the child is only ' + ageTxt + ' old, so it is written for that stage of life: health, growth, learning and the family’s peace of mind.') : (MODE==='elder' && !elderSelf) ? (LANG==='si' ? 'මේ කියවීම බලන කෙනා බොහෝවිට පවුලේ කෙනෙක් වෙන්න ඉඩ තියෙනවා — මේ වයසේදී (' + ageTxt + ') ජන්මපත්‍ර හිමියා තනිවම මේක බලන්න අමාරු වෙන්න පුළුවන් නිසා. ඒ නිසා කියවීම ඒ ගෞරවයෙන්, සෞඛ්‍යය සහ හිතේ සැනසීම මුල් කරගෙනයි ලියවිලා තියෙන්නේ.' : 'Whoever is reading this is most likely a family member — at this age (' + ageTxt + '), the chart owner may not be able to read this alone. So it is written with that respect, centred on health and peace of mind.') : '';
     const T = TPL[LANG];
     const fill = (t, map) => { let s = t; for (const k in map) s = s.split('{'+k+'}').join(map[k]); return s; };
-    const th = list => list.map(x => PH[LANG][x-1]).join(', ');
+    const ageAtP = p => p ? (p.start - dt.periods[0].start) / 3.15576e10 : ageNow;
+    const themeName = (hnum, p) => (MODE === 'child' && ageAtP(p) < 18) ? PHC[LANG][hnum-1] : PH[LANG][hnum-1];
+    const th = (list, p) => list.map(x => themeName(x, p)).join(', ');
     const para = s => '<p class="txt">' + s + '</p>';
     const stageOk = (hnum, p) => { const aS=(p.start-dt.periods[0].start)/3.15576e10; if (aS<2) return hnum===1||hnum===4||hnum===6; if (aS<6) return [1,3,4,5,6].includes(hnum); if (aS<13) return [1,2,3,4,5,6,9].includes(hnum); if (aS<16) return hnum!==7; if (aS>=70) return !(hnum===7||hnum===10||hnum===11); return true; };
     const stageKey = p => { const aS=(p.start-dt.periods[0].start)/3.15576e10, aE=(p.end-dt.periods[0].start)/3.15576e10, mid=(aS+aE)/2; return mid<5?'baby':mid<12.5?'school':mid<18?'teen':''; };
     const groupsOf = (lord, mode, p) => { J.periodJudge(lord, mode, p); const g = J.LG.cur || {good:[],mix:[],hard:[]}; const f = a => a.filter(x=>stageOk(x,p)); let good = f(g.good), mix = f(g.mix); const hard = f(g.hard); if (good.includes(9) && FATHER.afflicted) { good = good.filter(x => x !== 9); if (!mix.includes(9)) mix.push(9); } if (good.includes(4) && MOTHER.afflicted) { good = good.filter(x => x !== 4); if (!mix.includes(4)) mix.push(4); } if (good.includes(7) && MARR.score >= 5) { good = good.filter(x => x !== 7); if (!mix.includes(7)) mix.push(7); } return { good, mix, hard }; };
     const grpLines = (g, mode, p) => { let s = ''; const baby = mode==='past' && p && stageKey(p)==='baby';
       const pk = b => (MODE==='child' && T[b+'c'] && !(mode==='fut' && p && (p.start-dt.periods[0].start)>18*365.25*864e5)) ? T[b+'c'] : T[b];
-      if (g.good.length) s += ' ' + fill(mode==='past' ? (baby && MODE!=='child' ? T.t11b : pk('t11')) : mode==='fut' ? pk('t18') : pk('t5'), {themes: th(g.good)});
-      if (g.hard.length) s += ' ' + fill(mode==='past' ? pk('t12') : mode==='fut' ? pk('t19') : pk('t6'), {themes: th(g.hard)});
-      if (g.mix.length) s += ' ' + fill(mode==='past' ? pk('t13') : mode==='fut' ? pk('t18m') : pk('t7'), {themes: th(g.mix)});
+      if (g.good.length) s += ' ' + fill(mode==='past' ? (baby && MODE!=='child' ? T.t11b : pk('t11')) : mode==='fut' ? pk('t18') : pk('t5'), {themes: th(g.good, p)});
+      if (g.hard.length) s += ' ' + fill(mode==='past' ? pk('t12') : mode==='fut' ? pk('t19') : pk('t6'), {themes: th(g.hard, p)});
+      if (g.mix.length) s += ' ' + fill(mode==='past' ? pk('t13') : mode==='fut' ? pk('t18m') : pk('t7'), {themes: th(g.mix, p)});
       return s; };
     const classOfH = h => [1,4,7,10].includes(h) ? 'kendra' : [5,9].includes(h) ? 'trikona' : [6,8,12].includes(h) ? 'dusthana' : [3,11].includes(h) ? 'upachaya' : 'other';
     const BENCLS = ['Moon','Mercury','Jupiter','Venus'];
@@ -2285,13 +2322,17 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     // houseOk (optional, Phase 2): a stage filter (RULES #20) — sentences
     // tied to a house it rejects (anchor / lordship / dispositor) are left
     // out. Part 1 passes no filter, so its output is unchanged.
-    const comboBlock = (L, otherLord, cap, houseOk) => {
+    const comboBlock = (L, otherLord, cap, houseOk, period) => {
       const C = COMBO[LANG], out = [];
       const sL = J.signOf(L), hL = J.houseOf(c.sid[L]);
       const ORD = ['1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th','11th','12th'];
       const hN = n => LANG === 'en' ? ORD[n-1] : n;
       // 1 — anchor: the lord's own placement (C1 planet-in-house)
-      if (!houseOk || houseOk(hL)) out.push(fill(C.anchor, {p: pn[L], s: signs[sL], h: hN(hL), theme: PH[LANG][hL-1], phala: C.c1[L + '|' + hL] || ''}));
+      const stageYoungOld = period && (ageAtP(period) < 16 || ageAtP(period) >= 70);
+      const ADULTW = /විවාහ|ආදර|රැකියා|ආදායම|විදේශ|ණය|සතුරෝ|වෙළඳාම|marriage|\blove\b|career|income|abroad|debt|rivals|\btrade\b/i;
+      let anchorPhala = C.c1[L + '|' + hL] || '';
+      if (stageYoungOld && ADULTW.test(anchorPhala)) anchorPhala = '';
+      if (!houseOk || houseOk(hL)) out.push(fill(C.anchor, {p: pn[L], s: signs[sL], h: hN(hL), theme: themeName(hL, period), phala: anchorPhala}));
       // 2 — the sub-period lord's relationship to the great-period lord (C9, AD block only)
       if (otherLord && otherLord !== L) {
         const relH = ((sL - J.signOf(otherLord) + 12) % 12) + 1;
@@ -2305,13 +2346,15 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       // has judged (RULES #28 one-verdict discipline).
       for (const oh of (J.ownsHouses[L] || [])) {
         if (houseOk && !houseOk(oh)) continue;
-        if (oh === 7 && MARR.declare) { out.push(fill(C.strain7, {p: pn[L], h: hN(hL), theme: PH[LANG][hL-1]})); continue; }
+        if (oh === 7 && MARR.declare) { out.push(fill(C.strain7, {p: pn[L], h: hN(hL), theme: themeName(hL, period)})); continue; }
         let clause = C.c2x[oh + '|' + hL] || C.c2[classOfH(oh) + '|' + classOfH(hL)];
         if (oh === 7 && MARR.score >= 3) clause = C.capMix7;
         else if (oh === 9 && FATHER.afflicted) clause = C.capMix9;
         else if (oh === 4 && MOTHER.afflicted) clause = C.capMix4;
         else if (oh === 5 && CHILDREN.veto) clause = C.capMix5;
-        out.push(fill(C.lordHead, {p: pn[L], otheme: PH[LANG][oh-1].replace(/^ඔයාගේම /, '').replace(/^your own /, 'your ')}) + ' — ' + fill(C.lordIn, {h: hN(hL), theme: PH[LANG][hL-1], clause}) + '.');
+        const lordHeadTpl = (MODE === 'child' && ageAtP(period) < 18 && C.lordHeadC) ? C.lordHeadC : C.lordHead;
+        const placeTheme = (houseOk && !houseOk(hL)) ? (LANG === 'si' ? 'ඒ' : 'that placement') : themeName(hL, period);
+        out.push(fill(lordHeadTpl, {p: pn[L], otheme: themeName(oh, period).replace(/^ඔයාගේම /, '').replace(/^දරුවාගේ /, '').replace(/^your own /, 'your ').replace(/^your child’s /, '')}) + ' — ' + fill(C.lordIn, {h: hN(hL), theme: placeTheme, clause}) + '.');
       }
       // 4 — conjunctions in the lord's sign (C5 named pairs + class fallbacks)
       const ORDER = ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'];
@@ -2325,6 +2368,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
           const a = cls(L), b = cls(Q);
           clause = (a === 'node' || b === 'node') ? C.c5g.node : C.c5g[a === 'b' && b === 'b' ? 'bb' : (a === 'm' && b === 'm') ? 'mm' : 'bm'];
         }
+        if (stageYoungOld && ADULTW.test(clause)) continue;
         out.push(fill(C.conjHead, {p: pn[L], q: pn[Q]}) + ' — ' + clause + '.');
         conjN++;
       }
@@ -2347,7 +2391,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       else if (d9n === 'weak') out.push(fill(C.digD9weak, {p: pn[L]}));
       // 7 — dispositor chain (C7)
       const dispL = SIGN_LORD[sL];
-      if (dispL !== L) { const dh = J.houseOf(c.sid[dispL]); if (!houseOk || houseOk(dh)) out.push(fill(C.disp, {p: pn[L], d: pn[dispL], dh: hN(dh), dtheme: PH[LANG][dh-1]})); }
+      if (dispL !== L) { const dh = J.houseOf(c.sid[dispL]); if (!houseOk || houseOk(dh)) out.push(fill(C.disp, {p: pn[L], d: pn[dispL], dh: hN(dh), dtheme: themeName(dh, period)})); }
       return out.slice(0, cap).join(' ');
     };
     const eduPlain = (p, lord) => { if (!J.eduLineFor(p, lord, 'past')) return ''; const ea = J.eduAssess(); if (!ea || !ea.grade || !ea.keys) return '';
@@ -2415,7 +2459,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     }
     const gNow = groupsOf(curMD.lord, 'now', curMD);
     if (MODE === 'child') { const nowLines = grpLines(gNow, 'now'); if (nowLines) h += para(nowLines.trim()); }
-    if (sade) h += para(T.t8);
+    if (sade) h += para(MODE==='child' ? T.t8c : T.t8);
     if (FR.pts >= 6 && (FR.tied(curMD.lord) || FR.tied(curAD.lord))) h += para(MODE==='child' ? (LANG==='si' ? 'තව දෙයක් පැහැදිලිවම පේනවා — මේ දරුවා දැන් ඉන්නේ උපන් රටෙන් පිට, විදේශයක. කේන්දරේ පැති කිහිපයකින්ම ඒක තහවුරු වෙනවා.' : 'One more thing shows clearly — this child is now living away from the birth country, in a foreign land. Several sides of the chart confirm it.') : MODE==='elder' ? (LANG==='si' ? 'තව දෙයක් පැහැදිලිවම පේනවා — ජන්මපත්‍ර හිමියා දැන් ඉන්නේ උපන් රටෙන් පිට, විදේශයක. කේන්දරේ පැති කිහිපයකින්ම ඒක තහවුරු වෙනවා.' : 'One more thing shows clearly — the chart owner is now living away from the birth country, in a foreign land. Several sides of the chart confirm it.') : (LANG==='si' ? 'තව දෙයක් පැහැදිලිවම පේනවා — ඔයා දැන් ඉන්නේ උපන් රටෙන් පිට, විදේශයක. කේන්දරේ පැති කිහිපයකින්ම ඒක තහවුරු වෙනවා.' : 'One more thing shows clearly — you are now living away from your birth country, in a foreign land. Several sides of the chart confirm it.'));
     // (2026-12-09: the old lift of a stock period paragraph out of the deep
     // card into Part 1 is removed — Part 1 is now written by the composer
@@ -2446,7 +2490,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         ? (LANG==='si' ? 'අතීතය ගැන කියනවා නම් — මේ දරුවා ඉපදිලා තාම ' + ageTxt + 'යි. කියන්න තරම් අතීතයක් තවම නෑ. දරුවාගේ කතාව පටන් ගන්නේ දැන් ඉඳන් — ඒ නිසා අපි දැන් ඉන්න කාලයයි, ඉදිරියට එන කාලයයි තමයි හොඳින් බලන්නේ.' : 'About the past — this child was born only ' + ageTxt + ' ago. There is no past to tell yet. The child’s story starts from now — so we look well at the present time and the times ahead.')
         : (LANG==='si' ? 'අතීතය ගැන කියනවා නම් — ඉපදුණු දවසේ ඉඳන් තාම යන්නේ පළමු දශාවමයි, ඒ කාලේ තාම ඉවර වෙලා නෑ. ඒ නිසා අතීතය කියලා වෙන් කරලා කියන්න පුළුවන්, ඉවර වුණු කාල පරිච්ඡේද තවම නෑ — ජීවිතේ මෙච්චර කාලයම ගියේ මේ එකම කාලේ ඇතුළේ, ඒ ගැන දැන් කොටසේ කියවුණා.' : 'About the past — since the day of birth, the very first period is still running; it has not finished yet. So there are no finished periods to read as a separate past — all of life so far has run inside this one period, which the present part describes.'));
     } else {
-      h += para(T.t9);
+      h += para(MODE==='child' ? T.t9c : T.t9);
       for (const p of pastPs){
         let s = fill(T.t10, {startYM: fmtM(p.start), endYM: fmtM(p.end), lord: pn[p.lord]});
         if (MODE === 'child') {
@@ -2458,10 +2502,10 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
           // lordships, conjunctions, aspects, dignity, dispositor — with the
           // RULES #20 life-stage filter on every house-tied sentence. No
           // band theme lists, no stock life-event sentences.
-          const blk = comboBlock(p.lord, null, 4, hh2 => stageOk(hh2, p));
+          const blk = comboBlock(p.lord, null, 4, hh2 => stageOk(hh2, p), p);
           if (blk) s += ' ' + blk;
         }
-        const sk = stageKey(p); if (sk) s += ' ' + T['t14'+sk];
+        const sk = stageKey(p); if (sk) s += ' ' + T['t14'+sk+(MODE==='child'?'c':'')];
         const edu = eduPlain(p, p.lord); if (edu) s += ' ' + edu;
         const ads2 = antardashas(p); let best = null, worst = null;
         for (const a of ads2){ const b = J.bandOf(a.lord); if (!best || b > best.b) best = {lord: a.lord, b}; if (!worst || b < worst.b) worst = {lord: a.lord, b}; }
@@ -2474,7 +2518,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
           if (MODE !== 'child' && stageOk(ahB, p) && stageOk(ahW, p)) {
             const factOf = (a, tpl) => { const ah = J.houseOf(c.sid[a.lord]); return fill(tpl, {lord: pn[a.lord], h: ordH(ah), theme: PH[LANG][ah-1]}); };
             s += ' ' + fill(T.t15f, {bestAD: pn[best.lord], worstAD: pn[worst.lord], bestFact: factOf(best, T.t15good), worstFact: factOf(worst, T.t15bad)});
-          } else s += ' ' + fill(T.t15, {bestAD: pn[best.lord], worstAD: pn[worst.lord]});
+          } else s += ' ' + fill(MODE==='child' ? T.t15c : T.t15, {bestAD: pn[best.lord], worstAD: pn[worst.lord]});
         }
         h += para(s);
       }
@@ -2482,7 +2526,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     h += '</div>';
     /* Part 3 — The Next Two Years, Month by Month */
     h += '<div class="card"><h2>' + (LANG==='si' ? 'තෙවැනි කොටස — ඊළඟ අවුරුදු දෙක, මාසෙන් මාසෙ' : 'Part 3 — The Next Two Years, Month by Month') + '</h2>';
-    h += para(T.tMonths);
+    h += para(MODE==='child' ? T.tMonthsc : T.tMonths);
     const gCache = {};
     const groupsFor = (p) => { if (!gCache[p.lord + p.start]) gCache[p.lord + p.start] = groupsOf(p.lord, 'fut', p); return gCache[p.lord + p.start]; };
     let lastTheme = 0;
@@ -2568,12 +2612,12 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       if (!themeH) themeH = fb(score >= 1 ? [10,11,9,5,2,1,4,6] : score <= -1 ? [6,8,12,1,4] : [1,4,5,9,2]);
       if (themeH === lastTheme) { const alt = fb([10,11,2,5,9,4,1,6,12,3,7,8].filter(x => x !== lastTheme)); if (alt !== lastTheme) themeH = alt; }
       lastTheme = themeH;
-      h += para(fill(tpl, {ym: fmtM(mid), theme: PH[LANG][themeH - 1]}));
+      h += para(fill(tpl, {ym: fmtM(mid), theme: themeName(themeH, mdP)}));
     }
     h += '</div>';
     /* Part 3 — The Future */
     h += '<div class="card"><h2>' + (LANG==='si' ? 'හතරවැනි කොටස — ඉදිරියට එන කාලේ' : 'Part 4 — The Time Ahead') + '</h2>';
-    h += para(T.t16);
+    h += para(MODE==='child' ? T.t16c : T.t16);
     if (MODE !== 'child' && ageNow < 60 && FR.pts >= 5 && !(FR.pts >= 6 && (FR.tied(curMD.lord) || FR.tied(curAD.lord)))) { let win = null; outer: for (const p of dt.periods) { if (p.end <= now) continue; if (p.start - now > 12*365.25*864e5) break; for (const a of antardashas(p)) { if (a.end <= now) continue; if (FR.tied(a.lord)) { win = a; break outer; } } } if (win) h += para(LANG==='si' ? 'විදේශගත වීම ගැන කියනවා නම් — ඒකට හොඳම අවස්ථාව එන්නේ ' + fmtM(win.start) + ' ඉඳන් ' + fmtM(win.end) + ' වෙනකම් තියෙන ' + pn[win.lord] + ' උප කාලේ ඇතුළතයි. ඒ කාලේදී විදේශයකට යන්න, එහේ පදිංචි වෙන්න පාර ඇරෙන්න ඉඩ තියෙනවා.' : 'About going abroad — the best opening for it comes inside the ' + pn[win.lord] + ' sub-period, from ' + fmtM(win.start) + ' to ' + fmtM(win.end) + '. In that window, the road to travel to a foreign country and settle there can open.'); }
     { // Part 4 real future content (2026-12-13, Dilshan: intro promised, told nothing):
       // upcoming antardashas with dates, cross-factor good/hard/mixed, areas.
@@ -2593,9 +2637,9 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
           : '<b>' + fmtM(u2.ad.start) + ' to ' + fmtM(u2.ad.end) + ' — ' + pn[u2.ad.lord] + ' antardasha in the ' + pn[u2.md.lord] + ' mahadasha:</b> ' + lab2 + '.';
         const g2 = groupsOf(u2.ad.lord, 'fut', u2.ad);
         let gl2 = grpLines(g2, 'fut', u2.ad);
-        if (!gl2) { const hh3 = J.houseOf(c.sid[u2.ad.lord]); if (stageOk(hh3, u2.ad)) gl2 = ' ' + (LANG==='si' ? 'මේ කාලේ ඉදිරියට එන පැත්ත: ' + PH[LANG][hh3-1] + '.' : 'The side that comes forward in this period: ' + PH[LANG][hh3-1] + '.'); }
+        if (!gl2) { const hh3 = J.houseOf(c.sid[u2.ad.lord]); if (stageOk(hh3, u2.ad)) gl2 = ' ' + (LANG==='si' ? 'මේ කාලේ ඉදිරියට එන පැත්ත: ' + themeName(hh3, u2.ad) + '.' : 'The side that comes forward in this period: ' + themeName(hh3, u2.ad) + '.'); }
         s2 += gl2;
-        let cb2 = comboBlock(u2.ad.lord, u2.md.lord, 3, hh2 => stageOk(hh2, u2.ad));
+        let cb2 = comboBlock(u2.ad.lord, u2.md.lord, 3, hh2 => stageOk(hh2, u2.ad), u2.ad);
         if (cb2) { cb2 = cb2.split(/(?<=\.)\s+/).filter(x => !(sc2 <= -2 && POSW2.test(x) && !NEGW2.test(x)) && !(sc2 >= 2 && NEGW2.test(x) && !POSW2.test(x))).join(' '); if (cb2) s2 += ' ' + cb2; }
         h += para(s2);
       }
@@ -2608,19 +2652,19 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         // period is written from its lord's own combinations, stage-filtered
         // for the owner's age in that period (RULES #20), capped at the
         // age-90 line by the loop condition above (RULES #11a).
-        const blk = comboBlock(p.lord, null, 6, hh2 => stageOk(hh2, p));
+        const blk = comboBlock(p.lord, null, 6, hh2 => stageOk(hh2, p), p);
         if (blk) s += ' ' + blk;
       }
       h += para(s);
     } }
     h += '</div>';
     /* Part 4 — Foundation */
-    h += '<div class="card"><h2>' + (LANG==='si' ? 'පස්වැනි කොටස — ඔයාගේ පදනම' : 'Part 5 — Your Foundation') + '</h2>';
+    h += '<div class="card"><h2>' + (LANG==='si' ? (MODE==='child' ? 'පස්වැනි කොටස — දරුවාගේ පදනම' : 'පස්වැනි කොටස — ඔයාගේ පදනම') : (MODE==='child' ? 'Part 5 — Your Child’s Foundation' : 'Part 5 — Your Foundation')) + '</h2>';
     const usedP = new Set();
     const lagLord = J.lordOfHouse(1); usedP.add(lagLord);
-    const lagHead = LANG==='si' ? 'ඔයා ඉපදුනේ ' + signs[lagSign] + ' ලග්නයෙන්. ' : 'You were born with ' + signs[lagSign] + ' as your lagna. ';
+    const lagHead = MODE==='child' ? (LANG==='si' ? 'දරුවා ඉපදුනේ ' + signs[lagSign] + ' ලග්නයෙන්. ' : 'Your child was born with ' + signs[lagSign] + ' as the lagna. ') : (LANG==='si' ? 'ඔයා ඉපදුනේ ' + signs[lagSign] + ' ලග්නයෙන්. ' : 'You were born with ' + signs[lagSign] + ' as your lagna. ');
     if (MODE === 'child') {
-      h += para(lagHead + fill(T.t21, {planet: pn[lagLord], houseTheme: PH[LANG][J.houseOf(c.sid[lagLord])-1], bandWord: BW2[LANG][J.bandOf(lagLord)]}));
+      h += para(lagHead + fill(T.t21c, {planet: pn[lagLord], houseTheme: themeName(J.houseOf(c.sid[lagLord])), bandWord: BW2[LANG][J.bandOf(lagLord)]}));
     } else {
       // Combination-method Part 5 heads (Phase 2, 2026-12-09): the lagna
       // lord, the Moon and the strongest planet are written from their own
@@ -2630,12 +2674,12 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       const lb = comboBlock(lagLord, null, 4); h += para(lagHead + lb);
     }
     if (!usedP.has('Moon')){ usedP.add('Moon');
-      if (MODE === 'child') h += para(fill(T.t21, {planet: pn.Moon, houseTheme: PH[LANG][J.houseOf(c.sid.Moon)-1], bandWord: BW2[LANG][J.bandOf('Moon')]}));
+      if (MODE === 'child') h += para(fill(T.t21c, {planet: pn.Moon, houseTheme: themeName(J.houseOf(c.sid.Moon)), bandWord: BW2[LANG][J.bandOf('Moon')]}));
       else { const mb = comboBlock('Moon', null, 3); if (mb) h += para(mb); }
     }
     let strongK = null; for (const k of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) if (!usedP.has(k) && (strongK === null || J.bandOf(k) > J.bandOf(strongK))) strongK = k;
     if (strongK) {
-      if (MODE === 'child') h += para(LANG==='si' ? 'ඔයාගේ ශක්තිමත්ම ග්‍රහයා ' + fill(T.t21, {planet: pn[strongK], houseTheme: PH[LANG][J.houseOf(c.sid[strongK])-1], bandWord: BW2[LANG][J.bandOf(strongK)]}) : fill(T.t21s, {planet: pn[strongK], houseTheme: PH[LANG][J.houseOf(c.sid[strongK])-1], bandWord: BW2[LANG][J.bandOf(strongK)]}));
+      if (MODE === 'child') h += para(fill(T.t21sc, {planet: pn[strongK], houseTheme: themeName(J.houseOf(c.sid[strongK])), bandWord: BW2[LANG][J.bandOf(strongK)]}));
       else { const sb = comboBlock(strongK, null, 4); h += para(fill(T.tStrong, {planet: pn[strongK]}) + (sb ? ' ' + sb : '')); }
     }
     if (MODE !== 'child' && MOTHER.afflicted) h += para((LANG==='si' ? '<b>අම්මා ගැන:</b> ' : '<b>About the mother:</b> ') + (LANG==='si' ? 'අම්මා ගැන ගැඹුරින් බලනවා නම් — අම්මා එක්ක සම්බන්ධය දුරස් වෙලා, එයාගේ සෙනෙහසයි සහයෝගයයි ජීවිතේට ලැබිලා තියෙන්නේ අඩුවෙන් කියලා පේනවා.' : 'Looking deeply at the mother — the bond with the mother has grown distant, and her love and support have reached this life only a little.'));
@@ -2660,18 +2704,18 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       if (cns.length) mind += ' ' + cns.slice(0, 2).join(' ');
       const aspM = J.aspectsOn('Moon'); if (aspM.includes('Jupiter') && !smM('Jupiter')) mind += ' ' + (LANG==='si' ? 'අමාරු කාල වලදීත් හිත සමබර කරගන්න පුළුවන් ශක්තියක් තියෙනවා.' : 'Even in hard times there is a strength to balance the mind.'); if (aspM.includes('Saturn') && !smM('Saturn')) mind += ' ' + (LANG==='si' ? 'හිතට පීඩනයක් දැනෙන කාල වලදී කනස්සල්ල වැඩි වෙන්න පුළුවන්.' : 'In times of pressure, worry can grow.');
       if (J.moonWeak()) mind += ' ' + (LANG==='si' ? 'සඳු හිරුට ඉතා ළඟ නිසා හිතේ ස්ථාවරත්වය අඩු වෙන්න පුළුවන් — හැඟීම් උස් පහත් වෙනවා.' : 'Because the Moon is very close to the Sun, mental steadiness can be less — feelings rise and fall.');
-      const msl2 = SIGN_LORD[mS]; mind += ' ' + (LANG==='si' ? 'හිත නිතරම යන්නේ ' + PH[LANG][J.houseOf(c.sid[msl2])-1] + ' පැත්තටයි.' : 'The mind keeps returning to ' + PH[LANG][J.houseOf(c.sid[msl2])-1] + '.');
+      const msl2 = SIGN_LORD[mS]; mind += ' ' + (LANG==='si' ? 'හිත නිතරම යන්නේ ' + themeName(J.houseOf(c.sid[msl2])) + ' පැත්තටයි.' : 'The mind keeps returning to ' + themeName(J.houseOf(c.sid[msl2])) + '.');
       h += para(mind); }
     h += '</div>';
     /* Part 5 — The Planets */
-    h += '<div class="card"><h2>' + (LANG==='si' ? 'හයවැනි කොටස — ඔයාගේ ග්‍රහයෝ' : 'Part 6 — Your Planets') + '</h2>';
-    h += para(T.t20);
+    h += '<div class="card"><h2>' + (LANG==='si' ? (MODE==='child' ? 'හයවැනි කොටස — දරුවාගේ ග්‍රහයෝ' : 'හයවැනි කොටස — ඔයාගේ ග්‍රහයෝ') : (MODE==='child' ? 'Part 6 — Your Child’s Planets' : 'Part 6 — Your Planets')) + '</h2>';
+    h += para(MODE==='child' ? T.t20c : T.t20);
     for (const k of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']){
       let s;
       if (MODE === 'child') {
-        s = fill(T.t21, {planet: pn[k], houseTheme: PH[LANG][J.houseOf(c.sid[k])-1], bandWord: BW2[LANG][J.bandOf(k)]});
+        s = fill(T.t21c, {planet: pn[k], houseTheme: themeName(J.houseOf(c.sid[k])), bandWord: BW2[LANG][J.bandOf(k)]});
         if (!['Sun','Rahu','Ketu'].includes(k) && J.combust(k) && !(k==='Moon' && J.moonWeak())) s += ' ' + fill(T.t22a, {planet: pn[k]});
-        if (k==='Moon' && J.moonWeak()) s += ' ' + T.t22c;
+        if (k==='Moon' && J.moonWeak()) s += ' ' + T.t22cc;
       } else {
         // Combination-method Part 6 (Phase 2, 2026-12-09): each planet's
         // paragraph is composed from that planet's own combinations —
@@ -2682,11 +2726,11 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         // bhanga sentence, an exalted planet only the exalted sentence.
         s = '<b>' + pn[k] + '</b> — ' + comboBlock(k, null, 7);
       }
-      if ((k==='Rahu' || k==='Ketu') && J.houseOf(c.sid[k]) === 4) s += ' ' + fill(T.t22b, {planet: pn[k]});
-      const mnk = J.modernNote(k); if (mnk) s += ' ' + mnk;
+      if ((k==='Rahu' || k==='Ketu') && J.houseOf(c.sid[k]) === 4) s += ' ' + fill(MODE==='child' ? T.t22bc : T.t22b, {planet: pn[k]});
+      const mnk = MODE==='adult' ? J.modernNote(k) : ''; if (mnk) s += ' ' + mnk;
       h += para(s);
     }
-    h += para(T.t22d);
+    h += para(MODE==='child' ? T.t22dc : T.t22d);
     h += '</div>';
     const ST = document.getElementById('story'); ST.innerHTML = h; ST.classList.toggle('en', LANG === 'en');
   }
@@ -2901,6 +2945,8 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
 (function(){
  var THEME={1:'ඔබ ගැනම සහ ශරීරය ගැන',2:'මුදල් සහ පවුල ගැන',3:'උත්සාහය සහ සහෝදරයන් ගැන',4:'නිවස සහ මව ගැන',5:'දරුවන් සහ අධ්‍යාපනය ගැන',6:'රැකියාවේ බාධා, ණය සහ සෞඛ්‍යය ගැන',7:'විවාහය සහ සහකරු ගැන',8:'හදිසි වෙනස්කම් සහ සැඟවුණු කරුණු ගැන',9:'වාසනාව සහ දුර ගමන් ගැන',10:'රැකියාව සහ ගෞරවය ගැන',11:'ආදායම සහ ලාභ ගැන',12:'වියදම් සහ පිටරට කරුණු ගැන'};
  var THEME_EN={1:'yourself and your body',2:'money and family',3:'effort and siblings',4:'home and mother',5:'children and education',6:'work obstacles, debts and health',7:'marriage and partner',8:'sudden changes and hidden matters',9:'fortune and long journeys',10:'career and respect',11:'income and gains',12:'expenses and foreign matters'};
+ var THEME_C={1:'දරුවාගේ හිත සහ ශරීරය ගැන',2:'පවුලේ වියදම් ගැන',3:'උත්සාහය සහ සහෝදරයන් ගැන',4:'නිවස සහ මව ගැන',5:'ඉගෙනීම සහ සෙල්ලම ගැන',6:'සෞඛ්‍යය ගැන',7:'යාළුවෝ සහ හවුල් වැඩ ගැන',8:'හදිසි වෙනස්කම් ගැන',9:'වාසනාව සහ දුර ගමන් ගැන',10:'අනාගත වැඩ ගැන',11:'මිතුරෝ සහ බලාපොරොත්තු ගැන',12:'වියදම් සහ දුර ගමන් ගැන'};
+ var THEME_C_EN={1:'your child’s mind and body',2:'family expenses',3:'effort and siblings',4:'home and mother',5:'learning and play',6:'health',7:'friends and shared activities',8:'sudden changes',9:'fortune and long journeys',10:'future work',11:'friends and hopes',12:'expenses and long journeys'};
  var _tries2=0;
  function poll2(){
   _tries2++;
@@ -2927,17 +2973,18 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     var hard=score<0, good=score>0;
     var si=(typeof LANG!=='undefined'&&LANG==='si');
     var endStr=sd.end.getFullYear()+'-'+String(sd.end.getMonth()+1).padStart(2,'0')+'-'+String(sd.end.getDate()).padStart(2,'0');
+    var _age=(now-dt.periods[0].start)/3.15576e10, _child=_age<13;
     var txt;
     if(si){
-      txt='මේ දවස්වල ඔබේ ජීවිතයේ අවධානය යොමු වී ඇත්තේ <b>'+THEME[house]+'</b> පැත්තටයි. '
-        +(hard?'මේ කාලය ටිකක් අමාරු, බරක් දැනෙන කාලයක්. ':good?'මේ කාලය ඔබට හිතකර, ඉදිරියට යන්න පුළුවන් කාලයක්. ':'මේ කාලය මිශ්‍රයි — හොඳත් අමාරුත් දෙකම තියෙනවා. ')
+      txt=(_child?'මේ දවස්වල දරුවාගේ ජීවිතයේ අවධානය යොමු වී ඇත්තේ <b>'+THEME_C[house]+'</b> පැත්තටයි. ':'මේ දවස්වල ඔබේ ජීවිතයේ අවධානය යොමු වී ඇත්තේ <b>'+THEME[house]+'</b> පැත්තටයි. ')
+        +(hard?'මේ කාලය ටිකක් අමාරු, බරක් දැනෙන කාලයක්. ':good?(_child?'මේ කාලය දරුවාට හිතකර, ඉදිරියට යන්න පුළුවන් කාලයක්. ':'මේ කාලය ඔබට හිතකර, ඉදිරියට යන්න පුළුවන් කාලයක්. '):'මේ කාලය මිශ්‍රයි — හොඳත් අමාරුත් දෙකම තියෙනවා. ')
         +'මේ තත්ත්වය <b>'+endStr+'</b> වෙනකම් තියිලා, ඊට පස්සේ ඊළඟ අදියරට මාරු වෙනවා.';
     }else{
-      txt='These days your life is focused on <b>'+THEME_EN[house]+'</b>. '
+      txt=(_child?'These days your child’s life is focused on <b>'+THEME_C_EN[house]+'</b>. ':'These days your life is focused on <b>'+THEME_EN[house]+'</b>. ')
         +(hard?'This is a heavier, more difficult stretch. ':good?'This is a favourable stretch for moving forward. ':'This stretch is mixed — good and difficult together. ')
         +'It runs until <b>'+endStr+'</b>, then shifts to the next phase.';
     }
-    var _hookHtml='<div id="present-hook" class="card" style="border:2px solid #b8860b;margin-bottom:18px"><h2 style="font-size:1.05rem">'+(si?'මේ මොහොතේ ඔබ':'You, right now')+'</h2><p class="txt">'+txt+'</p></div>';
+    var _hookHtml='<div id="present-hook" class="card" style="border:2px solid #b8860b;margin-bottom:18px"><h2 style="font-size:1.05rem">'+(si?(_child?'මේ මොහොතේ දරුවා':'මේ මොහොතේ ඔබ'):(_child?'Your child, right now':'You, right now'))+'</h2><p class="txt">'+txt+'</p></div>';
     var _top=story.querySelector('#sukshma-dasha-top')||story.querySelector('.wk-topcard');
     if(_top) _top.insertAdjacentHTML('afterend',_hookHtml); else story.insertAdjacentHTML('afterbegin',_hookHtml);
    }catch(e){ if(_tries2<80) setTimeout(poll2,500); }
