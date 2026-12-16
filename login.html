@@ -349,7 +349,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
   var LANG='en'; /* login page always English */
   function safeNext(){
     var n=new URLSearchParams(location.search).get('next')||'';
-    if(n && n.indexOf('://')<0 && /^(reading|dashboard|index|chart|tools|tatkala|articles|contact|privacy|method|dasha|houses|lagnas|nakath|navamsa|porondam|rahu-ketu|sade-sati|gochara)\.html([?#].*)?$/.test(n)) return n;
+    if(n && n.indexOf('://')<0 && /^(reading|dashboard|index|chart|tools|tatkala|articles|contact|privacy|method|dasha|houses|lagnas|nakath|navamsa|porondam|rahu-ketu|sade-sati|gochara|today|about|terms|editorial)\.html([?#].*)?$/.test(n)) return n;
     return 'dashboard.html';
   }
   function renderWall(){
@@ -496,7 +496,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
   document.getElementById('wk-forgot').onclick=function(){location.href='login.html?forgot=1'+(function(){var n=new URLSearchParams(location.search).get('next');return n?'&next='+encodeURIComponent(n):'';})();};
   function safeNext2(){
     var n=new URLSearchParams(location.search).get('next')||'';
-    if(n && n.indexOf('://')<0 && /^(reading|dashboard|index|chart|tools|tatkala|articles|contact|privacy|method|dasha|houses|lagnas|nakath|navamsa|porondam|rahu-ketu|sade-sati|gochara)\.html([?#].*)?$/.test(n)) return n;
+    if(n && n.indexOf('://')<0 && /^(reading|dashboard|index|chart|tools|tatkala|articles|contact|privacy|method|dasha|houses|lagnas|nakath|navamsa|porondam|rahu-ketu|sade-sati|gochara|today|about|terms|editorial)\.html([?#].*)?$/.test(n)) return n;
     return 'dashboard.html';
   }
   function showResend(email,msg){
@@ -507,6 +507,53 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
       else{msg.style.color='#b00020';msg.textContent=r.msg;b.disabled=false;}
     });};
     msg.appendChild(document.createElement('br')); msg.appendChild(b);
+  }
+
+  /* Rule #45 waiting view: after Create account with email confirmation,
+     the confirmation link may open in a DIFFERENT browser — poll sign-in
+     (password held in memory only) until it lands, then go straight in. */
+  function showWaiting(email,pass){
+    if(document.getElementById('wk-waiting'))return;
+    ['wk-google-btn','wk-or','wk-name-row','wk-bday-row','wk-email-lab','wk-email','wk-pass-lab','wk-pass','wk-pass2-row','wk-go','wk-forgot-row','wk-toggle'].forEach(function(id){
+      var e=document.getElementById(id); if(e)e.style.display='none';});
+    document.getElementById('wk-title').textContent='Check your email';
+    var msg=document.getElementById('wk-msg'); msg.textContent='';
+    var d=document.createElement('div'); d.id='wk-waiting';
+    d.innerHTML='<div class="wk-wait-ring">\u2709</div>'
+      +'<p>We sent a confirmation link to <b></b>.</p>'
+      +'<p>Open the link in that email to confirm your account. This page will sign you in automatically<span class="wk-wait-dots"><span>.</span><span>.</span><span>.</span></span></p>'
+      +'<p style="color:#777;font-size:.9rem">Check spam if you do not see it.</p>'
+      +'<button type="button" id="wk-wait-resend" class="wk-secondary">Resend the confirmation link</button>'
+      +'<p id="wk-wait-msg" style="min-height:1.2em"></p>'
+      +'<p><a id="wk-wait-diff">Use a different email</a> \u00b7 <a id="wk-wait-back">Back to sign in</a></p>';
+    d.querySelector('b').textContent=email;
+    msg.parentNode.insertBefore(d,msg);
+    try{d.scrollIntoView({block:'center'});}catch(e){}
+    var nextQ=function(){var n=new URLSearchParams(location.search).get('next');return n?'?next='+encodeURIComponent(n):'';};
+    document.getElementById('wk-wait-diff').onclick=function(){location.href='login.html'+nextQ();};
+    document.getElementById('wk-wait-back').onclick=function(){location.href='login.html'+nextQ();};
+    var rb=document.getElementById('wk-wait-resend');
+    rb.onclick=function(){ rb.disabled=true;
+      WKAuth.resendConfirmation(email).then(function(r){
+        var wm=document.getElementById('wk-wait-msg');
+        wm.style.color=r.ok?'#1a7a2e':'#b00020';
+        wm.textContent=r.ok?'The confirmation link was sent again. Please check your email.':r.msg;
+        rb.disabled=false; }); };
+    var deadline=Date.now()+10*60*1000, delay=6000;
+    (function poll(){
+      if(Date.now()>deadline){
+        var wm=document.getElementById('wk-wait-msg');
+        if(wm){wm.style.color='#b00020';wm.textContent='Still not confirmed. Open the link in your email, then sign in.';}
+        return;
+      }
+      setTimeout(function(){
+        WKAuth.signInPassword(email,pass).then(function(r){
+          if(r.ok){location.replace(safeNext2());return;}
+          if(r.code&&/rate/.test(r.code))delay=Math.min(delay*2,60000);
+          poll();
+        });
+      },delay);
+    })();
   }
 
   document.getElementById('wk-go').onclick=function(){
@@ -563,6 +610,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
     pr.then(function(r){
       go.disabled=false;
       if(r.ok){location.replace(safeNext2());}
+      else if(mode==='up'&&r.notConfirmed){showWaiting(email,pass);}
       else{msg.style.color='#b00020';if(r.exists){msg.innerHTML='An account already exists for this email. Please sign in. <a id="wk-msg-forgot" style="color:#8a6408;font-weight:800;text-decoration:underline;cursor:pointer">Forgot password?</a>';document.getElementById('wk-msg-forgot').onclick=function(){location.href='login.html?forgot=1'+(function(){var n=new URLSearchParams(location.search).get('next');return n?'&next='+encodeURIComponent(n):'';})();};}else msg.textContent=r.msg;if(r.notConfirmed)showResend(email,msg);}
     });
   };
