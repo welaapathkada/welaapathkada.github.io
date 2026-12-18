@@ -1709,6 +1709,10 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     capMix9:'තාත්තා පැත්තෙයි තමන්ගෙයි අතර දුරස් බවක් පේන නිසා, ඒ පැත්තෙන් ලැබෙන සහය සීමිත වෙන්න ඉඩ තියෙනවා',
     capMix4:'අම්මා සහ ගෙදර පැත්තේ දුරස් බවක් පේන නිසා, ඒ පැත්තේ සැනසීම අඩු වෙන්න ඉඩ තියෙනවා',
     capMix5:'ඒ පැත්තේ බාධා පේනවා — ලොකු බලාපොරොත්තු වෙනුවට, ඉගෙනීම සහ නිර්මාණශීලී පැත්තට මේ බලය යන්න ඉඩ තියෙනවා',
+    capAnchor7:'විවාහය පැත්තේ එකඟතාව හදාගන්න අමතර උත්සාහයක් ඕන වෙනවා — ඒ පැත්තේ බරකුත් පේනවා.',
+    capAnchor4:'අම්මා සහ ගෙදර පැත්තේ දුරස් බවක් පේන නිසා, ඒ පැත්තේ සැනසීම අඩු වෙන්න ඉඩ තියෙනවා.',
+    capAnchor9:'තාත්තා පැත්තෙයි තමන්ගෙයි අතර දුරස් බවක් පේන නිසා, ඒ පැත්තෙන් ලැබෙන සහය සීමිත වෙන්න ඉඩ තියෙනවා.',
+    capAnchor5:'දරුවෝ පැත්තේ බාධා පේනවා — ලොකු බලාපොරොත්තු වෙනුවට, ඉගෙනීම සහ නිර්මාණශීලී පැත්තට මේ බලය යන්න ඉඩ තියෙනවා.',
     conjHead:'{p} එක්ක එකම රාශියේ {q}ත් ඉන්නවා',
     disp:'{p} ඉන්න රාශියේ අධිපති {d} ඉන්නේ {dh} වැනි භාවයේ — {dtheme} පැත්තේ. ඒ නිසා {p}ගේ කාලේ ප්‍රතිඵල අන්තිමේදී {dtheme} පැත්තටත් බර වෙනවා.',
     relKen:'මේ අන්තර් දශාවේ ග්‍රහයා ලොකු කාලේ ග්‍රහයා ඉන්න තැනින් කේන්ද්‍රයක ඉන්නවා — ඒ නිසා මේ උප කාලය ලොකු කාලේ අරමුණට සහය දෙන විදියට යන්න ඉඩ තියෙනවා.',
@@ -1953,6 +1957,10 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     capMix9:'a distance shows between you and the father side, so support from that side can be limited',
     capMix4:'a distance shows on the mother and home side, so peace from that side can be reduced',
     capMix5:'obstacles show on the children side, so instead of big hopes there, this strength tends to flow to learning and creative work',
+    capAnchor7:'Agreement on the marriage side needs extra effort — a weight shows on that side too.',
+    capAnchor4:'A distance shows on the mother and home side, so peace from that side can be reduced.',
+    capAnchor9:'A distance shows between you and the father side, so support from that side can be limited.',
+    capAnchor5:'Obstacles show on the children side — instead of big hopes there, this strength tends to flow to learning and creative work.',
     conjHead:'{q} is in the same sign as {p}',
     disp:'The lord of the sign {p} sits in, {d}, is in the {dh} house — the side of {dtheme}. So the results of {p}’s time lean, in the end, towards the side of {dtheme} too.',
     relKen:'This sub-period’s planet stands in a kendra from the great-period planet — so this sub-period tends to support the great period’s purpose.',
@@ -2338,7 +2346,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     const para = s => '<p class="txt">' + s + '</p>';
     const stageOk = (hnum, p) => { const aS=(p.start-dt.periods[0].start)/3.15576e10; if (aS<2) return hnum===1||hnum===4||hnum===6; if (aS<6) return [1,3,4,5,6].includes(hnum); if (aS<13) return [1,2,3,4,5,6,9].includes(hnum); if (aS<16) return hnum!==7; if (aS>=70) return !(hnum===7||hnum===10||hnum===11); return true; };
     const stageKey = p => { const aS=(p.start-dt.periods[0].start)/3.15576e10, aE=(p.end-dt.periods[0].start)/3.15576e10, mid=(aS+aE)/2; return mid<5?'baby':mid<12.5?'school':mid<18?'teen':''; };
-    const groupsOf = (lord, mode, p) => { J.periodJudge(lord, mode, p); const g = J.LG.cur || {good:[],mix:[],hard:[]}; const f = a => a.filter(x=>stageOk(x,p)); let good = f(g.good), mix = f(g.mix); const hard = f(g.hard); if (good.includes(9) && FATHER.afflicted) { good = good.filter(x => x !== 9); if (!mix.includes(9)) mix.push(9); } if (good.includes(4) && MOTHER.afflicted) { good = good.filter(x => x !== 4); if (!mix.includes(4)) mix.push(4); } if (good.includes(7) && MARR.score >= 5) { good = good.filter(x => x !== 7); if (!mix.includes(7)) mix.push(7); } return { good, mix, hard }; };
+    const groupsOf = (lord, mode, p) => { J.periodJudge(lord, mode, p); const g = J.LG.cur || {good:[],mix:[],hard:[]}; const f = a => a.filter(x=>stageOk(x,p)); let good = f(g.good), mix = f(g.mix); const hard = f(g.hard); if (good.includes(9) && FATHER.afflicted) { good = good.filter(x => x !== 9); if (!mix.includes(9)) mix.push(9); } if (good.includes(4) && MOTHER.afflicted) { good = good.filter(x => x !== 4); if (!mix.includes(4)) mix.push(4); } if (good.includes(7) && MARR.score >= 5) { good = good.filter(x => x !== 7); if (!mix.includes(7)) mix.push(7); } if (good.includes(5) && CHILDREN.veto) { good = good.filter(x => x !== 5); if (!mix.includes(5)) mix.push(5); } return { good, mix, hard }; };
     const grpLines = (g, mode, p) => { let s = ''; const baby = mode==='past' && p && stageKey(p)==='baby';
       const pk = b => (MODE==='child' && T[b+'c'] && !(mode==='fut' && p && (p.start-dt.periods[0].start)>18*365.25*864e5)) ? T[b+'c'] : T[b];
       if (g.good.length) s += ' ' + fill(mode==='past' ? (baby && MODE!=='child' ? T.t11b : pk('t11')) : mode==='fut' ? pk('t18') : pk('t5'), {themes: th(g.good, p)});
@@ -2361,6 +2369,17 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       const stageYoungOld = period && (ageAtP(period) < 16 || ageAtP(period) >= 70);
       const ADULTW = /විවාහ|ආදර|රැකියා|ආදායම|විදේශ|ණය|සතුරෝ|වෙළඳාම|marriage|\blove\b|career|income|abroad|debt|rivals|\btrade\b/i;
       let anchorPhala = C.c1[L + '|' + hL] || '';
+      // Verdict gate on the ANCHOR too (2026-12-18 bug hunt area 1): the
+      // lordship clauses below were capped, but a planet sitting IN a
+      // judged house still printed its generic praise phala — e.g. a
+      // declared broken marriage beside Mercury-in-7th "things can be
+      // settled with the partner by talking", a distant-mother verdict
+      // beside Mercury-in-4th "a bond with the mother". One verdict owns
+      // its side in every clause type (RULES #28).
+      if (hL === 7 && MARR.score >= 3) anchorPhala = C.capAnchor7;
+      else if (hL === 4 && MOTHER.afflicted) anchorPhala = C.capAnchor4;
+      else if (hL === 9 && FATHER.afflicted) anchorPhala = C.capAnchor9;
+      else if (hL === 5 && CHILDREN.veto) anchorPhala = C.capAnchor5;
       if (stageYoungOld && ADULTW.test(anchorPhala)) anchorPhala = '';
       if (!houseOk || houseOk(hL)) out.push(fill(C.anchor, {p: pn[L], s: signs[sL], h: hN(hL), theme: themeName(hL, period), phala: anchorPhala}));
       // 2 — the sub-period lord's relationship to the great-period lord (C9, AD block only)
@@ -2606,8 +2625,17 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         // never carry a dark phala or a dusthana theme.
         const POSW = /ගෞරව|උසස්|දියුණු|සාර්ථක|වාසනා|සැප|හොඳ|ශක්ති|ලැබෙන්න ඉඩ|ඉහළට|ජය|honour|honor|higher|progress|success|fortune|comfort|good|strength|may come|rise|victory/i; /* night-audit p4: EN month sentences need EN keywords or the guard never fires */
         const NEGW = /අමාරු|බාධා|දුක්|අහිමි|ප්‍රමාද|රණ්ඩු|බර|පීඩන|කනස්සල|රත් වෙන|ගැටුම්|අඩු වෙන්න|නොසන්සුන්|hard|obstacle|sorrow|loss|delay|quarrel|burden|pressure|anxiety|conflict|decrease|restless|friction/i;
+        // Verdict gate on months too (2026-12-18 bug hunt area 1): the
+        // combination-month candidates bypassed groupsOf, so a good month
+        // could headline a judged side as "strongest" (marriage in
+        // 2028-07 on a declared-broken-marriage chart; home/mother on a
+        // distant-mother chart) and carry its generic praise phala.
+        const judgedGood = hh => (hh === 7 && MARR.score >= 5) || (hh === 4 && MOTHER.afflicted) || (hh === 9 && FATHER.afflicted) || (hh === 5 && CHILDREN.veto);
+        const judgedCap = hh => (hh === 7 && MARR.score >= 3) || judgedGood(hh);
         const polOk = cd => {
           if (score >= 1 && [6,8,12].includes(cd.house)) return false;
+          if (score >= 1 && judgedGood(cd.house)) return false;
+          if (cd.phala && judgedCap(cd.house)) return false;
           if (!cd.phala) return true;
           if (score <= -1 && POSW.test(cd.sent) && !NEGW.test(cd.sent)) return false;
           if (score >= 1 && NEGW.test(cd.sent) && !POSW.test(cd.sent)) return false;
@@ -2616,7 +2644,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         const pick = cand.find(cd => polOk(cd) && !usedFacts.has(cd.sent) && cd.house !== lastTheme && stageOk(cd.house, mdP))
                   || cand.find(cd => polOk(cd) && !usedFacts.has(cd.sent) && stageOk(cd.house, mdP))
                   || cand.find(cd => polOk(cd) && stageOk(cd.house, mdP))
-                  || cand.find(cd => !cd.phala && stageOk(cd.house, mdP));
+                  || cand.find(cd => !cd.phala && !(score >= 1 && judgedGood(cd.house)) && stageOk(cd.house, mdP));
         if (pick) {
           usedFacts.add(pick.sent); lastTheme = pick.house;
           // the band label is fused with the theme clause into one sentence,
