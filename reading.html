@@ -2585,9 +2585,13 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       const mdP = dt.periods.find(p => mid >= p.start && mid < p.end); if (!mdP) continue;
       const adP = antardashas(mdP).find(a => mid >= a.start && mid < a.end); if (!adP) continue;
       const pdP = pratyantardashas(adP).find(a => mid >= a.start && mid < a.end);
-      let adj = 0;
+      let adj = 0, trSigns = null;
       try {
-        const tc = computeChart(mid.getFullYear(), mid.getMonth() + 1, 15, 12, 5.5, la, lo);
+        // Area-2 hunt 2026-12-19: this passed undefined la/lo, so the try
+        // always threw and the transit adjustment silently never applied —
+        // month bands ignored the travelling planets the intro promises.
+        const tc = computeChart(mid.getFullYear(), mid.getMonth() + 1, 15, 12, 5.5, place[2], place[3]);
+        trSigns = { Jupiter: Math.floor(tc.sid.Jupiter/30), Saturn: Math.floor(tc.sid.Saturn/30), Sun: Math.floor(tc.sid.Sun/30) };
         const hFromMoon = (pl) => ((Math.floor(tc.sid[pl]/30) - moonS + 12) % 12) + 1;
         const jH = hFromMoon('Jupiter'), sH = hFromMoon('Saturn'), uH = hFromMoon('Sun');
         if ([2,5,7,9,11].includes(jH)) adj += 0.5; if ([6,8,12].includes(jH)) adj -= 0.5;
@@ -2599,7 +2603,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       if (score >= 1) tpl = mi % 2 ? T.mGood2 : T.mGood;
       else if (score <= -1) tpl = mi % 2 ? T.mHard2 : T.mHard;
       else tpl = mi % 2 ? T.mMix2 : T.mMix;
-      if (MODE !== 'child') {
+      {
         // Combination-method months (Phase 2, 2026-12-09): the band label
         // mechanics above are unchanged, but the month's content is one
         // fact about the running sub-period lords' own combinations
@@ -2608,23 +2612,60 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         // its planet-in-house phala. Lords rotate PD -> AD -> MD by month
         // and every fact sentence is used at most once, so no month line
         // repeats and no theme repeats in consecutive months (RULES #21).
+        // Area-2 hunt 2026-12-19: the old pool (<=4 facts per lord) ran dry
+        // inside 24 months, so the fallbacks repeated exact sentences and
+        // consecutive themes on most charts; child months had no facts at
+        // all and cycled 2-3 stock lines. The pool now also carries every
+        // aspect, conjunctions, lordship, dispositor phala and dignity
+        // facts (child months: factual sentences only, child theme labels,
+        // never adult phala), and the life-stage filter uses the owner's
+        // age IN THAT MONTH, not the mahadasha's starting age.
+        const TH = MODE === 'child' ? PHC[LANG] : PH[LANG];
+        const ageM = (mid - dt.periods[0].start) / 3.15576e10;
+        const stageOkM = hh => { if (ageM < 2) return hh === 1 || hh === 4 || hh === 6; if (ageM < 6) return [1,3,4,5,6].includes(hh); if (ageM < 13) return [1,2,3,4,5,6,9].includes(hh); if (ageM < 16) return hh !== 7; if (ageM >= 70) return !(hh === 7 || hh === 10 || hh === 11); return true; };
         const lords = []; for (const Ld of [pdP ? pdP.lord : adP.lord, adP.lord, mdP.lord]) if (!lords.includes(Ld)) lords.push(Ld);
         const rot = lords.map((_, i2) => lords[(i2 + mi) % lords.length]);
         const cand = [];
         for (const Ld of rot) {
           const lh = J.houseOf(c.sid[Ld]), ls = J.signOf(Ld), dispL = SIGN_LORD[ls], dh = J.houseOf(c.sid[dispL]);
-          cand.push({ house: lh, sent: fill(T.mFa, {lord: pn[Ld], sign: signs[ls], h: ordH(lh), theme: PH[LANG][lh-1]}) });
-          if (dispL !== Ld) cand.push({ house: dh, sent: fill(T.mFd, {lord: pn[Ld], disp: pn[dispL], h: ordH(dh), theme: PH[LANG][dh-1]}) });
-          const aspL = J.aspectsOn(Ld); const aq = ['Jupiter','Saturn','Mars','Rahu'].find(q2 => aspL.includes(q2)) || aspL.find(q2 => ['Moon','Mercury','Venus'].includes(q2));
-          if (aq) cand.push({ house: lh, sent: fill(T.mFs, {q: pn[aq], lord: pn[Ld]}) });
-          const ph = COMBO[LANG].c1[Ld + '|' + lh]; if (ph) cand.push({ house: lh, sent: ph, phala: true });
+          cand.push({ house: lh, sent: fill(T.mFa, {lord: pn[Ld], sign: signs[ls], h: ordH(lh), theme: TH[lh-1]}) });
+          if (dispL !== Ld) cand.push({ house: dh, sent: fill(T.mFd, {lord: pn[Ld], disp: pn[dispL], h: ordH(dh), theme: TH[dh-1]}) });
+          for (const aq of J.aspectsOn(Ld)) { cand.push({ house: lh, sent: fill(T.mFs, {q: pn[aq], lord: pn[Ld]}) }); const ah2 = J.houseOf(c.sid[aq]); cand.push({ house: ah2, sent: fill(T.mFa, {lord: pn[aq], sign: signs[J.signOf(aq)], h: ordH(ah2), theme: TH[ah2-1]}) }); }
+          for (const q2 of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) if (q2 !== Ld && J.signOf(q2) === ls) cand.push({ house: lh, sent: LANG === 'si' ? pn[q2] + 'ත් ' + pn[Ld] + ' එක්ක එකම රාශියේ ඉන්නවා — ' + TH[lh-1] + ' පැත්තේ.' : pn[q2] + ' is in the same sign as ' + pn[Ld] + ' — the side of ' + TH[lh-1] + '.' });
+          const lordSent = (pl, oh, ph2) => LANG === 'si' ? pn[pl] + ' තමයි ' + (/^(ඔයාගේම|දරුවාගේ)/.test(TH[oh-1]) ? '' : (MODE === 'child' ? 'දරුවාගේ ' : 'ඔයාගේ ')) + TH[oh-1] + ' පැත්ත බාර ග්‍රහයා — ඒ ග්‍රහයා ඉන්නේ ' + ordH(ph2) + ' වැනි භාවයේ.' : pn[pl] + ' is the planet in charge of ' + (/^(your own|your child)/.test(TH[oh-1]) ? '' : (MODE === 'child' ? 'your child’s ' : 'your ')) + TH[oh-1] + ' side — that planet is in the ' + ordH(ph2) + ' house.';
+          for (const oh of (J.ownsHouses[Ld] || [])) { cand.push({ house: oh, sent: lordSent(Ld, oh, lh) }); for (const q2 of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) if (J.houseOf(c.sid[q2]) === oh) cand.push({ house: oh, sent: fill(T.mFa, {lord: pn[q2], sign: signs[J.signOf(q2)], h: ordH(oh), theme: TH[oh-1]}) }); }
+          if (dispL !== Ld) for (const oh of (J.ownsHouses[dispL] || [])) cand.push({ house: oh, sent: lordSent(dispL, oh, dh) });
+          if (MODE !== 'child') {
+            const ph = COMBO[LANG].c1[Ld + '|' + lh]; if (ph) cand.push({ house: lh, sent: ph, phala: true });
+            if (dispL !== Ld) { const dph = COMBO[LANG].c1[dispL + '|' + dh]; if (dph) cand.push({ house: dh, sent: dph, phala: true }); }
+            const dg = J.dignity(Ld);
+            const digTpl = dg.kind === 'exalt' ? COMBO[LANG].digExalt : dg.kind === 'own' ? COMBO[LANG].digOwn : dg.kind === 'debil' ? (dg.bhanga ? COMBO[LANG].digBhanga : COMBO[LANG].digDebil) : null;
+            if (digTpl) cand.push({ house: lh, sent: fill(digTpl, {p: pn[Ld]}), phala: true });
+            if (J.combust(Ld)) cand.push({ house: lh, sent: fill(COMBO[LANG].digCombust, {p: pn[Ld]}), phala: true });
+          }
         }
+        // Transit facts (the travelling planets the section intro promises):
+        // month-specific, so they fill the gaps when the running lords' own
+        // facts are exhausted or all sit on last month's theme — e.g. a
+        // child chart whose planets cluster in two stage-clean houses.
+        if (trSigns) for (const tp of ['Jupiter','Saturn','Sun']) { const th2 = ((trSigns[tp] - lagSign + 12) % 12) + 1; cand.push({ house: th2, sent: LANG === 'si' ? 'මේ මාසේ ' + pn[tp] + ' ග්‍රහයා ' + signs[trSigns[tp]] + ' රාශියේ ගමන් කරනවා — ' + TH[th2-1] + ' පැත්තේ.' : 'This month ' + pn[tp] + ' is travelling through ' + signs[trSigns[tp]] + ' — the side of ' + TH[th2-1] + '.' }); }
         // Polarity guard (2026-12-11, Dilshan's catch): a hard month must
         // never carry a glowing phala sentence ("be careful at work" +
         // "honour and an advisory post may come"), and a good month must
         // never carry a dark phala or a dusthana theme.
-        const POSW = /ගෞරව|උසස්|දියුණු|සාර්ථක|වාසනා|සැප|හොඳ|ශක්ති|ලැබෙන්න ඉඩ|ඉහළට|ජය|honour|honor|higher|progress|success|fortune|comfort|good|strength|may come|rise|victory/i; /* night-audit p4: EN month sentences need EN keywords or the guard never fires */
-        const NEGW = /අමාරු|බාධා|දුක්|අහිමි|ප්‍රමාද|රණ්ඩු|බර|පීඩන|කනස්සල|රත් වෙන|ගැටුම්|අඩු වෙන්න|නොසන්සුන්|hard|obstacle|sorrow|loss|delay|quarrel|burden|pressure|anxiety|conflict|decrease|restless|friction/i;
+        // Area-2 hunt 2026-12-19: the keyword lists missed whole classes of
+        // phala wording, so dark sentences rode into good months (Saturn in
+        // the 2nd "money comes slowly, by effort — the family's weight
+        // falls on you" in a good money month; Ketu in the 11th "no big
+        // hopes" headlined as income at its strongest) and glowing ones
+        // into ordinary "no big change" months, which had no guard at all.
+        // Lists now cover the c1 vocabulary in both languages; a strongly
+        // one-sided sentence is blocked even if it carries a caution clause,
+        // and an ordinary month takes only balanced or neutral phala.
+        const POSW = /ගෞරව|උසස්|දියුණු|සාර්ථක|වාසනා|සැප|හොඳ|ශක්ති|ලැබෙන්න ඉඩ|ඉහළට|ජය|වාසිය|සහය|සැනසීම|ආශිර්වාද|දක්ෂ|උපදෙස්|ලෙන්ගතු|ආකර්ෂණ|ස්ථිර|ධෛර්යය|අවස්ථා|වර්ධනය|honour|honor|higher|progress|success|fortune|comfort|good|strength|may come|rise|victory|blessing|support|peace|skill|adviser|respected|affection|attract|steady|lasting|courage|opportunit|growth|win/i;
+        const NEGW = /අමාරු|බාධා|දුක්|අහිමි|ප්‍රමාද|රණ්ඩු|බර|පීඩන|කනස්සල|රත් වෙන|ගැටුම්|අඩු|නොසන්සුන්|පරක්කු|හිමින්|වෙහෙස|දුරස්|අත්හරින|අත්හැර|සැලකිල්ල ඕන|පාලනය ඕන|තියුණු|අලාභ|වියදම්.*අමාරු|hard|obstacle|sorrow|loss|delay|quarrel|burden|pressure|anxiety|conflict|decrease|restless|friction|slowly|late|effort|weight|distance|drift|sharp|care|control|less|dimmed|clash|dispute|fight|heated|anger|injur|fear|tiredness/i;
+        const STRONGPOS = /ආශිර්වාදය|ගෞරවය සහ උපදේශක|ජයගන්න හොඳ ශක්තිය|හොඳම ආශිර්වාද|full blessing|best blessing|honour and an adviser|best strength to defeat/i;
+        const STRONGNEG = /බලාපොරොත්තු නෑ|ඇල්ම අඩු|දුරස් බව|අත්හරින ස්වභාව|no big hopes|little attachment|distance or weight|weight and distance/i;
         // Verdict gate on months too (2026-12-18 bug hunt area 1): the
         // combination-month candidates bypassed groupsOf, so a good month
         // could headline a judged side as "strongest" (marriage in
@@ -2637,20 +2678,23 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
           if (score >= 1 && judgedGood(cd.house)) return false;
           if (cd.phala && judgedCap(cd.house)) return false;
           if (!cd.phala) return true;
-          if (score <= -1 && POSW.test(cd.sent) && !NEGW.test(cd.sent)) return false;
-          if (score >= 1 && NEGW.test(cd.sent) && !POSW.test(cd.sent)) return false;
+          const pos = POSW.test(cd.sent), neg = NEGW.test(cd.sent);
+          if (score <= -1 && (STRONGPOS.test(cd.sent) || (pos && !neg))) return false;
+          if (score >= 1 && (STRONGNEG.test(cd.sent) || (neg && !pos))) return false;
+          if (score > -1 && score < 1 && (STRONGPOS.test(cd.sent) || STRONGNEG.test(cd.sent) || pos !== neg)) return false;
           return true;
         };
-        const pick = cand.find(cd => polOk(cd) && !usedFacts.has(cd.sent) && cd.house !== lastTheme && stageOk(cd.house, mdP))
-                  || cand.find(cd => polOk(cd) && !usedFacts.has(cd.sent) && stageOk(cd.house, mdP))
-                  || cand.find(cd => polOk(cd) && stageOk(cd.house, mdP))
-                  || cand.find(cd => !cd.phala && !(score >= 1 && judgedGood(cd.house)) && stageOk(cd.house, mdP));
+        const pick = cand.find(cd => polOk(cd) && !usedFacts.has(cd.sent) && cd.house !== lastTheme && stageOkM(cd.house))
+                  || cand.find(cd => polOk(cd) && !usedFacts.has(cd.sent) && stageOkM(cd.house))
+                  || cand.find(cd => polOk(cd) && cd.house !== lastTheme && stageOkM(cd.house))
+                  || cand.find(cd => polOk(cd) && stageOkM(cd.house))
+                  || cand.find(cd => !cd.phala && !(score >= 1 && judgedGood(cd.house)) && stageOkM(cd.house));
         if (pick) {
           usedFacts.add(pick.sent); lastTheme = pick.house;
           // the band label is fused with the theme clause into one sentence,
           // so no free-standing stock sentence remains in the line — every
           // sentence of the month line carries this chart's own theme/fact.
-          let bandLine = fill(tpl, {ym: fmtM(mid), theme: PH[LANG][pick.house - 1]});
+          let bandLine = fill(tpl, {ym: fmtM(mid), theme: TH[pick.house - 1]});
           bandLine = bandLine.replace(/\. ([^ ])/, (m, ch) => ' — ' + (LANG === 'en' ? ch.toLowerCase() : ch));
           h += para(bandLine + ' ' + pick.sent);
           continue;
@@ -2683,8 +2727,10 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       for (const mp of dt.periods) { if (mp.end <= now) continue; if (mp.start - now > 12*365.25*864e5) break;
         for (const a of antardashas(mp)) { if (a.start <= now) continue; if ((a.start - dt.periods[0].start) >= 90*365.25*864e5) continue; upAds.push({md: mp, ad: a}); if (upAds.length >= 6) break; }
         if (upAds.length >= 6) break; }
-      const POSW2 = /ගෞරව|උසස්|දියුණු|සාර්ථක|වාසනා|සැප|හොඳ|ශක්ති|ලැබෙන්න ඉඩ|ඉහළට|ජය|honour|honor|higher|progress|success|fortune|comfort|good|strength|may come|rise|victory/i;
-      const NEGW2 = /අමාරු|බාධා|දුක්|අහිමි|ප්‍රමාද|රණ්ඩු|බර|පීඩන|කනස්සල|ගැටුම්|නොසන්සුන්|hard|obstacle|sorrow|loss|delay|quarrel|burden|pressure|anxiety|conflict|restless|friction/i;
+      const POSW2 = /ගෞරව|උසස්|දියුණු|සාර්ථක|වාසනා|සැප|හොඳ|ශක්ති|ලැබෙන්න ඉඩ|ඉහළට|ජය|වාසිය|සහය|සැනසීම|ආශිර්වාද|දක්ෂ|උපදෙස්|ලෙන්ගතු|ආකර්ෂණ|ස්ථිර|ධෛර්යය|අවස්ථා|වර්ධනය|honour|honor|higher|progress|success|fortune|comfort|good|strength|may come|rise|victory|blessing|support|peace|skill|adviser|respected|affection|attract|steady|lasting|courage|opportunit|growth|win/i;
+      const NEGW2 = /අමාරු|බාධා|දුක්|අහිමි|ප්‍රමාද|රණ්ඩු|බර|පීඩන|කනස්සල|රත් වෙන|ගැටුම්|අඩු|නොසන්සුන්|පරක්කු|හිමින්|වෙහෙස|දුරස්|අත්හරින|අත්හැර|සැලකිල්ල ඕන|පාලනය ඕන|තියුණු|අලාභ|වියදම්.*අමාරු|hard|obstacle|sorrow|loss|delay|quarrel|burden|pressure|anxiety|conflict|decrease|restless|friction|slowly|late|effort|weight|distance|drift|sharp|care|control|less|dimmed|clash|dispute|fight|heated|anger|injur|fear|tiredness/i;
+      const STRONGPOS2 = /ආශිර්වාදය|ගෞරවය සහ උපදේශක|ජයගන්න හොඳ ශක්තිය|හොඳම ආශිර්වාද|full blessing|best blessing|honour and an adviser|best strength to defeat/i;
+      const STRONGNEG2 = /බලාපොරොත්තු නෑ|ඇල්ම අඩු|දුරස් බව|අත්හරින ස්වභාව|no big hopes|little attachment|distance or weight|weight and distance/i;
       for (const u2 of upAds) {
         const sc2 = J.bandOf(u2.ad.lord) + J.bandOf(u2.md.lord);
         const lab2 = sc2 >= 2 ? (LANG==='si' ? 'මේක හොඳ කාලයක් වෙන්න ඉඩ වැඩියි' : 'this is more likely a good period')
@@ -2698,7 +2744,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         if (!gl2) { const hh3 = J.houseOf(c.sid[u2.ad.lord]); if (stageOk(hh3, u2.ad)) gl2 = ' ' + (LANG==='si' ? 'මේ කාලේ ඉදිරියට එන පැත්ත: ' + themeName(hh3, u2.ad) + '.' : 'The side that comes forward in this period: ' + themeName(hh3, u2.ad) + '.'); }
         s2 += gl2;
         let cb2 = comboBlock(u2.ad.lord, u2.md.lord, 3, hh2 => stageOk(hh2, u2.ad), u2.ad);
-        if (cb2) { cb2 = cb2.split(/(?<=\.)\s+/).filter(x => !(sc2 <= -2 && POSW2.test(x) && !NEGW2.test(x)) && !(sc2 >= 2 && NEGW2.test(x) && !POSW2.test(x))).join(' '); if (cb2) s2 += ' ' + cb2; }
+        if (cb2) { cb2 = cb2.split(/(?<=\.)\s+/).filter(x => !(sc2 <= -2 && (STRONGPOS2.test(x) || (POSW2.test(x) && !NEGW2.test(x)))) && !(sc2 >= 2 && (STRONGNEG2.test(x) || (NEGW2.test(x) && !POSW2.test(x))))).join(' '); if (cb2) s2 += ' ' + cb2; }
         h += para(s2);
       }
     }
