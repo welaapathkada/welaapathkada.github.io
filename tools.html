@@ -441,7 +441,7 @@ function dashaTimeline(moonSid, birthDate){
   let cur = new Date(birthDate.getTime());
   const balMs = DYEAR[lord] * (1-frac) * 365.25 * 86400000;
   let nxt = new Date(cur.getTime() + balMs);
-  out.push({lord, start: new Date(cur), end: nxt, balance: true});
+  out.push({lord, start: new Date(cur), end: nxt, balance: true, trueStart: new Date(cur.getTime() - DYEAR[lord]*frac*365.25*86400000)});
   cur = nxt;
   for (let i=1;i<10;i++){
     const L = DORDER[(startIdx+i)%9];
@@ -452,14 +452,14 @@ function dashaTimeline(moonSid, birthDate){
   return { nakIdx, lord, periods: out };
 }
 function antardashas(md){
-  const res = []; let cur = new Date(md.start.getTime());
+  const res = []; let cur = new Date((md.trueStart||md.start).getTime());
   const totalY = DYEAR[md.lord];
   const sIdx = DORDER.indexOf(md.lord);
   for (let i=0;i<9;i++){
     const A = DORDER[(sIdx+i)%9];
     const durY = totalY * DYEAR[A] / 120;
     const nxt = new Date(cur.getTime() + durY*365.25*86400000);
-    res.push({lord:A, start:new Date(cur), end:nxt});
+    if (nxt > md.start) res.push({lord:A, start:new Date(Math.max(cur.getTime(), md.start.getTime())), end:nxt, trueStart:new Date(cur)});
     cur = nxt;
   }
   return res;

@@ -406,7 +406,7 @@ function dashaTimeline(moonSid, birthDate){
   let cur = new Date(birthDate.getTime());
   const balMs = DYEAR[lord] * (1-frac) * 365.25 * 86400000;
   let nxt = new Date(cur.getTime() + balMs);
-  out.push({lord, start: new Date(cur), end: nxt, balance: true});
+  out.push({lord, start: new Date(cur), end: nxt, balance: true, trueStart: new Date(cur.getTime() - DYEAR[lord]*frac*365.25*86400000)});
   cur = nxt;
   for (let i=1;i<10;i++){
     const L = DORDER[(startIdx+i)%9];
@@ -417,14 +417,14 @@ function dashaTimeline(moonSid, birthDate){
   return { nakIdx, lord, periods: out };
 }
 function antardashas(md){
-  const res = []; let cur = new Date(md.start.getTime());
+  const res = []; let cur = new Date((md.trueStart||md.start).getTime());
   const totalY = DYEAR[md.lord];
   const sIdx = DORDER.indexOf(md.lord);
   for (let i=0;i<9;i++){
     const A = DORDER[(sIdx+i)%9];
     const durY = totalY * DYEAR[A] / 120;
     const nxt = new Date(cur.getTime() + durY*365.25*86400000);
-    res.push({lord:A, start:new Date(cur), end:nxt});
+    if (nxt > md.start) res.push({lord:A, start:new Date(Math.max(cur.getTime(), md.start.getTime())), end:nxt, trueStart:new Date(cur)});
     cur = nxt;
   }
   return res;
@@ -1255,11 +1255,13 @@ function build2(){
   var curMd=tl.periods.find(function(p){return now>=p.start&&now<p.end;})||tl.periods[0];
   function fmtD(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
   function pratyantardashas(ad){
-    var span=ad.end-ad.start,sIdx=DORDER.indexOf(ad.lord),res=[],t=new Date(ad.start);
+    var t0=ad.trueStart||ad.start;
+    var span=ad.end-t0,sIdx=DORDER.indexOf(ad.lord),res=[],t=new Date(t0);
     for(var i=0;i<9;i++){
       var lord=DORDER[(sIdx+i)%9];
       var end=new Date(t.getTime()+span*DYEAR[lord]/120);
-      res.push({lord:lord,start:new Date(t),end:end});t=end;
+      if(end>ad.start)res.push({lord:lord,start:new Date(Math.max(t.getTime(),ad.start.getTime())),end:end,trueStart:new Date(t)});
+      t=end;
     }
     return res;
   }

@@ -629,7 +629,7 @@ function dashaTimeline(moonSid, birthDate){
   let cur = new Date(birthDate.getTime());
   const balMs = DYEAR[lord] * (1-frac) * 365.25 * 86400000;
   let nxt = new Date(cur.getTime() + balMs);
-  out.push({lord, start: new Date(cur), end: nxt, balance: true});
+  out.push({lord, start: new Date(cur), end: nxt, balance: true, trueStart: new Date(cur.getTime() - DYEAR[lord]*frac*365.25*86400000)});
   cur = nxt;
   for (let i=1;i<10;i++){
     const L = DORDER[(startIdx+i)%9];
@@ -640,14 +640,14 @@ function dashaTimeline(moonSid, birthDate){
   return { nakIdx, lord, periods: out };
 }
 function antardashas(md){
-  const res = []; let cur = new Date(md.start.getTime());
+  const res = []; let cur = new Date((md.trueStart||md.start).getTime());
   const totalY = DYEAR[md.lord];
   const sIdx = DORDER.indexOf(md.lord);
   for (let i=0;i<9;i++){
     const A = DORDER[(sIdx+i)%9];
     const durY = totalY * DYEAR[A] / 120;
     const nxt = new Date(cur.getTime() + durY*365.25*86400000);
-    res.push({lord:A, start:new Date(cur), end:nxt});
+    if (nxt > md.start) res.push({lord:A, start:new Date(Math.max(cur.getTime(), md.start.getTime())), end:nxt, trueStart:new Date(cur)});
     cur = nxt;
   }
   return res;
@@ -1520,13 +1520,15 @@ function gochara(natalMoonSign, tSid){
 const VIM_ORDER = ['Ketu','Venus','Sun','Moon','Mars','Rahu','Jupiter','Saturn','Mercury'];
 const VIM_YEARS = {Ketu:7,Venus:20,Sun:6,Moon:10,Mars:7,Rahu:18,Jupiter:16,Saturn:19,Mercury:17};
 function pratyantardashas(ad){
-  const span = ad.end - ad.start, startIdx = VIM_ORDER.indexOf(ad.lord);
-  const res = []; let t = new Date(ad.start);
+  const t0 = ad.trueStart || ad.start;
+  const span = ad.end - t0, startIdx = VIM_ORDER.indexOf(ad.lord);
+  const res = []; let t = new Date(t0);
   for (let i = 0; i < 9; i++){
     const lord = VIM_ORDER[(startIdx + i) % 9];
     const dur = span * VIM_YEARS[lord] / 120;
     const end = new Date(t.getTime() + dur);
-    res.push({ lord, start: new Date(t), end }); t = end;
+    if (end > ad.start) res.push({ lord, start: new Date(Math.max(t.getTime(), ad.start.getTime())), end, trueStart: new Date(t) });
+    t = end;
   }
   return res;
 }
