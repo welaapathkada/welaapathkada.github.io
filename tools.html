@@ -16,6 +16,10 @@ gtag('config','G-BCXVH0TD60',{page_location:clean,page_path:location.pathname,pa
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BCXVH0TD60" referrerpolicy="strict-origin-when-cross-origin"></script>
 
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:locale" content="si_LK">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ජෝතිෂ්‍ය උපකරණ | Free Astrology Tools — Ephemeris, Planetary Positions, Sukshma Dasha &amp; D-60</title>
 <meta property="og:type" content="website">
@@ -516,12 +520,52 @@ document.getElementById('ing-go').addEventListener('click',function(){
   if(t<f||t-f>20){out.innerHTML='<p class="tnote">'+L('කාල පරාසය අවුරුදු 20ක් ඇතුළත විය යුතුයි.','Range must be within 20 years.')+'</p>';return;}
   out.innerHTML='<p class="tnote">'+L('හොයමින්…','Searching…')+'</p>';
   setTimeout(function(){
-    var res=[], prevLon=null, prevSign=null, prevDiff=null;
+    /* Bug hunt 2026-12-21 (RULE #66): daily midnight samples only bracket a
+       crossing — the crossing itself happens during the PREVIOUS day, so
+       reporting the sample date made every ingress one day late (Saturn into
+       Pisces shown 2025-03-30, true 2025-03-29). Refine by bisection and
+       report the true Sri Lanka date + time. The old degree guard
+       (|diff|<6 on both sides) could never pass for the Moon, which moves
+       12-15 deg/day, so Moon degree searches always came back empty; the
+       guard now checks the diff changed by one day's motion (<20 deg),
+       which still rejects the antipode jump (+170 -> -170). One sentinel
+       day past the range end catches crossings on the last day. */
+    var res=[], prev=null;
     var target=(+document.getElementById('ing-sign').value)*30+(+document.getElementById('ing-deg').value);
-    scanDays(f,t,function(y,m,d){var lon=posAt(y,m,d)[pk];
-      if(mode==='sign'){var s=Math.floor(lon/30);if(prevSign!==null&&s!==prevSign)res.push(dstr(y,m,d)+' — '+pn(pk)+' → '+(LANG==='en'?SIGN_EN[s]:SIGN_SI[s]));prevSign=s;}
-      else{var diff=((lon-target+540)%360)-180;if(prevDiff!==null&&((prevDiff<0&&diff>=0)||(prevDiff>0&&diff<=0))&&Math.abs(prevDiff)<6&&Math.abs(diff)<6)res.push(dstr(y,m,d)+' — '+pn(pk)+' = '+fmtLon(target));prevDiff=diff;}
-      prevLon=lon;});
+    function crossTime(p,boundary){
+      var tz=(typeof slTZ==='function')?slTZ(dstr(p.y,p.m,p.d)):5.5;
+      function g(h){var lon=computeChart(p.y,p.m,p.d,h,tz,6.9271,79.8612).sid[pk];return ((lon-boundary+540)%360)-180;}
+      var lo=0,hi=24,glo=g(0);
+      if(glo===0)return 0;
+      for(var i=0;i<26;i++){var mid=(lo+hi)/2,gm=g(mid);if((glo<0&&gm<0)||(glo>0&&gm>0)){lo=mid;glo=gm;}else hi=mid;}
+      return (lo+hi)/2;
+    }
+    function stamp(p,boundary){
+      var mins=Math.round(crossTime(p,boundary)*60),dt=new Date(Date.UTC(p.y,p.m-1,p.d));
+      if(mins>=1440){mins-=1440;dt.setUTCDate(dt.getUTCDate()+1);}
+      var hh=Math.floor(mins/60),mm=mins%60;
+      return dstr(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate())+' '+(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
+    }
+    var cur=new Date(Date.UTC(f,0,1)), end=new Date(Date.UTC(t+1,0,1));
+    while(cur<=end){
+      var y=cur.getUTCFullYear(),m=cur.getUTCMonth()+1,d=cur.getUTCDate(),lon=posAt(y,m,d)[pk];
+      if(prev){
+        var step=((lon-prev.lon+540)%360)-180;
+        if(mode==='sign'){
+          var s=Math.floor(lon/30);
+          if(s!==prev.sign){
+            var boundary=step>=0?s*30:((s+1)*30)%360;
+            res.push(stamp(prev,boundary)+' — '+pn(pk)+' → '+(LANG==='en'?SIGN_EN[s]:SIGN_SI[s]));
+          }
+        }else{
+          var diff=((lon-target+540)%360)-180;
+          if(((prev.diff<0&&diff>=0)||(prev.diff>0&&diff<=0))&&Math.abs(diff-prev.diff)<20)
+            res.push(stamp(prev,target)+' — '+pn(pk)+' = '+fmtLon(target));
+        }
+      }
+      prev={y:y,m:m,d:d,lon:lon,sign:Math.floor(lon/30),diff:((lon-target+540)%360)-180};
+      cur.setUTCDate(cur.getUTCDate()+1);
+    }
     out.innerHTML=res.length?'<div class="tlist">'+res.map(function(r){return '<div>'+r+'</div>';}).join('')+'</div>':'<p class="tnote">'+L('එම කාලය තුළ හමු නොවුණි.','Nothing found in that range.')+'</p>';
   },30);
 });
@@ -542,13 +586,14 @@ document.getElementById('asp-go').addEventListener('click',function(){
   },30);
 });
 </script>
-<nav class="foot-nav"><a href="about.html" title="About Welapathkada — free astrology Sri Lanka">About</a><a href="terms.html" title="Welapathkada terms and astrology disclaimer">Terms</a><a href="editorial.html" title="Welapathkada editorial policy">Editorial</a></nav><footer>Welapathkada — calculated by the traditional Lahiri method.</footer></div>
+<nav class="foot-nav"><a href="about.html" title="About Welapathkada — free astrology Sri Lanka">About</a><a href="terms.html" title="Welapathkada terms and astrology disclaimer">Terms</a><a href="editorial.html" title="Welapathkada editorial policy">Editorial</a></nav><nav class="wk-related-seo" aria-label="Related pages" style="max-width:760px;margin:28px auto 0;padding:18px 16px;border-top:1px solid #e5ddc8;text-align:center"><strong style="display:block;margin-bottom:10px">තවත් බලන්න</strong><span style="display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center"><a href="dasha.html">සූක්ෂම දශා ගණකය</a><a href="chart.html">හදහන</a><a href="today.html">අද පංචාංගය</a><a href="gochara.html">ග්‍රහ ගෝචරය</a></span></nav>
+<footer>Welapathkada — calculated by the traditional Lahiri method.</footer></div>
 </div>
 
 <script data-goatcounter="https://welapathkada.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script>
 var BLOCK_TAGS={P:1,DIV:1,TABLE:1,H1:1,H2:1,H3:1,UL:1,OL:1,LI:1,SECTION:1,ARTICLE:1};
-function txLang(en){window.__wkEn=en;if(typeof wkRefillPlaces==='function')wkRefillPlaces();document.querySelectorAll('.hb-row').forEach(function(r){r.style.display=en?'none':'';});if(en){document.querySelectorAll('.hb-panel').forEach(function(p){p.style.display='none';});['d60-place','calc-place','stars-place','rect-place','houses-place'].forEach(function(id){var sel=document.getElementById(id);if(!sel)return;sel.style.display='';var o=sel.options[sel.selectedIndex];if(o&&HOSPITALS[+o.value]&&HOSPITALS[+o.value][1]==='HOME')sel.value='';});} /* no home-birth in English mode (Dilshan 2026-12-14) */document.querySelectorAll('option[data-si]').forEach(function(o){o.textContent=en?o.dataset.en:o.dataset.si;});document.querySelectorAll('.tx-si').forEach(function(e){e.style.display=en?'none':(BLOCK_TAGS[e.tagName]?'block':'inline')});document.querySelectorAll('.tx-en').forEach(function(e){e.style.display=en?(BLOCK_TAGS[e.tagName]?'block':'inline'):'none'});document.getElementById('lb-si').classList.toggle('on',!en);document.getElementById('lb-en').classList.toggle('on',en);}
+function txLang(en){window.__wkEn=en;if(typeof wkRefillPlaces==='function')wkRefillPlaces();document.querySelectorAll('.hb-row').forEach(function(r){r.style.display=en?'none':'';});if(en){document.querySelectorAll('.hb-panel').forEach(function(p){p.style.display='none';});['d60-place','calc-place','stars-place','rect-place','houses-place'].forEach(function(id){var sel=document.getElementById(id);if(!sel)return;sel.style.display='';var o=sel.options[sel.selectedIndex];if(o&&HOSPITALS[+o.value]&&HOSPITALS[+o.value][1]==='HOME')sel.value='';});} /* no home-birth in English mode (Dilshan 2026-12-14) */document.querySelectorAll('option[data-si]').forEach(function(o){o.textContent=en?o.dataset.en:o.dataset.si;});document.querySelectorAll('.tx-si').forEach(function(e){e.style.display=en?'none':(BLOCK_TAGS[e.tagName]?'block':'inline')});document.querySelectorAll('.tx-en').forEach(function(e){e.style.display=en?(BLOCK_TAGS[e.tagName]?'block':'inline'):'none'});document.getElementById('lb-si').classList.toggle('on',!en);document.getElementById('lb-en').classList.toggle('on',en);LANG=en?'en':'si';/* bug hunt 2026-12-21: LANG was frozen at load, so tool results stayed Sinhala after toggling to English */try{var _keep={};['ing-p','ing-sign','asp-a','asp-b','eph-m'].forEach(function(id){var el=document.getElementById(id);if(el)_keep[id]=el.value;});fillSel('ing-p',PLS.map(function(x){return pn(x[0])}),PLS.map(function(x){return x[0]}));fillSel('ing-sign',en?SIGN_EN:SIGN_SI);fillSel('asp-a',PLS.map(function(x){return pn(x[0])}),PLS.map(function(x){return x[0]}));fillSel('asp-b',PLS.map(function(x){return pn(x[0])}),PLS.map(function(x){return x[0]}));fillSel('eph-m',en?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:MONTHS_SI);Object.keys(_keep).forEach(function(id){document.getElementById(id).value=_keep[id];});}catch(e){}}
 document.getElementById('lb-en').addEventListener('click',function(){txLang(true)});
 document.getElementById('lb-si').addEventListener('click',function(){txLang(false)});
 if(LANG==='en')txLang(true); /* night-audit p4: arriving in English must render English */
@@ -932,7 +977,7 @@ document.getElementById('houses-go').addEventListener('click',function(){
     var root=document.createElement('div'); root.id='print-root'; if(land) root.className='land';
     var head=document.createElement('div');head.className='print-head';head.innerHTML='<div class="wm">වේලාපත්කඩ</div><div class="sub">Welapathkada</div>';root.appendChild(head);root.appendChild(el.cloneNode(true));
     var foot=document.createElement('div'); foot.className='print-foot';
-    foot.innerHTML='<img src="logo-horizontal-scorpion3.png" alt="Welapathkada" style="display:block;height:28px;width:auto;margin:0 auto 4px" decoding="async" width="860" height="240">welaapathkada.github.io';
+    foot.innerHTML='<img src="logo-horizontal-scorpion3.png" alt="Welapathkada" style="display:block;height:28px;width:auto;margin:0 auto 4px" loading="lazy" decoding="async" width="860" height="240">welaapathkada.github.io';
     root.appendChild(foot);
     document.body.appendChild(root);
     document.body.classList.add('printing');
