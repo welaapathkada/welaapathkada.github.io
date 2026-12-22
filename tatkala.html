@@ -548,6 +548,10 @@ function currentPlace(){
   if (v==='geo'){
     if (TK_GEO) return TK_GEO;
     var msg = tkEl('tk-geo-msg');
+    if (!navigator.geolocation){
+      if (msg) msg.textContent = TK_LANG==='si' ? 'මෙම බ්‍රවුසරයේ ස්ථානය ලබාගැනීමේ පහසුකම නැත. ළඟම නගරය තෝරන්න.' : 'Location is not available in this browser. Please choose the nearest town.';
+      return null;
+    }
     if (msg) msg.textContent = TK_LANG==='si' ? 'ස්ථානය තවමත් ලැබී නැත. කරුණාකර රැඳී සිටින්න, නැතහොත් ළඟම නගරය තෝරන්න.' : 'Your location has not arrived yet. Please wait, or choose the nearest town.';
     /* audit fix: geo was never requested (load-time change fired before
        fillPlaces built the options) — request it now, on the cast tap */
@@ -652,6 +656,7 @@ var TK_CAST_DONE = false;
 function castTatkala(){
   var place = currentPlace();
   if (!place){
+    if (!navigator.geolocation) return; // impossible, not arriving: never strand the button (RULE #67)
     /* location still arriving: remember the tap, show loading on the
        button, and cast automatically when the location lands */
     TK_PENDING_CAST = true;
@@ -700,7 +705,8 @@ function renderTatkala(){
   var pn = function(k){ return si ? PNAME_SI[k] : PN_EN[k]; };
   var sgn = function(s){ return si ? SIGNS_SI[s] : SGN_EN[s]; };
   tkEl('tk-result').style.display = 'block';
-  tkEl('tk-stamp').innerHTML = '<b>'+(si?'මොහොත':'Moment')+':</b> '+L.stamp+' · <b>'+(si?'ස්ථානය':'Place')+':</b> '+String(L.place.label==null?'':L.place.label).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+' · <b>'+(si?'විෂයය':'Subject')+':</b> '+(si?subj.si:subj.en)+' · <b>'+(si?'අයනාංශය':'Ayanamsa')+':</b> '+c.ayanamsa.toFixed(2)+'°';
+  var placeLabel = L.place.geo ? (si?'මගේ වර්තමාන ස්ථානය':'My current location') : L.place.label;
+  tkEl('tk-stamp').innerHTML = '<b>'+(si?'මොහොත':'Moment')+':</b> '+L.stamp+' · <b>'+(si?'ස්ථානය':'Place')+':</b> '+String(placeLabel==null?'':placeLabel).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+' · <b>'+(si?'විෂයය':'Subject')+':</b> '+(si?subj.si:subj.en)+' · <b>'+(si?'අයනාංශය':'Ayanamsa')+':</b> '+c.ayanamsa.toFixed(2)+'°';
   var map = {};
   Object.keys(sid).forEach(function(k){ var s = signOfT(sid[k]); (map[s]=map[s]||[]).push(k); });
   tkEl('tk-chart').innerHTML = chartSVG_TK(map, lagS);
@@ -773,11 +779,16 @@ function renderTatkala(){
   var kb = subj.bhava;
   var kSign = (lagS + kb - 1) % 12;
   var karyesha = SIGN_LORD_TK[kSign];
-  if (kb === 1){
+  if (kb === 1 || karyesha === lagLord){
     // General question: the subject house IS the lagna, so the karyesha is the
     // lagna lord himself — counting him again (and a "connection" with himself)
-    // would double-count one planet (RULE #41).
-    lines.push({pts:0, txt: si?'සාමාන්‍ය ප්‍රශ්නයක් බැවින් විනිශ්චය ලග්නය සහ ලග්නාධිපති මතම පදනම් වේ.':'A general question is judged from the lagna and its lord themselves.'});
+    // would double-count one planet (RULE #41). Same when another subject
+    // house is ruled by the lagna lord himself (e.g. Scorpio lagna + health,
+    // Pisces lagna + career): one planet, counted once, no self-connection
+    // bonus (bug hunt 2026-12-22, RULE #67).
+    lines.push({pts:0, txt: kb === 1
+      ? (si?'සාමාන්‍ය ප්‍රශ්නයක් බැවින් විනිශ්චය ලග්නය සහ ලග්නාධිපති මතම පදනම් වේ.':'A general question is judged from the lagna and its lord themselves.')
+      : (si?'විෂය භාවයේ අධිපතිද ලග්නාධිපතිම වන බැවින් ඔහු දෙවරක් නොව එක් වරක් පමණක් ගණන් කෙරේ.':'The lord of the subject house is the lagna lord himself, so he is counted once, not twice.')});
   } else {
     var keHouse = houseFrom(lagS, sid[karyesha]);
     var b2 = band(keHouse);
@@ -795,7 +806,10 @@ function renderTatkala(){
   }
   // karaka
   var kar = subj.karaka;
-  if (kar && sid[kar]!==undefined && kar!==lagLord && kar!==karyesha){
+  // karaka Moon (general question) is skipped here: the Moon's house is
+  // scored once in the Moon block below — the same house must not earn the
+  // same points twice under two near-identical lines (RULE #67).
+  if (kar && sid[kar]!==undefined && kar!=='Moon' && kar!==lagLord && kar!==karyesha){
     var karHouse = houseFrom(lagS, sid[kar]);
     var b3 = band(karHouse);
     add(b3==='good'?1:(b3==='bad'?-1:0), 'කාරක '+pn(kar)+' '+karHouse+' වැනි භාවයේ සිටියි.', 'The karaka '+pn(kar)+' is in house '+karHouse+'.');
@@ -825,16 +839,25 @@ function renderTatkala(){
 }
 
 tkEl('tk-cast').addEventListener('click', castTatkala);
+function tkRestoreCastBtn(){
+  TK_PENDING_CAST = false;
+  var b = tkEl('tk-cast');
+  if (b && b.dataset.orig){ b.innerHTML = b.dataset.orig; b.disabled = false; delete b.dataset.orig; }
+}
 function tkSetGeo(pos){
   var lat = pos.coords.latitude, lon = pos.coords.longitude;
   var best = null, bd = 1e9;
   HOSPITALS.forEach(function(h){ var d = (h[3]-lat)*(h[3]-lat) + (h[4]-lon)*(h[4]-lon); if (d < bd){ bd = d; best = h; } });
-  TK_GEO = {label: (TK_LANG==='si' ? 'මගේ වර්තමාන ස්ථානය' : 'My current location'), lat: lat, lon: lon, tz: -new Date().getTimezoneOffset()/60, sl: false, nearLat: best?best[3]:lat, nearLon: best?best[4]:lon};
+  TK_GEO = {label: (TK_LANG==='si' ? 'මගේ වර්තමාන ස්ථානය' : 'My current location'), lat: lat, lon: lon, tz: -new Date().getTimezoneOffset()/60, sl: false, geo: true, nearLat: best?best[3]:lat, nearLon: best?best[4]:lon};
   // If the nearest known place is within ~25 km and the device clock is not on Sri Lanka time, still use device tz; if it IS a Sri Lanka place and device tz differs, prefer the place tz.
   var sel = tkEl('tk-place');
+  var cur = sel.value;
   var old = sel.querySelector('option[value="geo"]'); if (old) old.remove();
-  var o = document.createElement('option'); o.value='geo'; o.textContent = TK_GEO.label;
-  sel.appendChild(o); sel.value = 'geo';
+  var o = document.createElement('option'); o.value='geo'; o.textContent = '📍 ' + TK_GEO.label;
+  sel.insertBefore(o, sel.firstChild);
+  // A late-arriving location must never override a town the user already
+  // chose while waiting, and the geo option stays at the top (RULE #67).
+  sel.value = (!cur || cur === 'geo') ? 'geo' : cur;
   if (TK_PENDING_CAST){ TK_PENDING_CAST = false; castTatkala(); }
 }
 tkEl('tk-place').addEventListener('change', function(){
@@ -842,7 +865,7 @@ tkEl('tk-place').addEventListener('change', function(){
   if (sel.value === 'geo'){
     if (TK_GEO){ return; }
     var msg = tkEl('tk-geo-msg');
-    if (!navigator.geolocation){ msg.textContent = TK_LANG==='si' ? 'මෙම බ්‍රවුසරයේ ස්ථානය ලබාගැනීමේ පහසුකම නැත. ළඟම නගරය තෝරන්න.' : 'Location is not available in this browser. Please choose the nearest town.'; if (TK_LAST_PLACE) sel.value = TK_LAST_PLACE; return; }
+    if (!navigator.geolocation){ msg.textContent = TK_LANG==='si' ? 'මෙම බ්‍රවුසරයේ ස්ථානය ලබාගැනීමේ පහසුකම නැත. ළඟම නගරය තෝරන්න.' : 'Location is not available in this browser. Please choose the nearest town.'; tkRestoreCastBtn(); if (TK_LAST_PLACE && TK_LAST_PLACE !== 'geo') sel.value = TK_LAST_PLACE; return; }
     msg.textContent = TK_LANG==='si' ? '📍 ස්ථානය සොයමින් පවතී. අවසරය ඉල්ලා සිටියහොත් එය ලබා දෙන්න.' : '📍 Finding your location… tap Allow if the browser asks.';
     navigator.geolocation.getCurrentPosition(function(pos){ msg.textContent=''; tkSetGeo(pos); }, function(err){
       msg.textContent = TK_LANG==='si' ? 'GPS මගින් ස්ථානය ලබාගත නොහැකි විය. අන්තර්ජාල සම්බන්ධතාවයෙන් ආසන්න ස්ථානය සොයමින් පවතී...' : 'GPS failed — finding approximate location from your connection…';
@@ -852,19 +875,23 @@ tkEl('tk-place').addEventListener('change', function(){
         } else { throw 0; }
       }).catch(function(){
         msg.textContent = TK_LANG==='si' ? 'ස්ථානය ලබාගත නොහැකි විය. ළඟම නගරය තෝරන්න.' : 'Could not get your location. Please choose the nearest town.';
-        TK_PENDING_CAST = false;
-        var _bf = tkEl('tk-cast'); if (_bf && _bf.dataset.orig){ _bf.innerHTML = _bf.dataset.orig; _bf.disabled = false; delete _bf.dataset.orig; }
+        tkRestoreCastBtn();
         if (TK_LAST_PLACE && TK_LAST_PLACE !== 'geo') sel.value = TK_LAST_PLACE;
       });
     }, {timeout: 12000, maximumAge: 600000, enableHighAccuracy: false});
   } else {
     TK_LAST_PLACE = sel.value;
+    // Choosing a town while a geo cast is pending cancels the pending cast:
+    // the late location must not cast a chart the user no longer asked for.
+    if (TK_PENDING_CAST) tkRestoreCastBtn();
   }
 });
 // If location permission was already granted before, use the current location automatically.
 // Current location is selected by default: request it on page load.
 (function(){
-  var sel = tkEl('tk-place'); sel.value = 'geo';
+  var sel = tkEl('tk-place');
+  if (!sel.options.length) fillPlaces(); // options must exist before the change fires, or the load-time request never happens
+  sel.value = 'geo';
   sel.dispatchEvent(new Event('change'));
 })();
 function tkSubjectLang(){ document.querySelectorAll('#tk-subject option').forEach(function(o){ o.textContent = TK_LANG==='en' ? o.dataset.en : o.dataset.si; }); }
