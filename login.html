@@ -350,7 +350,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
   var LANG='en'; /* login page always English */
   function safeNext(){
     var n=new URLSearchParams(location.search).get('next')||'';
-    if(n && n.indexOf('://')<0 && /^(reading|dashboard|index|chart|tools|tatkala|articles|contact|privacy|method|dasha|houses|lagnas|nakath|navamsa|porondam|rahu-ketu|sade-sati|gochara|today|about|terms|editorial)\.html([?#].*)?$/.test(n)) return n;
+    if(n && n.indexOf('://')<0 && /^(reading|dashboard|index|chart|tools|tatkala|articles|contact|privacy|method|dasha|houses|lagnas|nakath|navamsa|porondam|rahu-ketu|sade-sati|gochara|today|about|terms|editorial|dasha-balana-hati|kuja-dosha|rahu-kalaya|upath-welawa-nodanna)\.html([?#].*)?$/.test(n)) return n;
     return 'dashboard.html';
   }
   function renderWall(){
@@ -497,7 +497,7 @@ input,select,textarea{box-sizing:border-box;max-width:100%}
   document.getElementById('wk-forgot').onclick=function(){location.href='login.html?forgot=1'+(function(){var n=new URLSearchParams(location.search).get('next');return n?'&next='+encodeURIComponent(n):'';})();};
   function safeNext2(){
     var n=new URLSearchParams(location.search).get('next')||'';
-    if(n && n.indexOf('://')<0 && /^(reading|dashboard|index|chart|tools|tatkala|articles|contact|privacy|method|dasha|houses|lagnas|nakath|navamsa|porondam|rahu-ketu|sade-sati|gochara|today|about|terms|editorial)\.html([?#].*)?$/.test(n)) return n;
+    if(n && n.indexOf('://')<0 && /^(reading|dashboard|index|chart|tools|tatkala|articles|contact|privacy|method|dasha|houses|lagnas|nakath|navamsa|porondam|rahu-ketu|sade-sati|gochara|today|about|terms|editorial|dasha-balana-hati|kuja-dosha|rahu-kalaya|upath-welawa-nodanna)\.html([?#].*)?$/.test(n)) return n;
     return 'dashboard.html';
   }
   function showResend(email,msg){

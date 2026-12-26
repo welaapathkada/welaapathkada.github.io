@@ -102,7 +102,8 @@ function mountDisplay(el){
   el.className='wkr';
   el.innerHTML='<div class="wkr-card"><h2>'+T.readers+'</h2><div class="wkr-rule"></div>'
     +'<div class="wkr-load">'+T.loading+'</div></div>';
-  var sort='new',offset=0,total=0,myHelp={},user=null;
+  var sort='new',offset=0,total=0,shown=0,gen=0,myHelp={},user=null;
+  var myMount=(el._wkrMount=(el._wkrMount||0)+1);
   function summaryHTML(rows){
     if(!rows.length)return '<p class="wkr-empty">'+T.emptyFirst+'</p>';
     var sum=0,dist=[0,0,0,0,0,0];
@@ -132,20 +133,25 @@ function mountDisplay(el){
     el.querySelector('.wkr-more').addEventListener('click',function(){load(false);});
   }
   function load(reset){
+    var myGen=++gen;
     var list=el.querySelector('.wkr-list'),more=el.querySelector('.wkr-more');
-    if(reset){list.innerHTML='<div class="wkr-load">'+T.loading+'</div>';}
+    if(reset){shown=0;list.innerHTML='<div class="wkr-load">'+T.loading+'</div>';}
     more.disabled=true;
     var order=sort==='top'?'rating.desc,created_at.desc':'created_at.desc';
     api('wk_reviews?select=id,display_name,anonymous,rating,body,verified,helpful_count,created_at&hidden=eq.false&anonymous=eq.false&order='+order+'&limit='+PAGE+'&offset='+offset)
-    .then(function(rows){rows=namedOnly(rows);
+    .then(function(rows){
+      if(myGen!==gen||myMount!==el._wkrMount)return; /* stale load (sort/language changed) */
+      var raw=rows||[];rows=namedOnly(raw);
       if(reset)list.innerHTML=rows.length?'':'<p class="wkr-empty">'+T.empty+'</p>';
       rows.forEach(function(r){list.insertAdjacentHTML('beforeend',itemHTML(r));});
-      offset+=rows.length;
-      more.style.display=(offset<total)?'block':'none';more.disabled=false;
+      /* offset walks the RAW server rows; advancing by the filtered count
+         re-fetched the tail of the page and duplicated reviews */
+      offset+=raw.length;shown+=rows.length;
+      more.style.display=(raw.length===PAGE&&shown<total)?'block':'none';more.disabled=false;
       list.querySelectorAll('[data-help]').forEach(function(b){
         if(b.dataset.bound)return;b.dataset.bound='1';
         b.addEventListener('click',function(){toggleHelp(b);});});
-    }).catch(function(){ if(reset)list.innerHTML=errHTML(); more.disabled=false; bindRetry(); });
+    }).catch(function(){ if(myGen!==gen||myMount!==el._wkrMount)return; if(reset)list.innerHTML=errHTML(); more.disabled=false; bindRetry(); });
   }
   function errHTML(){return '<div class="wkr-err">'+T.loadErr+'<br><button type="button" class="wkr-chip wkr-retry">'+T.retry+'</button></div>';}
   function bindRetry(){var b=el.querySelector('.wkr-retry');if(b)b.addEventListener('click',function(){init();});}
@@ -166,11 +172,12 @@ function mountDisplay(el){
       var jobs=[api('wk_reviews?select=rating,anonymous,display_name&hidden=eq.false&anonymous=eq.false&limit=1000')];
       if(u)jobs.push(api('wk_review_helpful?select=review_id&user_id=eq.'+u.id).catch(function(){return[];}));
       return Promise.all(jobs).then(function(res){
+        if(myMount!==el._wkrMount)return;
         (res[1]||[]).forEach(function(r){myHelp[r.review_id]=true;});
         res[0]=namedOnly(res[0]);
         total=res[0].length;renderShell(summaryHTML(res[0]));offset=0;load(true);
       });
-    }).catch(function(){el.innerHTML='<div class="wkr-card"><h2>'+T.readers+'</h2><div class="wkr-rule"></div>'+errHTML()+'</div>';bindRetry();});
+    }).catch(function(){if(myMount!==el._wkrMount)return;el.innerHTML='<div class="wkr-card"><h2>'+T.readers+'</h2><div class="wkr-rule"></div>'+errHTML()+'</div>';bindRetry();});
   }
   init();
 }
@@ -195,17 +202,21 @@ function mountForm(el){
     var pick=el.querySelector('.wkr-pick'),body=el.querySelector('#wkr-body'),
         btn=el.querySelector('.wkr-submit'),msg=el.querySelector('.wkr-msg');
     function paint(){pick.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',+b.dataset.r<=rating);});}
-    pick.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){rating=+b.dataset.r;paint();});});
+    var touched=false;
+    pick.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){rating=+b.dataset.r;touched=true;paint();});});
+    body.addEventListener('input',function(){touched=true;});
     /* Language-toggle remount (RULE #69): restore the draft the visitor
        was typing so switching සිං/En never eats a half-written review. */
     var hasDraft=typeof el.dataset.wkrDraft==='string'&&el.dataset.wkrDraft!=='';
     if(hasDraft){body.value=el.dataset.wkrDraft;rating=parseInt(el.dataset.wkrRating||'0',10)||0;paint();}
     function show(t,ok){msg.textContent=t;msg.className='wkr-msg '+(ok?'ok':'bad');}
-    sessionKey().then(function(key){
+    /* Submit must wait for this lookup: tapping Post before it lands
+       POSTed a duplicate and errored instead of updating (2026-12-26). */
+    var existingReady=sessionKey().then(function(key){
       return api('wk_reviews?select=id,rating,body,anonymous&user_id=eq.'+u.id+'&session_key=eq.'+key)
       .then(function(rows){if(rows&&rows[0]){existing=rows[0];
-        if(!hasDraft){rating=existing.rating;body.value=existing.body;paint();}
-        btn.textContent=T.update;
+        if(!hasDraft&&!touched){rating=existing.rating;body.value=existing.body;paint();}
+        if(!btn.disabled)btn.textContent=T.update;
         show(T.already,true);}});
     }).catch(function(){});
     btn.addEventListener('click',function(){
@@ -213,7 +224,7 @@ function mountForm(el){
       if(body.value.trim().length<3){show(T.writePlease,false);body.focus();return;}
       if(!myName){show(T.noName,false);return;}
       btn.disabled=true;btn.textContent=T.posting;
-      sessionKey().then(function(key){
+      existingReady.then(function(){return sessionKey();}).then(function(key){
         var row={rating:rating,body:body.value.trim(),anonymous:false,
                  display_name:myName};
         if(existing)return api('wk_reviews?id=eq.'+existing.id,{method:'PATCH',headers2:1,body:JSON.stringify(row)});

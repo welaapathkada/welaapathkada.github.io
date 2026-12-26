@@ -2930,7 +2930,15 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
           else if(q.get('p')!==null && typeof PLACES!=='undefined' && PLACES[Number(q.get('p'))]) place=PLACES[Number(q.get('p'))][0]||'';
         }catch(e){}
         var row={user_id:u.id, email:s.email||u.email||'', query:qs.replace(/^\?/,''), d:q.get('d')||'', t:q.get('t')||'', p:q.get('p')||'', place:place};
-        return fetch(SB+'/rest/v1/readings',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)}).then(function(r){ if(r.ok){ try{sessionStorage.setItem(dedupe,'1');}catch(e){} } });
+        /* sessionStorage dedupe dies with the session, so reopening a saved
+           reading next day inserted a duplicate row every time. Ask the
+           server first (RLS: only own rows are visible). */
+        return fetch(SB+'/rest/v1/readings?select=id&query=eq.'+encodeURIComponent(row.query)+'&limit=1',{headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token}})
+          .then(function(r){ return r.ok?r.json():[]; }).catch(function(){ return []; })
+          .then(function(rows){
+            if(rows&&rows.length){ try{sessionStorage.setItem(dedupe,'1');}catch(e){} return; }
+            return fetch(SB+'/rest/v1/readings',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(row)}).then(function(r){ if(r.ok){ try{sessionStorage.setItem(dedupe,'1');}catch(e){} } });
+          });
       }).catch(function(){});
   });
 })();
@@ -3150,5 +3158,5 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
 })();
 </script>
 <script src="wk-place-search.js?v=6"></script>
-<script src="wk-reviews.js?v=7"></script>
+<script src="wk-reviews.js?v=8"></script>
 </body></html>
