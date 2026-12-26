@@ -8,8 +8,9 @@ var SB='https://wnmpwgtxhelhmmjdmtyl.supabase.co',
     KEY='sb_publishable_rTQKUOU5Apze560o0uZEaQ_OeNQs2MX',
     PAGE=6;
 var EN=false;try{EN=(new URLSearchParams(location.search).get('lang')==='en')||localStorage.getItem('wk-lang')==='en';}catch(e){}
-var T=EN?{readers:'What our readers say',loading:'Loading…',emptyFirst:'No reviews yet.<br>Read your reading and be the first to share your experience.',basedOn:function(n){return 'Based on '+n+' review'+(n===1?'':'s');},verified:'✓ Verified reading',helpful:function(n){return 'Helpful ('+n+')';},newest:'Newest',top:'Highest rated',more:'See more reviews',empty:'No reviews yet.',loadErr:'Reviews could not be loaded.',retry:'Try again',yourExp:'Your experience',signinToPost:'Sign in to share your experience.',yourRating:'Your rating',writeReview:'Write your review',placeholder:'Your thoughts on your reading…',postedAs:'Posted under your name: ',post:'Post review',update:'Update review',already:'You have already reviewed this reading. You can change it here.',chooseStars:'Please choose a star rating.',writePlease:'Please write your review.',noName:'Your account has no name. Set your account name so the review can be posted under it.',posting:'Posting…',thanks:'Thank you! Your review has been posted.',alreadyErr:'You have already reviewed this reading.',postErr:'Your review could not be posted. Please try again.',manage:'Manage reviews',myReviews:'My reviews',noReviewsYet:'No reviews yet.',hiddenTag:'(hidden)',showAgain:'Show again',hide:'Hide',del:'Delete',delConfirm:'Delete this review?'}
-:{readers:'අපගේ පාඨකයන්ගේ අදහස්',loading:'පූරණය වෙමින් පවතී…',emptyFirst:'තවමත් අදහස් කිසිවක් නැත.<br>ඔබේ කියවීම බලා පළමු අදහස ඔබම පළ කරන්න.',basedOn:function(n){return 'අදහස් '+n+' ක් මත පදනම්ව';},verified:'✓ තහවුරු කළ කියවීමක්',helpful:function(n){return 'ප්‍රයෝජනවත් ('+n+')';},newest:'අලුත්ම අදහස්',top:'ඉහළම ඇගයීම්',more:'තවත් අදහස් බලන්න',empty:'තවමත් අදහස් කිසිවක් නැත.',loadErr:'අදහස් පූරණය කිරීමට නොහැකි විය.',retry:'නැවත උත්සාහ කරන්න',yourExp:'ඔබගේ අත්දැකීම',signinToPost:'ඔබගේ අදහස පළ කිරීමට පිවිසෙන්න.',yourRating:'ඔබගේ Rating එක',writeReview:'ඔබගේ අදහස ලියන්න',placeholder:'ඔබගේ කියවීම ගැන අදහස…',postedAs:'ඔබගේ නමින් පළ වේ: ',post:'Review එක පළ කරන්න',update:'Review එක යාවත්කාලීන කරන්න',already:'ඔබ මෙම කියවීම සඳහා දැනටමත් අදහසක් පළ කර ඇත. එය මෙතැනින් වෙනස් කළ හැකිය.',chooseStars:'කරුණාකර තරු ඇගයීමක් තෝරන්න.',writePlease:'කරුණාකර ඔබගේ අදහස ලියන්න.',noName:'ඔබගේ ගිණුමේ නමක් නැත. අදහස නමින් පළ කිරීමට ගිණුමේ නම සකසන්න.',posting:'පළ වෙමින් පවතී…',thanks:'ස්තූතියි! ඔබගේ අදහස පළ විය.',alreadyErr:'ඔබ මෙම කියවීම සඳහා දැනටමත් අදහසක් පළ කර ඇත.',postErr:'අදහස පළ කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න.',manage:'අදහස් කළමනාකරණය / Manage reviews',myReviews:'මගේ අදහස් / My reviews',noReviewsYet:'තවමත් අදහස් නැත.',hiddenTag:'(සඟවා ඇත)',showAgain:'නැවත පෙන්වන්න',hide:'සඟවන්න',del:'මකන්න',delConfirm:'මෙම අදහස මකා දමන්නද?'};
+function dict(en){return en?{readers:'What our readers say',loading:'Loading…',emptyFirst:'No reviews yet.<br>Read your reading and be the first to share your experience.',basedOn:function(n){return 'Based on '+n+' review'+(n===1?'':'s');},verified:'✓ Verified reading',helpful:function(n){return 'Helpful ('+n+')';},newest:'Newest',top:'Highest rated',more:'See more reviews',empty:'No reviews yet.',loadErr:'Reviews could not be loaded.',retry:'Try again',yourExp:'Your experience',signinToPost:'Sign in to share your experience.',yourRating:'Your rating',writeReview:'Write your review',placeholder:'Your thoughts on your reading…',postedAs:'Posted under your name: ',post:'Post review',update:'Update review',already:'You have already reviewed this reading. You can change it here.',chooseStars:'Please choose a star rating.',writePlease:'Please write your review.',noName:'Your account has no name. Set your account name so the review can be posted under it.',posting:'Posting…',thanks:'Thank you! Your review has been posted.',alreadyErr:'You have already reviewed this reading.',postErr:'Your review could not be posted. Please try again.',manage:'Manage reviews',myReviews:'My reviews',noReviewsYet:'No reviews yet.',hiddenTag:'(hidden)',showAgain:'Show again',hide:'Hide',del:'Delete',delConfirm:'Delete this review?'}
+:{readers:'අපගේ පාඨකයන්ගේ අදහස්',loading:'පූරණය වෙමින් පවතී…',emptyFirst:'තවමත් අදහස් කිසිවක් නැත.<br>ඔබේ කියවීම බලා පළමු අදහස ඔබම පළ කරන්න.',basedOn:function(n){return 'අදහස් '+n+' ක් මත පදනම්ව';},verified:'✓ තහවුරු කළ කියවීමක්',helpful:function(n){return 'ප්‍රයෝජනවත් ('+n+')';},newest:'අලුත්ම අදහස්',top:'ඉහළම ඇගයීම්',more:'තවත් අදහස් බලන්න',empty:'තවමත් අදහස් කිසිවක් නැත.',loadErr:'අදහස් පූරණය කිරීමට නොහැකි විය.',retry:'නැවත උත්සාහ කරන්න',yourExp:'ඔබගේ අත්දැකීම',signinToPost:'ඔබගේ අදහස පළ කිරීමට පිවිසෙන්න.',yourRating:'ඔබගේ Rating එක',writeReview:'ඔබගේ අදහස ලියන්න',placeholder:'ඔබගේ කියවීම ගැන අදහස…',postedAs:'ඔබගේ නමින් පළ වේ: ',post:'Review එක පළ කරන්න',update:'Review එක යාවත්කාලීන කරන්න',already:'ඔබ මෙම කියවීම සඳහා දැනටමත් අදහසක් පළ කර ඇත. එය මෙතැනින් වෙනස් කළ හැකිය.',chooseStars:'කරුණාකර තරු ඇගයීමක් තෝරන්න.',writePlease:'කරුණාකර ඔබගේ අදහස ලියන්න.',noName:'ඔබගේ ගිණුමේ නමක් නැත. අදහස නමින් පළ කිරීමට ගිණුමේ නම සකසන්න.',posting:'පළ වෙමින් පවතී…',thanks:'ස්තූතියි! ඔබගේ අදහස පළ විය.',alreadyErr:'ඔබ මෙම කියවීම සඳහා දැනටමත් අදහසක් පළ කර ඇත.',postErr:'අදහස පළ කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න.',manage:'අදහස් කළමනාකරණය / Manage reviews',myReviews:'මගේ අදහස් / My reviews',noReviewsYet:'තවමත් අදහස් නැත.',hiddenTag:'(සඟවා ඇත)',showAgain:'නැවත පෙන්වන්න',hide:'සඟවන්න',del:'මකන්න',delConfirm:'මෙම අදහස මකා දමන්නද?'};}
+var T=dict(EN);
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function session(){try{var s=JSON.parse(localStorage.getItem('wk-auth')||'null');if(!s||!s.access_token)return null;if(s.expires_at&&Date.now()>s.expires_at*1000-30000)return null;return s;}catch(e){return null;}}
 function headers(json,prefer){var s=session(),h={'apikey':KEY,'Authorization':'Bearer '+(s?s.access_token:KEY)};if(json)h['Content-Type']='application/json';if(prefer)h['Prefer']=prefer;return h;}
@@ -195,10 +196,15 @@ function mountForm(el){
         btn=el.querySelector('.wkr-submit'),msg=el.querySelector('.wkr-msg');
     function paint(){pick.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',+b.dataset.r<=rating);});}
     pick.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){rating=+b.dataset.r;paint();});});
+    /* Language-toggle remount (RULE #69): restore the draft the visitor
+       was typing so switching සිං/En never eats a half-written review. */
+    var hasDraft=typeof el.dataset.wkrDraft==='string'&&el.dataset.wkrDraft!=='';
+    if(hasDraft){body.value=el.dataset.wkrDraft;rating=parseInt(el.dataset.wkrRating||'0',10)||0;paint();}
     function show(t,ok){msg.textContent=t;msg.className='wkr-msg '+(ok?'ok':'bad');}
     sessionKey().then(function(key){
       return api('wk_reviews?select=id,rating,body,anonymous&user_id=eq.'+u.id+'&session_key=eq.'+key)
-      .then(function(rows){if(rows&&rows[0]){existing=rows[0];rating=existing.rating;body.value=existing.body;paint();
+      .then(function(rows){if(rows&&rows[0]){existing=rows[0];
+        if(!hasDraft){rating=existing.rating;body.value=existing.body;paint();}
         btn.textContent=T.update;
         show(T.already,true);}});
     }).catch(function(){});
@@ -288,6 +294,33 @@ function boot(){
     else mountDisplay(el);
   });
 }
+/* RULE #69 — the widget must follow the සිං/En toggle AFTER it has mounted,
+   not only the language at arrival: arriving in Sinhala and tapping En left
+   the whole reviews section Sinhala (and the reverse). On toggle, rebuild
+   the dictionary and remount every already-mounted section; a form draft
+   in progress is carried across. Sections not yet mounted (form waiting
+   for the story, boot waiting for WKAuth) pick up the new dictionary when
+   they mount. */
+function setLang(en){
+  if(en===EN)return;
+  EN=en;T=dict(EN);
+  document.querySelectorAll('[data-wk-reviews]').forEach(function(el){
+    if(!el.classList.contains('wkr'))return;
+    var kind=el.dataset.wkReviews;
+    if(kind==='form'){
+      var ta=el.querySelector('#wkr-body');
+      if(ta){el.dataset.wkrDraft=ta.value;
+        el.dataset.wkrRating=String(el.querySelectorAll('.wkr-pick button.on').length);}
+      mountForm(el);
+    }
+    else if(kind==='manage')mountManage(el);
+    else mountDisplay(el);
+  });
+}
+['lb-si','lb-en'].forEach(function(id){
+  var b=document.getElementById(id);
+  if(b)b.addEventListener('click',function(){setLang(id==='lb-en');});
+});
 /* Wait for WKAuth.ready first: an expired access token is refreshed there,
    and mounting before it lands showed signed-in users a sign-in prompt
    that never corrected itself (bug hunt area 9, 2026-12-16). */

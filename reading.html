@@ -2350,6 +2350,14 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     const th = (list, p) => list.map(x => themeName(x, p)).join(', ');
     const para = s => '<p class="txt">' + s + '</p>';
     const stageOk = (hnum, p) => { const aS=(p.start-dt.periods[0].start)/3.15576e10; if (aS<2) return hnum===1||hnum===4||hnum===6; if (aS<6) return [1,3,4,5,6].includes(hnum); if (aS<13) return [1,2,3,4,5,6,9].includes(hnum); if (aS<16) return hnum!==7; if (aS>=70) return !(hnum===7||hnum===10||hnum===11); return true; };
+    // Area-8 hunt 2026-12-25: the timeless blocks (Part 1 present, Part 5
+    // foundation heads, Part 6 planets) called comboBlock with NO stage
+    // filter and NO period, so a 13-17-year-old got marriage/career/debt
+    // phala and lordships in the present tense and an elder got present-tense
+    // career/marriage phala, while past/months/future were stage-filtered.
+    // stageNow carries the owner's CURRENT age into those blocks; adults
+    // 18-69 pass undefined, so their output is unchanged.
+    const stageNow = (ageNow < 18 || ageNow >= 70) ? { houseOk: hh => { if (ageNow < 16) return hh !== 7; if (ageNow >= 70) return !(hh === 7 || hh === 10 || hh === 11); return true; }, period: { start: now, end: now } } : null;
     const stageKey = p => { const aS=(p.start-dt.periods[0].start)/3.15576e10, aE=(p.end-dt.periods[0].start)/3.15576e10, mid=(aS+aE)/2; return mid<5?'baby':mid<12.5?'school':mid<18?'teen':''; };
     const groupsOf = (lord, mode, p) => { J.periodJudge(lord, mode, p); const g = J.LG.cur || {good:[],mix:[],hard:[]}; const f = a => a.filter(x=>stageOk(x,p)); let good = f(g.good), mix = f(g.mix); const hard = f(g.hard); if (good.includes(9) && FATHER.afflicted) { good = good.filter(x => x !== 9); if (!mix.includes(9)) mix.push(9); } if (good.includes(4) && MOTHER.afflicted) { good = good.filter(x => x !== 4); if (!mix.includes(4)) mix.push(4); } if (good.includes(7) && MARR.score >= 5) { good = good.filter(x => x !== 7); if (!mix.includes(7)) mix.push(7); } if (good.includes(5) && CHILDREN.veto) { good = good.filter(x => x !== 5); if (!mix.includes(5)) mix.push(5); } return { good, mix, hard }; };
     const grpLines = (g, mode, p) => { let s = ''; const baby = mode==='past' && p && stageKey(p)==='baby';
@@ -2408,7 +2416,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         else if (oh === 5 && CHILDREN.veto) clause = C.capMix5;
         const lordHeadTpl = (MODE === 'child' && ageAtP(period) < 18 && C.lordHeadC) ? C.lordHeadC : C.lordHead;
         const placeTheme = (houseOk && !houseOk(hL)) ? (LANG === 'si' ? 'ඒ' : 'that placement') : themeName(hL, period);
-        out.push(fill(lordHeadTpl, {p: pn[L], otheme: themeName(oh, period).replace(/^ඔයාගේම /, '').replace(/^දරුවාගේ /, '').replace(/^your own /, 'your ').replace(/^your child’s /, '')}) + ' — ' + fill(C.lordIn, {h: hN(hL), theme: placeTheme, clause}) + '.');
+        out.push(fill(lordHeadTpl, {p: pn[L], otheme: themeName(oh, period).replace(/^ඔයාගේම /, '').replace(/^දරුවාගේ /, '').replace(/^your own /, '').replace(/^your child’s /, '')}) + ' — ' + fill(C.lordIn, {h: hN(hL), theme: placeTheme, clause}) + '.');
       }
       // 4 — conjunctions in the lord's sign (C5 named pairs + class fallbacks)
       const ORDER = ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'];
@@ -2456,7 +2464,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       return (LANG==='si' ? 'විශේෂයෙන් ඉගෙනීම ගැන කියනවා නම් — ' : 'About learning in particular — ') + cs + '. ' + close; };
     const escH = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     let h = '';
-    h += '<div class="card wk-topcard"><h2 style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">' + (LANG==='si' ? 'ඔබේ ජීවිත කතාව' : 'Your Life Story') + '</h2>' + (nm ? '<p class="wk-topname">' + escH(nm) + '</p>' : '') + '<div class="wk-details">'
+    h += '<div class="card wk-topcard"><h2 style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">' + (MODE==='child' ? (LANG==='si' ? 'දරුවාගේ ජීවිත කතාව' : 'Your Child’s Life Story') : (LANG==='si' ? 'ඔබේ ජීවිත කතාව' : 'Your Life Story')) + '</h2>' + (nm ? '<p class="wk-topname">' + escH(nm) + '</p>' : '') + '<div class="wk-details">'
       + '<div class="wk-drow"><span class="wk-dlab">' + (LANG==='si' ? 'උපන් දිනය' : 'Date of birth') + '</span><span class="wk-dval">' + escH(dv) + '</span></div>'
       + '<div class="wk-drow"><span class="wk-dlab">' + (LANG==='si' ? 'උපන් වෙලාව' : 'Time of birth') + '</span><span class="wk-dval">' + escH(tv) + '</span></div>'
       + '<div class="wk-drow"><span class="wk-dlab">' + (LANG==='si' ? 'උපන් ස්ථානය' : 'Place of birth') + '</span><span class="wk-dval">' + escH(place[LANG==='si'?0:1]) + '</span></div>'
@@ -2475,7 +2483,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
           + '<h2 style="font-size:1.15rem">' + (LANG==='si' ? 'දැන් යන සූක්ෂම දශාව' : 'Current Sukshma Dasha') + '</h2>'
           + '<p class="txt">' + (LANG==='si'
               ? 'මහා දශාව, අන්තර දශාව සහ ප්‍රත්‍යන්තර දශාව ඇතුළත දැන්ම ක්‍රියාත්මක වන සූක්ෂම දශාව මෙයයි.'
-              : 'This is the sukshma dasha running right now, inside your mahadasha, antardasha and pratyantardasha.') + '</p>'
+              : (MODE==='child' ? 'This is the sukshma dasha running right now, inside the mahadasha, antardasha and pratyantardasha.' : 'This is the sukshma dasha running right now, inside your mahadasha, antardasha and pratyantardasha.')) + '</p>'
           + '<div class="wk-details">'
           + _row(LANG==='si' ? 'මහා දශාව' : 'Mahadasha', curMD, false)
           + _row(LANG==='si' ? 'අන්තර දශාව' : 'Antardasha', curAD, false)
@@ -2501,8 +2509,8 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       // no theme lists — every sentence is computed from this chart.
       const CB = COMBO[LANG];
       h += para(fill(CB.opener, {name: escH(nm || ''), md: pn[curMD.lord], ad: pn[curAD.lord], adStart: fmtM(curAD.start), adEnd: fmtM(curAD.end)}).replace('ඉතිං , ', 'ඉතිං, ').replace('So , ', 'So, '));
-      const adBlock = comboBlock(curAD.lord, curMD.lord, 7); if (adBlock) h += para(adBlock);
-      if (curMD.lord !== curAD.lord) { const mdBlock = comboBlock(curMD.lord, null, 8); if (mdBlock) h += para(fill(CB.mdIntro, {md: pn[curMD.lord], mdEnd: fmtM(curMD.end)}) + ' ' + mdBlock); }
+      const adBlock = comboBlock(curAD.lord, curMD.lord, 7, stageNow && stageNow.houseOk, stageNow && stageNow.period); if (adBlock) h += para(adBlock);
+      if (curMD.lord !== curAD.lord) { const mdBlock = comboBlock(curMD.lord, null, 8, stageNow && stageNow.houseOk, stageNow && stageNow.period); if (mdBlock) h += para(fill(CB.mdIntro, {md: pn[curMD.lord], mdEnd: fmtM(curMD.end)}) + ' ' + mdBlock); }
       else h += para(fill(CB.mdIntro, {md: pn[curMD.lord], mdEnd: fmtM(curMD.end)}));
     }
     if (opener === T.t1 || adBand <= 0){
@@ -2522,8 +2530,8 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     if (MARR.declare) h += para(MODE==='elder' ? (LANG==='si' ? 'විවාහය ගැන කියනවා නම් — මේ කේන්දරේ පැහැදිලිවම පේනවා විවාහ ජීවිතේ ලොකු කැඩීමක්, වෙන්වීමක් වෙලා තියෙනවා කියලා. ඒක එක පැත්තකින් විතරක් නෙමෙයි, පැති කිහිපයකින්ම තහවුරු වෙනවා.' : 'About marriage — this chart shows clearly that the marriage has broken, that a separation has happened. It is confirmed from several sides, not just one.') : (LANG==='si' ? 'විවාහය ගැන කියනවා නම් — මේ කේන්දරේ පැහැදිලිවම පේනවා ඔයාගේ විවාහ ජීවිතේ ලොකු කැඩීමක්, වෙන්වීමක් වෙලා තියෙනවා කියලා. ඒක එක පැත්තකින් විතරක් නෙමෙයි, පැති කිහිපයකින්ම තහවුරු වෙනවා.' : 'About marriage — this chart shows clearly that your marriage has broken, that a separation has happened. It is confirmed from several sides, not just one.'));
     if (CHILDREN.declare) h += para(LANG==='si' ? 'තව දෙයක් පේනවා — ඔයාට දරුවෝ ඉන්නවා කියලා. දරුවෝ පැත්ත ඔයාගේ ජීවිතේ ලොකු තැනක් අරන් තියෙනවා කියලා කේන්දරේ පැහැදිලිව පේනවා.' : 'One more thing shows — you have children. The chart clearly shows that children hold a large place in your life.');
     if (EARLY) h += para(LANG==='si' ? 'තව දෙයක් පේනවා — ඔයාගේ පළමු විවාහය වුණේ ඉතා ලාබාල වයසේදී, අවුරුදු විස්සටත් කලින්. ඒක ගෙදර අයගේ සාමාන්‍ය විදියට වුණු විවාහයක් නෙමෙයි — හිත ගිය කෙනෙක් එක්ක, තමන්ගේ කැමැත්තට ගිය එකක් කියලා පේනවා.' : 'One more thing shows — your first marriage happened very young, before the age of twenty. It was not a marriage made in the family’s usual way — the chart shows you followed your own heart.');
-    let mn = MODE==='adult' ? J.modernNote(curMD.lord) : null;
-    if (!mn && MODE==='adult' && J.signOf(curMD.lord) === J.signOf('Rahu') && (gNow.good.includes(10) || gNow.good.includes(11) || gNow.mix.includes(10) || gNow.mix.includes(11))) mn = T.r3;
+    let mn = (MODE==='adult' && ageNow >= 18) ? J.modernNote(curMD.lord) : null;
+    if (!mn && MODE==='adult' && ageNow >= 18 && J.signOf(curMD.lord) === J.signOf('Rahu') && (gNow.good.includes(10) || gNow.good.includes(11) || gNow.mix.includes(10) || gNow.mix.includes(11))) mn = T.r3;
     if (mn) h += para(mn);
     h += '</div>';
     /* Login wall (2026-12-09): the chart and Part 1 stay free; Parts 2–6
@@ -2641,8 +2649,9 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
           for (const oh of (J.ownsHouses[Ld] || [])) { cand.push({ house: oh, sent: lordSent(Ld, oh, lh) }); for (const q2 of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) if (J.houseOf(c.sid[q2]) === oh) cand.push({ house: oh, sent: fill(T.mFa, {lord: pn[q2], sign: signs[J.signOf(q2)], h: ordH(oh), theme: TH[oh-1]}) }); }
           if (dispL !== Ld) for (const oh of (J.ownsHouses[dispL] || [])) cand.push({ house: oh, sent: lordSent(dispL, oh, dh) });
           if (MODE !== 'child') {
-            const ph = COMBO[LANG].c1[Ld + '|' + lh]; if (ph) cand.push({ house: lh, sent: ph, phala: true });
-            if (dispL !== Ld) { const dph = COMBO[LANG].c1[dispL + '|' + dh]; if (dph) cand.push({ house: dh, sent: dph, phala: true }); }
+            const ADULTWM = /විවාහ|ආදර|රැකියා|ආදායම|විදේශ|ණය|සතුරෝ|වෙළඳාම|marriage|\blove\b|career|income|abroad|debt|rivals|\btrade\b/i;
+            const ph = COMBO[LANG].c1[Ld + '|' + lh]; if (ph && !((ageM < 16 || ageM >= 70) && ADULTWM.test(ph))) cand.push({ house: lh, sent: ph, phala: true });
+            if (dispL !== Ld) { const dph = COMBO[LANG].c1[dispL + '|' + dh]; if (dph && !((ageM < 16 || ageM >= 70) && ADULTWM.test(dph))) cand.push({ house: dh, sent: dph, phala: true }); }
             const dg = J.dignity(Ld);
             const digTpl = dg.kind === 'exalt' ? COMBO[LANG].digExalt : dg.kind === 'own' ? COMBO[LANG].digOwn : dg.kind === 'debil' ? (dg.bhanga ? COMBO[LANG].digBhanga : COMBO[LANG].digDebil) : null;
             if (digTpl) cand.push({ house: lh, sent: fill(digTpl, {p: pn[Ld]}), phala: true });
@@ -2725,7 +2734,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     /* Part 3 — The Future */
     h += '<div class="card"><h2>' + (LANG==='si' ? 'හතරවැනි කොටස — ඉදිරියට එන කාලේ' : 'Part 4 — The Time Ahead') + '</h2>';
     h += para(MODE==='child' ? T.t16c : T.t16);
-    if (MODE !== 'child' && ageNow < 60 && FR.pts >= 5 && !(FR.pts >= 6 && (FR.tied(curMD.lord) || FR.tied(curAD.lord)))) { let win = null; outer: for (const p of dt.periods) { if (p.end <= now) continue; if (p.start - now > 12*365.25*864e5) break; for (const a of antardashas(p)) { if (a.end <= now) continue; if (FR.tied(a.lord)) { win = a; break outer; } } } if (win) h += para(LANG==='si' ? 'විදේශගත වීම ගැන කියනවා නම් — ඒකට හොඳම අවස්ථාව එන්නේ ' + fmtM(win.start) + ' ඉඳන් ' + fmtM(win.end) + ' වෙනකම් තියෙන ' + pn[win.lord] + ' උප කාලේ ඇතුළතයි. ඒ කාලේදී විදේශයකට යන්න, එහේ පදිංචි වෙන්න පාර ඇරෙන්න ඉඩ තියෙනවා.' : 'About going abroad — the best opening for it comes inside the ' + pn[win.lord] + ' sub-period, from ' + fmtM(win.start) + ' to ' + fmtM(win.end) + '. In that window, the road to travel to a foreign country and settle there can open.'); }
+    if (MODE !== 'child' && ageNow >= 18 && ageNow < 60 && FR.pts >= 5 && !(FR.pts >= 6 && (FR.tied(curMD.lord) || FR.tied(curAD.lord)))) { let win = null; outer: for (const p of dt.periods) { if (p.end <= now) continue; if (p.start - now > 12*365.25*864e5) break; for (const a of antardashas(p)) { if (a.end <= now) continue; if (FR.tied(a.lord)) { win = a; break outer; } } } if (win) h += para(LANG==='si' ? 'විදේශගත වීම ගැන කියනවා නම් — ඒකට හොඳම අවස්ථාව එන්නේ ' + fmtM(win.start) + ' ඉඳන් ' + fmtM(win.end) + ' වෙනකම් තියෙන ' + pn[win.lord] + ' උප කාලේ ඇතුළතයි. ඒ කාලේදී විදේශයකට යන්න, එහේ පදිංචි වෙන්න පාර ඇරෙන්න ඉඩ තියෙනවා.' : 'About going abroad — the best opening for it comes inside the ' + pn[win.lord] + ' sub-period, from ' + fmtM(win.start) + ' to ' + fmtM(win.end) + '. In that window, the road to travel to a foreign country and settle there can open.'); }
     { // Part 4 real future content (2026-12-13, Dilshan: intro promised, told nothing):
       // upcoming antardashas with dates, cross-factor good/hard/mixed, areas.
       const upAds = [];
@@ -2780,22 +2789,22 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       // combinations instead of the stock t21 label sentence. The verdict
       // paragraphs below (mother, father, married life, mind) are the
       // verdict layer's and stay exactly as they were.
-      const lb = comboBlock(lagLord, null, 4); h += para(lagHead + lb);
+      const lb = comboBlock(lagLord, null, 4, stageNow && stageNow.houseOk, stageNow && stageNow.period); h += para(lagHead + lb);
     }
     if (!usedP.has('Moon')){ usedP.add('Moon');
       if (MODE === 'child') h += para(fill(T.t21c, {planet: pn.Moon, houseTheme: themeName(J.houseOf(c.sid.Moon)), bandWord: BW2[LANG][J.bandOf('Moon')]}));
-      else { const mb = comboBlock('Moon', null, 3); if (mb) h += para(mb); }
+      else { const mb = comboBlock('Moon', null, 3, stageNow && stageNow.houseOk, stageNow && stageNow.period); if (mb) h += para(mb); }
     }
     let strongK = null; for (const k of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) if (!usedP.has(k) && (strongK === null || J.bandOf(k) > J.bandOf(strongK))) strongK = k;
     if (strongK) {
       if (MODE === 'child') h += para(fill(T.t21sc, {planet: pn[strongK], houseTheme: themeName(J.houseOf(c.sid[strongK])), bandWord: BW2[LANG][J.bandOf(strongK)]}));
-      else { const sb = comboBlock(strongK, null, 4); h += para(fill(T.tStrong, {planet: pn[strongK]}) + (sb ? ' ' + sb : '')); }
+      else { const sb = comboBlock(strongK, null, 4, stageNow && stageNow.houseOk, stageNow && stageNow.period); h += para(fill(T.tStrong, {planet: pn[strongK]}) + (sb ? ' ' + sb : '')); }
     }
     if (MODE !== 'child' && MOTHER.afflicted) h += para((LANG==='si' ? '<b>අම්මා ගැන:</b> ' : '<b>About the mother:</b> ') + (LANG==='si' ? 'අම්මා ගැන ගැඹුරින් බලනවා නම් — අම්මා එක්ක සම්බන්ධය දුරස් වෙලා, එයාගේ සෙනෙහසයි සහයෝගයයි ජීවිතේට ලැබිලා තියෙන්නේ අඩුවෙන් කියලා පේනවා.' : 'Looking deeply at the mother — the bond with the mother has grown distant, and her love and support have reached this life only a little.'));
     if (MODE !== 'child' && MOTHER.supportive) h += para((LANG==='si' ? '<b>අම්මා ගැන:</b> ' : '<b>About the mother:</b> ') + (LANG==='si' ? 'අම්මා ඔයාගේ ජීවිතේ ලොකුම හයියක් — එයාගේ සෙනෙහසයි සහයෝගයයි ඔයාට හොඳින්ම ලැබිලා තියෙනවා කියලා පේනවා.' : 'The mother is one of the greatest strengths in your life — her love and support have reached you well.'));
     if (MODE !== 'child' && FATHER.afflicted) h += para((LANG==='si' ? '<b>තාත්තා ගැන:</b> ' : '<b>About the father:</b> ') + (LANG==='si' ? 'තාත්තා ගැන ගැඹුරින් බලනවා නම් — තාත්තා එක්ක සම්බන්ධය දුරස් වෙලා, එයාගේ සහයෝගයයි උපකාරයයි ජීවිතේට ලැබිලා තියෙන්නේ අඩුවෙන් කියලා පේනවා.' : 'Looking deeply at the father — the bond with the father has grown distant, and his support and help have reached this life only a little.'));
     if (MODE !== 'child' && FATHER.supportive) h += para((LANG==='si' ? '<b>තාත්තා ගැන:</b> ' : '<b>About the father:</b> ') + (LANG==='si' ? 'තාත්තා ඔයාගේ ජීවිතේ ලොකු හයියක් — එයාගේ සහයෝගයයි මගපෙන්වීමයි ඔයාට ලැබිලා තියෙනවා කියලා පේනවා.' : 'The father is a great strength in your life — his support and guidance have reached you.'));
-    if (MODE !== 'child') { const L7c = J.lordOfHouse(7); let mq = 0; const mNt = [];
+    if (MODE !== 'child' && ageNow >= 18) { const L7c = J.lordOfHouse(7); let mq = 0; const mNt = [];
       const h7p = J.houseOf(c.sid[L7c]); if ([1,4,5,7,9,10].includes(h7p)) mq += 1; if ([6,8,12].includes(h7p)) { mq -= 1; mNt.push(LANG==='si' ? 'දෛනික ප්‍රශ්නයි, වගකීම් වල බරයි විවාහ ජීවිතේට එල්ල වෙන්න පුළුවන්.' : 'Daily problems and the weight of duties can press on the marriage.'); }
       const vd2 = J.dignity('Venus'); if (vd2.score > 0) mq += 1; if (vd2.kind === 'debil') { if (!vd2.bhanga) mq -= 1; mNt.push(LANG==='si' ? 'ආදරේ තිබුණත් ඒක ප්‍රකාශ කරන එක අඩු වෙන්න පුළුවන්.' : 'Love may be there, but showing it can be less.'); }
       for (const k of ['Jupiter','Venus','Mercury']) if (J.houseOf(c.sid[k]) === 7) mq += 1;
@@ -2813,7 +2822,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       if (cns.length) mind += ' ' + cns.slice(0, 2).join(' ');
       const aspM = J.aspectsOn('Moon'); if (aspM.includes('Jupiter') && !smM('Jupiter')) mind += ' ' + (LANG==='si' ? 'අමාරු කාල වලදීත් හිත සමබර කරගන්න පුළුවන් ශක්තියක් තියෙනවා.' : 'Even in hard times there is a strength to balance the mind.'); if (aspM.includes('Saturn') && !smM('Saturn')) mind += ' ' + (LANG==='si' ? 'හිතට පීඩනයක් දැනෙන කාල වලදී කනස්සල්ල වැඩි වෙන්න පුළුවන්.' : 'In times of pressure, worry can grow.');
       if (J.moonWeak()) mind += ' ' + (LANG==='si' ? 'සඳු හිරුට ඉතා ළඟ නිසා හිතේ ස්ථාවරත්වය අඩු වෙන්න පුළුවන් — හැඟීම් උස් පහත් වෙනවා.' : 'Because the Moon is very close to the Sun, mental steadiness can be less — feelings rise and fall.');
-      const msl2 = SIGN_LORD[mS]; mind += ' ' + (LANG==='si' ? 'හිත නිතරම යන්නේ ' + themeName(J.houseOf(c.sid[msl2])) + ' පැත්තටයි.' : 'The mind keeps returning to ' + themeName(J.houseOf(c.sid[msl2])) + '.');
+      const msl2 = SIGN_LORD[mS]; if (!stageNow || stageNow.houseOk(J.houseOf(c.sid[msl2]))) mind += ' ' + (LANG==='si' ? 'හිත නිතරම යන්නේ ' + themeName(J.houseOf(c.sid[msl2])) + ' පැත්තටයි.' : 'The mind keeps returning to ' + themeName(J.houseOf(c.sid[msl2])) + '.');
       h += para(mind); }
     h += '</div>';
     /* Part 5 — The Planets */
@@ -2833,10 +2842,10 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         // composer's dignity sentences), never as a stock band label:
         // a debilitated planet can only ever receive the debilitated /
         // bhanga sentence, an exalted planet only the exalted sentence.
-        s = '<b>' + pn[k] + '</b> — ' + comboBlock(k, null, 7);
+        s = '<b>' + pn[k] + '</b> — ' + comboBlock(k, null, 7, stageNow && stageNow.houseOk, stageNow && stageNow.period);
       }
       if ((k==='Rahu' || k==='Ketu') && J.houseOf(c.sid[k]) === 4) s += ' ' + fill(MODE==='child' ? T.t22bc : T.t22b, {planet: pn[k]});
-      const mnk = MODE==='adult' ? J.modernNote(k) : ''; if (mnk) s += ' ' + mnk;
+      const mnk = (MODE==='adult' && ageNow >= 18) ? J.modernNote(k) : ''; if (mnk) s += ' ' + mnk;
       h += para(s);
     }
     h += para(MODE==='child' ? T.t22dc : T.t22d);
@@ -3141,5 +3150,5 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
 })();
 </script>
 <script src="wk-place-search.js?v=6"></script>
-<script src="wk-reviews.js?v=6"></script>
+<script src="wk-reviews.js?v=7"></script>
 </body></html>
