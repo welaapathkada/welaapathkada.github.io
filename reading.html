@@ -2419,10 +2419,20 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         out.push(fill(lordHeadTpl, {p: pn[L], otheme: themeName(oh, period).replace(/^ඔයාගේම /, '').replace(/^දරුවාගේ /, '').replace(/^your own /, '').replace(/^your child’s /, '')}) + ' — ' + fill(C.lordIn, {h: hN(hL), theme: placeTheme, clause}) + '.');
       }
       // 4 — conjunctions in the lord's sign (C5 named pairs + class fallbacks)
+      // Area-1 hunt 2026-12-28: the first two in ORDER were taken, so in a
+      // stellium the node conjunction (last in ORDER) was silently dropped —
+      // e.g. Venus with Sun+Mercury+Rahu printed only the Sun/Mercury lines
+      // on a declared broken-marriage chart, hiding the Venus–Rahu affliction
+      // the verdict itself rests on. Select the two by weight (nodes first,
+      // then Saturn/Mars, then Sun), display in ORDER as before.
       const ORDER = ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu'];
+      const conjPri = q => (q === 'Rahu' || q === 'Ketu') ? 0 : (q === 'Saturn' || q === 'Mars') ? 1 : q === 'Sun' ? 2 : 3;
+      const conjSel = ORDER.filter(q => q !== L && J.signOf(q) === sL)
+        .sort((a, b) => conjPri(a) - conjPri(b) || ORDER.indexOf(a) - ORDER.indexOf(b))
+        .slice(0, 2);
       let conjN = 0;
       for (const Q of ORDER) {
-        if (Q === L || J.signOf(Q) !== sL || conjN >= 2) continue;
+        if (!conjSel.includes(Q)) continue;
         const key = ORDER.indexOf(L) < ORDER.indexOf(Q) ? L + '|' + Q : Q + '|' + L;
         let clause = C.c5[key];
         if (!clause) {
@@ -2513,7 +2523,12 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       if (curMD.lord !== curAD.lord) { const mdBlock = comboBlock(curMD.lord, null, 8, stageNow && stageNow.houseOk, stageNow && stageNow.period); if (mdBlock) h += para(fill(CB.mdIntro, {md: pn[curMD.lord], mdEnd: fmtM(curMD.end)}) + ' ' + mdBlock); }
       else h += para(fill(CB.mdIntro, {md: pn[curMD.lord], mdEnd: fmtM(curMD.end)}));
     }
-    if (opener === T.t1 || adBand <= 0){
+    // Area-1 hunt 2026-12-28: this also fired when only Sade Sati / a weak
+    // Moon triggered the pressure opener while the antardasha itself bands
+    // good — printing "the pressure ends" at that AD's end, although the
+    // Sade Sati transit runs on past it. The end-of-pressure line belongs
+    // to a hard/mixed antardasha only.
+    if (adBand <= 0){
       let sEnd = fill(MODE==='child' ? T.tEndC : T.tEnd, {adLord: pn[curAD.lord], endYM: fmtM(curAD.end)});
       const nxAD = ads[ads.indexOf(curAD) + 1];
       if (nxAD && J.bandOf(nxAD.lord) > adBand) sEnd += ' ' + fill(MODE==='child' ? T.tReliefC : T.tRelief, {endYM: fmtM(nxAD.start), nextLord: pn[nxAD.lord]});
@@ -2598,7 +2613,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       const mdP = dt.periods.find(p => mid >= p.start && mid < p.end); if (!mdP) continue;
       const adP = antardashas(mdP).find(a => mid >= a.start && mid < a.end); if (!adP) continue;
       const pdP = pratyantardashas(adP).find(a => mid >= a.start && mid < a.end);
-      let adj = 0, trSigns = null;
+      let adj = 0, trSigns = null, sadeMonth = false;
       try {
         // Area-2 hunt 2026-12-19: this passed undefined la/lo, so the try
         // always threw and the transit adjustment silently never applied —
@@ -2609,9 +2624,15 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         const jH = hFromMoon('Jupiter'), sH = hFromMoon('Saturn'), uH = hFromMoon('Sun');
         if ([2,5,7,9,11].includes(jH)) adj += 0.5; if ([6,8,12].includes(jH)) adj -= 0.5;
         if ([3,6,11].includes(sH)) adj += 0.5; if ([12,1,2,8].includes(sH)) adj -= 0.5;
+        sadeMonth = [12,1,2].includes(sH);
         if ([3,6,10,11].includes(uH)) adj += 0.25; if ([8,12].includes(uH)) adj -= 0.25;
       } catch(e) {}
-      const score = J.bandOf(adP.lord) + 0.5 * (pdP ? J.bandOf(pdP.lord) : J.bandOf(adP.lord)) + adj;
+      // Area-1 hunt 2026-12-28: Part 1 tells a Sade Sati visitor mental
+      // pressure is high and everything is done the hard way, yet the month
+      // score (AD/PD bands + a mere -0.5 transit adjustment) labelled 19 of
+      // 24 months "good month" on such a chart. While Saturn transits
+      // 12/1/2 from the Moon a month may read ordinary or hard, never good.
+      const score = Math.min(J.bandOf(adP.lord) + 0.5 * (pdP ? J.bandOf(pdP.lord) : J.bandOf(adP.lord)) + adj, sadeMonth ? 0.5 : Infinity);
       let tpl;
       if (score >= 1) tpl = mi % 2 ? T.mGood2 : T.mGood;
       else if (score <= -1) tpl = mi % 2 ? T.mHard2 : T.mHard;
