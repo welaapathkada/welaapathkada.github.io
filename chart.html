@@ -627,6 +627,7 @@ document.getElementById('bc-go').addEventListener('click',function(){
   if(!h){out.innerHTML='<p class="tnote">'+L('උපන් ස්ථානය තෝරන්න.','Please choose the place of birth.')+'</p>';return;}
   var dp=dv.split('-').map(Number),tp=tv.split(':').map(Number);
   var hour=tp[0]+tp[1]/60,tz=wkPlaceOffset(h,dv,hour);
+  if(Date.UTC(dp[0],dp[1]-1,dp[2],tp[0],tp[1])-tz*3600000>Date.now()+5*60000){out.innerHTML='<p class="tnote">'+L('උපන් දිනය සහ වේලාව නිවැරදි දැයි පරීක්ෂා කරන්න. අනාගත වේලාවක් දිය නොහැක.','Please check that the birth date and time are correct. A future time cannot be used.')+'</p>';return;}
   var c=computeChart(dp[0],dp[1],dp[2],hour,tz,h[3],h[4]);
   var birth=new Date(dp[0],dp[1]-1,dp[2],tp[0],tp[1]);
   var lagS=Math.floor(c.lagna/30),moonS=Math.floor(c.sid.Moon/30);
@@ -703,6 +704,7 @@ document.getElementById('bc-go').addEventListener('click',function(){
     var cur=now>=p.start&&now<p.end;if(cur)curMd=p;
     return '<tr'+(cur?' class="cur"':'')+'><td>'+pn(p.lord)+(p.balance?L(' (ශේෂය)',' (balance)'):'')+'</td><td class="num">'+fmtDate(p.start)+'</td><td class="num">'+fmtDate(p.end)+'</td></tr>';
   }).join('');
+  if(!curMd&&now<tl.periods[0].start)curMd=tl.periods[0];
   var adRows='';
   if(curMd){
     adRows=antardashas(curMd).map(function(p){
@@ -990,19 +992,27 @@ function sunTimes(y,mo,da,lat,lonE,tz){
   return {rise:calc(true),set:calc(false)};
 }
 function fmtTime(h){if(h==null)return '—';var hh=Math.floor(h),mm=Math.round((h-hh)*60);if(mm===60){mm=0;hh=(hh+1)%24;}return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;}
-function horaLord(y,mo,da,hour,rise,set){
+function horaLord(y,mo,da,hour,rise,set,prevSet,nextRise){
   var seq=['Saturn','Jupiter','Mars','Sun','Venus','Mercury','Moon'];
   var dayLords=['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'];
   var wd=new Date(y,mo-1,da).getDay();
-  var start=seq.indexOf(dayLords[wd]);
-  var idx;
-  if(hour>=rise&&hour<set){idx=Math.floor((hour-rise)/((set-rise)/12));}
-  else{
-    var nightLen=(24-(set-rise));
-    var sinceSet=hour>=set?hour-set:hour+24-set;
-    idx=12+Math.floor(sinceSet/(nightLen/12));
-    if(hour<rise){/* before sunrise: previous day's night */}
+  var start,idx;
+  if(hour>=rise&&hour<set){
+    start=seq.indexOf(dayLords[wd]);
+    idx=Math.floor((hour-rise)/((set-rise)/12));
+  }else if(hour>=set){
+    start=seq.indexOf(dayLords[wd]);
+    var nightLen=(24-set)+(nextRise!=null?nextRise:rise);
+    idx=12+Math.floor((hour-set)/(nightLen/12));
+  }else{
+    /* before sunrise: the planetary day is still the previous weekday,
+       and the night runs from the previous sunset to this sunrise */
+    start=seq.indexOf(dayLords[(wd+6)%7]);
+    var pSet=(prevSet!=null?prevSet:set);
+    var nLen=(24-pSet)+rise;
+    idx=12+Math.floor((hour+24-pSet)/(nLen/12));
   }
+  if(idx>23)idx=23;
   return seq[(start+idx)%7];
 }
 function build(){
@@ -1019,6 +1029,9 @@ function build(){
   var signOf={Lagna:lagS};
   PLS.forEach(function(p){signOf[p[0]]=Math.floor(c.sid[p[0]]/30);});
   var st=sunTimes(dp[0],dp[1],dp[2],h[3],h[4],tz);
+  var _pd=new Date(dp[0],dp[1]-1,dp[2]-1),_nd=new Date(dp[0],dp[1]-1,dp[2]+1);
+  var stPrev=sunTimes(_pd.getFullYear(),_pd.getMonth()+1,_pd.getDate(),h[3],h[4],tz);
+  var stNext=sunTimes(_nd.getFullYear(),_nd.getMonth()+1,_nd.getDate(),h[3],h[4],tz);
   var mNak=nakOf(c.sid.Moon);
   var tl=dashaTimeline(c.sid.Moon,new Date(dp[0],dp[1]-1,dp[2],tp[0],tp[1]));
   var bal=tl.periods[0];
@@ -1045,16 +1058,18 @@ function build(){
     +row(L('දශා ශේෂය','Dasha balance'),pn(tl.lord)+' — '+balY+' '+L('අවුරුදු','years')+' '+balM+' '+L('මාස','months'))
     +row(L('ඉර උදාව','Sunrise'),fmtTime(st.rise))
     +row(L('ඉර බැසීම','Sunset'),fmtTime(st.set))
-    +row(L('හෝරාව','Hora'),pn(horaLord(dp[0],dp[1],dp[2],hour,st.rise,st.set)))
+    +row(L('හෝරාව','Hora'),pn(horaLord(dp[0],dp[1],dp[2],hour,st.rise,st.set,stPrev.set,stNext.rise)))
     +'</div></div>';
   // 2 summary (traditional Sri opening)
   var lagLord=LORDS[lagS];
-  var shaka=dp[0]-78-((dp[1]<4||(dp[1]===4&&dp[2]<14))?1:0);
+  var _preRise=hour<st.rise;
+  var _pDate=_preRise?new Date(dp[0],dp[1]-1,dp[2]-1):new Date(dp[0],dp[1]-1,dp[2]);
+  var shaka=_pDate.getFullYear()-78-(((_pDate.getMonth()+1)<4||((_pDate.getMonth()+1)===4&&_pDate.getDate()<14))?1:0);
   var solarMonths=['බක්','වෙසක්','පොසොන්','ඇසළ','නිකිණි','බිනර','වප්','ඉල්','උඳුවප්','දුරුතු','නවම්','මැදින්'];
-  var sinceRise=Math.round((hour-st.rise)*60); if(sinceRise<0)sinceRise+=1440;
+  var sinceRise=Math.round((hour-(_preRise?stPrev.rise-24:st.rise))*60);
   var siPeya=Math.floor(sinceRise/24), siVinadi=sinceRise%24;
   var tradOpen='<div style="break-inside:avoid"><div style="text-align:center;font-family:\'Noto Serif Sinhala\',serif;margin:4px 0 10px"><div style="font-size:1.25rem;color:#7C5C05;font-weight:700">නමඃ ශ්‍රී</div></div>'
-    +'<p class="hf-sum" style="margin-bottom:10px">ශ්‍රී ශකාබ්ද වර්ෂයෙන් '+shaka+' වැන්නේ සූර්ය මාස ක්‍රමයෙන් '+solarMonths[signOf.Sun]+' මාස '+signName(signOf.Sun)+' රවිට පැමිණි සඳ '+wdNames[wd]+' දින උදයැයි සිංහල පැය '+siPeya+' යි විනාඩි '+siVinadi+' ට උපත ලැබූ මෙම '+(document.getElementById('bc-gender')&&document.getElementById('bc-gender').value==='f'?'කුමරියගේ':'කුමාරාගේ')+' ජන්ම පත්‍රයයි.</p></div>';
+    +'<p class="hf-sum" style="margin-bottom:10px">ශ්‍රී ශකාබ්ද වර්ෂයෙන් '+shaka+' වැන්නේ සූර්ය මාස ක්‍රමයෙන් '+solarMonths[signOf.Sun]+' මාස '+signName(signOf.Sun)+' රවිට පැමිණි සඳ '+wdNames[_pDate.getDay()]+' දින උදයැයි සිංහල පැය '+siPeya+' යි විනාඩි '+siVinadi+' ට උපත ලැබූ මෙම '+(document.getElementById('bc-gender')&&document.getElementById('bc-gender').value==='f'?'කුමරියගේ':'කුමාරාගේ')+' ජන්ම පත්‍රයයි.</p></div>';
   if(LANG!=='en') html='<div class="hf-sec trad-open">'+tradOpen+'</div>'+html;
   html+='<div class="hf-sec"><h3>'+L('සාරාංශය','Summary')+'</h3><p class="hf-sum">'
     +(LANG==='en'
@@ -1258,7 +1273,7 @@ function build2(){
   var birth=new Date(dp[0],dp[1]-1,dp[2],tp[0],tp[1]);
   var tl=dashaTimeline(c.sid.Moon,birth);
   var now=new Date();
-  var curMd=tl.periods.find(function(p){return now>=p.start&&now<p.end;})||tl.periods[0];
+  var curMd=tl.periods.find(function(p){return now>=p.start&&now<p.end;})||(now<tl.periods[0].start?tl.periods[0]:tl.periods[tl.periods.length-1]);
   function fmtD(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
   function pratyantardashas(ad){
     var t0=ad.trueStart||ad.start;

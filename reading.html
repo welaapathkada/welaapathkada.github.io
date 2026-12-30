@@ -2608,18 +2608,29 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
     const groupsFor = (p) => { if (!gCache[p.lord + p.start]) gCache[p.lord + p.start] = groupsOf(p.lord, 'fut', p); return gCache[p.lord + p.start]; };
     let lastTheme = 0;
     const usedFacts = new Set();
+    let monthsShown = 0;
     for (let mi = 0; mi < 24; mi++){
-      const mid = new Date(now.getFullYear(), now.getMonth() + mi, 15, 12, 0);
+      const midRaw = new Date(now.getFullYear(), now.getMonth() + mi, 15, 12, 0);
+      // Area-2 hunt 2026-12-29: the age-90 cap (RULES #11a/#18a) covered
+      // the future chapter and dasha tables but NOT this month section —
+      // an 89-year-old was read month by month to age 91, a 92-year-old
+      // for 24 more months. Months stop at the age-90 line, with a plain
+      // note below. A newborn born after the 15th also lost the birth
+      // month entirely (sample day before birth, no period found, only
+      // 23 months printed); the sample is clamped to the birth moment.
+      if (midRaw - dt.periods[0].start >= 90*365.25*864e5) break;
+      const mid = midRaw < dt.periods[0].start ? new Date(dt.periods[0].start) : midRaw;
       const mdP = dt.periods.find(p => mid >= p.start && mid < p.end); if (!mdP) continue;
       const adP = antardashas(mdP).find(a => mid >= a.start && mid < a.end); if (!adP) continue;
+      monthsShown++;
       const pdP = pratyantardashas(adP).find(a => mid >= a.start && mid < a.end);
       let adj = 0, trSigns = null, sadeMonth = false;
       try {
         // Area-2 hunt 2026-12-19: this passed undefined la/lo, so the try
         // always threw and the transit adjustment silently never applied —
         // month bands ignored the travelling planets the intro promises.
-        const tc = computeChart(mid.getFullYear(), mid.getMonth() + 1, 15, 12, 5.5, place[2], place[3]);
-        trSigns = { Jupiter: Math.floor(tc.sid.Jupiter/30), Saturn: Math.floor(tc.sid.Saturn/30), Sun: Math.floor(tc.sid.Sun/30) };
+        const tc = computeChart(mid.getFullYear(), mid.getMonth() + 1, mid.getDate(), 12, 5.5, place[2], place[3]);
+        trSigns = { Jupiter: Math.floor(tc.sid.Jupiter/30), Saturn: Math.floor(tc.sid.Saturn/30), Sun: Math.floor(tc.sid.Sun/30), Mercury: Math.floor(tc.sid.Mercury/30), Venus: Math.floor(tc.sid.Venus/30), Mars: Math.floor(tc.sid.Mars/30), Moon: Math.floor(tc.sid.Moon/30), Rahu: Math.floor(tc.sid.Rahu/30), Ketu: Math.floor(tc.sid.Ketu/30) };
         const hFromMoon = (pl) => ((Math.floor(tc.sid[pl]/30) - moonS + 12) % 12) + 1;
         const jH = hFromMoon('Jupiter'), sH = hFromMoon('Saturn'), uH = hFromMoon('Sun');
         if ([2,5,7,9,11].includes(jH)) adj += 0.5; if ([6,8,12].includes(jH)) adj -= 0.5;
@@ -2664,11 +2675,11 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
           const lh = J.houseOf(c.sid[Ld]), ls = J.signOf(Ld), dispL = SIGN_LORD[ls], dh = J.houseOf(c.sid[dispL]);
           cand.push({ house: lh, sent: fill(T.mFa, {lord: pn[Ld], sign: signs[ls], h: ordH(lh), theme: TH[lh-1]}) });
           if (dispL !== Ld) cand.push({ house: dh, sent: fill(T.mFd, {lord: pn[Ld], disp: pn[dispL], h: ordH(dh), theme: TH[dh-1]}) });
-          for (const aq of J.aspectsOn(Ld)) { cand.push({ house: lh, sent: fill(T.mFs, {q: pn[aq], lord: pn[Ld]}) }); const ah2 = J.houseOf(c.sid[aq]); cand.push({ house: ah2, sent: fill(T.mFa, {lord: pn[aq], sign: signs[J.signOf(aq)], h: ordH(ah2), theme: TH[ah2-1]}) }); }
-          for (const q2 of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) if (q2 !== Ld && J.signOf(q2) === ls) cand.push({ house: lh, sent: LANG === 'si' ? pn[q2] + 'ත් ' + pn[Ld] + ' එක්ක එකම රාශියේ ඉන්නවා — ' + TH[lh-1] + ' පැත්තේ.' : pn[q2] + ' is in the same sign as ' + pn[Ld] + ' — the side of ' + TH[lh-1] + '.' });
+          for (const aq of J.aspectsOn(Ld)) { cand.push({ house: lh, afflict: ['Saturn','Mars','Rahu','Ketu'].includes(aq), sent: fill(T.mFs, {q: pn[aq], lord: pn[Ld]}) }); const ah2 = J.houseOf(c.sid[aq]); cand.push({ house: ah2, sent: fill(T.mFa, {lord: pn[aq], sign: signs[J.signOf(aq)], h: ordH(ah2), theme: TH[ah2-1]}) }); }
+          for (const q2 of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) if (q2 !== Ld && J.signOf(q2) === ls) cand.push({ house: lh, afflict: ['Saturn','Mars','Rahu','Ketu'].includes(q2), sent: LANG === 'si' ? pn[q2] + 'ත් ' + pn[Ld] + ' එක්ක එකම රාශියේ ඉන්නවා — ' + TH[lh-1] + ' පැත්තේ.' : pn[q2] + ' is in the same sign as ' + pn[Ld] + ' — the side of ' + TH[lh-1] + '.' });
           const lordSent = (pl, oh, ph2) => LANG === 'si' ? pn[pl] + ' තමයි ' + (/^(ඔයාගේම|දරුවාගේ)/.test(TH[oh-1]) ? '' : (MODE === 'child' ? 'දරුවාගේ ' : 'ඔයාගේ ')) + TH[oh-1] + ' පැත්ත බාර ග්‍රහයා — ඒ ග්‍රහයා ඉන්නේ ' + ordH(ph2) + ' වැනි භාවයේ.' : pn[pl] + ' is the planet in charge of ' + (/^(your own|your child)/.test(TH[oh-1]) ? '' : (MODE === 'child' ? 'your child’s ' : 'your ')) + TH[oh-1] + ' side — that planet is in the ' + ordH(ph2) + ' house.';
-          for (const oh of (J.ownsHouses[Ld] || [])) { cand.push({ house: oh, sent: lordSent(Ld, oh, lh) }); for (const q2 of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) if (J.houseOf(c.sid[q2]) === oh) cand.push({ house: oh, sent: fill(T.mFa, {lord: pn[q2], sign: signs[J.signOf(q2)], h: ordH(oh), theme: TH[oh-1]}) }); }
-          if (dispL !== Ld) for (const oh of (J.ownsHouses[dispL] || [])) cand.push({ house: oh, sent: lordSent(dispL, oh, dh) });
+          for (const oh of (J.ownsHouses[Ld] || [])) { cand.push({ house: oh, place: lh, sent: lordSent(Ld, oh, lh) }); for (const q2 of ['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn','Rahu','Ketu']) if (J.houseOf(c.sid[q2]) === oh) cand.push({ house: oh, sent: fill(T.mFa, {lord: pn[q2], sign: signs[J.signOf(q2)], h: ordH(oh), theme: TH[oh-1]}) }); }
+          if (dispL !== Ld) for (const oh of (J.ownsHouses[dispL] || [])) cand.push({ house: oh, place: dh, sent: lordSent(dispL, oh, dh) });
           if (MODE !== 'child') {
             const ADULTWM = /විවාහ|ආදර|රැකියා|ආදායම|විදේශ|ණය|සතුරෝ|වෙළඳාම|marriage|\blove\b|career|income|abroad|debt|rivals|\btrade\b/i;
             const ph = COMBO[LANG].c1[Ld + '|' + lh]; if (ph && !((ageM < 16 || ageM >= 70) && ADULTWM.test(ph))) cand.push({ house: lh, sent: ph, phala: true });
@@ -2683,7 +2694,15 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         // month-specific, so they fill the gaps when the running lords' own
         // facts are exhausted or all sit on last month's theme — e.g. a
         // child chart whose planets cluster in two stage-clean houses.
-        if (trSigns) for (const tp of ['Jupiter','Saturn','Sun']) { const th2 = ((trSigns[tp] - lagSign + 12) % 12) + 1; cand.push({ house: th2, sent: LANG === 'si' ? 'මේ මාසේ ' + pn[tp] + ' ග්‍රහයා ' + signs[trSigns[tp]] + ' රාශියේ ගමන් කරනවා — ' + TH[th2-1] + ' පැත්තේ.' : 'This month ' + pn[tp] + ' is travelling through ' + signs[trSigns[tp]] + ' — the side of ' + TH[th2-1] + '.' }); }
+        // Area-2 hunt 2026-12-29: transit facts said "this month X is in
+        // sign Y" from a mid-month sample — the Sun (and Mercury/Venus/
+        // Mars) change sign inside the month, so the sentence was wrong
+        // for half the month. It now says "in the middle of this month",
+        // which is the day actually sampled. Mercury/Venus/Mars transit
+        // facts join the pool: a baby chart (stage houses 1/4/6 only)
+        // ran dry and repeated the same home/mother sentence five
+        // months running.
+        if (trSigns) for (const tp of ['Jupiter','Saturn','Sun','Mercury','Venus','Mars','Moon','Rahu','Ketu']) { const th2 = ((trSigns[tp] - lagSign + 12) % 12) + 1; cand.push({ house: th2, sent: LANG === 'si' ? 'මේ මාසේ මැද ' + pn[tp] + ' ග්‍රහයා ' + signs[trSigns[tp]] + ' රාශියේ ගමන් කරනවා — ' + TH[th2-1] + ' පැත්තේ.' : 'In the middle of this month, ' + pn[tp] + ' is travelling through ' + signs[trSigns[tp]] + ' — the side of ' + TH[th2-1] + '.' }); }
         // Polarity guard (2026-12-11, Dilshan's catch): a hard month must
         // never carry a glowing phala sentence ("be careful at work" +
         // "honour and an advisory post may come"), and a good month must
@@ -2710,6 +2729,16 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
         const judgedCap = hh => (hh === 7 && MARR.score >= 3) || judgedGood(hh);
         const polOk = cd => {
           if (score >= 1 && [6,8,12].includes(cd.house)) return false;
+          // Area-2 hunt 2026-12-29: a lordship fact's theme is the OWNED
+          // house, so the guard never saw its placement — good months
+          // headlined "home and mother at its strongest" with the fact
+          // "the lord of that side is in the 12th house" (also 6th/8th
+          // on child and adult charts). Malefic aspect/conjunction facts
+          // rode into good months the same way ("Rahu aspects Jupiter"
+          // under a strongest-side headline). Both are blocked in good
+          // months; the final fallback below obeys the same guard.
+          if (score >= 1 && cd.place && [6,8,12].includes(cd.place)) return false;
+          if (score >= 1 && cd.afflict) return false;
           if (score >= 1 && judgedGood(cd.house)) return false;
           if (cd.phala && judgedCap(cd.house)) return false;
           if (!cd.phala) return true;
@@ -2723,7 +2752,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
                   || cand.find(cd => polOk(cd) && !usedFacts.has(cd.sent) && stageOkM(cd.house))
                   || cand.find(cd => polOk(cd) && cd.house !== lastTheme && stageOkM(cd.house))
                   || cand.find(cd => polOk(cd) && stageOkM(cd.house))
-                  || cand.find(cd => !cd.phala && !(score >= 1 && judgedGood(cd.house)) && stageOkM(cd.house));
+                  || cand.find(cd => !cd.phala && !(score >= 1 && (judgedGood(cd.house) || cd.afflict || [6,8,12].includes(cd.house) || (cd.place && [6,8,12].includes(cd.place)))) && stageOkM(cd.house));
         if (pick) {
           usedFacts.add(pick.sent); lastTheme = pick.house;
           // the band label is fused with the theme clause into one sentence,
@@ -2751,6 +2780,7 @@ document.getElementById('lb-en').addEventListener('click', () => { if (deepBuilt
       lastTheme = themeH;
       h += para(fill(tpl, {ym: fmtM(mid), theme: themeName(themeH, mdP)}));
     }
+    if (monthsShown < 24) h += para(LANG==='si' ? 'මෙතනින් එහාට මාසෙන් මාසෙ කියන්නේ නෑ — අවුරුදු අනූවෙන් එහාට පලාපල කියන එක හරි නෑ. ඒ නිසා මේ කොටස එතනින් නවතිනවා.' : 'Beyond this point the months are not read one by one — predictions past the age of ninety would not be right. So this part stops there.');
     h += '</div>';
     /* Part 3 — The Future */
     h += '<div class="card"><h2>' + (LANG==='si' ? 'හතරවැනි කොටස — ඉදිරියට එන කාලේ' : 'Part 4 — The Time Ahead') + '</h2>';
