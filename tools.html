@@ -578,11 +578,59 @@ document.getElementById('asp-go').addEventListener('click',function(){
   if(t<f||t-f>20){out.innerHTML='<p class="tnote">'+L('කාල පරාසය අවුරුදු 20ක් ඇතුළත විය යුතුයි.','Range must be within 20 years.')+'</p>';return;}
   out.innerHTML='<p class="tnote">'+L('හොයමින්…','Searching…')+'</p>';
   setTimeout(function(){
-    var devs=[];
-    scanDays(f,t,function(y,m,d){var sid=posAt(y,m,d);var sep=Math.abs(((sid[a]-sid[b]+540)%360)-180);sep=Math.min(sep,360-sep);var dev=Math.abs(sep-ang);devs.push({ds:dstr(y,m,d),dev:dev});});
+    /* Bug hunt 2026-12-31 (RULE #76): the old search judged only the
+       midnight sample's deviation, so any aspect that formed and broke
+       between midnights was invisible unless midnight itself fell within
+       the orb. The Moon moves 12-15 deg/day, so most Moon aspects vanished
+       (2026 Sun-Moon conjunction: 2 of 12 new moons shown; opposition 2 of
+       12; square 4 of ~24), slow aspects were dated to the wrong day
+       (Jupiter-Saturn conjunction shown 2020-12-22, exact late 2020-12-21
+       SL time), and Rahu-Ketu (always exactly 180 apart, deviation 0 every
+       day) flooded 347 rows. Now every local minimum of the daily deviation
+       is refined to its true closest approach by golden-section search over
+       +-1 day, the ORB test applies to that refined deviation, and the true
+       Sri Lanka date + time of closest approach is reported. Sentinel days
+       either side of the range keep boundary aspects honest; refined times
+       outside the chosen years are dropped. */
+    if((a==='Rahu'&&b==='Ketu')||(a==='Ketu'&&b==='Rahu')){
+      out.innerHTML='<p class="tnote">'+(ang===180
+        ?L('රාහු සහ කේතු සැමවිටම හරියටම අංශක 180ක් ඈතින් සිටින නිසා, මේ ප්‍රතිවිරුද්ධ යෝගය හැම දිනකම පවතිනවා.','Rahu and Ketu are always exactly 180° apart, so this opposition holds on every day.')
+        :L('රාහු සහ කේතු සැමවිටම හරියටම අංශක 180ක් ඈතින් සිටින නිසා, මේ යෝගය කිසි දිනක හැදෙන්නේ නැහැ.','Rahu and Ketu are always exactly 180° apart, so this aspect never forms.'))+'</p>';
+      return;
+    }
+    function devAt(ms){
+      var dt=new Date(ms),y=dt.getUTCFullYear(),m=dt.getUTCMonth()+1,d=dt.getUTCDate();
+      var h=(ms-Date.UTC(y,m-1,d))/3600000;
+      var tz=(typeof slTZ==='function')?slTZ(dstr(y,m,d)):5.5;
+      var sid=(h===0)?posAt(y,m,d):computeChart(y,m,d,h,tz,6.9271,79.8612).sid;
+      var sep=Math.abs(((sid[a]-sid[b]+540)%360)-180);
+      return Math.abs(sep-ang);
+    }
+    var DAY=86400000,start=Date.UTC(f,0,1),end=Date.UTC(t+1,0,1),devs=[];
+    for(var ms=start-DAY;ms<=end+DAY;ms+=DAY)devs.push({ms:ms,dev:devAt(ms)});
     var res=[];
-    for(var i=0;i<devs.length;i++){if(devs[i].dev<=orb){var pv=i>0?devs[i-1].dev:99,nx=i<devs.length-1?devs[i+1].dev:99;if(devs[i].dev<=pv&&devs[i].dev<=nx)res.push(devs[i]);}}
-    out.innerHTML=res.length?'<div class="tlist">'+res.map(function(r){return '<div><b>'+r.ds+'</b> — '+pn(a)+' × '+pn(b)+', '+L('වෙනස','deviation')+' '+r.dev.toFixed(2)+'°</div>';}).join('')+'</div>':'<p class="tnote">'+L('එම orb එක ඇතුළත හමු නොවුණි.','Nothing found within that orb.')+'</p>';
+    for(var i=1;i<devs.length-1;i++){
+      if(!(devs[i].dev<=devs[i-1].dev&&devs[i].dev<=devs[i+1].dev))continue;
+      var lo=devs[i].ms-DAY,hi=devs[i].ms+DAY,gr=(Math.sqrt(5)-1)/2;
+      var x1=hi-gr*(hi-lo),x2=lo+gr*(hi-lo),f1=devAt(x1),f2=devAt(x2);
+      for(var k=0;k<40;k++){
+        if(f1>f2){lo=x1;x1=x2;f1=f2;x2=lo+gr*(hi-lo);f2=devAt(x2);}
+        else{hi=x2;x2=x1;f2=f1;x1=hi-gr*(hi-lo);f1=devAt(x1);}
+      }
+      var bestMs=(lo+hi)/2,bestDev=devAt(bestMs);
+      if(bestDev>orb||bestMs<start||bestMs>=end)continue;
+      if(res.length&&bestMs-res[res.length-1].ms<DAY/2){
+        if(bestDev<res[res.length-1].dev)res[res.length-1]={ms:bestMs,dev:bestDev};
+        continue;
+      }
+      res.push({ms:bestMs,dev:bestDev});
+    }
+    function stamp(ms){
+      var dt=new Date(Math.round(ms/60000)*60000);
+      var hh=dt.getUTCHours(),mm=dt.getUTCMinutes();
+      return dstr(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate())+' '+(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
+    }
+    out.innerHTML=res.length?'<div class="tlist">'+res.map(function(r){return '<div><b>'+stamp(r.ms)+'</b> — '+pn(a)+' × '+pn(b)+', '+L('වෙනස','deviation')+' '+r.dev.toFixed(2)+'°</div>';}).join('')+'</div>':'<p class="tnote">'+L('එම orb එක ඇතුළත හමු නොවුණි.','Nothing found within that orb.')+'</p>';
   },30);
 });
 </script>
